@@ -1,5 +1,10 @@
 # Roadmap
 
+## 23.12.2026: Weiterentwicklung
+- [x] Größenverhältnisse Menschen/Gebäude, echte Menschen in jedem Zeitalter, neue Kampf-, Reit- und Arbeitshaltungen, runde Tiere
+- [x] Fehler: Wer per Einladungslink kam, flog nach dem Laden beim ersten Klick aus der Lobby
+- Weitere Schritte: siehe `WEITERENTWICKLUNG.md`
+
 ## Schon drin (Prototyp v0.1)
 - [x] Karte mit Bäumen, Beerensträuchern und Steinvorkommen, fair gespiegelt
 - [x] Ressourcen: Nahrung, Holz, Stein

@@ -62,7 +62,7 @@
     loadTitle(o);
     const t0=performance.now();let p=0,shown=-1;
     const roomOk=()=>{try{return typeof R3==='undefined'||!R3.ok||(typeof OPT!=='undefined'&&OPT.room===false)||(typeof ROOM!=='undefined'&&ROOM.ready&&!!ROOM.sky)}catch(_){return true}};
-    const tick=()=>{if(splashDone)return;const ready=(typeof EKMODELS==='undefined'||EKMODELS.ready)&&roomOk()||performance.now()-t0>60000;
+    const tick=()=>{if(splashDone||!o.querySelector('.mm-splash'))return;/* Lobby per Einladungslink hat das Ladebild ersetzt */const ready=(typeof EKMODELS==='undefined'||EKMODELS.ready)&&roomOk()||performance.now()-t0>60000;
       p=Math.min(ready?100:92,p+(ready?4:Math.max(.15,(92-p)*.012)));const b=$('mmBar');if(b)b.style.width=p+'%';
       let k=0;LOAD_MSG.forEach((m,i)=>{if(p>=m[0])k=i});const h=$('mmHint');
       if(p>=100){if(h)h.textContent=tr('Klicken, um den Karton zu öffnen');o.classList.add('mm-ready')}else if(h&&k!==shown){shown=k;h.textContent=tr(LOAD_MSG[k][1])}
@@ -70,7 +70,7 @@
     /* Öffnen: Deckel hebt ab (CSS-3D, ca. 3 s), Kamera taucht in den Karton, dann Spielzimmer; Klick/Taste überspringt, OPT.intro=false = sofort */
     let fin=null;const done=()=>{if(!fin)return;if(fin)fin();fin=null;document.removeEventListener('keydown',skip,true);o.classList.remove('mm-opening','mm-diving');main()};
     const skip=e=>{if(e&&e.type==='keydown'&&['Shift','Control','Alt','Meta'].includes(e.key))return;if(e)e.stopPropagation();done()};
-    o.onclick=()=>{if(fin){done();return}if(!o.classList.contains('mm-ready'))return;splashDone=true;music();try{sfx('click')}catch(_){}
+    o.onclick=()=>{if(fin){done();return}if(!o.querySelector('.mm-splash')){o.onclick=null;return}if(!o.classList.contains('mm-ready'))return;splashDone=true;music();try{sfx('click')}catch(_){}
       if(typeof OPT!=='undefined'&&OPT.intro===false){o.onclick=null;main();return}
       o.classList.add('mm-opening');const ts=[setTimeout(()=>{try{sfx('click')}catch(_){}},900),setTimeout(()=>o.classList.add('mm-diving'),1500),setTimeout(()=>done(),3200)];
       fin=()=>ts.forEach(clearTimeout);const f0=fin;fin=()=>{f0()};document.addEventListener('keydown',skip,true)}}

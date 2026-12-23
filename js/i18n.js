@@ -1,6 +1,6 @@
 /* Sprachen: Deutsch (Standard) und Englisch. tr('deutscher Text') liefert den englischen Text, wenn Englisch gewählt ist.
    Neue Texte: im Code deutsch schreiben, mit tr('...') umschliessen und hier unten die englische Übersetzung ergänzen. */
-const EN={
+const EN={'Kleidung und Frisuren':'Clothes and hairstyles',
   'Umgebungsklang':'Ambient sounds','Vögel, Wind, Brandung, Regen und Grillen, passend zu dem, was im Bild ist':'Birds, wind, surf, rain and crickets, matching what is on screen',
   'Nachricht … (Enter = senden)':'Message … (Enter = send)',
   'Gastgeber':'Host',

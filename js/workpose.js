@@ -15,25 +15,26 @@ const WPOSE=(()=>{
   const BASE={chop:{clip:'Idle'},mine:{clip:'Idle'},build:{clip:'Idle'},farm:{clip:'Idle'},hunt:{clip:'Idle'},
     pick:{clip:'UAL:Fixing_Kneeling',from:.25,at:1.9,out:4.3,rate:1.15,fade:.3,outRate:1.5,outFade:.5}};
   /* Werkzeuge: Griffpunkte entlang des Stiels in Modelleinheiten (Ursprung = Griff, +Y = Kopfende, +X = Schneide); r = rechte, l = linke Hand, mul = Grösse */
-  const TOOLS={'neu/Axe Small.glb':{mul:1.3,r:.1,l:-.5},'neu/Doublesided Hammer.glb':{mul:1.15,r:.15,l:-.55},'neu/Doublesided Hammer.glb|build':{mul:1.6,r:.15,l:-.55},'neu/Scythe.glb':{mul:1,r:-.3,l:-1.5},'neu/Spear.glb':{mul:.55,r:-1.3,l:.35}};
+  const TOOLS={'neu/Axe Small.glb':{mul:1.1,r:.05,l:-.5},'neu/Doublesided Hammer.glb':{mul:.9,r:.15,l:-.75},'neu/Doublesided Hammer.glb|build':{mul:.95,r:-.1,l:-.55},'neu/Scythe.glb':{mul:1,r:-.3,l:-1.15},'neu/Spear.glb':{mul:.55,r:-1.3,l:.35}};
   /* Beiwerk (manifest.wprops): Beutel beim Beerenpflücken; Last auf dem Rücken */
   const hs=(a,b)=>{const s=Math.sin(a*12.9898+b*78.233)*43758.5453;return s-Math.floor(s)};
   function kf(ph,keys,out){let i=0;while(i<keys.length-2&&ph>keys[i+1][0])i++;const a=keys[i],b=keys[i+1],x=cl((ph-a[0])/((b[0]-a[0])||1),0,1),e=b[2]?Math.pow(x,b[2]):sm(x);
     for(let j=0;j<out.length;j++)out[j]=a[1][j]+(b[1][j]-a[1][j])*e;return out}
   /* Schlag-Tätigkeiten: Tabelle [ph, [Griffpunkt x,y,z (H), Stielwinkel hoch/runter (°), Stiel seitlich (°), Rumpf vor (rad), Hüfte x,y (H), Drehung (rad), Kopf nicken (rad)], Beschleunigung]
      ph 0 = Treffer. Der letzte Schlüssel ist der erste: der Hieb beschleunigt in den Aufprall. */
-  const CHOP0=[.23,.75,0,-20,0,.38,.04,-.05,.10,.18];
+  /* Masse für die echten Körperproportionen (Schulter .85 H, Armlänge .34 H) */
+  const CHOP0=[.29,.63,-.02,-4,-8,.30,.05,-.05,-.22,.12],MINE0=[.31,.56,0,-26,0,.44,.06,-.07,-.05,.16],BAU0=[.31,.62,.07,-12,-6,.24,.03,-.03,-.08,.18];
   const SWING={
-    chop:{keys:[[0,CHOP0],[.08,[.23,.75,0,-16,0,.36,.04,-.05,.08,.15]],[.36,[.12,.93,.02,40,0,.12,.01,-.01,-.02,.05]],[.62,[.04,1.06,.03,105,0,-.10,-.01,0,-.10,-.05]],[.76,[.02,1.08,.03,112,0,-.14,-.02,.01,-.12,-.08]],[1,CHOP0,2.4]],
-      fa:[[.09,-.10],[-.11,.10]],two:1,el:[[.2,-.8,-.6],[.2,-.8,.6]]},
-    mine:{keys:[[0,[.25,.66,0,-32,0,.42,.05,-.06,.10,.20]],[.10,[.25,.66,0,-30,0,.40,.05,-.06,.10,.20]],[.42,[.10,.92,.02,35,0,.10,0,-.01,-.02,.05]],[.66,[.03,1.05,.03,100,0,-.12,-.01,0,-.10,-.05]],[.80,[.02,1.07,.03,106,0,-.15,-.02,.01,-.12,-.08]],[1,[.25,.66,0,-32,0,.42,.05,-.06,.10,.20],2.2]],
-      fa:[[.09,-.10],[-.11,.10]],two:1,el:[[.2,-.8,-.6],[.2,-.8,.6]]},
-    build:{keys:[[0,[.30,.70,.06,-25,0,.22,.02,-.03,.05,.20]],[.10,[.30,.70,.06,-22,0,.22,.02,-.03,.05,.20]],[.58,[.18,.98,.08,78,0,.14,0,0,0,.12]],[.68,[.17,1.0,.08,82,0,.14,0,0,0,.10]],[1,[.30,.70,.06,-25,0,.22,.02,-.03,.05,.20],2]],
-      fa:[[.04,-.09],[-.06,.09]],two:0,el:[[.2,-.8,-.6],[.2,-.8,.6]],lh:[.34,.74,-.08]},
-    farm:{keys:[[0,[.30,.46,-.16,25,-28,.50,.05,-.06,-.30,.25]],[.12,[.27,.46,-.18,25,-32,.50,.05,-.06,-.34,.25]],[.45,[.10,.58,.14,38,38,.32,0,-.02,.30,.15]],[.70,[.08,.60,.18,40,45,.30,0,-.02,.36,.15]],[1,[.30,.46,-.16,25,-28,.50,.05,-.06,-.30,.25],2]],
-      fa:[[.09,-.10],[-.11,.10]],two:1,el:[[.2,-.8,-.6],[.2,-.8,.6]]},
-    hunt:{keys:[[0,[.20,.82,.05,-4,2,.20,.05,-.01,.10,.08]],[.18,[.20,.82,.05,-4,2,.20,.05,-.01,.10,.08]],[.55,[-.06,.80,.10,12,10,0,-.02,0,-.18,0]],[.80,[-.06,.80,.10,12,10,0,-.02,0,-.18,0]],[1,[.20,.82,.05,-4,2,.20,.05,-.01,.10,.08],2.5]],
-      fa:[[.10,-.09],[-.14,.10]],two:1,el:[[.2,-.8,-.6],[.2,-.8,.6]]}};
+    chop:{keys:[[0,CHOP0],[.08,[.29,.63,-.02,-2,-8,.29,.05,-.05,-.21,.12]],[.36,[.16,.78,.08,45,20,.10,.01,-.02,.10,.05]],[.62,[.03,.92,.13,112,30,-.06,-.02,0,.34,-.02]],[.76,[.01,.94,.14,122,32,-.09,-.03,0,.38,-.04]],[1,CHOP0,2.4]],
+      fa:[[.13,-.11],[-.13,.10]],two:1,el:[[.1,-.8,-.6],[-.1,-.7,.8]]},
+    mine:{keys:[[0,MINE0],[.10,[.31,.56,0,-24,0,.42,.06,-.07,-.05,.16]],[.42,[.16,.84,.03,40,0,.12,0,-.02,.02,.05]],[.66,[.05,1.08,.04,108,6,-.12,-.02,0,.08,-.06]],[.80,[.03,1.11,.04,118,6,-.16,-.03,0,.10,-.10]],[1,MINE0,2.2]],
+      fa:[[.12,-.11],[-.13,.10]],two:1,el:[[.1,-.8,-.7],[.1,-.8,.7]]},
+    build:{keys:[[0,BAU0],[.10,[.31,.62,.07,-9,-6,.24,.03,-.03,-.08,.18]],[.58,[.13,.90,.15,84,8,.12,0,-.01,.14,.12]],[.68,[.12,.92,.15,92,8,.11,0,-.01,.16,.11]],[1,BAU0,2]],
+      fa:[[.06,-.10],[-.08,.10]],two:0,el:[[0,-.8,-.7],[-.3,-.7,.7]],lh:[.33,.58,-.09]},
+    farm:{keys:[[0,[.26,.56,-.10,-40,-42,.34,.04,-.05,-.34,.22]],[.12,[.24,.56,-.12,-40,-50,.34,.04,-.05,-.38,.22]],[.45,[.20,.58,.10,-36,22,.26,.01,-.03,.26,.16]],[.70,[.18,.58,.14,-35,34,.24,0,-.03,.34,.16]],[1,[.26,.56,-.10,-40,-42,.34,.04,-.05,-.34,.22],2]],
+      fa:[[.09,-.11],[-.10,.11]],two:1,roll:-80,el:[[0,-.7,-.8],[-.2,-.7,.8]]},
+    hunt:{keys:[[0,[.30,.74,.03,-3,0,.20,.06,-.03,-.20,.05]],[.18,[.28,.74,.03,-3,0,.19,.06,-.03,-.18,.05]],[.55,[-.02,.68,.13,4,2,.02,-.03,-.01,.34,0]],[.80,[-.03,.68,.13,4,2,.02,-.03,-.01,.36,0]],[1,[.30,.74,.03,-3,0,.20,.06,-.03,-.20,.05],2.5]],
+      fa:[[.14,-.10],[-.14,.10]],two:1,el:[[.1,-.8,-.6],[-.5,-.6,.7]]}};
   const PROF={};
   /* Beeren pflücken (kniend): rechte Hand greift in den Strauch, zupft, führt die Beeren zum Beutel, legt sie ab und greift neu; linke Hand stützt sich ab */
   const PK=[[0,[.50,-.30,.04]],[.10,[.45,-.27,.04]],[.40,[.38,-.20,-.06]],[.52,[.06,-.52,-.32]],[.66,[.06,-.52,-.32]],[.92,[.56,-.26,.05],1.6],[1,[.50,-.30,.04]]];
@@ -45,7 +46,7 @@ const WPOSE=(()=>{
   /* Last tragen (Rucksack mit Ladung): leicht vorgebeugt, Kopf gesenkt, die Hände fassen die Schultergurte vor der Brust, Ellbogen nach aussen */
   PROF.carry=(W,c,P)=>{const w=c.ct==='wood';P.lean=w?.17:.14;P.head=[.1,0];P.hr=[[.06,-.075,.02],[.06,-.075,-.02]];P.el=[[-.3,-.9,-.4],[-.3,-.9,.4]]};
   for(const k in SWING)PROF[k]=(W,c,P)=>{const S=SWING[k],v=[0,0,0,0,0,0,0,0,0,0];kf(c.ph,S.keys,v);const j=(hs(c.n,5)-.5)*.05,x=v[3]*D,y=v[4]*D;
-    P.tool=[v[0],v[1],v[2]+j,x,y,0];P.two=S.two;P.lean=v[5];P.hip=[v[6],v[7],0];P.twist=v[8];P.head=[v[9],0];P.el=S.el;P.fa=S.fa;if(S.lh)P.h=[S.lh,null]};
+    P.tool=[v[0],v[1],v[2]+j,x,y,(S.roll||0)*D];P.two=S.two;P.lean=v[5];P.hip=[v[6],v[7],0];P.twist=v[8];P.head=[v[9],0];P.el=S.el;P.fa=S.fa;if(S.lh)P.h=[S.lh,null]};
   function newP(){return{hip:null,lean:0,side:0,twist:0,head:null,fa:null,h:null,hr:null,el:null,tool:null,two:0,ft:null}}
   /* ---------- Aufbau: Knochen suchen ---------- */
   function setup(rig,root,wrap,k,u){
@@ -57,7 +58,7 @@ const WPOSE=(()=>{
     const W={rig,wrap,root,id:u&&u.id||0,H:hp.y*1.05,pel,hips:bn.hips,abd:bn.abdomen,tor:bn.torso,che:bn.chest,nek:bn.neck||bn.head,hd:bn.head,ua,la,wr,ul,ll,ft,end,ind:!isD(ft[0],ll[0]),
       k0:0,tg:0,cur:null,sv:[],tl:{},tip:new THREE.Vector3(),gl:{t:1+hs(u&&u.id||0,1)*3,n:0,y:0,to:0,t2:0},c:{ph:0,n:0,dt:.016},props:{}};
     const all=[pel,W.hips,W.abd,W.tor,W.che,W.nek,W.hd,...ua,...la,...wr,...ul,...ll];if(W.ind)all.push(...ft);
-    W.sv=[...new Set(all)].map(b=>({b,q:new THREE.Quaternion(),p:new THREE.Vector3()}));
+    W.faust=!!(root.getObjectByName('Index1R')||root.getObjectByName('Index1.R'))&&!!(rig.gl&&rig.gl.userData&&rig.gl.userData.mensch);if(W.faust)all.push(...wr);W.sv=[...new Set(all)].map(b=>({b,q:new THREE.Quaternion(),p:new THREE.Vector3()}));
     W.F0=[new THREE.Vector3(),new THREE.Vector3()];W.FQ=[new THREE.Quaternion(),new THREE.Quaternion()];
     /* Ruhelage (Bindepose) des Brustbeins merken: Last und Rucksack hängen später in einem Rahmen, der an der Figur ausgerichtet ist, egal in welcher Haltung sie gerade steht */
     {const qc=new THREE.Quaternion(),qw=new THREE.Quaternion(),ws=new THREE.Vector3(),ww=new THREE.Vector3(),c0=new THREE.Vector3();bn.chest.getWorldQuaternion(qc);wrap.getWorldQuaternion(qw);bn.chest.getWorldScale(ws);wrap.getWorldScale(ww);
@@ -107,7 +108,7 @@ const WPOSE=(()=>{
   function load(W,ct){
     if(!W.hq)return null;const man=EKMODELS.util.man(),wp=man&&man.wprops,pk=wp&&wp.pack,gr=new THREE.Group();let top={x:BK.get(W.key)||-.06,y:-.06,z:0};
     if(!PCK&&!PCK_TRIED){/* noch keine Adventurer-Figur gebaut (z. B. Spielstart in einem späten Zeitalter): kurz eine Ersatzfigur aufbauen, nur zum Einbacken */
-      PCK_TRIED=true;try{EKMODELS.makeUnit({id:1,type:'worker',team:0,lvl:0,r:4},()=>({g:new THREE.Group()}),'unit')}catch(err){console.warn('Rucksack-Quelle',err)}}
+      PCK_TRIED=true;try{EKMODELS.makeUnit({id:1,type:'_rucksack',team:0,lvl:0,r:4},()=>({g:new THREE.Group()}),'unit')}catch(err){console.warn('Rucksack-Quelle',err)}}
     if(!W.hold){const h=new THREE.Group();h.quaternion.copy(W.hq);h.scale.setScalar(W.hs);W.che.add(h);W.hold=h}
     const K=PCK;
     if(K){const dx=(BK.get(W.key)!==undefined?BK.get(W.key):K.back)-K.back,tn=pk&&pk.tint||{};
@@ -132,6 +133,9 @@ const WPOSE=(()=>{
     let d=n.length();n.divideScalar(d||1);d=Math.min(Math.max(d-off,Math.abs(a-b)+1e-3),(a+b)*.999);const x=(a*a-b*b+d*d)/(2*d),hh=Math.sqrt(Math.max(0,a*a-x*x));
     const m=VF[7].copy(pole).addScaledVector(n,-pole.dot(n)).normalize(),E=VF[8].copy(S).addScaledVector(n,x).addScaledVector(m,hh),Tc=VF[9].copy(S).addScaledVector(n,d);
     aimF(U,L,E);aimF(L,H,Tc)}
+  /* Handachsen der Figuren aus models/menschen: Finger = +Y, Zeigefingerseite = ±Z; der Stiel liegt 35° zu den Fingern geneigt in der Faust */
+  const FIQ=[-1,1].map(z=>{const k=35*D,f=new THREE.Vector3(0,1,0),s=new THREE.Vector3(z>0?.12:-.05,0,z).normalize(),b=s.clone().multiplyScalar(Math.cos(k)).addScaledVector(f,Math.sin(k)),e=f.clone().multiplyScalar(Math.cos(k)).addScaledVector(s,-Math.sin(k));
+    return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(b,e,b.clone().cross(e))).invert()});
   const rotB=(b,ax,ang)=>{if(Math.abs(ang)>1e-4)turnF(b,QA.setFromAxisAngle(ax,ang))};
   function restore(W){for(const s of W.sv){s.b.quaternion.copy(s.q);s.b.position.copy(s.p)}W.saved=false}
   const VX=new THREE.Vector3(),VY=new THREE.Vector3(),VZ=new THREE.Vector3(),TG=[new THREE.Vector3(),new THREE.Vector3()],VG=new THREE.Vector3(),VD=new THREE.Vector3(),VE=new THREE.Vector3(),VT=new THREE.Vector3(),VW=new THREE.Vector3();
@@ -164,8 +168,11 @@ const WPOSE=(()=>{
       if(P.two){VT.copy(VG).addScaledVector(d,(TL.cfg.l-TL.cfg.r)*TL.sc);TG[0].copy(VT);wrap.localToWorld(TG[0]);has[0]=true}}
     for(let i=0;i<2;i++){if(!has[i])continue;const c=wpos(W.wr[i],A[8]);const q=A[9].copy(c).lerp(TG[i],kk);
       const el=P.el&&P.el[i]||(i?EL_R:EL_L);ik2(W.ua[i],W.la[i],W.wr[i],q,fw(W,el[0],el[1],el[2],A[3]),palm)}
+    /* Fäuste um den Stiel: Zeigefingerseite zum Werkzeugkopf (nur Figuren aus models/menschen, deren Handachsen bekannt sind) */
+    if(TL&&W.faust)for(let i=P.two?0:1;i<2;i++){const dw=A[0].copy(d).applyMatrix3(m3).normalize(),fo=wpos(W.wr[i],A[1]).sub(wpos(W.la[i],A[2])).normalize();fo.addScaledVector(dw,-fo.dot(dw));if(fo.lengthSq()<.02)continue;fo.normalize();
+        MB.makeBasis(dw,fo,A[3].crossVectors(dw,fo));QA.setFromRotationMatrix(MB).multiply(FIQ[i]);wquat(W.wr[i].parent,QB).invert();W.wr[i].quaternion.slerp(QB.multiply(QA),kk);mod(W.wr[i])}
     /* Werkzeug an die tatsächliche rechte Hand setzen */
-    if(TL){const wp=wpos(W.wr[1],A[0]),fd=A[1].copy(wp).sub(wpos(W.la[1],A[2])).normalize();VW.copy(wp).addScaledVector(fd,palm);wrap.worldToLocal(VW);
+    if(TL){const wp=wpos(W.wr[1],A[0]),fd=W.faust?A[1].set(0,1,0).applyQuaternion(wquat(W.wr[1],QA)):A[1].copy(wp).sub(wpos(W.la[1],A[2])).normalize();VW.copy(wp).addScaledVector(fd,palm);wrap.worldToLocal(VW);
       A[4].crossVectors(e,d);MB.makeBasis(e,d,A[4]);TL.holder.quaternion.setFromRotationMatrix(MB);
       TL.holder.position.copy(VW).addScaledVector(d,-TL.cfg.r*TL.sc);
       W.tip.copy(TL.holder.position).addScaledVector(d,TL.hi*TL.sc*.85);wrap.localToWorld(W.tip)}
