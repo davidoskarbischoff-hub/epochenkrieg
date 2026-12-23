@@ -13,3 +13,10 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 8 Klang: Schritte und Hufe fertig (Ego und marschierende Truppen beim Heranzoomen). Stimmen fertig (Schreie, Sturm, Jubel, Ächzen, Sterben). Musik je Zeitalter mit echten Orchesteraufnahmen (Borodin, Grieg, Mendelssohn, Vivaldi, Brahms, Tschaikowski, Beethoven im Kampf), Stücke wechseln sich ab. Siedlung klingt: Amboss, Säge, Münzen, knarrendes Holz, Maschinen; Anklicken eines Gebäudes spielt seinen Klang
 - [x] 9 Nebel des Krieges liegt jetzt auch auf Gras und Bäumen (vorher grün auf grauem Boden)
 - [x] 10 Fahrzeuge der Weltkriegszeit: Renault FT und Carro Veloce waren so klein wie ein Mensch, alle Panzer jetzt in echten Verhältnissen; Haubitze, Škoda-Mörser und Dicke Bertha haben eigene Modelle (vorher dreimal derselbe Panzer), Jäger als getarnter Doppeldecker
+
+## Nächste Runde (offen)
+- [ ] 11 Allgemeine Panzer, Zero und US-Jäger mit lackiertem Stahl aus Fotos statt einfarbiger Flächen
+- [ ] 12 Bauernhof je Zeitalter (Scheune im Stil der neuen Häuser), Mine ab der Industriezeit mit Förderturm
+- [ ] 13 Rückstoß an Geschützen und Panzern beim Schuss
+- [ ] 14 Schwer: Berater-Auto verliert schon nach 14 bis 22 Minuten, KI-Anfang etwas entschärfen
+- [ ] 15 Füße am Hang
