@@ -69,15 +69,15 @@ const FLORA=(()=>{
     q={t,f};cells.set(id,q);if(cells.size>2600)cells.delete(cells.keys().next().value);return q}
   const H_=()=>H0;let H0=0;
   let gt=0;
-  function grassView(force){H0=typeof FH!=='undefined'?FH*FC:0;const v=R3.view;if(!v||!TER.U.uMac.value)return;if(gG!==G||!gm)grassInit();
+  function grassView(force){H0=typeof FH!=='undefined'?FH*FC:0;let v=R3.view;if(v&&EGO.on)v={x0:R3.cx-600,x1:R3.cx+600,y0:R3.cy-600,y1:R3.cy+600};/* Ego: dichtes Gras rund um die Figur statt dünn über die ganze Sichtweite */if(!v||!TER.U.uMac.value)return;if(gG!==G||!gm)grassInit();
     const z=EGO.on?1.6:cam.z,gd=Math.max(.0,Math.min(1,(z-.42)/.75)),key=Math.round(gd*30)+':'+[v.x0,v.x1,v.y0,v.y1].map(a=>Math.round(a/60)).join()+':'+Math.round(R3.cx/60)+','+Math.round(R3.cy/60);if(!force&&key===r3.gKey)return;r3.gKey=key;
     if(gd<=.01){gm.count=fm.count=0;return}
-    const a=gm.instanceMatrix.array,c=gm.instanceColor.array,fa=fm.instanceMatrix.array,fc=fm.instanceColor.array,S=R3.S,cl=EGO.on?1500:R3.cull||1e9;let n=0,k=0;
-    const x0=Math.max(0,(v.x0/GC|0)-1),x1=Math.min(Math.ceil(W/GC)-1,(v.x1/GC|0)+1),y0=Math.max(0,(v.y0/GC|0)-1),y1=Math.min(Math.ceil(H0/GC)-1,(v.y1/GC|0)+1),area=(x1-x0+1)*(y1-y0+1),den=Math.min(1,cap/(area*78))*(.25+.75*gd),grow=1+.55*(1-gd);
+    const a=gm.instanceMatrix.array,c=gm.instanceColor.array,fa=fm.instanceMatrix.array,fc=fm.instanceColor.array,S=R3.S,cl=EGO.on?600:R3.cull||1e9;let n=0,k=0;
+    const x0=Math.max(0,(v.x0/GC|0)-1),x1=Math.min(Math.ceil(W/GC)-1,(v.x1/GC|0)+1),y0=Math.max(0,(v.y0/GC|0)-1),y1=Math.min(Math.ceil(H0/GC)-1,(v.y1/GC|0)+1),area=(x1-x0+1)*(y1-y0+1),den=Math.min(1,cap/(area*78))*(.25+.75*gd),grow=EGO.on?.62:1+.55*(1-gd);
     /* Zellen von der Mitte nach aussen, damit bei vollem Puffer nur der Rand fehlt */
     const put=(A,C,i,p,q,s)=>{const cs=Math.cos(p[q+3])*s,sn=Math.sin(p[q+3])*s,o=i*16;A[o]=cs;A[o+1]=0;A[o+2]=-sn;A[o+3]=0;A[o+4]=0;A[o+5]=s;A[o+6]=0;A[o+7]=0;A[o+8]=sn;A[o+9]=0;A[o+10]=cs;A[o+11]=0;A[o+12]=p[q]/S;A[o+13]=p[q+2];A[o+14]=p[q+1]/S;A[o+15]=1;const sh=fogShade(p[q],p[q+1]);C[i*3]=p[q+6]*sh;C[i*3+1]=p[q+7]*sh;C[i*3+2]=p[q+8]*sh};
-    for(let cy=y0;cy<=y1;cy++)for(let cx=x0;cx<=x1;cx++){const dx=(cx+.5)*GC-R3.cx,dy=(cy+.5)*GC-R3.cy,dd=Math.hypot(dx,dy);if(dd>cl)continue;const q=cell(cx,cy),lod=EGO.on?Math.max(.12,1-dd/1500):1,dl=den*lod;
-      for(let i=0;i<q.t.length&&n<cap;i+=9){const j=q.t[i+5],b=(dl*1.15-j)/.15;if(b<=0)continue;const x=q.t[i],y=q.t[i+1];if(r3.blk[fogIdx(x,y)])continue;const we=TER.wearAt(x,y);if(we>.55)continue;put(a,c,n++,q.t,i,q.t[i+4]*grow*Math.min(1,b)*(1-we*1.3>.25?1-we*1.3:.25)*(lod<1?1.25:1))}
+    for(let cy=y0;cy<=y1;cy++)for(let cx=x0;cx<=x1;cx++){const dx=(cx+.5)*GC-R3.cx,dy=(cy+.5)*GC-R3.cy,dd=Math.hypot(dx,dy);if(dd>cl)continue;const q=cell(cx,cy),lod=EGO.on?Math.min(1,1.35*(1-dd/600)):1,dl=den*lod;
+      for(let i=0;i<q.t.length&&n<cap;i+=9){const j=q.t[i+5],b=(dl*1.15-j)/.15;if(b<=0)continue;const x=q.t[i],y=q.t[i+1];if(r3.blk[fogIdx(x,y)])continue;const we=TER.wearAt(x,y);if(we>.55)continue;put(a,c,n++,q.t,i,q.t[i+4]*grow*Math.min(1,b)*(1-we*1.3>.25?1-we*1.3:.25)*(lod<1&&!EGO.on?1.25:1))}
       if(gd>.3)for(let i=0;i<q.f.length&&k<2800;i+=9){const x=q.f[i],y=q.f[i+1];if(r3.blk[fogIdx(x,y)]||TER.wearAt(x,y)>.25)continue;put(fa,fc,k++,q.f,i,q.f[i+4]*Math.min(1,gd*1.4))}}
     for(const[m,q]of[[gm,n],[fm,k]]){m.count=q;m.visible=q>0&&OPT.grass!==false;for(const[at,z]of[[m.instanceMatrix,16],[m.instanceColor,3]]){at.clearUpdateRanges();at.addUpdateRange(0,q*z);at.needsUpdate=true}}}
   function shade(){if(!r3.blk)return;const blk=r3.blk;blk.fill(0);for(const e of G.ents)if(!e.dead&&e.kind==='bld'&&e.type!=='wall'){const rr=e.r*.95,x0=Math.max(0,(e.x-rr)/FC|0),x1=Math.min(FW-1,(e.x+rr)/FC|0),y0=Math.max(0,(e.y-rr)/FC|0),y1=Math.min(FH-1,(e.y+rr)/FC|0);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)blk[y*FW+x]=1}grassView(true)}

@@ -3,7 +3,8 @@ Aufruf: python3 mensch.py QUELLE ZIEL [name ...]   (QUELLE = Ordner mit base.obj
 Koerper + Kleidung (mhclo) -> ein Netz, ein Texturbogen, Skelett mit den Knochennamen und Knochenachsen von Quaternius (damit Waffen, Haltungen und
 Reiter weiter passen), aber mit am Bein haengenden Fuessen."""
 import os,sys,json,re,io,glob,numpy as np
-from PIL import Image
+from PIL import Image,ImageDraw
+from scipy import ndimage
 from glb import *
 Q=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else os.getcwd();Z=sys.argv[2] if len(sys.argv)>2 else '.'
 UE={'pelvis':'Hips','spine_01':'Abdomen','spine_02':'Torso','spine_03':'Chest','neck_01':'Neck','head':'Head'}
@@ -405,7 +406,18 @@ def bau(spec,N=1024):
     uv=np.zeros((nv,2),np.float32)
     for i,(t,r) in enumerate(U):
         _,z,_d=rects[r];sw,sh=S[r];x,y=P[r];uv[i]=((x+2+(t[0]-z[0])/max(1e-9,z[2]-z[0])*(sw-4))/N,(y+2+(1-(t[1]-z[1])/max(1e-9,z[3]-z[1]))*(sh-4))/N)
+    at=rand_fuellen(at,uv,np.array(Fa),[(x,y,sw,sh) for (sw,sh),(x,y) in zip(S,P)])
     return dict(teile=[(1 if q.get('team') else 0,q.get('gew') or (1.5 if i==0 else .9 if 'hair/' in q['f'] else .12 if 'eye' in q['f'] else .8 if re.search('helm|hat|cap|hood|bonnet|m1951|veil|feather|casco',q['f']) else .5 if re.search('boot|shoe|sandal',q['f']) else 1.)) for i,(q,_) in enumerate(cl)],p=p,R=R,V=np.array(V,np.float32),N=np.array(Nn,np.float32),uv=uv,W=np.array(W),F=np.array(Fa,np.uint32),M=np.array(M),tex=at)
+def rand_fuellen(at,uv,F,R):
+    """Ausserhalb der benutzten Flaechen steht im Quellbild oft Weiss; das blitzte an den Naehten als helle Punkte durch. Jeder unbenutzte Bildpunkt bekommt die Farbe des naechsten benutzten."""
+    N=at.shape[0];im=Image.new('L',(N,N),0);d=ImageDraw.Draw(im);q=uv*N-.5
+    for t in F:d.polygon([tuple(q[i]) for i in t],fill=255)
+    m=np.asarray(im)>0;k=ndimage.binary_erosion(m,iterations=2);k1=ndimage.binary_erosion(m,iterations=1);out=at.copy()
+    for x,y,w,h in R:
+        s=np.s_[y:y+h,x:x+w];c=k[s] if k[s].sum()>.35*m[s].sum() else k1[s] if k1[s].any() else m[s]
+        if not c.any():continue
+        i=ndimage.distance_transform_edt(~c,return_distances=False,return_indices=True);out[s]=at[s][i[0],i[1]];m[s]=True
+    i=ndimage.distance_transform_edt(~m,return_distances=False,return_indices=True);return out[i[0],i[1]]
 def schreiben(m,f,q=82):
     w=Writer();J=w.j;N=skel_nodes(w,m['p'],m['R']);W=m['W'].copy();o=np.argsort(-W,1)[:,:4];x=np.take_along_axis(W,o,1);x/=x.sum(1,keepdims=True);wi=np.round(x*255);wi[:,0]+=255-wi.sum(1)
     att={'POSITION':w.acc(m['V'],'VEC3',34962,True),'NORMAL':w.acc(m['N'],'VEC3',34962),'TEXCOORD_0':w.acc(m['uv'],'VEC2',34962),'JOINTS_0':w.acc(o.astype(np.uint8),'VEC4',34962),'WEIGHTS_0':w.acc(wi.astype(np.uint8),'VEC4',34962,norm=True)}

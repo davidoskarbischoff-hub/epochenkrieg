@@ -9,13 +9,23 @@ const AMB=(()=>{
     fetch('sounds/amb_'+n+'.ogg').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((o,x)=>ac.decodeAudioData(b,o,x))).then(b=>{t.buf=b;t.ok=true}).catch(()=>{t.bad=true});return t}
   function run(t,on){if(on&&!t.src){t.src=ac.createBufferSource();t.src.buffer=t.buf;t.src.loop=true;t.src.connect(t.g);t.src.start(0,Math.random()*t.buf.duration)}else if(!on&&t.src){try{t.src.stop()}catch(_){}t.src.disconnect();t.src=null}}
   /* Was ist zu sehen? Raster von 7×5 Bodenpunkten im Bild */
-  function look(){let wt=0,fo=0,mt=0,n=0,sho=0;
+  function look(){if(EGO.on&&EGO.e)return near(EGO.e);let wt=0,fo=0,mt=0,n=0,sho=0;
     for(let j=0;j<5;j++)for(let i=0;i<7;i++){const q=toWorld((i+.5)/7*VW,(j+.5)/5*VH,true);if(!q||q.x<0||q.y<0||q.x>=W||q.y>=H)continue;n++;const t=terrAt(q.x,q.y);if(t<2){wt++;if(terrAt(Math.min(W-1,q.x+90),q.y)>=2||terrAt(Math.max(0,q.x-90),q.y)>=2||terrAt(q.x,Math.min(H-1,q.y+90))>=2||terrAt(q.x,Math.max(0,q.y-90))>=2)sho++}if(t===3)mt++}
     n=n||1;const R=Math.min(900,VW/2/Math.max(.3,cam.z)*1.1);let tr=0,fire=0,k=0;for(const e of G.ents){if(e.dead)continue;if(e.kind==='node'&&e.type==='tree'){if(Math.abs(e.x-cam.x)<R&&Math.abs(e.y-cam.y)<R*.7)tr++}else if(e.kind==='bld'&&e.hp<e.maxHp*.5&&e.built&&Math.abs(e.x-cam.x)<R&&Math.abs(e.y-cam.y)<R*.7&&shown(e))fire+=1-e.hp/e.maxHp}
     fo=Math.min(1,tr/45);return{wt:wt/n,sho:Math.min(1,sho/n*4),fo,mt:mt/n,fire:Math.min(1,fire*.8)}}
-  function tick(){const now=performance.now();if(now-at<250)return;const dt=Math.min(1,(now-at)/1000);at=now;if(typeof SND==='undefined'||!boot())return;
+  /* Ego-Ansicht: was liegt um die Figur herum? */
+  function near(e){let wt=0,mt=0,sho=0,n=0,tr=0,fire=0;for(const r of[60,140,260])for(let i=0;i<8;i++){const x=e.x+Math.cos(i*.785)*r,y=e.y+Math.sin(i*.785)*r;if(x<0||y<0||x>=W||y>=H)continue;n++;const t=terrAt(x,y),w=r===60?1:r===140?.6:.3;if(t<2){wt+=w*.4;sho+=w}if(t===3)mt+=w}
+    for(const o of G.ents){if(o.dead)continue;const d=Math.hypot(o.x-e.x,o.y-e.y);if(o.kind==='node'&&o.type==='tree'){if(d<260)tr+=1-d/300}else if(o.kind==='bld'&&o.built&&d<420&&o.hp<o.maxHp*.5)fire+=(1-o.hp/o.maxHp)*(1-d/440)}n=n||1;
+    return{wt:wt/n,sho:Math.min(1,sho/n*2.2),fo:Math.min(1,tr/12),mt:mt/n,fire:Math.min(1,fire*1.4)}}
+  /* Marschtritt: nah herangezoomt hört man laufende Truppen, je mehr, desto dichter */
+  let mAt=0;function march(){const now=performance.now();if(now<mAt||!G||!G.running||G.paused||!R3.ok||OPT.ambience===false)return;const eg=EGO.on;if(!eg&&cam.z<.95){mAt=now+500;return}
+    const L=[],c=eg?EGO.e:null,R=eg?170:VW/2/cam.z;for(const u of G.ents)if(u.kind==='unit'&&!u.dead&&u!==c&&G.t-(u.mvT||-9)<.2&&Math.abs(u.x-(c?c.x:cam.x))<R&&Math.abs(u.y-(c?c.y:cam.y))<R&&!UNITS[u.type].air&&!UNITS[u.type].naval&&shown(u))L.push(u);
+    if(!L.length){mAt=now+300;return}mAt=now+Math.max(70,430/Math.min(6,L.length))*(.75+Math.random()*.5);
+    const u=L[(Math.random()*L.length)|0],o=R3.reg.get(entKey(u)),nm=o&&o.rig&&o.rig.rider?'hoof':EGO.surf(u);
+    if(eg)sfx(nm,u);else{const q=scr(u.x,u.y,0);if(q.front&&q.x>0&&q.x<VW&&q.y>0&&q.y<VH)SND.play(nm,(q.x/VW-.5)*1.5,Math.min(.34,.1+.14*(cam.z-.95)+.012*L.length))}}
+  function tick(){march();const now=performance.now();if(now-at<250)return;const dt=Math.min(1,(now-at)/1000);at=now;if(typeof SND==='undefined'||!boot())return;
     const menu=document.body.classList.contains('mm'),on=G&&G.running&&!menu&&OPT.ambience!==false,vol=on?SND.sfx*.8*(G.paused?.35:1):0;g.gain.setTargetAtTime(vol,ac.currentTime,.6);
-    if(on){const s=look(),ni=R3.night||0,ra=R3.rain||0,se=(typeof MOPT!=='undefined'&&MOPT.season)||'summer',far=1-smooth3(.45,1.1,cam.z),wi=se==='winter';
+    if(on){const s=look(),ni=R3.night||0,ra=R3.rain||0,se=(typeof MOPT!=='undefined'&&MOPT.season)||'summer',far=EGO.on?0:1-smooth3(.45,1.1,cam.z),wi=se==='winter';
       want.voegel=(wi?.12:se==='autumn'?.5:1)*(.22+.78*s.fo)*(1-ni)*(1-ra*.85)*(1-s.wt*.7)*(R3.dry?.25:1);
       want.grillen=(wi?0:se==='autumn'?.4:1)*(smooth3(.35,.8,ni)+(R3.dry?.25:0))*(1-ra)*(1-s.wt*.6);
       want.wind=.16+.65*s.mt+.4*far+(wi?.25:0)+(R3.dry?.25:0)+ra*.15;

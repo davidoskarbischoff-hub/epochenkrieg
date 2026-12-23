@@ -19,7 +19,7 @@
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -36,7 +36,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -56,7 +56,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -160,7 +160,7 @@
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -177,7 +177,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -197,7 +197,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -293,7 +293,7 @@
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -310,7 +310,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -330,7 +330,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -426,7 +426,7 @@
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -443,7 +443,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -463,7 +463,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -559,7 +559,7 @@
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -576,7 +576,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -596,7 +596,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -693,7 +693,7 @@
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -710,7 +710,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -730,7 +730,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -1297,7 +1297,7 @@
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -1314,7 +1314,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -1334,7 +1334,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -1443,7 +1443,7 @@
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -1460,7 +1460,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -1480,7 +1480,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -1701,7 +1701,7 @@
      "run": "Run_Speer"
     },
     "left": {
-     "file": "waffen/Shield_1_A.glb",
+     "file": "poly/drachenschild.glb",
      "scale": 0.85,
      "rot": [
       84.0,
@@ -1712,10 +1712,7 @@
       -0.056,
       -0.036,
       -0.007
-     ],
-     "tint": {
-      "Metalic": "team"
-     }
+     ]
     },
     "clips": "menschen/bewegung_mann.glb",
     "tint": {
@@ -1830,7 +1827,7 @@
     ],
     "human": true,
     "hand": {
-     "file": "waffen/Sword_1_A.glb",
+     "file": "poly/schwert.glb",
      "scale": 0.76,
      "rot": [
       -124.8,
@@ -1844,7 +1841,7 @@
      ]
     },
     "left": {
-     "file": "waffen/Shield_2_A.glb",
+     "file": "poly/drachenschild.glb",
      "scale": 0.85,
      "rot": [
       84.0,
@@ -1855,10 +1852,7 @@
       -0.056,
       -0.036,
       -0.007
-     ],
-     "tint": {
-      "Metalic": "team"
-     }
+     ]
     },
     "file": "menschen/mittel_ritter.glb",
     "anim": {
@@ -1880,7 +1874,7 @@
     ],
     "human": true,
     "hand": {
-     "file": "waffen/Sword_1_A.glb",
+     "file": "poly/schwert.glb",
      "scale": 0.76,
      "rot": [
       -124.8,
@@ -2116,7 +2110,7 @@
     },
     "human": true,
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/muskete.glb",
      "scale": 0.16,
      "rot": [
       1.7,
@@ -2155,7 +2149,7 @@
     },
     "human": true,
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/muskete.glb",
      "scale": 0.16,
      "rot": [
       1.7,
@@ -2192,7 +2186,7 @@
     },
     "human": true,
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/gewehr.glb",
      "scale": 0.16,
      "rot": [
       1.7,
@@ -2229,7 +2223,7 @@
     },
     "human": true,
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/gewehr.glb",
      "scale": 0.16,
      "rot": [
       1.7,
@@ -2620,7 +2614,7 @@
    },
    "human": true,
    "hand": {
-    "file": "neu/Sniper Rifle.glb",
+    "file": "poly/gewehr.glb",
     "scale": 0.16,
     "rot": [
      1.7,
@@ -2688,7 +2682,7 @@
    },
    "human": true,
    "hand": {
-    "file": "neu/Sniper Rifle.glb",
+    "file": "poly/gewehr.glb",
     "scale": 0.16,
     "rot": [
      1.7,
@@ -2722,7 +2716,7 @@
    },
    "human": true,
    "hand": {
-    "file": "neu/Sniper Rifle.glb",
+    "file": "poly/gewehr.glb",
     "scale": 0.16,
     "rot": [
      1.7,
@@ -2756,7 +2750,7 @@
    },
    "human": true,
    "hand": {
-    "file": "neu/Sniper Rifle.glb",
+    "file": "poly/gewehr.glb",
     "scale": 0.16,
     "rot": [
      1.7,
@@ -3150,7 +3144,7 @@
      ]
     },
     "left": {
-     "file": "waffen/Shield_2_A.glb",
+     "file": "poly/drachenschild.glb",
      "scale": 0.85,
      "rot": [
       84.0,
@@ -3161,10 +3155,7 @@
       -0.056,
       -0.036,
       -0.007
-     ],
-     "tint": {
-      "Metalic": "team"
-     }
+     ]
     },
     "file": "menschen/mittel_ritter.glb",
     "anim": {
@@ -3249,7 +3240,7 @@
     },
     "human": true,
     "hand": {
-     "file": "neu/Sword.glb",
+     "file": "poly/saebel.glb",
      "scale": 0.38,
      "rot": [
       180.0,
@@ -3286,7 +3277,7 @@
     },
     "human": true,
     "hand": {
-     "file": "neu/Sword.glb",
+     "file": "poly/saebel.glb",
      "scale": 0.38,
      "rot": [
       180.0,
@@ -3362,7 +3353,7 @@
     },
     "human": true,
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/muskete.glb",
      "scale": 0.16,
      "rot": [
       1.7,
@@ -3399,7 +3390,7 @@
     },
     "human": true,
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/gewehr.glb",
      "scale": 0.16,
      "rot": [
       1.7,
@@ -3436,7 +3427,7 @@
     },
     "human": true,
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/gewehr.glb",
      "scale": 0.16,
      "rot": [
       1.7,
@@ -3674,7 +3665,17 @@
    "anim": {
     "idle": "Idle"
    }
-  }
+  },
+  "cannon": [
+   {
+    "file": "poly/kanone.glb",
+    "epochs": [
+     4
+    ],
+    "len": 3.1,
+    "yaw": 90
+   }
+  ]
  },
  "buildings": {
   "hq": [
@@ -3747,14 +3748,6 @@
      2
     ],
     "fit": 1,
-    "props": [
-     {
-      "file": "arch/Arch.glb",
-      "h": 3.2,
-      "x": 0.2,
-      "z": 1.25
-     }
-    ],
     "tint": {
      "Main": "team"
     }
@@ -3797,27 +3790,6 @@
       "x": -1.35,
       "z": -0.5,
       "ry": 90
-     },
-     {
-      "file": "people/king.glb",
-      "h": 1.85,
-      "x": 0.3,
-      "z": 1.18,
-      "anim": "Idle",
-      "tint": {
-       "People_texture_map": "#d0c8c0"
-      }
-     },
-     {
-      "file": "people/queen.glb",
-      "h": 1.78,
-      "x": 0.62,
-      "z": 1.13,
-      "ry": -15,
-      "anim": "Idle",
-      "tint": {
-       "People_texture_map": "#d0c8c0"
-      }
      }
     ],
     "sy": 1.1
@@ -3828,29 +3800,6 @@
      4
     ],
     "fit": 1.1,
-    "props": [
-     {
-      "file": "people/king.glb",
-      "h": 1.85,
-      "x": -0.2,
-      "z": 1.25,
-      "anim": "Idle",
-      "tint": {
-       "People_texture_map": "#d0c8c0"
-      }
-     },
-     {
-      "file": "people/queen.glb",
-      "h": 1.78,
-      "x": 0.15,
-      "z": 1.25,
-      "ry": -15,
-      "anim": "Idle",
-      "tint": {
-       "People_texture_map": "#d0c8c0"
-      }
-     }
-    ],
     "sy": 1.15,
     "tint": {
      "Main": "team"
@@ -4308,31 +4257,7 @@
      3,
      4
     ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "people/rich_citizens_2.glb",
-      "h": 1.78,
-      "x": 0.5,
-      "z": 1.15,
-      "ry": -30,
-      "anim": "Idle",
-      "tint": {
-       "People_texture_map": "#d0c8c0"
-      }
-     },
-     {
-      "file": "people/rich_citizens_1.glb",
-      "h": 1.81,
-      "x": 0.85,
-      "z": 0.95,
-      "ry": -60,
-      "anim": "Idle",
-      "tint": {
-       "People_texture_map": "#d0c8c0"
-      }
-     }
-    ]
+    "fit": 1
    },
    {
     "file": "neu/Market Stalls.glb",

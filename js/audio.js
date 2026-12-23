@@ -91,6 +91,7 @@ function noise(t,dur,{f=1000,to=null,q=1,type='bandpass',vol=.3,dest=cur||sfxG,a
 function metal(t,f,dur,vol){[1,2.76,5.4,8.93].forEach((m,i)=>tone(f*m,t,dur/(1+i*.7),{type:'sine',vol:vol/(1+i*.8),atk:.001}))}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const FX={
+  step:t=>noise(t,.07,{f:500,q:.7,vol:.12}),stepHard:t=>noise(t,.05,{f:900,q:.8,vol:.12}),stepSnow:t=>noise(t,.12,{f:1900,q:.6,vol:.1}),stepWater:t=>{noise(t,.2,{f:900,to:2200,q:1.1,vol:.16});noise(t+.05,.16,{f:2600,q:.8,vol:.07})},hoof:t=>noise(t,.05,{f:420,q:1,vol:.2}),
   click:t=>tone(520,t,.07,{type:'triangle',vol:.18}),
   select:t=>{tone(330,t,.06,{type:'triangle',vol:.15});tone(495,t+.04,.07,{type:'triangle',vol:.12})},
   order:t=>tone(250,t,.09,{type:'triangle',vol:.16,to:190}),
@@ -139,7 +140,7 @@ const FX={
   lose:t=>[0,.3,.6].forEach((d,i)=>{tone([330,262,196][i],t+d,1.1,{type:'sawtooth',vol:.18})})
 };
 FX.clash=FX.hit;FX.treefall=t=>{noise(t,.5,{f:900,to:300,q:.8,vol:.3});noise(t+.5,.3,{f:300,to:90,q:.6,vol:.8})};
-const GAP={clash:.09,shot:.05,boom:.09,treefall:.4,grunt:.5,yell:1.2,horn:4,growl:.8,deer:.6,chop:.18,mine:.18,pick:.18,hammer:.18,hit:.06,arrow:.06,die:.05,click:.03,select:.05,order:.05,drop:.1,crumble:.2};
+const GAP={step:.06,stepHard:.06,stepSnow:.06,stepWater:.1,hoof:.06,clash:.09,shot:.05,boom:.09,treefall:.4,grunt:.5,yell:1.2,horn:4,growl:.8,deer:.6,chop:.18,mine:.18,pick:.18,hammer:.18,hit:.06,arrow:.06,die:.05,click:.03,select:.05,order:.05,drop:.1,crumble:.2};
 /* ---- Aufnahmen (Ordner sounds/ und music/jingles/): ersetzen die Synthesizer-Geräusche, sobald sie geladen sind; fehlt eine Datei, bleibt der Synthesizer ----
    Pro Name eine Liste f (zufällig gewählt), v = Lautstärke, r = Tonhöhen-Streuung. Neue Aufnahmen: hier eintragen.
    Zusätze: ['datei',zahl] = Angleich-Faktor für eine besonders leise/laute Datei, p = Grund-Tonhöhe (1 = original),
@@ -164,6 +165,12 @@ const SAMPLES={
   boom:{f:['sounds/kanone1.ogg','sounds/kanone2.ogg','sounds/kanone3.ogg','sounds/kanone4.ogg'],v:.8,r:.1},
   growl:{f:[['sounds/raubtier2.ogg',.8],['sounds/raubtier3.ogg',.7]],v:.5,p:.8,r:.1},
   treefall:{f:['sounds/baumfall.ogg'],v:1,r:.08},
+  /* Schritte (Ego-Ansicht und marschierende Truppen) */
+  step:{f:['sounds/footstep_grass_004.ogg',['sounds/footstep_carpet_004.ogg',1.2],['sounds/footstep00.ogg',.8],['sounds/footstep03.ogg',.8]],v:.5,r:.16},
+  stepHard:{f:['sounds/footstep_concrete_004.ogg',['sounds/footstep01.ogg',.9],['sounds/footstep05.ogg',.9]],v:.5,r:.14},
+  stepSnow:{f:['sounds/footstep_snow_004.ogg'],v:.7,r:.18},
+  stepWater:{f:[['sounds/footstep_snow_004.ogg',.8]],v:.6,p:.62,r:.15,fx:1},
+  hoof:{f:[['sounds/footstep02.ogg',1],['sounds/footstep04.ogg',1],['sounds/footstep_concrete_004.ogg',.9]],v:.6,p:.72,r:.1},
   /* Bauen: das klare Holz-Klopfen klingt nach Hammer (früher fälschlich beim Holzfällen) */
   hammer:{f:['sounds/chop.ogg'],v:.8,r:.1},
   hit:{f:['sounds/impactPunch_heavy_004.ogg','sounds/knifeSlice.ogg','sounds/impactMetal_medium_004.ogg'],v:.6,r:.15},
@@ -190,11 +197,11 @@ function playSample(name,n,dest){
   src.connect(g);g.connect(dest);src.start(n+(d.at||0));
   if(d.fx&&FX[name]){const l=ac.createGain();l.gain.value=d.fx;l.connect(dest);cur=l;FX[name](n)} // Schicht: Synthesizer dazu
   return true}
-function play(name,pan=0,vol=1){if(name==='hit'&&epoch>=1&&epoch<6&&Math.random()<.75)name='clash';
+function play(name,pan=0,vol=1,dist=0){if(name==='hit'&&epoch>=1&&epoch<6&&Math.random()<.75)name='clash';
   if(!ac||sfxV<=0||!FX[name])return;if(!flags.voice&&(name==='grunt'||name==='yell'||name==='horn'))return;
   const n=ac.currentTime;if(last[name]&&n-last[name]<(GAP[name]||.02))return;last[name]=n;
   if(name==='hit'||name==='arrow'||name==='die'||name==='crumble')fight=Math.min(1,fight+.3);
-  const b=ac.createGain(),pn=ac.createStereoPanner();b.gain.value=vol;pn.pan.value=Math.max(-.9,Math.min(.9,pan));b.connect(pn);pn.connect(sfxG);cur=b;
+  const b=ac.createGain(),pn=ac.createStereoPanner();b.gain.value=vol;pn.pan.value=Math.max(-.9,Math.min(.9,pan));b.connect(pn);if(dist>8){/* Entferntes klingt dumpfer */const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.max(900,14000/(1+(dist-8)*.12));pn.connect(lp);lp.connect(sfxG)}else pn.connect(sfxG);cur=b;
   try{if(!playSample(name,n+.005,b))FX[name](n+.005)}finally{cur=null}
 }
 

@@ -267,31 +267,18 @@ const EKMODELS=(()=>{
   const m4key=M=>{let s='';for(let i=0;i<16;i++)s+=M.elements[i].toFixed(4)+',';return s};
   /* Grobe Fassung: Eckpunkte in einem Raster zusammenlegen, je Zelle bleibt EIN vorhandener Eckpunkt (der nahe am Schwerpunkt) mit seinen eigenen Haut-Gewichten.
      Es entstehen keine neuen Eckpunkte: die grobe Fassung teilt alle Daten mit der feinen und hat nur einen kürzeren Index. Rückgabe null, wenn sich das nicht lohnt. */
-  const LOD_MIN=2600,LOD_TARGET=.36;
+  const LOD_MIN=2600,LOD_TARGET=.36;let simOk=false;if(typeof MeshoptSimplifier!=='undefined'&&MeshoptSimplifier.supported)MeshoptSimplifier.ready.then(()=>{simOk=true}).catch(()=>{});
   function lodTris(g,minT,target){
     const P=g.attributes.position,I=g.index,n=P.count,nt=(I?I.count:n)/3;if(nt<(minT||LOD_MIN))return null;target=target||LOD_TARGET;
-    g.computeBoundingBox();const b=g.boundingBox,mx=Math.max(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z)||1;
-    const X=new Float32Array(n),Y=new Float32Array(n),Z=new Float32Array(n);for(let i=0;i<n;i++){X[i]=P.getX(i);Y[i]=P.getY(i);Z[i]=P.getZ(i)}
-    const tri=new Uint32Array(nt*3);if(I){for(let i=0;i<nt*3;i++)tri[i]=I.getX(i)}else for(let i=0;i<nt*3;i++)tri[i]=i;
-    let out=null,cl=null;
-    for(let div=48;div>=14;div-=4){
-      const cs=mx/div,key=new Map(),cid=new Int32Array(n),sx=[],sy=[],sz=[],cn=[];let nc=0;
-      for(let i=0;i<n;i++){const k=Math.floor((X[i]-b.min.x)/cs)+Math.floor((Y[i]-b.min.y)/cs)*1024+Math.floor((Z[i]-b.min.z)/cs)*1048576;let c=key.get(k);if(c===undefined){c=nc++;key.set(k,c);sx.push(0);sy.push(0);sz.push(0);cn.push(0)}cid[i]=c;sx[c]+=X[i];sy[c]+=Y[i];sz[c]+=Z[i];cn[c]++}
-      const rep=new Int32Array(nc).fill(-1),bd=new Float32Array(nc).fill(1e9);
-      for(let i=0;i<n;i++){const c=cid[i],d=(X[i]-sx[c]/cn[c])**2+(Y[i]-sy[c]/cn[c])**2+(Z[i]-sz[c]/cn[c])**2;if(d<bd[c]){bd[c]=d;rep[c]=i}}
-      const idx=[];for(let t=0;t<nt;t++){const a=rep[cid[tri[t*3]]],bb=rep[cid[tri[t*3+1]]],c=rep[cid[tri[t*3+2]]];if(a===bb||bb===c||a===c)continue;idx.push(a,bb,c)}
-      out=idx;cl={cid,rep,nc};if(idx.length/3<=nt*target)break}
-    if(!out||!out.length)return null;
+    /* Kanten-Zusammenfassung (meshoptimizer): behält die Eckpunkte samt Skin-Gewichten, Farben und Stoffen, nur der Index wird kürzer. Vorher ein Raster-Verfahren, das Löcher in Kleidung und Gesichter riss. */
+    if(typeof MeshoptSimplifier==='undefined'||!MeshoptSimplifier.supported||!simOk)return null;
+    const pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=P.getX(i);pos[i*3+1]=P.getY(i);pos[i*3+2]=P.getZ(i)}
+    let idx=new Uint32Array(nt*3);for(let i=0;i<nt*3;i++)idx[i]=I?I.getX(i):i;
+    const N=g.attributes.normal,nr=new Float32Array(n*3);if(N)for(let i=0;i<n;i++){nr[i*3]=N.getX(i);nr[i*3+1]=N.getY(i);nr[i*3+2]=N.getZ(i)}
+    let out;try{out=MeshoptSimplifier.simplifyWithAttributes(idx,pos,3,nr,3,[.25,.25,.25],null,Math.floor(nt*target)*3,.03,[])[0]}catch(_){return null}
+    if(!out.length||out.length>nt*3*.8)return null;
     const lo=new THREE.BufferGeometry();for(const k in g.attributes)lo.setAttribute(k,g.attributes[k]);
-    /* Farbe und Normale des behaltenen Eckpunkts = Mittel seiner Zelle (sonst springt die Farbe von Zelle zu Zelle: Haut/Haar/Kleidung); eigene Puffer nur für diese zwei Werte */
-    const mode=window.__lodMode===undefined?2:window.__lodMode;
-    if(mode>=1&&cl&&g.attributes.color&&g.attributes.normal){const C=g.attributes.color,N=g.attributes.normal,nc=cl.nc,sc=new Float32Array(nc*3),sn=new Float32Array(nc*3),cc=new Int32Array(nc);
-      for(let i=0;i<n;i++){const c=cl.cid[i];sc[c*3]+=C.getX(i);sc[c*3+1]+=C.getY(i);sc[c*3+2]+=C.getZ(i);sn[c*3]+=N.getX(i);sn[c*3+1]+=N.getY(i);sn[c*3+2]+=N.getZ(i);cc[c]++}
-      const col2=new Float32Array(C.array.length),nor2=new Float32Array(N.array.length);col2.set(C.array);nor2.set(N.array);
-      for(let c=0;c<nc;c++){const r=cl.rep[c];col2[r*3]=sc[c*3]/cc[c];col2[r*3+1]=sc[c*3+1]/cc[c];col2[r*3+2]=sc[c*3+2]/cc[c];
-        if(mode>=2){const l=Math.hypot(sn[c*3],sn[c*3+1],sn[c*3+2])||1;nor2[r*3]=sn[c*3]/l;nor2[r*3+1]=sn[c*3+1]/l;nor2[r*3+2]=sn[c*3+2]/l}}
-      lo.setAttribute('color',new THREE.BufferAttribute(col2,3));if(mode>=2)lo.setAttribute('normal',new THREE.BufferAttribute(nor2,3))}
-    lo.setIndex(new THREE.BufferAttribute(n>65535?new Uint32Array(out):new Uint16Array(out),1));return lo}
+    lo.setIndex(new THREE.BufferAttribute(n>65535?out:new Uint16Array(out),1));return lo}
   function mergeSkin(root,keep,ctx,ep){const SF=typeof SURF!=='undefined'&&!window.__noSurf;ctx=ctx||'human';
     root.updateMatrixWorld(true);
     const eq=(a,b)=>a.elements.every((x,i)=>Math.abs(x-b.elements[i])<1e-5),gk=m=>(SF?'S'+ctx:(m.metalness||0).toFixed(1)+(m.roughness||1).toFixed(1))+m.side+(m.emissive&&m.emissive.getHex()?m.emissive.getHex():'')+(m.map?m.map.uuid:'');
@@ -383,7 +370,7 @@ const EKMODELS=(()=>{
           const nt=(g.index?g.index.count:n)/3;for(let t=0;t<nt;t++){const a=g.index?g.index.getX(t*3):t*3,b=g.index?g.index.getX(t*3+1):t*3+1,d=g.index?g.index.getX(t*3+2):t*3+2;idx[oi++]=a+o0;idx[oi++]=(flip?d:b)+o0;idx[oi++]=(flip?b:d)+o0}
           o0+=n});
         const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));if(uv)g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(new THREE.BufferAttribute(idx,1));
-        let m=msMat.get(k);if(!m){m=L[0].material.clone();m.vertexColors=true;m.color.setRGB(1,1,1);m.needsUpdate=true;if(SF){m.envMapIntensity=1;SURF.patch(m)}msMat.set(k,m)}
+        let m=msMat.get(k);if(!m){m=L[0].material.clone();m.vertexColors=true;m.color.setRGB(1,1,1);m.needsUpdate=true;if(ctx==='bld'&&m.side===THREE.FrontSide){m.side=THREE.DoubleSide;m.shadowSide=THREE.BackSide}/* Dächer haben in den Modellen keine Unterseite: aus der Ego-Ansicht sah man hindurch */if(SF){m.envMapIntensity=1;SURF.patch(m)}msMat.set(k,m)}
         if(SF)try{SURF.attr(g,parts,ctx,ep,0)}catch(err){console.warn('SURF',err)}
         ent={g,m};if(ck){statCache.set(ck,ent);if(statCache.size>STAT_MAX){const old=statCache.keys().next().value,oe=statCache.get(old);statCache.delete(old);oe.g.dispose()}}else g.userData.own=true}
       const f=L[0],mesh=new THREE.Mesh(ent.g,ent.m);mesh.name='merged';mesh.castShadow=f.castShadow;mesh.receiveShadow=f.receiveShadow;into.add(mesh);
