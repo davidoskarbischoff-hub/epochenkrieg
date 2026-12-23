@@ -29,7 +29,8 @@ const SURF=(()=>{
   const s1=v=>v<=.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055;
   function hsv(r,g,b){r=s1(r);g=s1(g);b=s1(b);const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;let h=0;if(d>1e-4){h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,M>0?d/M:0,M]}
   /* n = Materialname, c = [h,s,v], ny = mittlere Steigung (1 = liegend), ctx = 'bld'|'unit'|'human'|'animal'|'veh', ep = Zeitalter, thin = Balken? */
-  function kind(n,c,ny,ctx,ep,thin){const[h,s,v]=c;n=n||'';
+  function kind(n,c,ny,ctx,ep,thin,nv){const[h,s,v]=c;n=n||'';
+    if(/^Main\b/.test(n)&&ctx==='bld'&&nv<300)return ID.linen; /* Banner und Fähnchen der Quaternius-Gebäude: Stoff statt Ziegel */
     if(/skin|hair|eye|brow|moust|nose|muzzle|face|bone|berry|fire|snow|glass|window|water|leaves|bark/i.test(n))return ID.skin;
     if(ctx==='animal')return /hoov|horn|tooth|claw/i.test(n)?ID.paint:ID.fur;
     if(/metal|steel|iron|gold|silver|swat/i.test(n)&&!/swat/i.test(n))return ID.metal;
@@ -61,7 +62,7 @@ const SURF=(()=>{
       if(im&&UV){const w=im.w,h=im.h,u=((UV[i*2]%1)+1)%1,v=((UV[i*2+1]%1)+1)%1,o=(Math.min(h-1,(v*h)|0)*w+Math.min(w-1,(u*w)|0))*4,l=z=>Math.pow(z/255,2.2);tx=l(im.d[o]);ty=l(im.d[o+1]);tz=l(im.d[o+2])}
       b.c[0]+=C[i*3]*tx;b.c[1]+=C[i*3+1]*ty;b.c[2]+=C[i*3+2]*tz;for(let k=0;k<3;k++){const z=P[i*3+k];if(z<b.a[k])b.a[k]=z;if(z>b.a[k+3])b.a[k+3]=z}}
     for(const b of B.values()){const e=[0,1,2].map(k=>b.a[k+3]-b.a[k]),s=e.slice().sort((x,y)=>y-x),long=e.indexOf(s[0]),thin=s[1]<s[0]*.36;
-      b.l=kind(parts[b.p].name,hsv(b.c[0]/b.n,b.c[1]/b.n,b.c[2]/b.n),b.ny/b.n,ctx,ep,thin);
+      b.l=kind(parts[b.p].name,hsv(b.c[0]/b.n,b.c[1]/b.n,b.c[2]/b.n),b.ny/b.n,ctx,ep,thin,parts[b.p].n);
       const roof=b.l===ID.tiles||b.l===ID.thatch||b.l===ID.shingle,wall=b.l===ID.planks&&e[1]>s[0]*.3&&s[2]<s[0]*.5;b.ax=roof?3:b.l===ID.wood||b.l===ID.planks?(wall?1:long):1;b.r=((b.i*7919)%97)/100}
     for(let i=0;i<nv;i++){const b=B.get(find(i));A[i*3]=b.l;A[i*3+1]=b.ax+b.r;A[i*3+2]=scale||0}
     g.setAttribute('aL',new THREE.BufferAttribute(A,3));return B}

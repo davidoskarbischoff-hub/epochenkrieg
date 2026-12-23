@@ -429,11 +429,14 @@ function aoDecal(radius,op){
   if(!_aoTex){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,6,64,64,64);g.addColorStop(0,'rgba(0,0,0,.85)');g.addColorStop(.55,'rgba(0,0,0,.4)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
     _aoTex=new THREE.CanvasTexture(c);_aoMat=new THREE.MeshBasicMaterial({map:_aoTex,transparent:true,depthWrite:false,opacity:.6,fog:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})}
   const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),_aoMat);m.scale.set(radius*2,1,radius*2);m.position.y=.07;m.renderOrder=1;m.castShadow=false;m.receiveShadow=false;m.userData.noShadow=true;return m}
+/* Größenverhältnis Figur zu Welt: Menschen und Reiter bewusst klein, damit Häuser, Burgen und Bäume groß wirken (Haus rund 3 Menschen hoch). Nur Darstellung, die Spielradien bleiben */
+const FIGK={hum:.72,cav:.76,siege:.84,tank:.95,naval:1,air:1,small:.8,big:1.05};
+function figK(e,rig){const d=UNITS[e.type];if(d.naval)return e.type==='boat'?FIGK.small:1.2;if(d.air)return FIGK.air;if(e.type==='tank'||e.type==='mark1')return FIGK.tank;if(e.type==='cart')return FIGK.cav;if(d.siege)return FIGK.siege;if(d.cls==='cav')return FIGK.cav;return FIGK.hum}
 function r3Make(e,sig){
   const S=R3.S;
-  if(e.kind==='unit'){const rig=buildUnit(e);let sc=(UNITS[e.type].vr||e.r)/7*1.25*(UNITS[e.type].naval?.46:e.type==='tank'||e.type==='mark1'?.72:UNITS[e.type].siege?.7:UNITS[e.type].cls==='cav'?.74:e.type==='worker'?.8:1);if(rig.human)sc=UNITS.worker.vr/7*1.25*.8/* alle Menschen so groß wie der Arbeiter */;rig.g.scale.setScalar(sc*(.94+((e.id*37)%13)/13*.12));const wrap=new THREE.Group();wrap.add(rig.g);return{obj:wrap,rig,ph:Math.random()*6,yaw:-(e.fa||0),sig,flags:[]}}
+  if(e.kind==='unit'){const rig=buildUnit(e);let sc=(UNITS[e.type].vr||e.r)/7*1.25*(UNITS[e.type].naval?.46:e.type==='tank'||e.type==='mark1'?.72:UNITS[e.type].siege?.7:UNITS[e.type].cls==='cav'?.74:e.type==='worker'?.8:1);if(rig.human)sc=UNITS.worker.vr/7*1.25*.8/* alle Menschen so groß wie der Arbeiter */;sc*=figK(e,rig);rig.g.scale.setScalar(sc*(.94+((e.id*37)%13)/13*.12));const wrap=new THREE.Group();wrap.add(rig.g);return{obj:wrap,rig,ph:Math.random()*6,yaw:-(e.fa||0),sig,flags:[]}}
   if(e.kind==='bld'){M3.curId=e.id;const g=buildBld(e.type,e.r/S*1.05,e.lvl??G.epoch[e.team]/* Aussehen erst nach dem Upgrade */,e.team,e.spec);if(e.empty)g.traverse(o=>{if(o.isMesh){const f=m=>{const c=m.clone();if(c.color)c.color.multiplyScalar(.45);return c};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)}}) /* erschöpfte Mine: dunkel/grau */;if(e.ore&&e.ore!=='stone'&&!e.empty){const tc=new THREE.Color(e.ore==='gold'?0xffd166:0xd08a6a);g.traverse(o=>{if(o.isMesh){const f=m=>{if(!/stone|rock/i.test(m.name||''))return m;const c=m.clone();if(c.color)c.color.lerp(tc,.45);return c};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)}})} /* Eisen-/Goldmine: rötlich bzw. golden getönt */;if(e.type!=='wall'&&e.type!=='gate'&&e.type!=='trench'&&e.type!=='farm')g.add(aoDecal(e.r/S*1.55));if(e.pc&&typeof wallPostModel==='function')wallPostModel(g,e.pc,e.r/S*1.05,G.epoch[e.team],e.team);if(e.spec&&!g.userData.spec&&typeof specModel==='function')specModel(g,e.type,e.spec,e.r/S*1.05,e.team,G.epoch[e.team]);return{obj:g,sig,flags:g.userData.flags||[]}}
-  if(e.kind==='animal'){const rig=buildAnimal(e);const wrap=new THREE.Group();wrap.add(rig.g);return{obj:wrap,rig,ph:Math.random()*6,yaw:-(e.fa||0),sig,flags:[]}}
+  if(e.kind==='animal'){const rig=buildAnimal(e);rig.g.scale.multiplyScalar((ANIMALS[e.type]||{}).ext?FIGK.big:FIGK.small)/* Urtiere riesig, heutige Tiere passend zu den Menschen */;const wrap=new THREE.Group();wrap.add(rig.g);return{obj:wrap,rig,ph:Math.random()*6,yaw:-(e.fa||0),sig,flags:[]}}
   const g=EKMODELS.makeSea(e)||seaModel(e);g.traverse(o=>{if(o.isMesh)o.castShadow=false})/* Fische unter Wasser: Schatten nicht sichtbar, spart Zeichenaufrufe in der Schattenkarte */;return{obj:g,sig,flags:[]}}
 /* Gliederbewegung der Menschen: Gehen (Gegenschwung, Neigen, Wippen), Atmen im Stand, Arbeiten je Werkzeug, Kampf mit Ausholen/Schlag/Rückstoß, Zucken bei Treffern */
 function r3Human(o,e,rig,d,s,sw,work,build,moving,dt,t){
@@ -535,12 +538,12 @@ function r3Unit(o,e,h,dt,t){
       /* Fernsicht: kleine Figuren (unter ~30 Pixel Höhe, weit herausgezoomt) rechnen ihr Skelett nur jedes 2. (unter ~18 Pixel jedes 3.) Bild, versetzt nach Nummer, mit der angesammelten Zeit; bei Wechsel der Tätigkeit sofort */
       const hpx=R3.k*25,thr=Math.max(hpx<18?3:hpx<30?2:1,wantW==='idle'&&!(o.fl>0)?2:1,wantW==='walk'&&hpx<45?2:1)/* Leerlauf-Atmen braucht keine 60 Hz; kleine gehende Figuren auch nicht */;o.ad=(o.ad||0)+dt;
       if(thr<2||o.lw!==wantW||(R3.fn+e.id)%thr===0||o.ad>.12){const adt=o.ad;o.ad=0;o.lw=wantW;
-      EKMODELS.animate(rig,wantW,adt,moving?Math.max(.6,d.spd/60):1,kd,{v:moving?d.spd*(e.spk||1)*(e.rage>G.t?RAGE.spd:1)/10/(obj.scale.x||1):0,hit:o.fl>.2&&!(swA<.45||wind),atk:wantW==='attack'&&e.state==='attack'?{s:swA,cd:e.cd||0,per:d.cd}:null,fight:(e.state==='attack'||e.state==='amove')&&!d.gather&&e.type!=='worker',
+      EKMODELS.animate(rig,wantW,adt,moving?Math.max(.6,d.spd/60):1,kd,{v:moving?d.spd*(e.spk||1)*(e.rage>G.t?RAGE.spd:1)/10/(rig.g.scale.x||1):0,hit:o.fl>.2&&!(swA<.45||wind),atk:wantW==='attack'&&e.state==='attack'?{s:swA,cd:e.cd||0,per:d.cd}:null,fight:(e.state==='attack'||e.state==='amove')&&!d.gather&&e.type!=='worker',
         near,ph:wp?wp.ph:undefined,n:o.wn||0,cv:e.carry>0&&e.state==='return',ct:e.ctype})}
       e._wi=!!(wp&&rig.wp.cur&&(kd==='chop'||kd==='mine'));/* Späne kommen dann vom Aufprall (r3Impact), nicht vom Takt in render.js */
       if(wp&&wp.imp)r3Impact(o,e,kd,rig);
       /* Figur tritt beim Arbeiten bis auf Griffweite an Baum/Strauch heran (nur Darstellung, die Spielposition bleibt) */
-      let sh=0;if(wp&&rig.wp.cur&&(kd==='chop'||kd==='pick'||kd==='mine')){const nd=G.byId.get(e.tid);if(nd){const dd=Math.hypot(nd.x-e.x,nd.y-e.y)/S,gap=kd==='chop'?1.35:kd==='pick'?1.9:nd.r/S*.9+1;sh=Math.max(kd==='pick'?-1.3:-.3,Math.min(1.1,dd-gap))}}
+      let sh=0;if(wp&&rig.wp.cur&&(kd==='chop'||kd==='pick'||kd==='mine')){const nd=G.byId.get(e.tid);if(nd){const dd=Math.hypot(nd.x-e.x,nd.y-e.y)/S,fk=FIGK.hum,gap=kd==='chop'?.35+fk:kd==='pick'?.5+1.4*fk:nd.r/S*.9+fk;sh=Math.max(kd==='pick'?-1.3:-.3,Math.min(1.5,dd-gap))}}
       o.sh=(o.sh||0)+(sh-(o.sh||0))*Math.min(1,dt*3)}
     else if(rig.horse){rig.legs.forEach((l,i)=>l.rotation.z=(i%2?s:-s)*.7);const rd=rig.rider;rd.arms[1].rotation.z=.2+sw*.6}
     else if(rig.wheels){if(rig.load){rig.load.visible=(e.carry||0)>0;if(rig.loadMat&&rig.lc!==e.ctype){rig.lc=e.ctype;rig.loadMat.color.set({stone:0x8a8278,iron:0x8a4e3a,gold:0xe8c048}[e.ctype]||0x8a8278);if(rig.loadMat.metalness!==undefined)rig.loadMat.metalness=e.ctype==='gold'?.7:e.ctype==='iron'?.3:0}}if(rig.pusher&&moving){const p=rig.pusher,s=Math.sin(G.t*9);(p.legs||[]).forEach((l,i)=>l.rotation.z=(i?s:-s)*.5)}if(moving)rig.wheels.forEach(w=>w.rotation[w.userData.axis||'y']+=dt*3.2*(d.spd/40));if(rig.log)rig.log.position.x=sw*.9;if(rig.arm)rig.arm.rotation.z=-sw*1.8;if(rig.barrel)rig.barrel.position.x=.1-sw*.35}
@@ -575,7 +578,7 @@ function r3TeamMarks(arr,mode){
   if(!R3.tm){R3.tm=[0,1].map(i=>{const g=i?new THREE.RingGeometry(.84,1,4,1,Math.PI/4).rotateX(-Math.PI/2):new THREE.RingGeometry(.9,1,40).rotateX(-Math.PI/2);const m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),TM_MAX);m.renderOrder=3;m.frustumCulled=false;m.count=0;m.setColorAt(0,_tmC.set('#fff'));r3.scene.add(m);return m})}
   const S=R3.S,n=[0,0];
   for(const e of arr){const i=e.team===0?0:1,m=R3.tm[i];if(n[i]>=TM_MAX)continue;
-    const rr=(e.r+(e.kind==='bld'?3:2))/S*(i?1.12:1);_tmP.set(e.x/S,hAt(e.x,e.y)+.12,e.y/S);_tmS.set(rr,1,rr);_tmM.compose(_tmP,_tmQ,_tmS);m.setMatrixAt(n[i],_tmM);
+    const rr=(e.r*(e.kind==='unit'?.85:1)+(e.kind==='bld'?3:e.kind==='unit'?0:2))/S*(i?1.12:1);_tmP.set(e.x/S,hAt(e.x,e.y)+.12,e.y/S);_tmS.set(rr,1,rr);_tmM.compose(_tmP,_tmQ,_tmS);m.setMatrixAt(n[i],_tmM);
     _tmC.set(shadeHex(TC[e.team]||'#ffffff',.18));m.setColorAt(n[i],_tmC);n[i]++}
   for(const i of[0,1]){const m=R3.tm[i];m.count=mode==='off'?0:n[i];m.material.opacity=mode==='strong'?.95:.6;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}}
 /* ---------- Auswahlringe am Boden ---------- */
@@ -647,9 +650,9 @@ function r3Post(dt){const key=r3PostKey();if(!key){if(R3.post)r3PostDrop();retur
   P.comp.render(dt);return true}
 /* Höhe einer Figur/eines Gebäudes über dem Boden in Spielpixeln (für Lebensbalken, Marker) */
 function entH(e){
-  if(e.kind==='unit'){const t=e.type,d=UNITS[t];return d.air?60:d.naval?(t==='galleon'?55:40):t==='knight'?46:d.siege?(t==='ram'?30:34):e.r/7*25}
+  if(e.kind==='unit'){const t=e.type,d=UNITS[t];return d.air?60:d.naval?(t==='galleon'?55:40):d.cls==='cav'?34:d.siege?(t==='ram'?26:30):19}
   if(e.kind==='bld'){const o=R3.reg.get(entKey(e,false));return o&&o.obj.userData.h?o.obj.userData.h*R3.S:e.r*2.4}
-  if(e.kind==='animal')return ANIMALS[e.type].h||26;
+  if(e.kind==='animal')return(ANIMALS[e.type].h||26)*(ANIMALS[e.type].ext?FIGK.big:FIGK.small);
   return e.r*({tree:3.6,bush:1.5,stone:1.1,iron:1.1,gold:1.1}[e.type]||1)}
 
 /* Skelette ausgestorbener Tiere (Mammut, Säbelzahntiger): liegen dauerhaft am Boden, sobald das Tier umgefallen ist */

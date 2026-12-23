@@ -65,23 +65,23 @@ const BSPEC={
 };
 const TSPEC=BSPEC.tower;
 const BLDS={
-  hq:{name:'Hauptlager',sight:280,claim:260,hp:1400,r:36,pop:10,drop:true,shoot:{rng:150,atk:6,cd:1.8}},
-  house:{name:'Hütte',sight:150,claim:100,hp:250,r:16,pop:5,cost:{wood:50},time:14,ep:0,sub:'+5 Bevölkerung'},
-  store:{name:'Lager',sight:170,claim:120,hp:350,r:18,drop:true,cost:{wood:80},time:16,ep:0,sub:'Abgabestelle'},
-  airfield:{name:'Flugplatz',sight:200,claim:120,hp:800,r:30,cost:{wood:300,iron:200,gold:100},time:40,ep:6,sub:'Bildet Flugzeuge aus'},
-  barracks:{name:'Kaserne',sight:190,claim:130,hp:700,r:27,cost:{wood:150},time:24,ep:0,sub:'Bildet Krieger aus'},
-  harbor:{name:'Hafen',sight:190,claim:140,hp:600,r:24,drop:true,cost:{wood:120},time:20,ep:0,sub:'Boote und Fischfang'},
-  castle:{name:'Burg',sight:340,claim:250,hp:1600,r:40,cost:{wood:200,stone:260,iron:80},time:45,ep:3,shoot:{rng:205,atk:15,cd:1.3},sub:'Starke Festung, erobert Land'},
-  wonder:{name:'Weltwunder',sight:360,claim:260,hp:3600,r:44,cost:{food:4000,wood:4000,stone:2500,gold:800},time:170,ep:3,sub:'Hält es 8 Minuten, gewinnst du die Partie. Nur eines je Volk'},
+  hq:{name:'Hauptlager',sight:280,claim:260,hp:1400,r:50,pop:10,drop:true,shoot:{rng:150,atk:6,cd:1.8}},
+  house:{name:'Hütte',sight:150,claim:100,hp:250,r:22,pop:5,cost:{wood:50},time:14,ep:0,sub:'+5 Bevölkerung'},
+  store:{name:'Lager',sight:170,claim:120,hp:350,r:23,drop:true,cost:{wood:80},time:16,ep:0,sub:'Abgabestelle'},
+  airfield:{name:'Flugplatz',sight:200,claim:120,hp:800,r:42,cost:{wood:300,iron:200,gold:100},time:40,ep:6,sub:'Bildet Flugzeuge aus'},
+  barracks:{name:'Kaserne',sight:190,claim:130,hp:700,r:36,cost:{wood:150},time:24,ep:0,sub:'Bildet Krieger aus'},
+  harbor:{name:'Hafen',sight:190,claim:140,hp:600,r:28,drop:true,cost:{wood:120},time:20,ep:0,sub:'Boote und Fischfang'},
+  castle:{name:'Burg',sight:340,claim:250,hp:1600,r:58,cost:{wood:200,stone:260,iron:80},time:45,ep:3,shoot:{rng:205,atk:15,cd:1.3},sub:'Starke Festung, erobert Land'},
+  wonder:{name:'Weltwunder',sight:360,claim:260,hp:3600,r:60,cost:{food:4000,wood:4000,stone:2500,gold:800},time:170,ep:3,sub:'Hält es 8 Minuten, gewinnst du die Partie. Nur eines je Volk'},
   wall:{name:'Mauer',sight:60,hp:520,r:11,cost:{wood:8,stone:3},time:5,ep:1,sub:'Palisade, später Stein und Sperren – Ziehen mit gedrückter Maustaste'},
   gate:{name:'Tor',sight:80,hp:480,r:13,cost:{wood:30,stone:8},time:10,ep:1,passable:true,sub:'Einheiten kommen hindurch'},
-  farm:{name:'Feld',sight:120,claim:60,hp:200,r:20,passable:true,cost:{wood:70},time:16,ep:1,sub:'Nahrung, die immer nachwächst'},
+  farm:{name:'Feld',sight:120,claim:60,hp:200,r:26,passable:true,cost:{wood:70},time:16,ep:1,sub:'Nahrung, die immer nachwächst'},
   trench:{name:'Stellung',sight:110,hp:260,r:15,cost:{wood:25,stone:10},time:8,ep:1,passable:true,cover:true,sub:'Truppen darin erleiden 35 % weniger Schaden'},
-  derrick:{name:'Bohrturm',sight:150,claim:80,hp:420,r:16,cost:{wood:150,iron:80},time:24,ep:5,sub:'Nötig, um Öl zu fördern'},
-  refinery:{name:'Raffinerie',sight:170,claim:110,hp:650,r:24,dropOil:true,cost:{wood:200,stone:100,iron:120},time:34,ep:5,sub:'Hier wird Öl abgeliefert'},
+  derrick:{name:'Bohrturm',sight:150,claim:80,hp:420,r:18,cost:{wood:150,iron:80},time:24,ep:5,sub:'Nötig, um Öl zu fördern'},
+  refinery:{name:'Raffinerie',sight:170,claim:110,hp:650,r:32,dropOil:true,cost:{wood:200,stone:100,iron:120},time:34,ep:5,sub:'Hier wird Öl abgeliefert'},
   mine:{name:'Mine',sight:150,claim:90,hp:520,r:20,cost:{wood:120},time:20,ep:1,sub:'Für Stein, Eisen und Gold: Arbeiter arbeiten drinnen, eine Lore bringt das Erz zum Lager'},
-  market:{name:'Markt',sight:170,claim:110,hp:520,r:22,cost:{wood:150,stone:80},time:24,ep:3,sub:'Rohstoffe gegen Gold tauschen'},
-  tower:{name:'Wachturm',sight:300,claim:320,hp:550,r:14,cost:{wood:70,stone:60},time:26,ep:0,shoot:{rng:170,atk:9,cd:1.5},sub:'Schiesst auf Gegner'}
+  market:{name:'Markt',sight:170,claim:110,hp:520,r:29,cost:{wood:150,stone:80},time:24,ep:3,sub:'Rohstoffe gegen Gold tauschen'},
+  tower:{name:'Wachturm',sight:300,claim:320,hp:550,r:17,cost:{wood:70,stone:60},time:26,ep:0,shoot:{rng:170,atk:9,cd:1.5},sub:'Schiesst auf Gegner'}
 };
 const NODES={tree:{cap:3,rt:'wood',amt:420,r:11,name:'Baum'},bush:{cap:3,rt:'food',amt:340,r:8,name:'Beerenstrauch',regen:1.4},stone:{cap:6,rt:'stone',amt:3200,r:38,name:'Steinvorkommen'},iron:{cap:5,rt:'iron',amt:4000,r:36,name:'Eisenvorkommen'},gold:{cap:4,rt:'gold',amt:2100,r:32,name:'Goldvorkommen'},oil:{cap:3,rt:'oil',amt:2600,r:26,name:'Ölfeld'},field:{cap:5,rt:'food',amt:700,r:25,name:'Feld',regen:3.2,hidden:true},
   // Wasser: nur Boote können hier sammeln (Delfine ab Stufe II, Wale ab Stufe III)

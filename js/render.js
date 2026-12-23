@@ -130,7 +130,7 @@ function draw(){
   // 3D-Szene
   const list=[];for(const e of vis)if(e.kind!=='node'||e.sea)list.push([e,false]);for(const m of ghosts)list.push([m,true]);
   const rings=[];R3.tmList=vis.filter(e=>(e.kind==='unit'||e.kind==='bld')&&e.team>=0&&!e.inm&&(e.kind!=='bld'||e.built!==false&&(OPT.teamMark==='strong'||e.team===1&&G.epoch&&sel.has(e.id))));
-  for(const e of vis)if(s.has(e.id))rings.push({x:e.x,y:e.y,r:e.r+(e.kind==='bld'?6:4),c:e.team===1?0xef9b86:e.team<0?0xecdfc3:0xf3d48a});
+  for(const e of vis)if(s.has(e.id))rings.push({x:e.x,y:e.y,r:e.r+(e.kind==='bld'?6:e.kind==='unit'?2:4),c:e.team===1?0xef9b86:e.team<0?0xecdfc3:0xf3d48a});
   /* Reichweiten-Ringe: eigene Fernkämpfer und Türme in der Auswahl (bis 6 einzeln, sonst je Truppenart ein Ring um den ersten) */
   {const rl=[];if(OPT.rangeRing&&s.size){const pick=[];for(const e of vis)if(s.has(e.id)&&e.team===0&&!e.inm){let rr=0;if(e.kind==='unit'){const d=UNITS[e.type];if(d&&d.ranged&&d.rng>=40)rr=d.rng+e.r}else if(e.kind==='bld'&&e.built!==false){const d=BLDS[e.type];if(d&&d.shoot)rr=d.shoot.rng*(e.spec==='def'?1.3:e.spec==='obs'?.8:1)}if(rr)pick.push({e,rr})}
     if(pick.length<=6)for(const q of pick)rl.push({x:q.e.x,y:q.e.y,r:q.rr,c:0xf3d48a});
