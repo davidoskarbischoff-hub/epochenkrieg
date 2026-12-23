@@ -6136,13 +6136,12 @@
   ],
   "stump": [
    {
-    "file": "nature/TreeStump.glb",
-    "k": 0.0095,
-    "colors": {
-     "Wood": "#6b4630",
-     "LightWood": "#c49a66",
-     "Green": "#4f8c34"
-    }
+    "file": "natur/stumpf1.glb",
+    "k": 1.5
+   },
+   {
+    "file": "natur/stumpf2.glb",
+    "k": 1.4
    }
   ],
   "wheat": {
@@ -6350,107 +6349,44 @@
   ],
   "stone": [
    {
-    "file": "neu/Rock Medium.glb",
-    "scale": 0.8
+    "file": "natur/stein1.glb",
+    "k": 2.15
    },
    {
-    "file": "neu/Rock Medium-s1OJ3bBzqc.glb",
-    "scale": 0.8
+    "file": "natur/stein2.glb",
+    "k": 2.15
    },
    {
-    "file": "neu/Rock Medium-JQxF95498B.glb",
-    "scale": 0.8
+    "file": "natur/stein3.glb",
+    "k": 2.15
    }
   ],
   "iron": [
    {
-    "file": "neu/Rock Medium.glb",
-    "scale": 0.76,
-    "tint": "#d6b4a4",
-    "extra": {
-     "file": "neu/Cave Minerals by SimplePolygon - l51xGk3wbv.glb",
-     "mesh": "crystal_basalt_green.018",
-     "tint": "#b4482a",
-     "scale": 0.6,
-     "y": 0.55,
-     "n": 3,
-     "metal": 0.6
-    }
+    "file": "natur/eisen1.glb",
+    "k": 2.15
    },
    {
-    "file": "neu/Rock Medium-s1OJ3bBzqc.glb",
-    "scale": 0.76,
-    "tint": "#d6b4a4",
-    "extra": {
-     "file": "neu/Cave Minerals by SimplePolygon - l51xGk3wbv.glb",
-     "mesh": "crystal_basalt_green.018",
-     "tint": "#b4482a",
-     "scale": 0.6,
-     "y": 0.55,
-     "n": 3,
-     "metal": 0.6
-    }
+    "file": "natur/eisen2.glb",
+    "k": 2.15
    },
    {
-    "file": "neu/Rock Medium-JQxF95498B.glb",
-    "scale": 0.76,
-    "tint": "#d6b4a4",
-    "extra": {
-     "file": "neu/Cave Minerals by SimplePolygon - l51xGk3wbv.glb",
-     "mesh": "crystal_basalt_green.018",
-     "tint": "#b4482a",
-     "scale": 0.6,
-     "y": 0.55,
-     "n": 3,
-     "metal": 0.6
-    }
+    "file": "natur/eisen3.glb",
+    "k": 2.15
    }
   ],
   "gold": [
    {
-    "file": "neu/Rock Medium.glb",
-    "scale": 0.74,
-    "tint": "#e8dcc0",
-    "extra": {
-     "file": "neu/Cave Minerals by SimplePolygon - l51xGk3wbv.glb",
-     "mesh": "crystal_basalt_green.010",
-     "tint": "#ffc93a",
-     "scale": 0.56,
-     "y": 0.55,
-     "n": 4,
-     "metal": 0.8,
-     "glow": 0.25
-    }
+    "file": "natur/gold1.glb",
+    "k": 2.15
    },
    {
-    "file": "neu/Rock Medium-s1OJ3bBzqc.glb",
-    "scale": 0.74,
-    "tint": "#e8dcc0",
-    "extra": {
-     "file": "neu/Cave Minerals by SimplePolygon - l51xGk3wbv.glb",
-     "mesh": "crystal_basalt_green.010",
-     "tint": "#ffc93a",
-     "scale": 0.56,
-     "y": 0.55,
-     "n": 4,
-     "metal": 0.8,
-     "glow": 0.25
-    }
+    "file": "natur/gold2.glb",
+    "k": 2.15
    },
    {
-    "file": "neu/Rock Medium-JQxF95498B.glb",
-    "scale": 0.74,
-    "tint": "#e8dcc0",
-    "extra": {
-     "file": "neu/Cave Minerals by SimplePolygon - l51xGk3wbv.glb",
-     "mesh": "crystal_basalt_green.010",
-     "tint": "#ffc93a",
-     "scale": 0.56,
-     "y": 0.55,
-     "n": 4,
-     "metal": 0.8,
-     "glow": 0.25
-    }
+    "file": "natur/gold3.glb",
+    "k": 2.15
    }
   ],
   "broadA": [

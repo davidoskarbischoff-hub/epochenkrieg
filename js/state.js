@@ -77,7 +77,7 @@ function fogUpdate(){
   for(let i=0;i<terrK.length;i++){const o=i*4,t=terrT[i],k=terrK[i];let a=0;
     if(t>=0){a=k<=1?60+130*ss((k-.84)/.16):190*(1-ss((k-1)/.14));if(t===1)a*=exF[i]}
     tp[o]=t===0?110:215;tp[o+1]=t===0?215:80;tp[o+2]=t===0?95:60;tp[o+3]=Math.round(a)}
-  terrCtx.putImageData(terrImg,0,0);
+  terrCtx.putImageData(terrImg,0,0);if(typeof TER!=='undefined')TER.border();
 }
 /* Die Karte ist überall zu sehen (grau abgedunkelt). Gegnerische Einheiten nur im hellen Bereich, gegnerische Gebäude erst nach dem Erkunden */
 const shown=e=>{if(e.inm)return false;if(e.kind==='node')return nodeKnown(e);if(e.kind==='animal')return fogVis[fogIdx(e.x,e.y)]===1;if(e.team!==1)return true;const i=fogIdx(e.x,e.y);return e.kind==='unit'?fogVis[i]===1:fogEx[i]===1};

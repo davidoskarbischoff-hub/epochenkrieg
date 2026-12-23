@@ -3,7 +3,7 @@
    Später lassen sich diese Funktionen durch geladene glTF-Modelle ersetzen, ohne das Spiel anzufassen. */
 'use strict';
 /* Alle Standard-Materialien bekommen eine schwache Umgebungsspiegelung (Himmel) – Farben wirken satter und Oberflächen „glänzen“ leicht; Metall überschreibt das mit eigenem Wert. */
-(()=>{const Base=THREE.MeshStandardMaterial;if(Base.__ek)return;class MSM extends Base{constructor(p){super(p);if(!p||p.envMapIntensity===undefined)this.envMapIntensity=.3}}MSM.__ek=true;THREE.MeshStandardMaterial=MSM})();
+(()=>{const Base=THREE.MeshStandardMaterial;if(Base.__ek)return;class MSM extends Base{constructor(p){super(p);if(!p||p.envMapIntensity===undefined)this.envMapIntensity=1}}MSM.__ek=true;THREE.MeshStandardMaterial=MSM})();
 const M3={tex:{},mat:{}};
 
 /* ---------- Mustertexturen (hell, grau – die Farbe kommt vom Material) ---------- */
@@ -35,7 +35,7 @@ const TEXGEN={
 function m3Tex(kind){return M3.tex[kind]||(M3.tex[kind]=m3Canvas(256,256,(x,w,h)=>TEXGEN[kind](x,w,h)))}
 /* Material mit Muster (kind) und Farbe */
 function m3Mat(kind,color,o){const key=kind+color+(o?JSON.stringify(o):'');if(M3.mat[key])return M3.mat[key];
-  const p={color:new THREE.Color(color),roughness:.9,metalness:0,...(o||{})};if(M3.env&&p.metalness>.3){p.envMap=M3.env;p.envMapIntensity=.7}if(kind){const t=m3Tex(kind);p.map=t;p.bumpMap=t;p.bumpScale=.9}
+  const p={color:new THREE.Color(color),roughness:.9,metalness:0,...(o||{})};if(p.metalness>.3)p.envMapIntensity=1.1;if(kind){const t=m3Tex(kind);p.map=t;p.bumpMap=t;p.bumpScale=.9}
   return M3.mat[key]=new THREE.MeshStandardMaterial(p)}
 const m3Plain=(color,rough=.85,o)=>m3Mat(null,color,{roughness:rough,...(o||{})});
 function m3Team(team){return m3Plain(TC[team],.6)}
