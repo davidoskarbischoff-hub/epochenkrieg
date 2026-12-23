@@ -83,10 +83,11 @@ function aiTick(){
   const army=mine.filter(e=>e.kind==='unit'&&!UNITS[e.type].passive&&!UNITS[e.type].naval),boats=mine.filter(e=>e.type==='boat'),ships=mine.filter(e=>e.kind==='unit'&&UNITS[e.type].naval&&UNITS[e.type].ranged),scouts=mine.filter(e=>e.type==='scout');
   const unbuilt=blds.filter(b=>!b.built);
   aiLook(mine);
-  const targetW=Math.max(diff==='leicht'?6:8,Math.round([7,13,21,30,36,38,40][ep]*ST.wk*(DIFF[diff].wk||1))+(diff!=='leicht'&&r.food>900?3+ep:0)), /* mindestens 8: die Kaserne verlangt 6 Arbeiter, der Typ Rush wollte früher nur 5 und stand deshalb still; ungenutzte Nahrung wird zu Arbeitern */
-    minT=ep<EPOCHS.length-1?AI_MINT[ep]*DIFF[diff].pace*ST.pace:0;
-  const saving=ep<EPOCHS.length-1&&!G.adv[1]&&workers.length>=targetW-2&&G.t>=minT-60;
   const adv=ep<EPOCHS.length-1?advCost(1,ep):null;
+  const baseW=Math.max(diff==='leicht'?7:8,Math.round([7,13,21,30,36,38,40][ep]*ST.wk*(DIFF[diff].wk||1))),targetW=baseW+(diff!=='leicht'&&r.food>900?3+ep:0); /* mindestens 7-8: die Kaserne verlangt 6 Arbeiter (der Typ Rush wollte früher nur 5, Leicht nur 6: beide blieben stehen); ungenutzte Nahrung wird zu Arbeitern */
+  /* volle Lager verkürzen die Wartezeit auf den Aufstieg um bis zu ein Viertel, statt Vorräte zu horten */
+  const rich=adv&&diff!=='leicht'&&Object.keys(adv).every(k=>r[k]>=adv[k]*2),minT=ep<EPOCHS.length-1?AI_MINT[ep]*DIFF[diff].pace*ST.pace*(rich?.75:1):0;
+  const saving=ep<EPOCHS.length-1&&!G.adv[1]&&workers.length>=baseW-2&&G.t>=minT-60;
   if(workers.length+hq.queue.filter(q=>q.type==='worker').length<targetW&&hq.queue.length<2&&!(saving&&r.food<adv.food+50))enqueue(hq,'worker',1);
   // Späher: einer erkundet die Karte
   if(G.t>60&&r.food>=130&&!scouts.length&&!hq.queue.some(q=>q.type==='scout')&&hq.queue.length<2&&G.pop[1]<G.cap[1])enqueue(hq,'scout',1);
@@ -100,8 +101,8 @@ function aiTick(){
     const n=workers.length;const order=RES.filter(rt=>canGather(w,rt)).sort((a,b)=>(w8[b]*n-cnt[b])-(w8[a]*n-cnt[a]));
     for(const rt of order){const node=nearestNode(rt,hq.x,hq.y,900,w,true)||nearestNode(rt,hq.x,hq.y,900,w)||nearestNode(rt,w.x,w.y,1800,w);if(node){w.state='gather';w.tid=node.id;w.rtype=rt;cnt[rt]++;break}}}
   // Umverteilen: Sammler wechseln nie von selbst; bei Überfluss an einem Rohstoff und Mangel an einem anderen gehen zwei in den Leerlauf und werden neu verteilt
-  if(diff!=='leicht'&&G.t>(ai.balT||0)){ai.balT=G.t+12;
-    const rich=RES.filter(k=>w8[k]&&r[k]>1800),poor=RES.filter(k=>w8[k]&&r[k]<450&&k!=='oil');
+  if(G.t>(ai.balT||0)){const ez=diff==='leicht';ai.balT=G.t+(ez?25:12);
+    const rich=RES.filter(k=>w8[k]&&r[k]>(ez?500:1500)),poor=RES.filter(k=>w8[k]&&r[k]<(ez?300:450)&&k!=='oil');
     if(rich.length&&(poor.length||RES.some(k=>w8[k]&&k!=='oil'&&!rich.includes(k)&&r[k]<1100))){let n=0;for(const w of workers)if(n<2&&w.state==='gather'&&rich.includes(w.rtype)&&!(w.carry>1)&&!w.upj){w.state='idle';w.tid=null;w.rtype=null;n++}}}
   // Bauarbeiter
   for(const b of unbuilt){const busy=workers.some(w=>w.state==='build'&&w.tid===b.id);if(!busy){let bw=null,bd=1e9;for(const w of workers){if(w.state==='build')continue;const d=dist(w,b);if(d<bd){bd=d;bw=w}}if(bw){bw.state='build';bw.tid=b.id}}}
@@ -132,13 +133,13 @@ function aiTick(){
     if(poor){if(r.gold<300){const rich=['food','wood','stone'].find(k=>k!==poor&&r[k]>2200);if(rich)trade(1,rich,'sell')}else trade(1,poor,'buy')}}
   // Gebäude
   if(G.cap[1]-G.pop[1]<=3&&G.cap[1]<POPMAX&&!unbuilt.some(b=>b.type==='house'))(aiPlace('house',hq,90,200)||aiPlace('house',hq,150,330));
-  const nBar=blds.filter(b=>b.type==='barracks').length,wantBar=(ep>=2&&diff!=='leicht'?2:1)+ST.bar+(diff!=='leicht'&&ep>=2&&workers.length>=12&&Math.min(r.food,r.wood)>1400?1:0);
+  const nBar=blds.filter(b=>b.type==='barracks').length,wantBar=(ep>=2&&diff!=='leicht'?2:1)+ST.bar+(diff!=='leicht'&&ep>=1&&workers.length>=12&&Math.min(r.food,r.wood)>1100?1:0);
   if(nBar<wantBar&&workers.length>=6&&!unbuilt.some(b=>b.type==='barracks')){const b=aiPlace('barracks',hq,110,210);if(b){const a=Math.atan2(H/2-hq.y,W/2-hq.x);b.rally={x:hq.x+Math.cos(a)*170,y:hq.y+Math.sin(a)*170}}}
   if(diff!=='leicht'&&!saving&&!blds.some(b=>b.type==='tower')&&(ep>=1||(G.t>170&&workers.length>=10))&&ST.tow>=0&&G.t>(ai.tow0T||0)&&aiTowOk(adv)){ai.tow0T=G.t+20;aiPlaceTower(hq,0)} /* Bauplatzsuche ist teuer: nur alle 20 s versuchen */
   // Expansion: weitere Türme Richtung Kartenmitte erobern Land
   const nTow=blds.filter(b=>b.type==='tower').length;
   if(ep>=1&&diff!=='leicht'&&!saving&&nTow<Math.min(4,1+ep)+ST.tow&&ST.tow>=0&&G.t>ai.towT&&!unbuilt.some(b=>b.type==='tower')&&aiTowOk(adv))ai.towT=G.t+(aiPlaceTower(hq,nTow)?80:25);
-  if(saving&&G.t>=minT&&workers.length>=targetW-1&&afford(1,adv))advance(1);
+  if(saving&&G.t>=minT&&workers.length>=baseW-1&&afford(1,adv))advance(1);
   // Marine: Hafen, Fischerboote, Kriegsschiffe
   if(diff!=='leicht'){
     const harbor=blds.find(b=>b.type==='harbor'&&b.built);

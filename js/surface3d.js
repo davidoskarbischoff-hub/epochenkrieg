@@ -79,7 +79,7 @@ vec3 surfC(vec3 col){sL=int(vSl.x+.5);if(sL>18){sOre=float(sL-18);sL=13;}if(sL<=
   if(sL==2){ux=ux.yx;uy=uy.yx;uz=uz.yx;}
   vec2 of=rn*vec2(5.3,3.7);ux=ux*S.x+of;uy=uy*S.x+of;uz=uz*S.x+of;vec2 dxx=dFdx(ux),dxy=dFdy(ux),dyx=dFdx(uy),dyy=dFdy(uy),dzx=dFdx(uz),dzy=dFdy(uz);float ly=float(sL-1);
   vec4 t=vec4(0.0);if(w.x>.04)t+=textureGrad(uSA,vec3(ux,ly),dxx,dxy)*w.x;if(w.y>.04)t+=textureGrad(uSA,vec3(uy,ly),dyx,dyy)*w.y;if(w.z>.04)t+=textureGrad(uSA,vec3(uz,ly),dzx,dzy)*w.z;t/=dot(w,step(vec3(.04),w));
-  vec4 Q=uSQ[sL];sH=t.a;vec3 r=min(t.rgb*Q.rgb,vec3(2.4));if(sL==9||sL==10)r=vec3(dot(r,vec3(.3333)));col*=mix(vec3(1.0),r*(.78+.4*t.a),Q.a);
+  vec4 Q=uSQ[sL];sH=t.a;vec3 r=min(t.rgb*Q.rgb,vec3(2.4));if(sL==9||sL==10)r=vec3(dot(r,vec3(.3333)));if(sL==15){/* kurzes Fell: feine Strähnen entlang des Körpers, grosse weiche Flecken */float fw=max(length(dFdx(p)),length(dFdy(p))),fk=1.0-smoothstep(.02,.09,fw),hr=sNs(vec3(p.x*7.0,p.y*30.0,p.z*30.0))*.6+sNs(vec3(p.x*13.0+5.0,p.y*61.0,p.z*61.0))*.4;r=vec3(1.02+(hr-.5)*.42*fk+(sNs(p*1.6+9.0)-.5)*.22);sH=.5+(hr-.5)*.3*fk;}col*=mix(vec3(1.0),r*(sL==15?1.0:.78+.4*t.a),Q.a);
   if(sL==11||sL==16){float rs=smoothstep(.62,.8,sNs(p*1.7)*.6+t.a*.1+.3*sNs(p*6.0));col=mix(col,vec3(.16,.07,.03),rs*.35);}}
  if(sOre>.5){/* Erzadern: dünne, verästelte Bänder im Fels */float a=abs(sNs(p*1.15+3.0)-.5+.32*(sNs(p*3.7)-.5)),b=abs(sNs(p*2.3+20.0)-.5+.3*(sNs(p*7.0)-.5));sVn=max(smoothstep(.055,.02,a)*smoothstep(.25,.5,sNs(p*.9+7.0)),.8*smoothstep(.035,.012,b));
   if(sOre<1.5){float fl=smoothstep(.35,.75,sNs(p*.8+11.0));col=mix(col,dot(col,vec3(.33))*vec3(1.15,.46,.25),.35+.45*fl);col=mix(col,vec3(.23,.055,.018)*(.6+.8*sH),sVn);}

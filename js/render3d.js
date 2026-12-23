@@ -361,7 +361,7 @@ function r3Nodes(){
     else{if(HIDDEN_NODES.has(e.type)){if(!nodeKnown(e)){if(!nodeEpochOk(e,0))hidT[e.type]=1;continue}if(hidT[e.type]&&ap[e.type]===undefined)ap[e.type]=G.t}if(!NSET[e.type])continue;const gk=grow(e.type),kv=Math.floor(sd*3)%3,base=e.r/10*(.6+.4*k)*.78*gk*tf;
       const nn=e.type==='oil'?1:5;for(let j=0;j<nn;j++){const a=sd*20+j*1.9,dd=j?e.r/S*.62:0,sz=base*(j?.55+((j*37+sd*50)%7)/14:1.05),xx=x+Math.cos(a)*dd,zz=z+Math.sin(a)*dd,cc=sh*(.92+(j%3)*.05);add(e.type,kv+j,xx,hAt(xx*S,zz*S)-.1,zz,a,sz,sz*(j?1:1.15),cc,cc,sh*(.95+(j%2)*.05))}}}
   /* Baumstümpfe: wo ein Baum gefällt wurde (verschwindet aus der Liste), bleibt ein Stumpf stehen – nur Deko, unter Gebäuden ausgeblendet */
-  for(const[id,t]of tl)if(t.f!==fr){tl.delete(id);if(t.ix&&inV(t.x,t.y,60)&&fr>3)treeFall(t);R3.stumps.push({x:t.x,y:t.y,s:t.r/11*(1+t.sd*.35),ry:t.sd*40,v:id});if(R3.stumps.length>1500)R3.stumps.shift()}
+  for(const[id,t]of tl)if(t.f!==fr){tl.delete(id);if(t.ix&&inV(t.x,t.y,60)&&fr>3)treeFall(t);R3.stumps.push({x:t.x,y:t.y,s:t.r/11*(.5+t.sd*.16),ry:t.sd*40,v:id});if(R3.stumps.length>1500)R3.stumps.shift()}
   const fadeAt=(x,y)=>{if(!cl)return 1;const q=Math.hypot(x-R3.cx,y-R3.cy)/cl;return q>.88?sm3((1-q)/.12):1};
   for(const t of R3.stumps){if(!inV(t.x,t.y,M)||(r3.blk&&r3.blk[fogIdx(t.x,t.y)]))continue;const f=fadeAt(t.x,t.y);if(f<.02)continue;const sh=fogShade(t.x,t.y);add('stump',t.v,t.x/S,hAt(t.x,t.y)-.03,t.y/S,t.ry,t.s*f,t.s*f,sh,sh,sh)}
   /* Getreide auf den Feldern: Reihen aus manifest.nodes.wheat (rows = [z, x von, x bis] im Feld-Modell, Breite 1), Höhe wächst mit der Nahrung im Feld */
