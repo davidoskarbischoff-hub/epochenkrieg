@@ -2605,11 +2605,8 @@
    }
   },
   "bomber": {
-   "file": "neu/Airplane by Poly by Google - 8VysVKMXN2J.glb",
-   "fit": "length",
-   "tint": {
-    "plane": "#8f9a72"
-   }
+   "file": "neu/bomber_tarn.glb",
+   "fit": "length"
   },
   "zero": {
    "file": "neu/Aeroplane by Gilang Romadhan - 9VeIc0cybp4.glb",

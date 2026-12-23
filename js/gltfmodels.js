@@ -271,14 +271,14 @@ const EKMODELS=(()=>{
   /* Grobe Fassung: Eckpunkte in einem Raster zusammenlegen, je Zelle bleibt EIN vorhandener Eckpunkt (der nahe am Schwerpunkt) mit seinen eigenen Haut-Gewichten.
      Es entstehen keine neuen Eckpunkte: die grobe Fassung teilt alle Daten mit der feinen und hat nur einen kürzeren Index. Rückgabe null, wenn sich das nicht lohnt. */
   const LOD_MIN=2600,LOD_TARGET=.36;let simOk=false;if(typeof MeshoptSimplifier!=='undefined'&&MeshoptSimplifier.supported)MeshoptSimplifier.ready.then(()=>{simOk=true}).catch(()=>{});
-  function lodTris(g,minT,target){
+  function lodTris(g,minT,target,err){
     const P=g.attributes.position,I=g.index,n=P.count,nt=(I?I.count:n)/3;if(nt<(minT||LOD_MIN))return null;target=target||LOD_TARGET;
     /* Kanten-Zusammenfassung (meshoptimizer): behält die Eckpunkte samt Skin-Gewichten, Farben und Stoffen, nur der Index wird kürzer. Vorher ein Raster-Verfahren, das Löcher in Kleidung und Gesichter riss. */
     if(typeof MeshoptSimplifier==='undefined'||!MeshoptSimplifier.supported||!simOk)return null;
     const pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=P.getX(i);pos[i*3+1]=P.getY(i);pos[i*3+2]=P.getZ(i)}
     let idx=new Uint32Array(nt*3);for(let i=0;i<nt*3;i++)idx[i]=I?I.getX(i):i;
     const N=g.attributes.normal,nr=new Float32Array(n*3);if(N)for(let i=0;i<n;i++){nr[i*3]=N.getX(i);nr[i*3+1]=N.getY(i);nr[i*3+2]=N.getZ(i)}
-    let out;try{out=MeshoptSimplifier.simplifyWithAttributes(idx,pos,3,nr,3,[.25,.25,.25],null,Math.floor(nt*target)*3,.03,[])[0]}catch(_){return null}
+    let out;try{out=MeshoptSimplifier.simplifyWithAttributes(idx,pos,3,nr,3,[.25,.25,.25],null,Math.floor(nt*target)*3,err||.03,err?['Permissive','Prune']:[])[0]}catch(_){return null}
     if(!out.length||out.length>nt*3*.8)return null;
     const lo=new THREE.BufferGeometry();for(const k in g.attributes)lo.setAttribute(k,g.attributes[k]);
     lo.setIndex(new THREE.BufferAttribute(n>65535?out:new Uint16Array(out),1));return lo}
@@ -607,7 +607,7 @@ const EKMODELS=(()=>{
     for(const p of L){const gl=files.get(p.file);if(!gl)continue;const o=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(o,0);if(p.tint)tintMats(o,p.tint);stoffM(o,p.stoff);o.rotation.set((p.rx||0)*Math.PI/180,(p.ry||0)*Math.PI/180,(p.rz||0)*Math.PI/180);const b=box(o),s=b.getSize(new THREE.Vector3()),q=p.h?p.h/s.y:(p.w||1)/Math.max(s.x,s.z);o.scale.multiplyScalar(q);const b2=box(o);o.position.x+=(p.x||0)-(b2.min.x+b2.max.x)/2;o.position.z+=(p.z||0)-(b2.min.z+b2.max.z)/2;o.position.y+=(p.y||0)-b2.min.y+(gh?gh(p.x||0,p.z||0):0);
       const w=new THREE.Group();w.add(o);(p.loot?lo:keep).push(w)}
     if(!keep.length&&!lo.length)return null;const add=L=>{const h=new THREE.Group();L.forEach(o=>h.add(o));g.add(h);try{mergeStatic(L,h,{cache:false,all:true,ep:1})}catch(err){console.warn('makeSite',err)}return h};add(keep);if(lo.length)g.userData.loot=add(lo);return g}
-  return Object.assign(R,{makeSite,mergeStatic,init,cmapLoad,loadWhen,tag,has,held,heldTool,makeUnit,makeBld,makeSea,iconModel,nodeParts,nodeN,nodeMeta,nodeL:nodeList,animate,register,files,ualFor,failed,refSize,dbg:()=>({refCache}),util:{findBone,ik2,turnW,aimBone,box,prepare,pickClip,V,Q,man:()=>manifest}})
+  return Object.assign(R,{makeSite,lodTris,mergeStatic,init,cmapLoad,loadWhen,tag,has,held,heldTool,makeUnit,makeBld,makeSea,iconModel,nodeParts,nodeN,nodeMeta,nodeL:nodeList,animate,register,files,ualFor,failed,refSize,dbg:()=>({refCache}),util:{findBone,ik2,turnW,aimBone,box,prepare,pickClip,V,Q,man:()=>manifest}})
 })();
 /* Modelle in die Bau-Funktionen einhängen (Rückfall auf die Code-Modelle, wenn nichts passt) */
 (()=>{const origU=buildUnit,origB=buildBld;window.origBuildUnit=origU;
