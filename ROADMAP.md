@@ -406,4 +406,5 @@ Wie bei „Toy Soldiers": Das Spiel ist ein Brettspiel mit Figuren, da passt der
 - [x] Neues Titelbild aus der Spielgrafik
 - [x] Nässe auf Boden und Dächern bei Regen, Nacht als helles Mondlicht, Rauch folgt dem Tageslicht
 - [ ] Gesichter und Hände der Figuren (brauchen feinere Modelle als die jetzigen)
-- [ ] Echte Modelle für Feldkanone, Graben und Bohrturm
+- [x] Echte Modelle für Feldkanone, Graben und Bohrturm
+- [x] Alle Gebäude von der Steinzeit bis zur Weltkriegszeit aus echten Foto-Scans zusammengesetzt

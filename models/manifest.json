@@ -3695,48 +3695,6 @@
  "buildings": {
   "hq": [
    {
-    "file": "archiv/Town Center-76GTkSh4KM.glb",
-    "epochs": [
-     0
-    ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "neu/Hut.glb",
-      "h": 2.6,
-      "x": -1,
-      "z": -0.75,
-      "ry": 20
-     },
-     {
-      "file": "archiv/Hut-4MJWbyd6vw.glb",
-      "h": 2.4,
-      "x": 1,
-      "z": -0.8,
-      "ry": -25
-     },
-     {
-      "file": "archiv/Bonfire.glb",
-      "h": 0.9,
-      "x": 0.55,
-      "z": 1.1
-     },
-     {
-      "file": "archiv/Skull.glb",
-      "h": 0.45,
-      "x": -0.55,
-      "z": 1.15,
-      "ry": 30
-     },
-     {
-      "file": "archiv/Hay.glb",
-      "h": 0.8,
-      "x": -1.15,
-      "z": 0.7
-     }
-    ]
-   },
-   {
     "file": "poly/rathaus.glb",
     "epochs": [
      5,
@@ -3801,46 +3759,54 @@
      "y": 0,
      "h": 1.2
     }
-   }
-  ],
-  "house": [
-   {
-    "file": "archiv/Hut-4MJWbyd6vw.glb",
-    "epochs": [
-     1
-    ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Hay.glb",
-      "h": 0.7,
-      "x": 0.95,
-      "z": 0.8
-     }
-    ],
-    "sy": 1.15
    },
    {
-    "file": "neu/Hut.glb",
     "epochs": [
      0
     ],
-    "fit": 1,
+    "file": "poly/stammhaus.glb",
+    "fit": 0.95,
+    "flag": {
+     "x": 0.95,
+     "z": 0.75,
+     "y": 0,
+     "h": 1.0
+    },
     "props": [
      {
-      "file": "archiv/Bonfire.glb",
-      "h": 0.6,
-      "x": 0.9,
-      "z": 0.85
+      "file": "poly/feuerstelle.glb",
+      "w": 2,
+      "x": -0.35,
+      "z": 1.12
      },
      {
-      "file": "archiv/Fish Bone.glb",
-      "h": 0.15,
-      "x": -0.8,
-      "z": 0.95
+      "file": "natur/stein1.glb",
+      "h": 2.2,
+      "x": 0.9,
+      "z": 0.35
+     },
+     {
+      "file": "natur/stein2.glb",
+      "h": 1.6,
+      "x": 1.05,
+      "z": -0.05
+     },
+     {
+      "file": "natur/stumpf1.glb",
+      "w": 1.1,
+      "x": -0.72,
+      "z": 1.15
+     },
+     {
+      "file": "archiv/Skull.glb",
+      "h": 0.7,
+      "x": 0.62,
+      "z": 0.98
      }
     ]
-   },
+   }
+  ],
+  "house": [
    {
     "file": "neu/House-RSwoYSLblu.glb",
     "epochs": [
@@ -3875,73 +3841,31 @@
     ],
     "file": "poly/kate.glb",
     "fit": 0.9
-   }
-  ],
-  "store": [
-   {
-    "file": "neu/Storage Hut.glb",
-    "epochs": [
-     1
-    ],
-    "fit": 1
    },
    {
-    "file": "archiv/Shack.glb",
     "epochs": [
      0
     ],
-    "fit": 1,
+    "file": "poly/rundhuette.glb",
+    "fit": 0.9,
     "props": [
      {
-      "file": "archiv/Hay.glb",
-      "h": 0.8,
-      "x": 1,
+      "file": "natur/stumpf1.glb",
+      "w": 0.9,
+      "x": 0.95,
       "z": 0.8
-     },
-     {
-      "file": "archiv/Hay.glb",
-      "h": 0.7,
-      "x": 0.75,
-      "z": 1.05,
-      "ry": 40
-     },
-     {
-      "file": "archiv/Fish Bone.glb",
-      "h": 0.15,
-      "x": -0.9,
-      "z": 0.95
      }
     ]
    },
    {
     "epochs": [
-     2
+     1
     ],
-    "file": "poly/kate.glb",
-    "fit": 0.95,
-    "props": [
-     {
-      "file": "poly/faesser.glb",
-      "w": 2.2,
-      "x": 1.05,
-      "z": 0.75
-     },
-     {
-      "file": "poly/faesser.glb",
-      "w": 2.2,
-      "x": -1.1,
-      "z": 0.5,
-      "ry": 80
-     },
-     {
-      "file": "poly/kiste.glb",
-      "w": 1.2,
-      "x": 0.2,
-      "z": 1.15,
-      "ry": 12
-     }
-    ]
-   },
+    "file": "poly/lehmhaus.glb",
+    "fit": 0.9
+   }
+  ],
+  "store": [
    {
     "epochs": [
      3,
@@ -3957,49 +3881,30 @@
     ],
     "file": "poly/lagerhaus.glb",
     "fit": 1.05
-   }
-  ],
-  "barracks": [
-   {
-    "file": "neu/Wooden Fortress.glb",
-    "epochs": [
-     1
-    ],
-    "fit": 1,
-    "tint": {
-     "Main": "team"
-    }
    },
    {
-    "file": "neu/Wooden Encampment.glb",
     "epochs": [
      0
     ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Bonfire.glb",
-      "h": 0.9,
-      "x": 0,
-      "z": 0
-     },
-     {
-      "file": "archiv/Skull.glb",
-      "h": 0.5,
-      "x": -0.35,
-      "z": 1.1
-     },
-     {
-      "file": "archiv/Skull-ExZmhOIjka.glb",
-      "h": 0.45,
-      "x": 0.4,
-      "z": 1.1
-     }
-    ],
-    "tint": {
-     "Main": "team"
-    }
+    "file": "poly/schuppen0.glb",
+    "fit": 0.95
    },
+   {
+    "epochs": [
+     1
+    ],
+    "file": "poly/schuppen1.glb",
+    "fit": 0.95
+   },
+   {
+    "epochs": [
+     2
+    ],
+    "file": "poly/schuppen1.glb",
+    "fit": 0.95
+   }
+  ],
+  "barracks": [
    {
     "file": "poly/kaserne.glb",
     "epochs": [
@@ -4134,6 +4039,60 @@
       "h": 1.4,
       "x": -1.0,
       "z": 0.95
+     }
+    ]
+   },
+   {
+    "epochs": [
+     0
+    ],
+    "file": "poly/lager0.glb",
+    "fit": 0.95,
+    "flag": {
+     "x": 0.8,
+     "z": 1.02,
+     "y": 0,
+     "h": 1.2
+    },
+    "props": [
+     {
+      "file": "poly/feuerstelle.glb",
+      "w": 1.7,
+      "x": 0.35,
+      "z": 0.2
+     },
+     {
+      "file": "archiv/Skull.glb",
+      "h": 0.7,
+      "x": -0.3,
+      "z": 1.1
+     }
+    ]
+   },
+   {
+    "epochs": [
+     1
+    ],
+    "file": "poly/lager1.glb",
+    "fit": 1,
+    "flag": {
+     "x": 0.8,
+     "z": 1.02,
+     "y": 0,
+     "h": 1.2
+    },
+    "props": [
+     {
+      "file": "archiv/dorf/Practice Dummy.glb",
+      "h": 1.6,
+      "x": 0.5,
+      "z": 0.45
+     },
+     {
+      "file": "archiv/dorf/Target.glb",
+      "h": 1.4,
+      "x": -0.55,
+      "z": 0.5
      }
     ]
    }
@@ -4320,44 +4279,6 @@
   ],
   "tower": [
    {
-    "file": "neu/Watch Tower-VJZZW37Vsk.glb",
-    "epochs": [
-     1
-    ],
-    "fit": 1,
-    "tint": {
-     "Main": "team"
-    }
-   },
-   {
-    "file": "neu/Watch Tower.glb",
-    "epochs": [
-     0
-    ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Skull.glb",
-      "h": 0.5,
-      "x": 0.9,
-      "z": 0.9
-     }
-    ],
-    "tint": {
-     "Main": "team"
-    }
-   },
-   {
-    "file": "neu/Watch Tower-VJZZW37Vsk.glb",
-    "epochs": [
-     2
-    ],
-    "fit": 1,
-    "tint": {
-     "Main": "team"
-    }
-   },
-   {
     "file": "poly/turm.glb",
     "epochs": [
      3
@@ -4398,152 +4319,6 @@
      "h": 1.6
     },
     "scale": 1.1
-   },
-   {
-    "file": "towers/ballista_1.glb",
-    "epochs": [
-     2
-    ],
-    "spec": "def",
-    "fit": 1,
-    "pal": {
-     "#ffebd3": "#a49a86",
-     "#fff1c9": "#b3a993",
-     "#92929b": "#8a8478",
-     "#727272": "#7f786c",
-     "#6c6e7c": "#665f56",
-     "#527654": "team",
-     "#3e5b40": "#544f4a"
-    },
-    "flag": {
-     "x": 0.5,
-     "z": 0.2,
-     "y": 0.78,
-     "h": 1.3
-    }
-   },
-   {
-    "file": "neu/Watch Tower.glb",
-    "epochs": [
-     0
-    ],
-    "spec": "def",
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": 0,
-      "z": 1.15,
-      "ry": 0
-     },
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": 0,
-      "z": -1.15,
-      "ry": 0
-     },
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": 1.15,
-      "z": 0,
-      "ry": 90
-     },
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": -1.15,
-      "z": 0,
-      "ry": 90
-     }
-    ],
-    "tint": {
-     "Main": "team"
-    }
-   },
-   {
-    "file": "neu/Watch Tower-VJZZW37Vsk.glb",
-    "epochs": [
-     1
-    ],
-    "spec": "def",
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": 0,
-      "z": 1.15,
-      "ry": 0
-     },
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": 0,
-      "z": -1.15,
-      "ry": 0
-     },
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": 1.15,
-      "z": 0,
-      "ry": 90
-     },
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": -1.15,
-      "z": 0,
-      "ry": 90
-     }
-    ],
-    "tint": {
-     "Main": "team"
-    }
-   },
-   {
-    "file": "neu/Watch Tower.glb",
-    "epochs": [
-     0
-    ],
-    "spec": "obs",
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Hot air balloon by Poly by Google - 7Fej0Jd3_Di.glb",
-      "h": 3.2,
-      "x": 0,
-      "z": 0,
-      "y": 1.25
-     }
-    ],
-    "tint": {
-     "Main": "team"
-    }
-   },
-   {
-    "file": "neu/Watch Tower-VJZZW37Vsk.glb",
-    "epochs": [
-     1,
-     2
-    ],
-    "spec": "obs",
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Hot air balloon by Poly by Google - 7Fej0Jd3_Di.glb",
-      "h": 3.2,
-      "x": 0,
-      "z": 0,
-      "y": 1.25
-     }
-    ],
-    "tint": {
-     "Main": "team"
-    }
    },
    {
     "file": "poly/turm.glb",
@@ -4606,18 +4381,109 @@
       "y": 0.885
      }
     ]
-   }
-  ],
-  "wall": [
+   },
    {
-    "file": "archiv/Wooden Wall.glb",
+    "epochs": [
+     0
+    ],
+    "file": "poly/warte0.glb",
+    "fit": 1.33,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 0.8
+    }
+   },
+   {
+    "epochs": [
+     1
+    ],
+    "file": "poly/warte1.glb",
+    "fit": 1.44,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 0.8
+    }
+   },
+   {
+    "epochs": [
+     2
+    ],
+    "file": "poly/warte2.glb",
+    "fit": 1.6,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 0.8
+    }
+   },
+   {
+    "epochs": [
+     0
+    ],
+    "file": "poly/warte1r.glb",
+    "fit": 1.52,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 0.8
+    },
+    "spec": "def"
+   },
+   {
+    "epochs": [
+     1
+    ],
+    "file": "poly/warte1r.glb",
+    "fit": 1.52,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 0.8
+    },
+    "spec": "def"
+   },
+   {
+    "epochs": [
+     2
+    ],
+    "file": "poly/warte1r.glb",
+    "fit": 1.52,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 0.8
+    },
+    "spec": "def"
+   },
+   {
     "epochs": [
      0,
      1,
      2
     ],
-    "fit": 0.85
-   },
+    "file": "poly/warte2.glb",
+    "fit": 1.6,
+    "props": [
+     {
+      "file": "archiv/Hot air balloon by Poly by Google - 7Fej0Jd3_Di.glb",
+      "h": 3.6,
+      "x": 0,
+      "z": 0,
+      "y": 1.2
+     }
+    ],
+    "spec": "obs"
+   }
+  ],
+  "wall": [
    {
     "file": "poly/mauer.glb",
     "epochs": [
@@ -4629,21 +4495,18 @@
     "footprint": 2.55,
     "yaw": 90,
     "sy": 0.88
-   }
-  ],
-  "gate": [
+   },
    {
-    "file": "archiv/Wooden Fortress Gate.glb",
     "epochs": [
      0,
      1,
      2
     ],
-    "fit": 0.85,
-    "tint": {
-     "Main": "team"
-    }
-   },
+    "file": "poly/palisade.glb",
+    "footprint": 2.6
+   }
+  ],
+  "gate": [
    {
     "file": "poly/tor.glb",
     "epochs": [
@@ -4660,6 +4523,21 @@
      "z": 0,
      "y": 0.9,
      "h": 1.1
+    }
+   },
+   {
+    "epochs": [
+     0,
+     1,
+     2
+    ],
+    "file": "poly/palisadentor.glb",
+    "footprint": 3.9,
+    "flag": {
+     "x": -0.52,
+     "z": 0,
+     "y": 0.98,
+     "h": 0.9
     }
    }
   ],
