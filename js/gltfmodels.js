@@ -249,13 +249,13 @@ const EKMODELS=(()=>{
     const fx=a.x-b.x,fz=a.z-b.z;if(Math.hypot(fx,fz)<1e-5)return null;
     return Math.round(Math.atan2(fz,fx)/(Math.PI/2))*(Math.PI/2)}catch(_){return null}}
   /* Gleiche Bilder (z. B. die Farbtabelle, die jede Waffe des Pakets mitbringt) zu EINER Textur zusammenlegen: weniger Grafikspeicher, und Teile mit gleicher Textur
-     lassen sich zu einem Zeichenaufruf zusammenfassen (mergeSkin). Verglichen wird der Bildinhalt (nur kleine Bilder bis 512 px) samt Textur-Einstellungen. */
+     lassen sich zu einem Zeichenaufruf zusammenfassen (mergeSkin). Verglichen wird der Bildinhalt (bis 1024 px) samt Textur-Einstellungen. */
   const texPool=new Map();
   function dedupTex(gl){
     const seen=new Set();
     gl.scene.traverse(o=>{if(!o.isMesh)return;for(const m of[].concat(o.material)){if(!m||!m.map||seen.has(m))continue;seen.add(m);const t=m.map,im=t.image;
-      if(!im||!(im.width>0&&im.width<=512&&im.height>0&&im.height<=512))continue;
-      try{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let h=2166136261>>>0;for(let i=0;i<d.length;i++){h^=d[i];h=Math.imul(h,16777619)>>>0}
+      if(!im||!(im.width>0&&im.width<=1024&&im.height>0&&im.height<=1024))continue;
+      try{const c=document.createElement('canvas');const gr=im.width>512||im.height>512;/* grosse Bilder (Fassaden) verkleinert vergleichen, spart Zeit */c.width=gr?96:im.width;c.height=gr?96:im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height).data;let h=2166136261>>>0;for(let i=0;i<d.length;i++){h^=d[i];h=Math.imul(h,16777619)>>>0}
         const k=h+'|'+im.width+'x'+im.height+'|'+t.flipY+t.colorSpace+t.wrapS+t.wrapT+t.magFilter+t.minFilter+'|'+t.offset.x+','+t.offset.y+','+t.repeat.x+','+t.repeat.y+','+t.rotation,p=texPool.get(k);
         if(p&&p!==t){m.map=p;t.dispose()}else if(!p)texPool.set(k,t)}catch(_){}}})}
   /* Leistung: alle sichtbaren Teile einer Figur zu möglichst wenigen Zeichenaufrufen zusammenfassen.
@@ -572,7 +572,7 @@ const EKMODELS=(()=>{
     try{if(typeof ICON3!=='undefined'){ICON3.clear();document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=ART.icon(el.dataset.ic)})}}catch(_){}
     /* Rest im Hintergrund: erst wenn das Spielzimmer fertig ist (oder nach 25 s), dann Zeitalter für Zeitalter */
     R.lateN=late.size;R.loadAll=()=>{if(R.allP)return R.allP;R.allP=(async()=>{const by=new Map();for(const f of late){if(files.has(f))continue;const e=minEp.get(f);(by.get(e)||by.set(e,[]).get(e)).push(f)}
-      for(const e of [...by.keys()].sort((a,b)=>a-b)){await Promise.all(by.get(e).map(getF));pCache.clear();R.ver++;try{if(typeof ICON3!=='undefined'){ICON3.clear();document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=ART.icon(el.dataset.ic)})}}catch(_){}}
+      for(const e of [...by.keys()].sort((a,b)=>a-b)){await Promise.all(by.get(e).map(getF));for(const f of by.get(e)){const g=files.get(f);if(g)try{dedupTex(g)}catch(_){}}/* auch nachgeladene Modelle teilen gleiche Bilder */pCache.clear();R.ver++;try{if(typeof ICON3!=='undefined'){ICON3.clear();document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=ART.icon(el.dataset.ic)})}}catch(_){}}
       R.full=true})();return R.allP};
     if(!late.size)R.full=true;else{const t0=performance.now(),go=()=>{if((typeof ROOM!=='undefined'&&ROOM.ready)||performance.now()-t0>25000)R.loadAll();else setTimeout(go,500)};setTimeout(go,500)}}
   /* Nachladen nach Bedarf: Natur-Modelle mit "when" im Manifest (z. B. "autumn", "winter", "pal:desert" oder eine Liste davon) werden erst geladen, wenn die Karte

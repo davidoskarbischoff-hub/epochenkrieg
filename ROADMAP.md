@@ -1,6 +1,7 @@
 # Roadmap
 
 ## 23.12.2026: Weiterentwicklung
+- [x] Neue große Gebäude aus echten Fassaden: Pfalz, Palazzo, Rathaus, Kasernen, Bürgerhäuser, Fabrik, Bohrturm, Sandsack-Stellung
 - [x] Imposante Burg, Steintürme, Mauern, Tor und Galeone (fotogescannte Bauteile), Schatzkiste und Fässer an den Fundorten
 - [x] Echte Stimmen im Kampf, Pulverdampf, Einschläge, Vogelschwärme, Gleichschritt, Nebel auf Pflanzen
 - [x] Balance: Partien auf Normal dauern rund 45 Minuten statt 20

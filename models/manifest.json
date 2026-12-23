@@ -3771,56 +3771,43 @@
     }
    },
    {
-    "file": "neu/Houses-gEjAC1UvVU.glb",
+    "file": "poly/rathaus.glb",
     "epochs": [
-     5
-    ],
-    "fit": 1,
-    "scale": 1.1,
-    "props": [
-     {
-      "file": "archiv/Windmill.glb",
-      "h": 6.6,
-      "x": 1.25,
-      "z": -1.0,
-      "ry": -30
-     }
-    ],
-    "sy": 1.35
-   },
-   {
-    "file": "neu/Large Building-ppwtREejXg.glb",
-    "epochs": [
+     5,
      6
     ],
-    "fit": 1
+    "fit": 1.0,
+    "flag": {
+     "x": 0,
+     "z": 0.62,
+     "y": 0.985,
+     "h": 0.5
+    }
    },
    {
-    "file": "neu/Houses-vCoDG5hFyI.glb",
+    "file": "poly/pfalz.glb",
     "epochs": [
      3
     ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "arch/Church.glb",
-      "h": 7,
-      "x": -1.35,
-      "z": -0.5,
-      "ry": 90
-     }
-    ],
-    "sy": 1.1
+    "fit": 1.05,
+    "flag": {
+     "x": 0.72,
+     "z": -0.63,
+     "y": 0.98,
+     "h": 0.5
+    }
    },
    {
-    "file": "neu/Castle Fortress.glb",
+    "file": "poly/palazzo.glb",
     "epochs": [
      4
     ],
-    "fit": 1.1,
-    "sy": 1.15,
-    "tint": {
-     "Main": "team"
+    "fit": 1.0,
+    "flag": {
+     "x": 0,
+     "z": -0.12,
+     "y": 0.98,
+     "h": 0.5
     }
    }
   ],
@@ -3872,45 +3859,30 @@
    {
     "file": "neu/House-RSwoYSLblu.glb",
     "epochs": [
-     3,
-     4
+     3
     ],
     "fit": 1
    },
    {
-    "file": "neu/House-k6tP5nFUd2.glb",
+    "file": "poly/haus5.glb",
     "epochs": [
      5
     ],
-    "fit": 1,
-    "scale": 1.1,
-    "sy": 1.2
+    "fit": 0.85
    },
    {
-    "file": "kenney/building-small-d.glb",
+    "file": "poly/haus6.glb",
     "epochs": [
      6
     ],
-    "fit": 0.85,
-    "cmap": "kenney/colormap.png",
-    "variants": [
-     {
-      "file": "kenney/building-small-d.glb",
-      "fit": 0.85
-     },
-     {
-      "file": "kenney/building-small-b.glb",
-      "fit": 0.7
-     },
-     {
-      "file": "kenney/building-small-a.glb",
-      "fit": 0.85
-     },
-     {
-      "file": "kenney/building-small-c.glb",
-      "fit": 0.62
-     }
-    ]
+    "fit": 1
+   },
+   {
+    "file": "poly/haus4.glb",
+    "epochs": [
+     4
+    ],
+    "fit": 0.85
    }
   ],
   "store": [
@@ -4062,8 +4034,7 @@
    {
     "file": "neu/Wooden Fortress.glb",
     "epochs": [
-     2,
-     3
+     2
     ],
     "fit": 1,
     "props": [
@@ -4080,70 +4051,112 @@
     }
    },
    {
-    "file": "neu/Castle.glb",
-    "epochs": [
-     4
-    ],
-    "fit": 1,
-    "sy": 1.2,
-    "tint": {
-     "Main": "team"
-    }
-   },
-   {
-    "file": "archiv/Large Building-sxXonOmtct.glb",
+    "file": "poly/kaserne.glb",
     "epochs": [
      5
     ],
-    "fit": 1,
+    "fit": 1.1,
+    "flag": {
+     "x": 0,
+     "z": 0.1,
+     "y": 0.97,
+     "h": 0.8
+    },
     "props": [
      {
       "file": "archiv/dorf/Practice Dummy.glb",
       "h": 1.6,
-      "x": 1.2,
-      "z": 1
+      "x": 1.0,
+      "z": 0.95
      },
      {
       "file": "archiv/dorf/Target.glb",
       "h": 1.4,
-      "x": -1.2,
-      "z": 1
+      "x": -1.0,
+      "z": 0.95
      }
     ]
    },
    {
-    "file": "archiv/Large Building-1bt4yYKmuK.glb",
+    "file": "poly/kaserne.glb",
     "epochs": [
      6
     ],
-    "fit": 0.65,
+    "fit": 1.1,
+    "flag": {
+     "x": 0,
+     "z": 0.1,
+     "y": 0.97,
+     "h": 0.8
+    },
     "props": [
-     {
-      "file": "archiv/Tent.glb",
-      "h": 2.4,
-      "x": -1.2,
-      "z": 0.9,
-      "ry": 90
-     },
      {
       "file": "military/Jeep.glb",
       "h": 1.2,
-      "x": 0.9,
-      "z": 1.2,
+      "x": 0.95,
+      "z": 0.95,
       "ry": 30
      },
      {
       "file": "military/Truck.glb",
-      "h": 1.4,
-      "x": -0.1,
-      "z": 1.45,
+      "h": 1.5,
+      "x": -0.95,
+      "z": 0.95,
       "ry": -20
-     },
+     }
+    ]
+   },
+   {
+    "file": "poly/wache.glb",
+    "epochs": [
+     3
+    ],
+    "fit": 1.15,
+    "flag": {
+     "x": 0.97,
+     "z": 0.45,
+     "y": 0.98,
+     "h": 0.7
+    },
+    "props": [
      {
       "file": "archiv/dorf/Practice Dummy.glb",
       "h": 1.6,
-      "x": 1.25,
-      "z": 0.4
+      "x": 1.0,
+      "z": 1.05
+     },
+     {
+      "file": "archiv/dorf/Target.glb",
+      "h": 1.4,
+      "x": -1.0,
+      "z": 0.95
+     }
+    ]
+   },
+   {
+    "file": "poly/schlosswache.glb",
+    "epochs": [
+     4
+    ],
+    "fit": 1.1,
+    "flag": {
+     "x": 0,
+     "z": 0.1,
+     "y": 0.97,
+     "h": 0.8
+    },
+    "props": [
+     {
+      "file": "archiv/dorf/Practice Dummy.glb",
+      "h": 1.6,
+      "x": 1.0,
+      "z": 1.05
+     },
+     {
+      "file": "archiv/dorf/Target.glb",
+      "h": 1.4,
+      "x": -1.0,
+      "z": 0.95
      }
     ]
    }
@@ -4209,20 +4222,45 @@
      "x": -0.07,
      "z": -0.13,
      "y": 0.98,
-     "h": 1.1
+     "h": 0.6
     }
    },
    {
-    "file": "neu/Castle Fortress.glb",
+    "file": "poly/burg.glb",
     "epochs": [
      5,
      6
     ],
     "fit": 1,
-    "sy": 1.2,
-    "tint": {
-     "Main": "team"
-    }
+    "flag": {
+     "x": -0.07,
+     "z": -0.13,
+     "y": 0.98,
+     "h": 0.6
+    },
+    "props": [
+     {
+      "file": "poly/kanone.glb",
+      "w": 2.2,
+      "x": -0.38,
+      "z": 1.12,
+      "ry": -90
+     },
+     {
+      "file": "poly/kanone.glb",
+      "w": 2.2,
+      "x": 0.38,
+      "z": 1.12,
+      "ry": -90
+     },
+     {
+      "file": "poly/kiste.glb",
+      "w": 1.2,
+      "x": -0.62,
+      "z": 1.1,
+      "ry": 15
+     }
+    ]
    }
   ],
   "farm": {
@@ -4623,66 +4661,60 @@
   ],
   "refinery": [
    {
-    "file": "neu/building-e.glb",
+    "file": "poly/fabrik.glb",
     "epochs": [
      5
     ],
-    "fit": 0.8,
-    "cmap": "neu/ind-b.png",
+    "fit": 1,
     "props": [
      {
-      "file": "neu/detail-tank-large.glb",
-      "x": 1.0,
-      "z": 0.6,
-      "h": 1.6,
-      "cmap": true
+      "file": "poly/faesser.glb",
+      "x": 0.95,
+      "z": 1.0,
+      "w": 2.4
      },
      {
-      "file": "neu/detail-tank.glb",
-      "x": -1.0,
-      "z": 0.9,
-      "h": 0.9,
-      "cmap": true
+      "file": "poly/faesser.glb",
+      "x": 1.15,
+      "z": 0.55,
+      "w": 2.4,
+      "ry": 70
      },
      {
-      "file": "neu/detail-tank.glb",
-      "x": 1.1,
-      "z": -0.5,
-      "h": 0.9,
-      "ry": 90,
-      "cmap": true
+      "file": "poly/kiste.glb",
+      "x": -0.35,
+      "z": 1.05,
+      "w": 1.3,
+      "ry": 12
      }
     ]
    },
    {
-    "file": "neu/building-e.glb",
+    "file": "poly/fabrik.glb",
     "epochs": [
      6
     ],
-    "fit": 0.8,
-    "cmap": "neu/ind-c.png",
+    "fit": 1,
     "props": [
      {
-      "file": "neu/detail-tank-large.glb",
-      "x": 1.0,
-      "z": 0.6,
-      "h": 1.6,
-      "cmap": true
+      "file": "poly/faesser.glb",
+      "x": 0.95,
+      "z": 1.0,
+      "w": 2.4
      },
      {
-      "file": "neu/detail-tank.glb",
-      "x": -1.0,
-      "z": 0.9,
-      "h": 0.9,
-      "cmap": true
+      "file": "poly/faesser.glb",
+      "x": 1.15,
+      "z": 0.55,
+      "w": 2.4,
+      "ry": 70
      },
      {
-      "file": "neu/detail-tank.glb",
-      "x": 1.1,
-      "z": -0.5,
-      "h": 0.9,
-      "ry": 90,
-      "cmap": true
+      "file": "poly/kiste.glb",
+      "x": -0.35,
+      "z": 1.05,
+      "w": 1.3,
+      "ry": 12
      }
     ]
    }
@@ -4742,6 +4774,30 @@
      6
     ],
     "fit": 1.0
+   }
+  ],
+  "derrick": [
+   {
+    "file": "poly/bohrturm.glb",
+    "fit": 1.12,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 1,
+     "h": 0.9
+    }
+   }
+  ],
+  "trench": [
+   {
+    "file": "poly/stellung.glb",
+    "fit": 1.15,
+    "flag": {
+     "x": -1.02,
+     "z": -0.75,
+     "y": 0.75,
+     "h": 1.5
+    }
    }
   ]
  },
