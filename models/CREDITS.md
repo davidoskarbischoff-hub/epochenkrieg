@@ -50,3 +50,16 @@ Laut David von itch.io bzw. poly.pizza heruntergeladen. Eingetragen ist, was im 
 | Ordner / Dateien | Quelle | Autor/in | Lizenz | Geändert? |
 |---|---|---|---|---|
 | `neu/VillagePack.rar` (nur Archiv, nichts davon im Spiel eingebaut; enthält VillagePack.glb/.fbx/.dae + ColorPalette.png, keine Lizenzdatei) | von David hochgeladen, Quelle nicht angegeben | unbekannt | unbekannt (vor jeder Nutzung klären) | nein |
+
+## Neuaufbau (23.12.2026): Böden, Himmel, Pflanzen
+| Dateien | Quelle | Lizenz | Geändert? |
+|---|---|---|---|
+| `images/boden/` | Poly Haven: forrest_ground_01, park_dirt, brown_mud_leaves_01, rock_face_03, coast_sand_01, snow_02, river_small_rocks, dry_ground_rocks; ambientCG: Grass004 | CC0 | verkleinert, zu Bögen zusammengefasst (`tools/natur/boden.py`) |
+| `images/himmel/` | Poly Haven HDRI (puresky): kloofendal_43d_clear, kloofendal_48d_partly_cloudy, qwantani_late_afternoon, qwantani_sunset, kloofendal_overcast, qwantani_moon_noon | CC0 | verkleinert (`tools/natur/himmel.py`) |
+| `images/natur/baeume.bin`, `laub.webp` | erzeugt mit ez-tree (Daniel Greenheck), Blattbilder aus demselben Paket | MIT | eigene Baumformen (`tools/natur/`) |
+| `images/natur/rinde_oak.jpg` | Poly Haven bark_brown_02 | CC0 | verkleinert |
+| `images/natur/rinde_birch.jpg`, `rinde_pine.jpg` | texturecan.com (über ez-tree) | CC0 | verkleinert |
+| `images/stoffe/` (Holz, Bretter, Stroh, Ziegel, Schindeln, Stein, Putz, Leinen, Leder, Metall, Beton, Fels, Fell) | Poly Haven: rough_wood, weathered_brown_planks, thatch_roof_angled, clay_roof_tiles_02, roof_slates_02, stone_brick_wall_001, red_brick_03, clay_plaster, rough_linen, brown_leather, rusty_metal_02, concrete_wall_006, rock_face_03, castle_wall_slates, curly_teddy_natural, metal_plate_02 | CC0 | verkleinert, ein Bogen (`tools/natur/stoffe.py`) |
+| `models/natur/` (Felsen, Erz, Baumstümpfe) | Poly Haven Scans: rock_moss_set_01/02, namaqualand_boulder_03/04/05/06, rock_09, boulder_01, stone_01, tree_stump_01/02 | CC0 | auf ca. 700 Dreiecke reduziert (`tools/natur/fels.py`) |
+| `models/raum/` wooden_table_02, chinese_armchair, brass_candleholders, brass_goblets, seadogs_compass, marble_bust_01, `parkett.jpg` (herringbone_parquet) | Poly Haven | CC0 | Bilder stärker komprimiert |
+- Titelschrift im Titelbild: Cinzel (Natanael Gama), SIL Open Font License 1.1, nur ins Bild eingerechnet.

@@ -10,19 +10,20 @@ function flipTeams(){
   for(const k of ['res','epoch','adv','tech','rs','tfx','pop','cap','jobs','nation','nfx','sfx']){const a=G[k];if(a)[a[0],a[1]]=[a[1],a[0]]}
   const st=G.stats;[st.lost[0],st.lost[1]]=[st.lost[1],st.lost[0]];[st.trained[0],st.trained[1]]=[st.trained[1],st.trained[0]];
   for(const js of G.jobs)for(const j of js)j.team=1-j.team;
+  for(const s of G.sites||[])if(s.done)s.done=3-s.done;
   if(G.over)G.over=G.over==='win'?'lose':'win'}
 const r1=v=>Math.round(v*10)/10;
 function encodeSnap(){
   const U=[],B=[],N=[],A=[],rel=v=>v&&G.t-v<1?r1(G.t-v):-1;
   for(const e of G.ents){if(e.dead)continue;
-    if(e.kind==='unit')U.push({i:e.id,ty:e.type,m:e.team,x:r1(e.x),y:r1(e.y),a:Math.round(e.fa*100)/100,h:Math.round(e.hp),H:e.maxHp,l:e.lvl,s:e.state,c:r1(e.carry||0),ct:e.ctype||0,rt:e.rtype||0,td:e.tid||0,sw:rel(e.swing),ga:rel(e.gat),mv:rel(e.mvT),u:e.upj?1:0,cd:r1(e.cd||0),q:e.team===0&&e.q&&e.q.length?e.q:0,lp:e.loop?1:0,gr:e.gar||0,im:e.inm||0,ib:e.inb||0});
-    else if(e.kind==='bld')B.push({i:e.id,ty:e.type,m:e.team,x:r1(e.x),y:r1(e.y),h:Math.round(e.hp),H:e.maxHp,l:e.lvl,b:e.built?1:0,p:Math.round(e.prog*1000)/1000,an:e.ang||0,sp:e.spec||0,em:e.empty||0,xc:e.xc||0,sk:e.type==='mine'?Math.round(mineStock(e)):0,cd:BLDS[e.type].shoot?r1(e.cd||0):0,or:e.ore||0,pc:e.pc||0,u:e.upj?1:0,qu:e.team===0?e.queue.map(q=>({type:q.type,tech:q.tech,t:r1(q.t),blocked:q.blocked?1:0})):0,r:e.team===0&&e.rally?e.rally:0});
+    if(e.kind==='unit')U.push({i:e.id,ty:e.type,m:e.team,x:r1(e.x),y:r1(e.y),a:Math.round(e.fa*100)/100,h:Math.round(e.hp),H:e.maxHp,l:e.lvl,s:e.state,c:r1(e.carry||0),ct:e.ctype||0,rt:e.rtype||0,td:e.tid||0,sw:rel(e.swing),ga:rel(e.gat),mv:rel(e.mvT),u:e.upj?1:0,cd:r1(e.cd||0),q:e.team===0&&e.q&&e.q.length?e.q:0,lp:e.loop?1:0,gr:e.gar||0,im:e.inm||0,ib:e.inb||0,vr:e.vr||0});
+    else if(e.kind==='bld')B.push({i:e.id,ty:e.type,m:e.team,x:r1(e.x),y:r1(e.y),h:Math.round(e.hp),H:e.maxHp,l:e.lvl,b:e.built?1:0,p:Math.round(e.prog*1000)/1000,an:e.ang||0,sp:e.spec||0,em:e.empty||0,xc:e.xc||0,sk:e.type==='mine'?Math.round(mineStock(e)):0,cd:BLDS[e.type].shoot?r1(e.cd||0):0,wt:e.wt!==undefined?Math.ceil(e.wt)+1:0,or:e.ore||0,pc:e.pc||0,u:e.upj?1:0,qu:e.team===0?e.queue.map(q=>({type:q.type,tech:q.tech,t:r1(q.t),blocked:q.blocked?1:0})):0,r:e.team===0&&e.rally?e.rally:0});
     else if(e.kind==='animal')A.push({i:e.id,ty:e.type,x:r1(e.x),y:r1(e.y),a:Math.round(e.fa*100)/100,h:Math.round(e.hp),s:e.state,sw:rel(e.swing),mv:rel(e.mvT)});
     else if(e.kind==='node'&&(e.amount<e.maxAmt-.5||e.snapLow)){N.push([e.id,Math.round(e.amount)]);e.snapLow=e.amount<e.maxAmt-.5}}
   return{t:r1(G.t),over:G.over,res:G.res.map(r=>({food:Math.floor(r.food),wood:Math.floor(r.wood),stone:Math.floor(r.stone),iron:Math.floor(r.iron),gold:Math.floor(r.gold||0),oil:Math.floor(r.oil||0)})),epoch:G.epoch.slice(),nat:G.nation.slice(),
     adv:G.adv.map(a=>a?{t:r1(a.t),time:a.time}:null),tech:G.tech.map(t=>[...t]),rs:G.rs.map(a=>a.map(r=>({id:r.id,t:r1(r.t),time:r.time}))),
     jobs:G.jobs.map(a=>a.map(j=>({label:j.label,t:r1(j.t),time:j.time,to:j.to,n:j.n,team:j.team}))),stats:{lost:G.stats.lost.slice(),trained:G.stats.trained.slice()},
-    U,B,N,A,bn:G.bones||[],P:G.proj.map(p=>[Math.round(p.x),Math.round(p.y),Math.round(p.a*100)/100,p.big?1:0,p.gun?1:0])}}
+    si:(G.sites||[]).map(s=>s.done).join(''),U,B,N,A,bn:G.bones||[],P:G.proj.map(p=>[Math.round(p.x),Math.round(p.y),Math.round(p.a*100)/100,p.big?1:0,p.gun?1:0])}}
 /* Nur Geändertes senden: Einheiten/Gebäude/Tiere, die sich seit dem letzten Stand nicht verändert haben, entfallen (alle 3 s ein voller Stand zum Abgleich). Sendetakt passt sich der Datenmenge an. */
 function sendSnap(){if(!NET.send)return;flipTeams();let snap;try{snap=encodeSnap()}finally{flipTeams()}snap.ev=G.ev;G.ev=[];
   const full=!NET.prev||G.t-(NET.fullT||0)>3,cur=new Map();let len=700;
@@ -44,19 +45,21 @@ function applySnap(s){
   NET.lastSnap=performance.now();if(s.hs){NetLog.onSnap(s.hs[0]);NetLog.S.hostStepMs=s.hs[1];NetLog.S.hostFps=s.hs[2]}
   G.t=s.t;G.over=s.over;G.res=s.res;G.epoch=s.epoch;if(s.nat){G.nation=s.nat;G.nfx=s.nat.map(nationFx)}G.adv=s.adv;G.tech=s.tech.map(a=>new Set(a));G.tfx=G.tech.map(techFx);G.rs=s.rs;
   G.jobs=s.jobs.map(a=>a.map(j=>({...j,ids:[],done:false})));G.stats=s.stats;G.bones=s.bn||[];
+  if(s.si&&G.sites)G.sites.forEach((q,i)=>{const d=+s.si[i]||0;if(d&&!q.done&&q.k==='kreis'&&d===1){for(let j=0;j<FH;j++)for(let k=0;k<FW;k++)if(Math.hypot((k+.5)*FC-q.x,(j+.5)*FC-q.y)<1150)exF[j*FW+k]=fogEx[j*FW+k]=1}q.done=d});
   const seen=new Set();
   for(let r of s.U){seen.add(r.i);let e0=G.byId.get(r.i);r=mergeRec(e0,r);if(r._d)continue;let e=e0;if(!e||e.dead){e=addUnit(r.ty,r.m,r.x,r.y,r.i)}
     if(r.ty&&e.type!==r.ty)e.type=r.ty;e._rec=r;e.team=r.m;e.tx=r.x;e.ty=r.y;e.fa=r.a;e.hp=r.h;e.maxHp=r.H;e.lvl=r.l;e.state=r.s;e.carry=r.c;e.ctype=r.ct||null;e.rtype=r.rt||null;e.tid=r.td||null;
-    e.swing=r.sw>=0?G.t-r.sw:undefined;e.gat=r.ga>=0?G.t-r.ga:undefined;e.mvT=r.mv>=0?G.t-r.mv:undefined;e.upj=r.u?{}:null;e.cd=r.cd;e.gar=r.gr||undefined;e.inm=r.im||undefined;e.inb=r.ib||undefined;e.q=r.q||[];e.loop=r.lp?[{}]:null}
+    e.swing=r.sw>=0?G.t-r.sw:undefined;e.gat=r.ga>=0?G.t-r.ga:undefined;e.mvT=r.mv>=0?G.t-r.mv:undefined;e.upj=r.u?{}:null;e.cd=r.cd;e.gar=r.gr||undefined;e.inm=r.im||undefined;e.inb=r.ib||undefined;if((r.vr||0)>(e.vr||0))e.vrT=G.t;e.vr=r.vr||undefined;e.q=r.q||[];e.loop=r.lp?[{}]:null}
   for(let r of s.B){seen.add(r.i);let e0=G.byId.get(r.i);r=mergeRec(e0,r);if(r._d)continue;let e=e0;if(!e||e.dead){e=addBld(r.ty,r.m,r.x,r.y,!!r.b,r.i)}
-    e._rec=r;e.team=r.m;e.x=r.x;e.y=r.y;e.hp=r.h;e.maxHp=r.H;e.lvl=r.l;e.built=!!r.b;e.prog=r.p;e.ang=r.an;e.spec=r.sp||undefined;e.empty=r.em||0;e.xc=r.xc||0;e.cd=r.cd||0;e.st=r.sk?{all:r.sk}:undefined;e.ore=r.or||undefined;e.pc=r.pc||undefined;e.upj=r.u?{}:null;e.queue=r.qu||[];e.rally=r.r||null}
+    e._rec=r;e.team=r.m;e.x=r.x;e.y=r.y;e.hp=r.h;e.maxHp=r.H;e.lvl=r.l;e.built=!!r.b;e.prog=r.p;e.ang=r.an;e.spec=r.sp||undefined;e.empty=r.em||0;e.xc=r.xc||0;e.cd=r.cd||0;e.wt=r.wt?r.wt-1:undefined;e.st=r.sk?{all:r.sk}:undefined;e.ore=r.or||undefined;e.pc=r.pc||undefined;e.upj=r.u?{}:null;e.queue=r.qu||[];e.rally=r.r||null}
   for(let r of s.A||[]){seen.add(r.i);let e0=G.byId.get(r.i);r=mergeRec(e0,r);if(r._d)continue;let e=e0;if(!e||e.dead)e=addAnimal(r.ty,r.x,r.y,r.i);e._rec=r;e.tx=r.x;e.ty=r.y;e.fa=r.a;e.hp=r.h;e.state=r.s;e.swing=r.sw>=0?G.t-r.sw:undefined;e.mvT=r.mv>=0?G.t-r.mv:undefined}
   if(s.d){for(const id of s.X||[]){const e=G.byId.get(id);if(e&&!e.dead)removeEnt(e)}}
   else for(const e of G.ents)if(!e.dead&&(e.kind==='unit'||e.kind==='bld'||e.kind==='animal')&&!seen.has(e.id))removeEnt(e);
   for(const [id,amt] of s.N){const n=G.byId.get(id);if(n&&!n.dead){n.amount=amt;if(amt<=.5&&!n.regen)removeEnt(n)}}
   G.proj=s.P.map(([x,y,a,big,gun])=>({x,y,a,big:!!big,gun:!!gun,dead:false}));
   for(const ev of s.ev||[]){
-    if(ev.t==='s')sfx(ev.n,{x:ev.x,y:ev.y,team:0,kind:'x'});
+    if(ev.t==='site'){toast(ev.m,'good');sfx('ready')}
+    else if(ev.t==='s')sfx(ev.n,{x:ev.x,y:ev.y,team:0,kind:'x'});
     else if(ev.t==='alert'&&G.t-G.alertT>12){G.alertT=G.t;G.ping={x:ev.x,y:ev.y,t:G.t};toast(tr('Deine Siedlung wird angegriffen!'),'warn');sfx('alert')}}
   panelSig=panelSig;if(sel.size)infoCache=infoCache}
 function clientStep(dt){

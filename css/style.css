@@ -588,3 +588,20 @@ body.ego #advisor{display:none}
 .ustats{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;margin:6px 0 4px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid rgba(201,164,104,.2);font-size:12.5px}
 .ustats .kv{display:flex;justify-content:space-between;gap:8px;align-items:baseline;min-width:0}.ustats .kv span{color:#a89c84}.ustats .kv b{font-weight:600;color:#efe3c6;text-align:right}
 
+
+/* ---------- Schlussbild: Verlauf und Chronik (legenden.js) ---------- */
+.ekc-end{max-width:680px;width:min(680px,94vw);max-height:92vh;overflow:auto}
+.ekc-g{margin:14px 0 4px;text-align:left}.ekc-g svg{display:block;width:100%;height:120px;background:rgba(0,0,0,.28);border-radius:10px}
+.ekc-k{display:flex;gap:14px;align-items:center;font-size:13px;margin-bottom:6px;opacity:.92}.ekc-k b{margin-right:auto}.ekc-k i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.ekc-c{text-align:left;margin:12px 0}.ekc-c h3{margin:0 0 6px;font-size:15px}.ekc-c ol{list-style:none;margin:0;padding:0 6px 0 0;max-height:min(190px,calc(100vh - 610px));min-height:84px;overflow:auto;font-size:13.5px;line-height:1.5}
+.ekc-c li{display:grid;grid-template-columns:44px 20px 1fr;gap:4px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06)}.ekc-c time{opacity:.6;font-variant-numeric:tabular-nums}
+.ekc-c .k-age span,.ekc-c .k-hero span,.ekc-c .k-site span{color:#ffd873}.ekc-c .k-fall span,.ekc-c .k-foe span{color:#ff9d84}.ekc-v{color:#ffd873}
+
+/* Weltwunder: Leiste oben in der Mitte (wunder.js) */
+#wonbar{position:absolute;top:calc(var(--topH,48px) + 14px);left:50%;transform:translateX(-50%);z-index:19;display:flex;gap:10px;pointer-events:none}
+#wonbar[hidden],body.mm #wonbar{display:none}
+#wonbar button{pointer-events:auto;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 8px;min-width:190px;padding:7px 14px 8px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(28,24,20,.78);color:#f6efdf;font:600 13px/1.2 inherit;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#wonbar i{width:9px;height:9px;border-radius:50%}#wonbar .foe i{border-radius:2px;transform:rotate(45deg)}#wonbar span{text-align:left}#wonbar b{font-size:16px;font-variant-numeric:tabular-nums}
+#wonbar em{grid-column:1/-1;height:4px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}#wonbar u{display:block;height:100%;border-radius:3px;text-decoration:none}
+#wonbar .foe{border-color:rgba(239,155,134,.6)}
+@media(max-width:640px){#wonbar{flex-direction:column;gap:6px}#wonbar button{min-width:150px;padding:5px 10px 6px}}

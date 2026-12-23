@@ -373,3 +373,25 @@ Wie bei „Toy Soldiers": Das Spiel ist ein Brettspiel mit Figuren, da passt der
 - [x] Ego-Ansicht: Waffe im Bild (27.10.): echtes Waffenmodell der Einheit unten rechts (Schild links, Bogen links), Wippen, Nachschwingen beim Drehen, Schlag/Stoss/Schuss-Bewegung, Option „Ego: Waffe im Bild“; offen: sichtbare Hände/Arme, Werkzeuge der Arbeiter, Waffen für Reiter/Schiffe/Flieger
 - [x] Ego: Arbeiter sehen ihr Werkzeug (Axt, Hammer, Sichel, Speer) mit Schlag im Arbeitstakt (27.10.)
 
+## Grosse Verbesserungsrunde (10./11.11.)
+- [x] Echte Nachbearbeitung: HDR-Bloom (Hoch/Ultra) und Umgebungsverdunkelung GTAO (Ultra), Option „Umgebungsverdunkelung“ im Menü Grafik; CSS-Leuchtkopie bleibt Rückfall
+- [x] Wasseroberfläche mit eigenem Shader: Tiefe am Ufer (flach durchsichtig/türkis, tief dunkel), Himmelsspiegelung nach Blickwinkel, Sonnenglitzern und Nachtabdunklung in einer Ebene; Boote liegen im Wasser, Fische schimmern durch
+- [x] Brennende Gebäude in 3D: Flammen-Sprites, dunkler Rauch und flackerndes Punktlicht (nachts sichtbar) statt 2D-Partikel
+- [x] Nachtlichter: Fackeln/Fenster an Gebäuden und Lichtschein am Boden bei Tageszeit „Voll“/„Dezent“
+- [x] Geschosse in 3D: Pfeile mit Bogenflug, Kugeln, Leuchtspuren statt 2D-Striche
+- [x] Einschlag-Effekte: Funken an Einheiten, Splitter und Staub an Gebäuden bei Lebensverlust
+- [x] Kielwasser hinter fahrenden Schiffen
+- [x] Regenphasen (Optik): dunkleres Licht, grauer Nebel, Regenstreifen, kein Glitzern; aus im Winter/Wüste
+- [ ] Regen: Geräusch, nasse Oberflächen
+- [ ] Steckende Pfeile / Krater nach Belagerung
+
+## Neuaufbau (23.12., Einzelheiten in NEUAUFBAU.md)
+- [x] Grafik auf fotografierten Oberflächen: Boden, Pflanzen, Fels, Gebäude, Figuren, Himmel, Wasser, Spielzimmer
+- [x] Umgebungsklang nach Bildinhalt, neue Kampfgeräusche, Musik gleich laut
+- [x] Veteranen und Helden, Fundorte auf der Karte, Chronik und Heereskurve im Schlussbild
+- [x] Weltwunder als zweiter Weg zum Sieg (ab Mittelalter, 8 Minuten halten)
+- [x] KI-Stillstand behoben (Typ Rush, Schwierigkeit Leicht), KI nutzt volle Lager
+- [x] Neues Titelbild aus der Spielgrafik
+- [x] Nässe auf Boden und Dächern bei Regen, Nacht als helles Mondlicht, Rauch folgt dem Tageslicht
+- [ ] Gesichter und Hände der Figuren (brauchen feinere Modelle als die jetzigen)
+- [ ] Echte Modelle für Feldkanone, Graben und Bohrturm

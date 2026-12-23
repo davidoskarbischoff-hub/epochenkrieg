@@ -12,18 +12,19 @@ const ROOM={BGS:{werkstatt:'artist_workshop.jpg',studio:'ferndale_studio.jpg'},o
      Vorn und in der Mitte bleibt frei (dort liegen die Hände des Spielers). Stifte entfernt (schwebten). */
   const DESK_PROPS=[
     {f:'desk_lamp_arm_01',x:-150,z:150,ry:-1.6},
-    {f:'vintage_oil_lamp',x:-170,z:-90,ry:0},
-    {f:'tea_set_01',x:585,z:-60,ry:.3,s:.9,only:1},
+    {f:'brass_candleholders',x:-178,z:-95,ry:.5,s:.55,only:/holder_02/},
+    {f:'marble_bust_01',x:640,z:-75,ry:-.45,s:.62},
     {f:'book_encyclopedia_set_01',x:640,z:150,ry:1.57,s:.6},
+    {f:'seadogs_compass',x:-150,z:345,ry:.6,s:1.5},
+    {f:'brass_goblets',x:-195,z:255,ry:0,s:.62,only:/goblet_01/},
     {f:'chess_set',x:615,z:380,ry:0,s:.6}];
   /* Am Boden: Stuhl des Spielers vorn (zum Tisch gerückt), Sofa links hinten schräg zum Tisch (Sitzecke), Teppich unter Tisch und Stuhl */
-  const FLOOR_PROPS=[{f:'plastic_monobloc_chair_01',x:240,z:700,ry:3.14},{f:'sofa_02',x:-900,z:-330,ry:1.2}];
+  const FLOOR_PROPS=[{f:'chinese_armchair',x:330,z:-330,ry:-.12},{f:'sofa_02',x:-900,z:-330,ry:1.2}];
   const load=(L,f)=>new Promise(r=>L.load(B+f+'/'+f+'_1k.gltf',g=>r(g.scene),undefined,e=>{console.warn('Raum-Modell',f,e&&e.message);r(null)}));
   const box=o=>new THREE.Box3().setFromObject(o);
   function prep(o){o.traverse(m=>{if(m.isMesh){if(/_glass$/i.test(m.name)&&m.material){const q=m.material;q.transparent=true;q.opacity=.16;q.depthWrite=false;q.metalness=0;q.roughness=.1;q.color.set(0xdfe8ee);if(q.map)q.map=null}m.castShadow=false;m.receiveShadow=true;m.userData.noShadow=true;if(m.material){m.material.fog=true}}})}
-  /* nur Tasse + Untertasse behalten (Teeservice hat Kanne, Zuckerdose, mehrere Tassen) */
-  function keep(o,p){const hit=[];o.traverse(m=>{if(m.isMesh)hit.push(m)});const cup=hit.find(m=>/_cup_small/i.test(m.name)),sau=hit.find(m=>/saucer/i.test(m.name));
-    if(!cup||!sau)return;hit.forEach(m=>{if(m!==cup&&m!==sau)m.parent.remove(m)});if(cup.parent===sau.parent){cup.position.x=sau.position.x;cup.position.z=sau.position.z}}
+  /* nur einen Teil eines Sets behalten (z. B. einen von drei Leuchtern): Name passt zu p.only */
+  function keep(o,p){const hit=o.children.filter(c=>!p.only.test(c.name));if(hit.length<o.children.length)hit.forEach(c=>o.remove(c))}
   /* Foto-Raum ohne Verzerrung: Das Rundum-Foto liegt unverändert (wie durch ein Fenster fotografiert) auf einer Kugelkappe um den Tisch.
      Die Kappe endet dort, wo im Foto Wand und Boden zusammenstossen (Höhenwinkel E0); darunter liegt ein echter Boden (Parkett), der genau am Rand anschliesst. */
   const E0=14*Math.PI/180;
@@ -36,16 +37,8 @@ const ROOM={BGS:{werkstatt:'artist_workshop.jpg',studio:'ferndale_studio.jpg'},o
   /* Foto leicht weichzeichnen und verkleinern (Hintergrund soll nicht schärfer sein als das Spiel davor) */
   function softPhoto(img,w){const c=document.createElement('canvas');c.width=w;c.height=w/2;const x=c.getContext('2d');try{x.filter='blur(1.6px)'}catch(_){}x.drawImage(img,0,0,c.width,c.height);return c}
   /* Parkett: Dielen im Verband, nahtlos wiederholbar (Tafel = 800 Welt-Einheiten) */
-  ROOM.TILE=800;
-  function parquetTex(){const N=1024,rows=16,rh=N/rows,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');let r=11;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
-    x.fillStyle='#3a2c20';x.fillRect(0,0,N,N);
-    for(let j=0;j<rows;j++){let px=-rnd()*400;const y=j*rh;
-      while(px<N){const L=260+rnd()*340,x0=px,x1=Math.min(N,px+L),w=x1-Math.max(0,x0);px+=L;if(w<=0)continue;const a=Math.max(0,x0);
-        const l=27+rnd()*9,h=26+rnd()*8,s=10+rnd()*9;x.fillStyle='hsl('+h+','+s+'%,'+l+'%)';x.fillRect(a,y,w,rh);
-        for(let i=0;i<9;i++){const gy=y+rnd()*rh;x.strokeStyle=rnd()<.5?'rgba(30,18,8,'+(.10+rnd()*.16)+')':'rgba(220,190,150,'+(.05+rnd()*.08)+')';x.lineWidth=.6+rnd()*1.2;x.beginPath();x.moveTo(a,gy);x.bezierCurveTo(a+w*.3,gy+(rnd()-.5)*4,a+w*.7,gy+(rnd()-.5)*4,a+w,gy+(rnd()-.5)*3);x.stroke()}
-        x.fillStyle='rgba(15,8,3,.55)';x.fillRect(a,y,1.6,rh);x.fillRect(a,y,w,1.4);x.fillStyle='rgba(235,205,160,.10)';x.fillRect(a,y+rh-1.2,w,1.2)}}
-    for(let i=0;i<60;i++){x.fillStyle='rgba(20,10,4,'+(.05+rnd()*.07)+')';x.beginPath();x.ellipse(rnd()*N,rnd()*N,4+rnd()*14,2+rnd()*5,rnd()*3,0,6.283);x.fill()}
-    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
+  ROOM.TILE=620;
+  function parquetTex(){const t=new THREE.TextureLoader().load(B+'parkett.jpg');t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
   /* weicher Schattenfleck (Kontakt zum Boden bzw. zur Tischplatte), Grösse aus der Boxgrösse des Gegenstands */
   let blobTex=null;
   function blob(w,d,y,op){if(!blobTex){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,6,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.9)');gr.addColorStop(.55,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);blobTex=new THREE.CanvasTexture(c)}
@@ -54,7 +47,7 @@ const ROOM={BGS:{werkstatt:'artist_workshop.jpg',studio:'ferndale_studio.jpg'},o
     if(ROOM.g||typeof EKGLTF==='undefined'||!R3.ok)return;if(typeof OPT!=='undefined'&&OPT.room===false)return;
     const L=new EKGLTF.GLTFLoader(),g=new THREE.Group();g.name='room';ROOM.g=g;g.visible=false;r3.scene.add(g);
     /* Schreibtisch: Platte so gross, dass das Brett (480×320) mit Rand Platz hat */
-    const desk=await load(L,'metal_office_desk');let deskTop=ROOM.DESK,floor=ROOM.DESK-.75*K;
+    const desk=await load(L,'wooden_table_02');let deskTop=ROOM.DESK,floor=ROOM.DESK-.75*K;
     if(desk){desk.name='desk';prep(desk);ROOM.deskMats=[];desk.traverse(m=>{if(m.isMesh&&m.material&&!ROOM.deskMats.includes(m.material))ROOM.deskMats.push(m.material)});desk.updateMatrixWorld(true);let b=box(desk),sz=b.getSize(new THREE.Vector3());
       desk.scale.set(980/sz.x,(.75*K)/sz.y,640/sz.z);desk.updateMatrixWorld(true);b=box(desk);
       desk.position.set(240-(b.min.x+b.max.x)/2,deskTop-b.max.y,160-(b.min.z+b.max.z)/2);g.add(desk);floor=deskTop-(b.max.y-b.min.y)}
@@ -68,7 +61,7 @@ const ROOM={BGS:{werkstatt:'artist_workshop.jpg',studio:'ferndale_studio.jpg'},o
       let r=5;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<3500;i++){x.fillStyle=rnd()<.5?'rgba(0,0,0,.07)':'rgba(255,230,200,.05)';x.fillRect(rnd()*w,rnd()*h,1.5,1.5+rnd()*2)}
       x.fillStyle='#cdbf98';for(let i=0;i<w;i+=5){x.fillRect(i,0,2,6);x.fillRect(i,h-6,2,6)}
       const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
-      const m=new THREE.Mesh(new THREE.PlaneGeometry(W2,D2),new THREE.MeshStandardMaterial({map:t,roughness:.95,metalness:0,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
+      const m=new THREE.Mesh(new THREE.PlaneGeometry(W2,D2),new THREE.MeshStandardMaterial({map:t,color:0xa89c90,roughness:.95,metalness:0,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
       m.rotation.x=-Math.PI/2;m.position.set(240,floor+.5,380);m.name='rug';m.receiveShadow=true;m.userData.noShadow=true;g.add(m);
       const bl=blob(1180,820,floor+1,.55);bl.position.set(240,floor+1,160);g.add(bl)}
     const place=async(p,y0)=>{const o=await load(L,p.f);if(!o)return;o.name=p.f;if(p.only)keep(o,p);prep(o);o.scale.setScalar(K*(p.s||1));o.rotation.y=p.ry||0;o.updateMatrixWorld(true);const b=box(o);
@@ -138,7 +131,7 @@ const ROOM={BGS:{werkstatt:'artist_workshop.jpg',studio:'ferndale_studio.jpg'},o
     if(r3.sea){if(on){r3.sea.scale.set(W/R3.S/3600,1,H/R3.S/3600)}else r3.sea.scale.set(1,1,1)}
     r3.camera.far=on?16000:1400;r3.camera.updateProjectionMatrix()};
   /* Raum-Kamera: Blick von schräg oben auf Tisch und Brett, kreist langsam (Hauptmenü) */
-  function roomPose(a){const c=new THREE.Vector3(240,ROOM.DESK,160),k=ROOM.g?ROOM.g.scale.x:1,r=1250*k;return{p:new THREE.Vector3(c.x+Math.sin(a)*r,c.y+470*k,c.z+Math.cos(a)*r),t:c}}
+  function roomPose(a){const c=new THREE.Vector3(240,ROOM.DESK,160),k=ROOM.g?ROOM.g.scale.x:1,r=960*k;return{p:new THREE.Vector3(c.x+Math.sin(a)*r,c.y+500*k,c.z+Math.cos(a)*r),t:c}}
   const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
   const oCam=camUpdate;
   camUpdate=function(){oCam();if(!ROOM.on||!R3.ok)return;const cmr=r3.camera,fg=r3.scene.fog;

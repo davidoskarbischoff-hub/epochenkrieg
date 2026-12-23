@@ -104,7 +104,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));const T0=Date.now(),P=s=>consol
  rep("(4) Gast-Ego-Schlag 'ufire' über das Netz trifft",sent.includes('ufire')&&hp1<hp0,`gesendet=${sent} hp ${hp0}->${hp1}`);
  /* (5) Gast-Turm-Freischuss 'tfire' mit Zielpunkt (Ego-Wachturm ohne Ziel): Pfeil entsteht auf dem Gastgeber, trifft den Feind am Zielpunkt */
  const e5=await h.evaluate(()=>{const E=__ek,G=E.G;const hq=G.ents.find(e=>e.type==='hq'&&e.team===1);const t=E.addBld('tower',1,hq.x-260,hq.y+300,true);t.built=true;t.cd=0;t.manT=G.t+30;/* keine Auto-Schüsse */
-  const f=E.addUnit('spear',0,t.x+90,t.y);f.hp=f.maxHp=100000;f.state='idle';return{t:t.id,f:f.id,fx:f.x,fy:f.y}});
+  const f=E.addUnit('spear',0,t.x+90,t.y);f.hp=f.maxHp=100000;f.state='idle';const fx=f.x,fy=f.y;setInterval(()=>{f.x=fx;f.y=fy;f.state='idle';f.tid=null},20);/* Ziel festhalten: sonst läuft es bei langsamer Rechnung aus der Schusslinie */return{t:t.id,f:f.id,fx,fy}});
  await sleep(2500);
  const q0=await h.evaluate(i=>G.byId.get(i.f).hp,e5);let s5='',q1=q0;
  for(let k=0;k<3&&q1>=q0;k++){await h.evaluate(i=>{const t=G.byId.get(i.t);t.cd=0;t.manT=G.t+30;const f=G.byId.get(i.f);f.x=i.fx;f.y=i.fy},e5);
