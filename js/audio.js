@@ -29,16 +29,19 @@ function init(){
 const MF={lobby:['alex-morgan-lobby-music-hotel-ambient-583259.mp3','Lobby (Alex Morgan)'],battle:['echoes_of_lumen-battle-cinematic-heroic-orchestra-586988.mp3','Kampf (Echoes of Lumen)'],
   tribe:['stereo_color-tribe-484497.mp3','Tribe (Stereo Color)'],medieval:['victorvantast-arabischer-tanz-mittelaltermusik-nach-einer-spanischen-cantigas-137674.mp3','Mittelaltertanz (Victor Vantast)'],
   spring:['nesrality-vivaldi-four-seasons-spring-2nd-movement-classical-remix-7831.mp3','Vivaldi, Frühling'],summer:['nesrality-vivaldi-four-seasons-summer-4th-movement-classical-remix-7830.mp3','Vivaldi, Sommer'],
-  autumn:['nesrality-vivaldi-four-seasons-autumn-1st-movement-classical-remix-7875.mp3','Vivaldi, Herbst'],winter:['nesrality-vivaldi-four-seasons-winter-3rd-movement-classical-remix-7880.mp3','Vivaldi, Winter']};
-const MGAIN={lobby:.42,battle:.52,tribe:.6,medieval:.72,spring:1,summer:.98,autumn:1,winter:1}; /* Angleich nach gemessener Lautheit (ffmpeg ebur128, LUFS: Lobby -9,7, Kampf -9,4, Tribe -13,3, Mittelalter -15, Vivaldi -17,8 bis -18,8): Ziel rund -18, Kampf -15 */
-const mfp={}; let mWant=null,mSince=0,mBattle=false;const FADE=.07; /* Überblenden ca. 3 s */
+  autumn:['nesrality-vivaldi-four-seasons-autumn-1st-movement-classical-remix-7875.mp3','Vivaldi, Herbst'],winter:['nesrality-vivaldi-four-seasons-winter-3rd-movement-classical-remix-7880.mp3','Vivaldi, Winter'],
+  /* Orchesteraufnahmen von Musopen (gemeinfrei), siehe music/CREDITS.md */
+  steppe:['borodin-steppe.mp3','Borodin, Steppenskizze aus Mittelasien'],morgen:['grieg-morgen.mp3','Grieg, Morgenstimmung'],hebriden:['mendelssohn-hebriden.mp3','Mendelssohn, Die Hebriden'],
+  brahms:['brahms-allegretto.mp3','Brahms, 3. Sinfonie'],marsch:['tschaikowski-marsch.mp3','Tschaikowski, Marsch aus der 6. Sinfonie'],coriolan:['beethoven-coriolan.mp3','Beethoven, Coriolan']};
+const MGAIN={lobby:.42,battle:.52,tribe:.6,medieval:.72,spring:1,summer:.98,autumn:1,winter:1,steppe:1,morgen:1,hebriden:1,brahms:1,marsch:.95,coriolan:1}; /* Angleich nach gemessener Lautheit (ffmpeg ebur128, LUFS: Lobby -9,7, Kampf -9,4, Tribe -13,3, Mittelalter -15, Vivaldi -17,8 bis -18,8): Ziel rund -18, Kampf -15 */
+const mfp={}; /* Stücke je Zeitalter im Wechsel (jz = Vivaldi nach Jahreszeit); mTurn zählt je Liste weiter, wenn ein Stück zu Ende ist */
+const PLAY=[['tribe'],['steppe','morgen'],['hebriden','steppe'],['medieval'],['jz','medieval'],['brahms','morgen'],['marsch','brahms']],BATT=['battle','coriolan'],mTurn={};let mWant=null,mSince=0,mBattle=false,mBn=0;const FADE=.07; /* Überblenden ca. 3 s */
 function wantFile(){
   if(epoch===7)return 'lobby';
   const n=performance.now();
-  if(!mBattle&&tn>.55&&n-mSince>6000){mBattle=true;mSince=n}else if(mBattle&&tn<.3&&n-mSince>12000){mBattle=false;mSince=n}
-  if(mBattle&&flags.war)return 'battle';
-  if(epoch===0)return 'tribe';
-  if(epoch===3||epoch===4)return 'medieval';
+  if(!mBattle&&tn>.55&&n-mSince>6000){mBattle=true;mSince=n}else if(mBattle&&tn<.3&&n-mSince>12000){mBattle=false;mSince=n;mBn++}
+  if(mBattle&&flags.war)return BATT[epoch<3?0:mBn%2];
+  const L=PLAY[epoch]||PLAY[0],c=L[(mTurn[epoch]||0)%L.length];if(c!=='jz')return mfp[c]&&mfp[c].bad&&L.length>1?L.find(k=>k!==c):c;
   let se='summer';try{if(typeof MOPT!=='undefined'&&MOPT.season)se=MOPT.season}catch(_){}
   return MF[se]?se:'summer';
 }
@@ -50,8 +53,9 @@ function mTick(){
   for(const k in MF){
     let t=mfp[k];
     if(k===w&&musicV>0){
-      if(!t){const el=new Audio();el.preload='none';el.loop=true;el.volume=0;el.src='music/'+MF[k][0];t=mfp[k]={el,v:0,pos:0,bad:false,go:false,dead:0,rest:0};
-        el.addEventListener('error',()=>{t.bad=true;t.go=false})}
+      if(!t){const el=new Audio();el.preload='none';el.volume=0;el.src='music/'+MF[k][0];t=mfp[k]={el,v:0,pos:0,bad:false,go:false,dead:0,rest:0};
+        el.addEventListener('error',()=>{t.bad=true;t.go=false});
+        el.addEventListener('ended',()=>{t.pos=0;if(!(mBattle&&flags.war)&&epoch!==7)mTurn[epoch]=(mTurn[epoch]||0)+1})}
       if(t.dead){t.el.src='music/'+MF[k][0];t.dead=0;t.rest=0}
       t.el.muted=muted;
       if(pz){if(!t.el.paused)t.el.pause();continue}
@@ -62,7 +66,7 @@ function mTick(){
       t.el.volume=Math.max(0,Math.min(1,t.v*musicV*MGAIN[k]));
     }else if(t&&!t.dead){
       t.v-=Math.max(FADE*.5,t.v*FADE*2.2);t.go=t.go&&t.v>.05;
-      if(t.v<=.01){t.v=0;t.pos=t.el.currentTime||0;t.el.pause();t.el.removeAttribute('src');t.el.load();t.dead=1;t.go=false}
+      if(t.v<=.01){t.v=0;t.pos=t.el.ended?0:t.el.currentTime||0;t.el.pause();t.el.removeAttribute('src');t.el.load();t.dead=1;t.go=false}
       else{t.el.muted=muted;t.el.volume=Math.max(0,Math.min(1,t.v*musicV*MGAIN[k]))}
     }
   }
@@ -140,8 +144,8 @@ const FX={
   win:t=>[0,.2,.4,.7].forEach((d,i)=>{tone([392,494,587,784][i],t+d,.8,{type:'triangle',vol:.28})}),
   lose:t=>[0,.3,.6].forEach((d,i)=>{tone([330,262,196][i],t+d,1.1,{type:'sawtooth',vol:.18})})
 };
-FX.clash=FX.hit;FX.treefall=t=>{noise(t,.5,{f:900,to:300,q:.8,vol:.3});noise(t+.5,.3,{f:300,to:90,q:.6,vol:.8})};
-const GAP={dead:.12,charge:12,cheer:4,sink:1,splash:.12,step:.06,stepHard:.06,stepSnow:.06,stepWater:.1,hoof:.06,clash:.09,shot:.05,boom:.09,treefall:.4,grunt:.5,yell:1.2,horn:4,growl:.8,deer:.6,chop:.18,mine:.18,pick:.18,hammer:.18,hit:.06,arrow:.06,die:.05,click:.03,select:.05,order:.05,drop:.1,crumble:.2};
+FX.anvil=t=>FX.mine(t);FX.saw=t=>noise(t,.3,{f:1800,q:1.2,vol:.1});FX.coins=t=>FX.drop?FX.drop(t):0;FX.creak=FX.door=t=>noise(t,.2,{f:500,q:2,vol:.08});FX.latch=t=>noise(t,.05,{f:2600,q:2,vol:.1});FX.clash=FX.hit;FX.treefall=t=>{noise(t,.5,{f:900,to:300,q:.8,vol:.3});noise(t+.5,.3,{f:300,to:90,q:.6,vol:.8})};
+const GAP={anvil:.15,saw:.5,coins:.2,creak:.3,door:.3,latch:.12,dead:.12,charge:12,cheer:4,sink:1,splash:.12,step:.06,stepHard:.06,stepSnow:.06,stepWater:.1,hoof:.06,clash:.09,shot:.05,boom:.09,treefall:.4,grunt:.5,yell:1.2,horn:4,growl:.8,deer:.6,chop:.18,mine:.18,pick:.18,hammer:.18,hit:.06,arrow:.06,die:.05,click:.03,select:.05,order:.05,drop:.1,crumble:.2};
 /* ---- Aufnahmen (Ordner sounds/ und music/jingles/): ersetzen die Synthesizer-Geräusche, sobald sie geladen sind; fehlt eine Datei, bleibt der Synthesizer ----
    Pro Name eine Liste f (zufällig gewählt), v = Lautstärke, r = Tonhöhen-Streuung. Neue Aufnahmen: hier eintragen.
    Zusätze: ['datei',zahl] = Angleich-Faktor für eine besonders leise/laute Datei, p = Grund-Tonhöhe (1 = original),
@@ -181,6 +185,10 @@ const SAMPLES={
   stepWater:{f:[['sounds/footstep_snow_004.ogg',.8]],v:.6,p:.62,r:.15,fx:1},
   hoof:{f:[['sounds/footstep02.ogg',1],['sounds/footstep04.ogg',1],['sounds/footstep_concrete_004.ogg',.9]],v:.6,p:.72,r:.1},
   /* Bauen: das klare Holz-Klopfen klingt nach Hammer (früher fälschlich beim Holzfällen) */
+  /* Leben in der Siedlung (AMB.life) und beim Anklicken eines Gebäudes */
+  anvil:{f:['sounds/amboss.ogg'],v:.85,r:.05},saw:{f:['sounds/saege.ogg'],v:.5,r:.06},
+  coins:{f:['sounds/handleCoins.ogg','sounds/handleCoins2.ogg'],v:.7,r:.08},creak:{f:['sounds/creak1.ogg','sounds/creak2.ogg','sounds/creak3.ogg'],v:.7,p:.8,r:.12},
+  door:{f:['sounds/doorOpen_1.ogg','sounds/doorOpen_2.ogg'],v:.5,p:.9,r:.06},latch:{f:['sounds/metalLatch.ogg','sounds/metalClick.ogg'],v:.6,r:.08},
   hammer:{f:['sounds/chop.ogg'],v:.8,r:.1},
   hit:{f:['sounds/impactPunch_heavy_004.ogg','sounds/knifeSlice.ogg','sounds/impactMetal_medium_004.ogg'],v:.6,r:.15},
   arrow:{f:['sounds/knifeSlice2.ogg','sounds/drawKnife1.ogg'],v:.5,r:.1},

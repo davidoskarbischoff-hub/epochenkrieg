@@ -28,3 +28,9 @@ Bearbeitet (nahtlose Schleifen, Lautheit angeglichen) mit `tools/natur/ton.py`.
 | `schiffsende.ogg`, `wasserschuss.ogg` | Battle at sea | Thimras |
 
 Zugeschnitten, tiefer gestimmt, zu Chören gemischt mit `tools/klang/stimmen.py`.
+
+## Siedlung (23.12.2026), opengameart.org, Lizenz CC0
+| Datei | Quelle | Autor |
+|---|---|---|
+| `amboss.ogg` | Blacksmith's hammer | vishwajai |
+| `saege.ogg`, `amb_maschine.ogg` | 30 CC0 SFX loops | rubberduck |

@@ -113,7 +113,7 @@ function clickSelect(p,shift){
     sel.clear();G.ents.forEach(o=>{if(o.dead||o.team!==0||o.type!==e.type)return;const q=scr(o.x,o.y,0);if(q.x>=0&&q.x<=VW&&q.y>=0&&q.y<=VH)sel.add(o.id)});
   }else if(shift&&e.team===0&&e.kind==='unit'){if(sel.has(e.id))sel.delete(e.id);else{selection().forEach(o=>{if(o.kind!=='unit'||o.team!==0)sel.delete(o.id)});sel.add(e.id)}}
   else{sel.clear();sel.add(e.id)}
-  lastClick={t:now,id:e.id};panelSig='';if(e.team===0)sfx('select');
+  lastClick={t:now,id:e.id};panelSig='';if(e.team===0&&!AMB.pickB(e))sfx('select');
 }
 function tap(p){
   const w=toWorld(p.x,p.y);
