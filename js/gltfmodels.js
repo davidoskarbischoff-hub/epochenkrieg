@@ -125,6 +125,8 @@ const EKMODELS=(()=>{
     root.traverse(o=>{if(!o.isMesh)return;const f2=m=>{if(!m.map)return m;const n=m.clone();n.map=t;n.needsUpdate=true;return n};o.material=Array.isArray(o.material)?o.material.map(f2):f2(o.material)})}
   /* Materialfarbe nach Materialname setzen (bei Texturen = abdunkeln/tönen), je Material+Farbe nur einmal geklont: {"People_texture_map":"#d0c8c0"} */
   const tintCache=new Map(),natCache=new Map();
+  /* Fahnentuch bekam sonst Dachziegel (Material „Celing“): umbenennen, dann ist es Leinen */
+  const stoffM=(o,n)=>{if(n)o.traverse(x=>{if(x.isMesh&&x.material.name===n){x.material=x.material.clone();x.material.name='Main'}})};
   const teamHell=n=>n.color.lerp(new THREE.Color(1,1,1),.14).multiplyScalar(3.4);
   function tintMats(root,map,team){root.traverse(o=>{if(!o.isMesh)return;const f=m=>{let c=m&&map[m.name];if(!c)return m;const hell=c==='team+'/* Teamfarbe auf dunkler Foto-Textur (Segel): heller */;if(c==='team'||hell)c=typeof TC!=='undefined'&&TC[team||0]||'#3f6fb5';const k=m.uuid+c+(hell?'+':'');let n=tintCache.get(k);if(!n){n=m.clone();n.color.set(c);if(hell)teamHell(n);n.name=m.name;tintCache.set(k,n)}return n};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)})}
   function dress(root,wrap,en,k,team,u){
@@ -441,7 +443,8 @@ const EKMODELS=(()=>{
         pole.position.set((F.x||0)*R_,(F.y===undefined?1:F.y)*H+ph/2-.05,(F.z||0)*R_);wrap.add(pole);const fp=new THREE.Group();fp.position.set(pole.position.x,pole.position.y+ph*.32,pole.position.z);fp.userData.flag=true;
         const cl=new THREE.Mesh(new THREE.BoxGeometry(ph*.5,ph*.32,.03),m3Team(team));cl.position.x=ph*.25/* Tuch zeigt zur Kamera */;pole.castShadow=cl.castShadow=true;fp.add(cl);wrap.add(fp);wrap.userData.flags.push(fp)}
       /* Beiwerk neben dem Gebäude (z. B. Pranger, Galgen): props:[{file,h,x,z,ry,y}] – x/z in Gebäude-Radien, h = Höhe in Welteinheiten */
-      for(const pr of en.props||[]){const g2=files.get(pr.file);if(!g2)continue;const o=EKGLTF.SkeletonUtils.clone(g2.scene);prepare(o,team);if(pr.cmap)cmapOf(o,pr.cmap===true?en.cmap:pr.cmap);if(pr.tint)tintMats(o,pr.tint);o.rotation.y=(pr.ry||0)*Math.PI/180;
+      /* Ausbau (Handelshof, Drillplatz ...): echtes Beiwerk aus dem Manifest-Abschnitt spec statt Code-Formen */const spP=sp&&!en.spec&&manifest.spec&&manifest.spec[type]&&manifest.spec[type][sp];if(spP&&spP.some(q=>files.has(q.file)))wrap.userData.spec=sp;
+      for(const pr of(en.props||[]).concat(spP||[])){if(pr.from&&(ep||0)<pr.from)continue;const g2=files.get(pr.file);if(!g2)continue;const o=EKGLTF.SkeletonUtils.clone(g2.scene);prepare(o,team);if(pr.cmap)cmapOf(o,pr.cmap===true?en.cmap:pr.cmap);if(pr.tint)tintMats(o,pr.tint,team);stoffM(o,pr.stoff);o.rotation.y=(pr.ry||0)*Math.PI/180;
         const s2=box(o).getSize(new THREE.Vector3());o.scale.setScalar(pr.w?pr.w/(Math.max(s2.x,s2.z)||1):(pr.h||1.5)/(s2.y||1));/* w = Breite statt Höhe (flache Teile wie Strassenplatten) */const b3=box(o),c3=b3.getCenter(new THREE.Vector3());o.position.set((pr.x||0)*R_-c3.x,-b3.min.y+(pr.y||0)*wrap.userData.h,(pr.z||0)*R_-c3.z);wrap.add(o);(wrap.userData.props||(wrap.userData.props=[])).push(o)
         /* Figuren als Beiwerk (König, Bürger): anim = Clip, der dauernd läuft (z. B. Idle = Atmen), versetzt gestartet; der Renderer ruft userData.mix je Bild auf */
         const ac=pr.anim&&pickClip(g2.animations||[],[pr.anim],/idle/i);if(ac){const mx=new THREE.AnimationMixer(o);mx.clipAction(ac).play();mx.update((pr.x||0)*7%ac.duration+ac.duration);(wrap.userData.mix||(wrap.userData.mix=[])).push(mx)}} /* y = Höhe in Gebäudehöhen (z. B. Ballon über dem Turm) */
@@ -563,6 +566,7 @@ const EKMODELS=(()=>{
     for(const sec of Object.keys(manifest)){if(sec[0]==='_'||sec==='cmap')continue;
       if(sec==='units'||sec==='buildings'){for(const[k,en]of Object.entries(manifest[sec]))for(const x of Array.isArray(en)?en:[en])if(x&&!x.off&&!x.when)walkF(x,x.epochs&&x.epochs.length?Math.min(...x.epochs):epOf(sec,k))}
       else if(sec==='nodes'||sec==='animals'){for(const en of Object.values(manifest[sec]))for(const x of Array.isArray(en)?en:[en])if(x&&!x.off&&!x.when)walkF(x,0)}
+      else if(sec==='spec')walkF(manifest[sec],1);
       else walkF(manifest[sec],0)}
     const lateF=[...want].filter(f=>(minEp.has(f)?minEp.get(f):0)>=2);const late=new Set(window.__eagerModels?[]:lateF);
     const getF=async f=>{try{{const g=await loader.loadAsync('models/'+f);if(f.startsWith('menschen/'))(g.userData||(g.userData={})).mensch=1;if(manifest.rund&&manifest.rund.includes(f))try{const t0=performance.now();rund(g);(window.__rt=window.__rt||{})[f]=performance.now()-t0}catch(err){console.warn('rund',f,err)}files.set(f,g)}}catch(err){failed.push(f);console.warn('Modell nicht geladen:',f,err&&err.message)}};
@@ -600,7 +604,7 @@ const EKMODELS=(()=>{
   function register(kind,type,entry,gltf){if(!manifest)manifest={units:{},buildings:{}};const s=secOf(kind);(manifest[s]||(manifest[s]={}))[type]=entry;files.set(entry.file,gltf);R.ver++}
   /* Fundort (legenden.js): Teile aus manifest.sites – {file,x,z,h oder w,ry,rx,rz,y,tint,loot}; loot = verschwindet nach dem Einsammeln */
   function makeSite(k,gh){const L=manifest&&manifest.sites&&manifest.sites[k];if(!L)return null;const g=new THREE.Group(),keep=[],lo=[];
-    for(const p of L){const gl=files.get(p.file);if(!gl)continue;const o=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(o,0);if(p.tint)tintMats(o,p.tint);if(p.stoff)o.traverse(x=>{if(x.isMesh&&x.material.name===p.stoff){x.material=x.material.clone();x.material.name='Main'}})/* Fahnentuch bekam sonst Dachziegel */;o.rotation.set((p.rx||0)*Math.PI/180,(p.ry||0)*Math.PI/180,(p.rz||0)*Math.PI/180);const b=box(o),s=b.getSize(new THREE.Vector3()),q=p.h?p.h/s.y:(p.w||1)/Math.max(s.x,s.z);o.scale.multiplyScalar(q);const b2=box(o);o.position.x+=(p.x||0)-(b2.min.x+b2.max.x)/2;o.position.z+=(p.z||0)-(b2.min.z+b2.max.z)/2;o.position.y+=(p.y||0)-b2.min.y+(gh?gh(p.x||0,p.z||0):0);
+    for(const p of L){const gl=files.get(p.file);if(!gl)continue;const o=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(o,0);if(p.tint)tintMats(o,p.tint);stoffM(o,p.stoff);o.rotation.set((p.rx||0)*Math.PI/180,(p.ry||0)*Math.PI/180,(p.rz||0)*Math.PI/180);const b=box(o),s=b.getSize(new THREE.Vector3()),q=p.h?p.h/s.y:(p.w||1)/Math.max(s.x,s.z);o.scale.multiplyScalar(q);const b2=box(o);o.position.x+=(p.x||0)-(b2.min.x+b2.max.x)/2;o.position.z+=(p.z||0)-(b2.min.z+b2.max.z)/2;o.position.y+=(p.y||0)-b2.min.y+(gh?gh(p.x||0,p.z||0):0);
       const w=new THREE.Group();w.add(o);(p.loot?lo:keep).push(w)}
     if(!keep.length&&!lo.length)return null;const add=L=>{const h=new THREE.Group();L.forEach(o=>h.add(o));g.add(h);try{mergeStatic(L,h,{cache:false,all:true,ep:1})}catch(err){console.warn('makeSite',err)}return h};add(keep);if(lo.length)g.userData.loot=add(lo);return g}
   return Object.assign(R,{makeSite,mergeStatic,init,cmapLoad,loadWhen,tag,has,held,heldTool,makeUnit,makeBld,makeSea,iconModel,nodeParts,nodeN,nodeMeta,nodeL:nodeList,animate,register,files,ualFor,failed,refSize,dbg:()=>({refCache}),util:{findBone,ik2,turnW,aimBone,box,prepare,pickClip,V,Q,man:()=>manifest}})

@@ -4758,14 +4758,20 @@
   ],
   "wonder": [
    {
-    "file": "archiv/Temple-CE2Mn7lh6A.glb",
+    "file": "poly/dom.glb",
     "epochs": [
      3,
      4,
      5,
      6
     ],
-    "fit": 1.0
+    "fit": 1.15,
+    "flag": {
+     "x": 0,
+     "z": -0.3,
+     "y": 0.96,
+     "h": 0.5
+    }
    }
   ],
   "derrick": [
@@ -6304,5 +6310,377 @@
   "neu/Wolf.glb",
   "neu/fische/Whale.glb",
   "neu/fische/Dolphin.glb"
- ]
+ ],
+ "spec": {
+  "hq": {
+   "eco": [
+    {
+     "file": "neu/Market Stalls.glb",
+     "x": -0.7,
+     "z": 1.18,
+     "ry": 0,
+     "w": 4.2
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 0.45,
+     "z": 1.15,
+     "ry": 20,
+     "w": 1.3
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 0.68,
+     "z": 1.2,
+     "ry": 75,
+     "w": 1.2
+    },
+    {
+     "file": "poly/faesser.glb",
+     "x": 1.0,
+     "z": 1.0,
+     "ry": 0,
+     "w": 2.4
+    },
+    {
+     "file": "poly/truhe.glb",
+     "x": 0.25,
+     "z": 1.2,
+     "ry": -10,
+     "w": 1.2
+    }
+   ],
+   "mil": [
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": -0.5,
+     "z": 1.15,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    },
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": 0.5,
+     "z": 1.15,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    },
+    {
+     "file": "poly/munition.glb",
+     "x": -0.8,
+     "z": 1.1,
+     "ry": 10,
+     "w": 1.0
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 0.8,
+     "z": 1.1,
+     "ry": -15,
+     "w": 1.3
+    },
+    {
+     "file": "poly/kanone.glb",
+     "x": -1.05,
+     "z": 0.95,
+     "ry": -60,
+     "w": 2.2,
+     "from": 3
+    },
+    {
+     "file": "poly/kanone.glb",
+     "x": 1.05,
+     "z": 0.95,
+     "ry": -120,
+     "w": 2.2,
+     "from": 3
+    }
+   ]
+  },
+  "barracks": {
+   "drill": [
+    {
+     "file": "archiv/dorf/Practice Dummy.glb",
+     "x": -0.55,
+     "z": 1.25,
+     "ry": 0,
+     "h": 1.7
+    },
+    {
+     "file": "archiv/dorf/Practice Dummy.glb",
+     "x": -0.2,
+     "z": 1.25,
+     "ry": 0,
+     "h": 1.7
+    },
+    {
+     "file": "archiv/dorf/Practice Dummy.glb",
+     "x": 0.2,
+     "z": 1.25,
+     "ry": 0,
+     "h": 1.7
+    },
+    {
+     "file": "archiv/dorf/Practice Dummy.glb",
+     "x": 0.55,
+     "z": 1.25,
+     "ry": 0,
+     "h": 1.7
+    },
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": -1.15,
+     "z": 0.9,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    }
+   ],
+   "range": [
+    {
+     "file": "archiv/dorf/Target.glb",
+     "x": 1.35,
+     "z": -0.6,
+     "ry": 90,
+     "h": 1.6
+    },
+    {
+     "file": "archiv/dorf/Target.glb",
+     "x": 1.35,
+     "z": -0.1,
+     "ry": 90,
+     "h": 1.6
+    },
+    {
+     "file": "archiv/dorf/Target.glb",
+     "x": 1.35,
+     "z": 0.4,
+     "ry": 90,
+     "h": 1.6
+    },
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": 1.15,
+     "z": 1.0,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 1.3,
+     "z": 0.8,
+     "ry": 30,
+     "w": 1.2
+    }
+   ]
+  },
+  "harbor": {
+   "fish": [
+    {
+     "file": "neu/Rowboat by Poly by Google - adoP7kR7S17.glb",
+     "x": 1.05,
+     "z": -0.2,
+     "ry": 80,
+     "w": 3.2,
+     "tint": {
+      "Mat": "#d9b88d"
+     }
+    },
+    {
+     "file": "poly/faesser.glb",
+     "x": 0.2,
+     "z": 0.85,
+     "ry": 30,
+     "w": 2.0,
+     "y": 0.2
+    },
+    {
+     "file": "neu/Rowboat by Poly by Google - adoP7kR7S17.glb",
+     "x": -0.95,
+     "z": 0.1,
+     "ry": 95,
+     "w": 3.2,
+     "tint": {
+      "Mat": "#b98d5d"
+     }
+    }
+   ],
+   "navy": [
+    {
+     "file": "poly/kanone.glb",
+     "x": 0.1,
+     "z": 0.72,
+     "ry": -90,
+     "w": 1.9,
+     "y": 0.2
+    },
+    {
+     "file": "poly/munition.glb",
+     "x": 0.42,
+     "z": 0.8,
+     "ry": 20,
+     "w": 0.9,
+     "y": 0.2
+    },
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": 0.75,
+     "z": 0.2,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    }
+   ]
+  },
+  "market": {
+   "trade": [
+    {
+     "file": "archiv/cart.glb",
+     "x": 1.15,
+     "z": 0.7,
+     "ry": 60,
+     "w": 2.6,
+     "tint": {
+      "colormap": "#9c8a78"
+     }
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 1.05,
+     "z": 0.2,
+     "ry": 10,
+     "w": 1.3
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 1.2,
+     "z": -0.05,
+     "ry": 80,
+     "w": 1.3
+    },
+    {
+     "file": "neu/Market Stalls.glb",
+     "x": 0.35,
+     "z": 1.25,
+     "ry": 0,
+     "w": 3.6
+    }
+   ],
+   "bank": [
+    {
+     "file": "poly/truhe.glb",
+     "x": -0.18,
+     "z": 1.0,
+     "ry": 0,
+     "w": 1.6
+    },
+    {
+     "file": "archiv/dorf/Coin Piles.glb",
+     "x": 0.22,
+     "z": 1.02,
+     "ry": 0,
+     "w": 1.3
+    },
+    {
+     "file": "poly/truhe.glb",
+     "x": 0.42,
+     "z": 0.95,
+     "ry": 35,
+     "w": 1.3
+    },
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": -0.55,
+     "z": 0.95,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    }
+   ]
+  },
+  "airfield": {
+   "ace": [
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": -0.6,
+     "z": 1.0,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    },
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": 0.6,
+     "z": 1.0,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    },
+    {
+     "file": "military/Jeep.glb",
+     "x": 0.95,
+     "z": 0.85,
+     "ry": 30,
+     "h": 1.2
+    }
+   ],
+   "armor": [
+    {
+     "file": "poly/munition.glb",
+     "x": -0.5,
+     "z": 0.95,
+     "ry": 0,
+     "w": 1.1
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 0.5,
+     "z": 0.95,
+     "ry": 10,
+     "w": 1.4
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 0.75,
+     "z": 0.9,
+     "ry": 70,
+     "w": 1.4
+    },
+    {
+     "file": "military/Truck.glb",
+     "x": -0.95,
+     "z": 0.85,
+     "ry": -30,
+     "h": 1.5
+    }
+   ]
+  }
+ }
 }
