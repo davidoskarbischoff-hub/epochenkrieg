@@ -72,7 +72,7 @@ const SAVE=(()=>{
       ents.push(o)}
     const g={};for(const k of['t','nid','res','epoch','adv','jobs','rs','nation','speed','over','overShown','alertT','alertT1','aiT','stats','bones','sites','chron','hist','legE','first','forestCut','late','healT','eraT','rcT','tech','mem','ai'])g[k]=enc(G[k],S);
     const ex=new Uint8Array(exF.length);for(let i=0;i<exF.length;i++)ex[i]=Math.min(255,Math.round(exF[i]*255));
-    return{v:VER,ts:Date.now(),diff,sv:G.sv,aiStyle,cam:{x:cam.x,y:cam.y,z:cam.z,yaw:cam.tyaw,pitch:cam.tpitch},g,ents,fog:b64(ex),
+    return{v:VER,ts:Date.now(),diff,sv:G.sv,aiStyle,cam:{x:cam.x,y:cam.y,z:cam.z,yaw:cam.tyaw,pitch:cam.tpitch},g,ents,fog:b64(ex),wear:(w=>w?b64(w):undefined)(typeof TER!=='undefined'?TER.packWear():null),
       adv:{strat:advisor.strat,auto:advisor.auto,ignore:advisor.ignore},grp:typeof grpList==='function'&&GRP.g===G?GRP.list.map(l=>l||[]):[]}}
   /* quiet = Auto-Speichern: keine Warnung, wenn es nicht geht */
   async function save(sl,quiet){
@@ -120,6 +120,7 @@ const SAVE=(()=>{
     for(let i=0;i<d.ents.length;i++){const u=d.ents[i].upj;if(u){const e=G.byId.get(d.ents[i].id);if(e&&G.jobs[u[0]])e.upj=G.jobs[u[0]][u[1]]||null}}
     G.mp=false;G.paused=false;G.running=true;G.started=true;G.over=G.over||null;G.sfx=undefined;
     G.solids=G.ents.filter(e=>e.kind!=='unit');specFx();recount();
+    if(d.wear&&typeof TER!=='undefined')TER.unpackWear(unb64(d.wear));
     const ex=unb64(d.fog);for(let i=0;i<exF.length&&i<ex.length;i++)exF[i]=ex[i]/255;
     fogUpdate();
     /* Kamera und Berater */

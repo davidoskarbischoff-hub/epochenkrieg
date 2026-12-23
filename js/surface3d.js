@@ -42,6 +42,7 @@ const SURF=(()=>{
     if(ctx==='rock')return ID.rock;if(ctx==='eisen')return ID.eisenerz;if(ctx==='gold')return ID.golderz;if(/rock/i.test(n))return ID.rock;if(/stone/i.test(n))return h<22&&s>.35?ID.brick:thin?ID.plaster:ep<3?ID.rubble:ID.stone;
     if(/wall/i.test(n))return ID.plaster;
     /* nach Farbe */
+    if(ctx==='bld'&&h>70&&h<175&&s>.22)return ID.fur; /* Büsche und Bäumchen am Gebäude: Laub statt Mauerwerk */
     if(ctx==='unit'&&s>.45&&(h<12||h>75))return ID.linen;
     if(s<.16)return v>.72?ID.plaster:v<.22?ID.metal:ep>=6?ID.concrete:ep<2?ID.rubble:ID.stone;
     if(h<17||h>345)return s>.42&&v>.2?(roof?ID.tiles:ID.brick):ID.planks;

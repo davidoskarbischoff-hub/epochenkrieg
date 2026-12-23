@@ -45,7 +45,7 @@ function advFindSpot(type,need){
     const best=harborNearFish(hq,advFish(),(x,y)=>!placeBlock(type,x,y),80,520);
     if(best){advH={spot:best,t:G.t};return best}if(need)return null}
   /* andere Gebäude: mit Abstand zu eigenen Gebäuden (Kante zu Kante), damit Wege frei bleiben und es nicht gedrängt aussieht */
-  const gap={house:26,farm:22,barracks:46,store:40,market:44,refinery:40,harbor:30,airfield:50,castle:60}[type]||30,own=G.ents.filter(e=>!e.dead&&e.team===0&&e.kind==='bld');
+  const gap={house:26,farm:22,barracks:46,store:40,market:44,refinery:40,harbor:30,airfield:50,castle:60,wonder:70}[type]||30,own=G.ents.filter(e=>!e.dead&&e.team===0&&e.kind==='bld');
   const free=(x,y)=>{for(const e of own){if(e.type==='wall'||e.type==='gate'||e.type==='trench')continue;if(Math.hypot(e.x-x,e.y-y)-e.r-d0.r<gap)return false}return true};
   for(const need of[true,false])for(let d=100;d<=(need?420:320);d+=20)for(let k=0;k<36;k++){const a=base+(k%2?1:-1)*Math.ceil(k/2)*.17;const x=hq.x+Math.cos(a)*d,y=hq.y+Math.sin(a)*d;if(placeBlock(type,x,y))continue;if(need&&!free(x,y))continue;return{x,y}}
   return null}
@@ -110,13 +110,16 @@ function advRules(){
   // Minen: Eisen ab der Eisenzeit, Gold ab dem Mittelalter; Markt zum Tauschen
   if(ep>=1&&workers.length>=6&&!mine.some(e=>(e.type==='mine'||e.type==='derrick')&&!e.built))for(const rt of['stone','iron','gold','oil']){if(ep<RES_EP[rt])continue;const bt=MINE_RT[rt],sp=advMineSpot(rt,hq);if(!afford(0,BLDS[bt].cost))continue;
     if(sp){push({id:'mine:'+rt,txt:bt==='mine'?'eine Mine für {0} bauen (ohne Mine kann man {0} nicht abbauen)':'einen Bohrturm für {0} bauen (ohne Bohrturm gibt es kein {0})',args:[rn(rt)],cost:BLDS[bt].cost,go:()=>advBuild(bt,sp)});break}}
+  if(ep>=BLDS.wonder.ep&&!WON.of(0)&&afford(0,BLDS.wonder.cost)&&mine.filter(e=>e.kind==='unit'&&!UNITS[e.type].passive&&!UNITS[e.type].gather).length>=10&&advFindSpot('wonder'))push({id:'wonder',txt:'ein Weltwunder bauen: hält es 8 Minuten, gewinnst du die Partie',cost:BLDS.wonder.cost,go:()=>advBuild('wonder')});
   if(ep>=5&&has('derrick').some(b=>b.built)&&!has('refinery').length&&afford(0,BLDS.refinery.cost)&&advFindSpot('refinery'))push({id:'refinery',txt:'eine Raffinerie bauen (hier wird das Öl abgeliefert)',cost:BLDS.refinery.cost,go:()=>advBuild('refinery')});
   if(ep>=3&&!has('market').length&&workers.length>=14&&R.gold<250&&afford(0,BLDS.market.cost)&&advFindSpot('market'))push({id:'market',txt:'einen Markt bauen, um Rohstoffe gegen Gold zu tauschen',cost:BLDS.market.cost,go:()=>advBuild('market')});
   /* Gold-Überschuss: viel Gold liegt herum, ein Rohstoff ist knapp -> 100 davon auf dem Markt kaufen */
   if(has('market').some(b=>b.built)&&R.gold>=Math.max(1200,TRADE.lot*TRADE.buy*4)){const rt=['food','wood','stone','iron'].filter(x=>ep>=(RES_EP[x]||0)&&R[x]<350).sort((x,y)=>R[x]-R[y])[0];if(rt)push({id:'gbuy:'+rt,txt:'100 {0} auf dem Markt mit Gold kaufen (viel Gold im Lager, {0} ist knapp)',args:[rn(rt)],go:()=>{if(!trade(0,rt,'buy'))toast(tr('Nicht genug Rohstoffe.'),'warn')}})}
   if(has('market').some(b=>b.built)&&R.gold<200){const rt=['food','wood','stone'].find(x=>R[x]>(x==='stone'?450:800));if(rt)push({id:'trade:'+rt,txt:'100 {0} auf dem Markt gegen Gold tauschen (Vorrat ist groß)',args:[rn(rt)],go:()=>{trade(0,rt,'sell');sfx('click')}})}
   const ub=bars.find(b=>b.built&&b.queue.length<(R.food>350&&R.wood>250?2:1));
-  if(ub&&mil<(atkMode?Math.max(S.mil(ep),atkN):S.mil(ep))){const t=Object.keys(UNITS).filter(k=>UNITS[k].from==='barracks'&&uOk(k,ep)&&!UNITS[k].siege&&!UNITS[k].passive&&(!UNITS[k].tech||G.tech[0].has(UNITS[k].tech))).sort((a,b)=>UNITS[b].ep-UNITS[a].ep).find(k=>afford(0,UNITS[k].cost));if(t)push({id:'army',txt:'{0} ausbilden',args:[tr(UNITS[t].name)],cost:UNITS[t].cost,go:()=>enqueue(ub,t,0)&&(panelSig='')})}
+  /* volle Lager werden zu Truppen; wechselt der Berater wegen eines Angriffs auf Verteidigung, bleibt das grössere Heeresziel der eigentlichen Taktik */
+  const nextC=ep<EPOCHS.length-1?EPOCHS[ep].cost:{},spareM=Math.max(0,Math.min(22,Math.floor(Math.min(R.food-(nextC.food||0)-600,(R.wood-(nextC.wood||0)-400)*1.4)/160))),milT=Math.max(S.mil(ep),advisor.reacted&&STRATS[advisor.reacted]?STRATS[advisor.reacted].mil(ep):0,atkMode?atkN:0)+spareM;
+  if(ub&&mil<milT){const t=Object.keys(UNITS).filter(k=>UNITS[k].from==='barracks'&&uOk(k,ep)&&!UNITS[k].siege&&!UNITS[k].passive&&(!UNITS[k].tech||G.tech[0].has(UNITS[k].tech))).sort((a,b)=>UNITS[b].ep-UNITS[a].ep).find(k=>afford(0,UNITS[k].cost));if(t)push({id:'army',txt:'{0} ausbilden',args:[tr(UNITS[t].name)],cost:UNITS[t].cost,go:()=>enqueue(ub,t,0)&&(panelSig='')})}
   {const have=new Set([...G.tech[0],...G.rs[0].map(r=>r.id)]);const cand=TECHS.filter(t=>t.ep<=ep&&!have.has(t.id)&&afford(0,t.cost)&&mine.some(e=>e.kind==='bld'&&e.built&&(e.type===t.bld||(t.blds&&t.blds.includes(e.type)))));
     const prefer=cand.find(t=>t.bld==='barracks'&&bars.length&&!t.fx.ratk&&!t.fx.matk&&!t.fx.hp)||cand.find(t=>t.bld==='hq')||cand[0];
     if(prefer&&!G.rs[0].length&&workers.length>=6)push({id:'tech:'+prefer.id,txt:'die Technologie {0} erforschen',args:[tr(prefer.name)],cost:prefer.cost,go:()=>startResearch(0,prefer.id)})}
@@ -152,7 +155,7 @@ function advRules(){
         if(spot)push({id:'store',txt:'ein Lager nahe dem Wald bauen, damit die Holzfäller kürzere Wege haben',cost:BLDS.store.cost,go:()=>{if(!pay(0,BLDS.store.cost)){toast(missing(0,BLDS.store.cost)+'.');return false}const b=addBld('store',0,spot.x,spot.y,false);const ws=far.slice(0,2);ws.forEach(w=>{w.state='build';w.tid=b.id;w.pf=null});sfx('click');return true}})}}}
   if((G.t>40||atkMode)&&!has('scout').length&&hq.queue.length<2&&afford(0,UNITS.scout.cost))push({id:'scout',txt:atkMode&&!G.mem.size?'Angriffsplan: Das Ziel ist unbekannt – zuerst einen Späher ausbilden, der den Gegner sucht':'einen Späher ausbilden, um die Karte zu erkunden',cost:UNITS.scout.cost,go:()=>enqueue(hq,'scout',0)&&(panelSig='')});
   // zweite Kaserne bei Angriffstaktik
-  if(bars.length===1&&bars[0].built&&workers.length>=(atkMode?Math.min(S.bar2,10):S.bar2)&&afford(0,BLDS.barracks.cost)&&advFindSpot('barracks'))push({id:'barracks2',txt:'eine zweite Kaserne bauen, um mehr Truppen gleichzeitig auszubilden',cost:BLDS.barracks.cost,go:()=>advBuild('barracks')});
+  if(bars.length===1&&bars[0].built&&(workers.length>=(atkMode?Math.min(S.bar2,10):S.bar2)||spareM>=8)&&afford(0,BLDS.barracks.cost)&&advFindSpot('barracks'))push({id:'barracks2',txt:'eine zweite Kaserne bauen, um mehr Truppen gleichzeitig auszubilden',cost:BLDS.barracks.cost,go:()=>advBuild('barracks')});
   // Erkenntnisse über den Gegner
   if(I.known||I.vis){
     const trainable=ks=>{const b=bars.find(b=>b.built&&b.queue.length<2);if(!b)return null;const t=ks.find(k=>UNITS[k]&&UNITS[k].ep<=ep&&(!UNITS[k].tech||G.tech[0].has(UNITS[k].tech))&&afford(0,UNITS[k].cost));return t?{b,t}:null};

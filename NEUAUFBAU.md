@@ -6,16 +6,16 @@ Stil: ein lebendiges Brettspiel-Diorama. Die Figuren wirken wie bemalte Miniatur
 
 Status: [x] fertig, [~] teilweise, [ ] offen
 
-- [x] A Boden (`js/terrain3d.js`, `TER`): fotografierte Böden in 9 Schichten, Trampelpfade, Nebel und Grenzen im Boden. Ufer mit wechselnd breiten Stränden. Offen: Pfade im Spielstand.
-- [x] B Pflanzen (`js/flora3d.js`, `FLORA`): gezüchtete Bäume mit Rinde und Laub in 3 Detailstufen, neues Gras. Offen: Blick auf alle Karten.
+- [x] A Boden (`js/terrain3d.js`, `TER`): fotografierte Böden in 9 Schichten, Trampelpfade, Nebel und Grenzen im Boden. Ufer mit wechselnd breiten Stränden. Pfade stehen im Spielstand.
+- [x] B Pflanzen (`js/flora3d.js`, `FLORA`): gezüchtete Bäume mit Rinde und Laub in 3 Detailstufen, neues Gras. Karten geprüft: Wüste, Canyon, Fjord, Inselreich, Delta, Küste.
 - [~] C Licht und Himmel (`js/sky3d.js`, `SKY`): 6 echte Himmel als Lichtquelle. Offen: Nässe bei Regen, Nacht prüfen, Tiefenunschärfe.
 - [x] D Oberflächen (`js/surface3d.js`, `SURF`): Holz, Stein, Ziegel, Putz, Stoff, Leder, Metall auf allen Modellen, Schnee auf Dächern, echte Fels-Scans, Erzadern
-- [~] E Wasser: Tiefe, Lichtnetze, Brandung. Offen: Feinschliff.
+- [x] E Wasser: Tiefe, Lichtnetze, Brandung, feines Glitzern
 - [~] F Anzeigen im Spiel: schlanke Balken, dezente Zeichen statt Klötzen. Offen: Minikarte
-- [~] G Hauptmenü und Raum: Holztisch, Sessel, Büste, Leuchter, Parkett; Karte ohne Nebel. Offen: neues Titelbild aus der neuen Grafik
-- [ ] H Balance (Selbstspiel messen)
-- [~] I Ton (`js/ambience.js`, `AMB`): Vögel, Wind, Brandung, Grillen, Regen, Feuer, Schlachtlärm nach Bildinhalt; echte Klingen, Gewehre, Kanonen, Trümmer. Offen: Musikwechsel prüfen
-- [ ] J Eigene Ideen (Trampelpfade und umstürzende Bäume fertig; Veteranen, Ereignisse, Chronik am Ende)
-- [ ] K Fehlersuche, Leistung, Mehrspieler-Test
+- [x] G Hauptmenü und Raum: Holztisch, Sessel, Büste, Leuchter, Parkett; Karte ohne Nebel; neues Titelbild aus der Spielgrafik
+- [x] H Balance: KI-Stillstand (Rush, Leicht) behoben, Kampfwerte per Duell-Tabelle, Partien enden auf Normal nach rund 28 bis 42 Minuten
+- [~] I Ton (`js/ambience.js`, `AMB`): Vögel, Wind, Brandung, Grillen, Regen, Feuer, Schlachtlärm nach Bildinhalt; echte Klingen, Gewehre, Kanonen, Trümmer. Musiklautstärke nach Messung angeglichen
+- [x] J Eigene Ideen: Trampelpfade, umstürzende Bäume, Veteranen und Helden, Fundorte, Chronik mit Heereskurve, Weltwunder
+- [~] K Fehlersuche, Leistung, Mehrspieler-Test (läuft nach jeder Runde; echte Grafikkarte prüft David)
 
 Regeln: siehe CLAUDE.md. Test auf echter Grafikkarte macht David.

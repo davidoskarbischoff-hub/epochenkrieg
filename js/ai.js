@@ -4,7 +4,7 @@
 /* ---------- AI ---------- */
 function findSpot(team,cx,cy,r,minD,maxD){for(let k=0;k<80;k++){const a=Math.random()*6.283,d=minD+Math.random()*(maxD-minD);const x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d;if(validSpot(x,y,r))return{x,y}}return null}
 /* Platzwahl mit Abstand: viele Kandidaten, nur gültige mit Mindestlücke zu eigenen Gebäuden, der mit der größten Lücke gewinnt (so entsteht keine Klumpenbildung) */
-const AI_GAP={house:46,barracks:90,store:80,farm:55,market:90,mine:30,harbor:60,castle:160,tower:220};
+const AI_GAP={house:46,barracks:90,store:80,farm:55,market:90,mine:30,harbor:60,wonder:120,castle:160,tower:220};
 function aiBestSpot(type,hq,minD,maxD,wantAng,tol){
   const d=BLDS[type],gap=AI_GAP[type]||50,own=G.ents.filter(e=>!e.dead&&e.team===1&&e.kind==='bld'),towers=own.filter(e=>e.type==='tower'||e.type==='castle');
   let best=null,bs=-1e9;
@@ -28,7 +28,7 @@ function aiApproach(hq){const st=G.ai;if(st.appr)return st.appr;
     for(let k=pl.length-1;k>0;k--){const a=pl[k],b=pl[k-1],da=Math.hypot(a.x-hq.x,a.y-hq.y),db=Math.hypot(b.x-hq.x,b.y-hq.y);if(db>=330){const t=(330-da)/Math.max(1,db-da);ang=Math.atan2(a.y+(b.y-a.y)*t-hq.y,a.x+(b.x-a.x)*t-hq.x);break}}}
   return st.appr={ang,pl}}
 function pathDist(pl,x,y){let m=1e9;for(let k=1;k<pl.length;k++){const a=pl[k-1],b=pl[k],vx=b.x-a.x,vy=b.y-a.y,l2=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((x-a.x)*vx+(y-a.y)*vy)/l2));m=Math.min(m,Math.hypot(a.x+vx*t-x,a.y+vy*t-y))}return m}
-const TOW_VAL={hq:4,barracks:3,mine:3,derrick:3,castle:3,harbor:2,store:2,market:2,refinery:2,airfield:2,farm:1.5,house:1};
+const TOW_VAL={hq:4,wonder:6,barracks:3,mine:3,derrick:3,castle:3,harbor:2,store:2,market:2,refinery:2,airfield:2,farm:1.5,house:1};
 function aiTowerSpot(hq,n){
   const d=BLDS.tower,ap=aiApproach(hq),dx=Math.cos(ap.ang),dy=Math.sin(ap.ang),px=-dy,py=dx;
   const own=G.ents.filter(e=>!e.dead&&e.team===1&&e.kind==='bld'),tws=own.filter(e=>e.type==='tower'||e.type==='castle');
@@ -186,7 +186,7 @@ function aiTick(){
   else{
     // Angriff: erst wenn der Gegner gefunden ist, sonst wird gesucht
     const seenB=[...ai.seen.values()].map(s=>get(s.id)).filter(e=>e&&e.kind==='bld');
-    const tgt=seenB.find(e=>e.type==='hq')||seenB.sort((a,b)=>dist(a,hq)-dist(b,hq))[0];
+    const tgt=WON.ai(hq,army,r,ep)||seenB.find(e=>e.type==='hq')||seenB.sort((a,b)=>dist(a,hq)-dist(b,hq))[0];
     if(!ai.attack&&G.t>=ai.next&&army.length>=Math.min(ai.wave,armyCap-1)){ai.attack=true;ai.wave+=1.5;if(typeof SND!=='undefined')SND.play('horn')}
     if(ai.attack){
       if(army.length<Math.max(3,ai.wave*.35)){ai.attack=false;ai.next=G.t+70;const a=Math.atan2(H/2-hq.y,W/2-hq.x);for(const m of army){m.state='amove';m.amove={x:hq.x+Math.cos(a)*170,y:hq.y+Math.sin(a)*170}}}

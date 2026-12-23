@@ -23,7 +23,11 @@ const TER=(()=>{
   /* ---------- Trampelpfade: 10-px-Raster 0..1, wächst unter laufenden Einheiten und um Gebäude, verblasst über Minuten. Rein optisch, je Rechner für sich. ---------- */
   const WC=10;let ww=0,wh=0,wear=null,wearB=null,wG=null,wt=0,wrow=0;
   function wearInit(){ww=Math.ceil(W/WC);wh=Math.ceil(H/WC);wear=new Float32Array(ww*wh);wearB=new Uint8Array(ww*wh);wG=G;if(U.uWear.value)U.uWear.value.dispose();U.uWear.value=dtex(wearB,ww,wh,THREE.RedFormat);
-    for(const e of G.ents)if(e.kind==='bld')ring(e,.75)}
+    for(const e of G.ents)if(e.kind==='bld')ring(e,.75);
+    if(pendW){const a=pendW,hw=Math.ceil(ww/2);pendW=null;for(let y=0;y<wh;y++)for(let x=0;x<ww;x++){const v=(a[(y>>1)*hw+(x>>1)]||0)/255,i=y*ww+x;if(v>wear[i])wear[i]=v}}}
+  /* Trampelpfade im Spielstand: halbe Auflösung, 1 Byte je Feld; beim Laden werden sie mit dem nächsten wearInit übernommen */
+  let pendW=null;const packWear=()=>{if(!wear||wG!==G)return null;const hw=Math.ceil(ww/2),hh=Math.ceil(wh/2),a=new Uint8Array(hw*hh);for(let y=0;y<wh;y++)for(let x=0;x<ww;x++){const i=(y>>1)*hw+(x>>1),v=wear[y*ww+x]*255;if(v>a[i])a[i]=v}return a};
+  const unpackWear=a=>{pendW=a;wG=null};
   function ring(e,k){if(e.type==='farm'||e.type==='wall'||e.type==='harbor')return;const rr=e.r*1.75+8,x0=Math.max(0,((e.x-rr)/WC)|0),x1=Math.min(ww-1,((e.x+rr)/WC)|0),y0=Math.max(0,((e.y-rr)/WC)|0),y1=Math.min(wh-1,((e.y+rr)/WC)|0);
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const d=Math.hypot((x+.5)*WC-e.x,(y+.5)*WC-e.y),v=k*(1-ss((d-e.r*.8)/(rr-e.r*.8)));const i=y*ww+x;if(v>wear[i])wear[i]=v}}
   function tick(dt){if(!G||!wear)return;if(wG!==G)wearInit();if(G.paused||G.netPause)dt=0;wt-=dt;
@@ -132,4 +136,4 @@ vec3 overlay(vec3 col,vec3 wp){vec2 uv=wp.xz/uSz;
   function ao(a,NX,NZ){const o=new Float32Array(NX*NZ),at=(i,j)=>a[Math.max(0,Math.min(NZ-1,j))*NX+Math.max(0,Math.min(NX-1,i))];for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const h=at(i,j);let s=0;for(const r of[2,5])for(let k=0;k<8;k++){const c=k*.785;s+=Math.max(-.6,Math.min(1.2,(at(i+Math.round(Math.cos(c)*r),j+Math.round(Math.sin(c)*r))-h)/r))}o[j*NX+i]=Math.max(.5,Math.min(1.12,1-s/16*.95))}return o}
   let fowT=null,blank=null;
   function frame(dt){U.uQ.value=gfxQ>0?1:0;fowT.needsUpdate=true;if(!blank){blank=new THREE.DataTexture(new Uint8Array(4),1,1);blank.needsUpdate=true}U.uFow.value=typeof ROOM!=='undefined'&&ROOM.wide()?blank:fowT;/* Menü/Anflug: ganze Karte ohne Kriegsnebel */U.uWet.value=(R3.rain||0);U.uOre.value=NODES&&nodeEpochOk({type:'stone'},0)?1:0;U.uT0.value=(U.uT0.value||new THREE.Color()).set(TC[0]);U.uT1.value=(U.uT1.value||new THREE.Color()).set(TC[1]);U.uBk.value=EGO.on||(typeof ROOM!=='undefined'&&ROOM.wide())?0:1;tick(dt)}
-  return{T,U,material,beach:()=>BE=beach(),setup,ao,frame,border,wearAt,macro,get wear(){return wear},setWear(a){if(wear&&a.length===wear.length)for(let i=0;i<a.length;i++)wear[i]=a[i]/255},wearBytes:()=>wearB}})();
+  return{T,U,material,beach:()=>BE=beach(),setup,ao,frame,border,wearAt,macro,get wear(){return wear},packWear,unpackWear,wearBytes:()=>wearB}})();

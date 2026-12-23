@@ -384,3 +384,14 @@ Wie bei „Toy Soldiers": Das Spiel ist ein Brettspiel mit Figuren, da passt der
 - [x] Regenphasen (Optik): dunkleres Licht, grauer Nebel, Regenstreifen, kein Glitzern; aus im Winter/Wüste
 - [ ] Regen: Geräusch, nasse Oberflächen
 - [ ] Steckende Pfeile / Krater nach Belagerung
+
+## Neuaufbau (23.12., Einzelheiten in NEUAUFBAU.md)
+- [x] Grafik auf fotografierten Oberflächen: Boden, Pflanzen, Fels, Gebäude, Figuren, Himmel, Wasser, Spielzimmer
+- [x] Umgebungsklang nach Bildinhalt, neue Kampfgeräusche, Musik gleich laut
+- [x] Veteranen und Helden, Fundorte auf der Karte, Chronik und Heereskurve im Schlussbild
+- [x] Weltwunder als zweiter Weg zum Sieg (ab Mittelalter, 8 Minuten halten)
+- [x] KI-Stillstand behoben (Typ Rush, Schwierigkeit Leicht), KI nutzt volle Lager
+- [x] Neues Titelbild aus der Spielgrafik
+- [ ] Nässe auf Boden und Dächern bei Regen prüfen, Nacht-Beleuchtung prüfen
+- [ ] Gesichter und Hände der Figuren (brauchen feinere Modelle als die jetzigen)
+- [ ] Echte Modelle für Feldkanone, Graben und Bohrturm

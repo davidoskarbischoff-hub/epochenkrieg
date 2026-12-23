@@ -596,3 +596,12 @@ body.ego #advisor{display:none}
 .ekc-c{text-align:left;margin:12px 0}.ekc-c h3{margin:0 0 6px;font-size:15px}.ekc-c ol{list-style:none;margin:0;padding:0 6px 0 0;max-height:min(190px,calc(100vh - 610px));min-height:84px;overflow:auto;font-size:13.5px;line-height:1.5}
 .ekc-c li{display:grid;grid-template-columns:44px 20px 1fr;gap:4px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06)}.ekc-c time{opacity:.6;font-variant-numeric:tabular-nums}
 .ekc-c .k-age span,.ekc-c .k-hero span,.ekc-c .k-site span{color:#ffd873}.ekc-c .k-fall span,.ekc-c .k-foe span{color:#ff9d84}.ekc-v{color:#ffd873}
+
+/* Weltwunder: Leiste oben in der Mitte (wunder.js) */
+#wonbar{position:absolute;top:calc(var(--topH,48px) + 14px);left:50%;transform:translateX(-50%);z-index:19;display:flex;gap:10px;pointer-events:none}
+#wonbar[hidden],body.mm #wonbar{display:none}
+#wonbar button{pointer-events:auto;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 8px;min-width:190px;padding:7px 14px 8px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(28,24,20,.78);color:#f6efdf;font:600 13px/1.2 inherit;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#wonbar i{width:9px;height:9px;border-radius:50%}#wonbar .foe i{border-radius:2px;transform:rotate(45deg)}#wonbar span{text-align:left}#wonbar b{font-size:16px;font-variant-numeric:tabular-nums}
+#wonbar em{grid-column:1/-1;height:4px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}#wonbar u{display:block;height:100%;border-radius:3px;text-decoration:none}
+#wonbar .foe{border-color:rgba(239,155,134,.6)}
+@media(max-width:640px){#wonbar{flex-direction:column;gap:6px}#wonbar button{min-width:150px;padding:5px 10px 6px}}

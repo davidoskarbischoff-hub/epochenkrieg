@@ -30,7 +30,7 @@ const MF={lobby:['alex-morgan-lobby-music-hotel-ambient-583259.mp3','Lobby (Alex
   tribe:['stereo_color-tribe-484497.mp3','Tribe (Stereo Color)'],medieval:['victorvantast-arabischer-tanz-mittelaltermusik-nach-einer-spanischen-cantigas-137674.mp3','Mittelaltertanz (Victor Vantast)'],
   spring:['nesrality-vivaldi-four-seasons-spring-2nd-movement-classical-remix-7831.mp3','Vivaldi, Frühling'],summer:['nesrality-vivaldi-four-seasons-summer-4th-movement-classical-remix-7830.mp3','Vivaldi, Sommer'],
   autumn:['nesrality-vivaldi-four-seasons-autumn-1st-movement-classical-remix-7875.mp3','Vivaldi, Herbst'],winter:['nesrality-vivaldi-four-seasons-winter-3rd-movement-classical-remix-7880.mp3','Vivaldi, Winter']};
-const MGAIN={lobby:1,battle:.9,tribe:1,medieval:1,spring:.85,summer:.85,autumn:.85,winter:.85}; /* Angleich der Lautstärke, Schätzwerte */
+const MGAIN={lobby:.42,battle:.52,tribe:.6,medieval:.72,spring:1,summer:.98,autumn:1,winter:1}; /* Angleich nach gemessener Lautheit (ffmpeg ebur128, LUFS: Lobby -9,7, Kampf -9,4, Tribe -13,3, Mittelalter -15, Vivaldi -17,8 bis -18,8): Ziel rund -18, Kampf -15 */
 const mfp={}; let mWant=null,mSince=0,mBattle=false;const FADE=.07; /* Überblenden ca. 3 s */
 function wantFile(){
   if(epoch===7)return 'lobby';
