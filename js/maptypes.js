@@ -186,12 +186,12 @@ function mapPal(id,season){
   P.snow=0;P.ice=0;P.gr=gr;P.season=season||'summer';
   const tint=(list,c,k)=>list.map(x=>mg(x,{c,k}));
   if(season==='spring'){
-    P.grass=mixC(P.grass,[118,168,62],.5*gr+.12);P.gB=tint(P.gB,[116,170,64],.45*gr+.1);P.biome=P.biome.map(([c,al])=>[mg(c,{c:[130,176,70],k:.4*gr}),al]);
+    P.grass=mixC(P.grass,[112,152,68],.5*gr+.12);P.gB=tint(P.gB,[112,154,70],.45*gr+.1);P.biome=P.biome.map(([c,al])=>[mg(c,{c:[130,176,70],k:.4*gr}),al]);
     P.blade=tint(P.blade,[100,160,50],.4*gr);P.flowers=['#fff4f0','#f6b8d0','#f4e66a','#b99af0','#ffffff'];P.flowerN=Math.max(P.flowerN,.25)*(gr>.5?2.6:2.2);
     P.shal=mixC(P.shal,[110,200,196],.25);P.peak*=.75;P.edge=a2s(mixC(s2a(P.edge),[40,70,28],.4*gr))}
   else if(season==='autumn'){
-    P.grass=mixC(P.grass,[172,146,60],.46*gr+.12);P.gB=tint(P.gB,[192,130,46],.5*gr+.12);P.biome=[[mg(P.biome[0][0],{c:[214,130,40],k:.6}),.36],[mg(P.biome[1][0],{c:[176,86,38],k:.6*gr+.2}),.32],[mg(P.biome[2][0],{c:[218,176,72],k:.55}),.28]];
-    P.blade=tint(P.blade,[170,116,46],.55*gr+.1);P.flowers=['#e8a83a','#c8602a','#e0d098'];P.flowerN*=.4;P.earth='112,78,44';
+    P.grass=mixC(P.grass,[128,132,92],.5*gr+.12);P.gB=tint(P.gB,[166,124,62],.42*gr+.12);P.biome=[[mg(P.biome[0][0],{c:[214,130,40],k:.6}),.36],[mg(P.biome[1][0],{c:[176,86,38],k:.6*gr+.2}),.32],[mg(P.biome[2][0],{c:[218,176,72],k:.55}),.28]];
+    P.blade=tint(P.blade,[158,122,62],.5*gr+.1);P.flowers=['#e8a83a','#c8602a','#e0d098'];P.flowerN*=.4;P.earth='112,78,44';
     P.deep=mixC(P.deep,[44,66,84],.18);P.shal=mixC(P.shal,[104,150,150],.3);P.peak*=1.2;P.edge='70,44,16'}
   else if(season==='winter'){
     const sn=[236,241,247],kw=gr>.5?.86:.5;P.snow=gr>.5?1:.55;P.ice=.9;

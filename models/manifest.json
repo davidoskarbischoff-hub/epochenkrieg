@@ -6895,7 +6895,10 @@
     "when": [
      "pal:desert",
      "pal:canyon"
-    ]
+    ],
+    "colors": {
+     "Green": "#7a9c5c"
+    }
    },
    {
     "file": "nature/Cactus_2.glb",
@@ -6903,7 +6906,10 @@
     "when": [
      "pal:desert",
      "pal:canyon"
-    ]
+    ],
+    "colors": {
+     "Green": "#7a9c5c"
+    }
    },
    {
     "file": "nature/Cactus_3.glb",
@@ -6911,7 +6917,10 @@
     "when": [
      "pal:desert",
      "pal:canyon"
-    ]
+    ],
+    "colors": {
+     "Green": "#7a9c5c"
+    }
    },
    {
     "file": "nature/Cactus_4.glb",
@@ -6919,7 +6928,10 @@
     "when": [
      "pal:desert",
      "pal:canyon"
-    ]
+    ],
+    "colors": {
+     "Green": "#7a9c5c"
+    }
    },
    {
     "file": "nature/Cactus_5.glb",
@@ -6927,7 +6939,10 @@
     "when": [
      "pal:desert",
      "pal:canyon"
-    ]
+    ],
+    "colors": {
+     "Green": "#7a9c5c"
+    }
    },
    {
     "file": "nature/CactusFlower_1.glb",
@@ -6935,7 +6950,10 @@
     "when": [
      "pal:desert",
      "pal:canyon"
-    ]
+    ],
+    "colors": {
+     "Green": "#7a9c5c"
+    }
    }
   ]
  },
@@ -7122,5 +7140,200 @@
  "_neue_kits": {
   "info": "Kenney-Kits (boat-*, ship-*, siege-*, tower-*, wall-*, roof-* …) brauchen die Farbtextur Textures/colormap.png im selben Ordner (models/neu/Textures/colormap.png). Ohne sie sind die Modelle weiß. Danach: Blickrichtung +Z → yaw 90."
  },
- "ual": "neu/UAL1_Standard.glb"
+ "ual": "neu/UAL1_Standard.glb",
+ "sites": {
+  "kreis": [
+   {
+    "file": "natur/stein1.glb",
+    "x": 2.5,
+    "z": 0.0,
+    "h": 2.5,
+    "rz": 86,
+    "ry": 0
+   },
+   {
+    "file": "natur/stein2.glb",
+    "x": 1.56,
+    "z": 1.95,
+    "h": 2.1,
+    "rz": 84,
+    "ry": -51
+   },
+   {
+    "file": "natur/stein1.glb",
+    "x": -0.56,
+    "z": 2.44,
+    "h": 2.7,
+    "rz": 92,
+    "ry": -103
+   },
+   {
+    "file": "natur/stein2.glb",
+    "x": -2.25,
+    "z": 1.08,
+    "h": 1.9,
+    "rz": 80,
+    "ry": -154
+   },
+   {
+    "file": "natur/stein1.glb",
+    "x": -2.25,
+    "z": -1.08,
+    "h": 2.4,
+    "rz": 95,
+    "ry": -206
+   },
+   {
+    "file": "natur/stein2.glb",
+    "x": -0.56,
+    "z": -2.44,
+    "h": 2.2,
+    "rz": 88,
+    "ry": -257
+   },
+   {
+    "file": "natur/stein1.glb",
+    "x": 1.56,
+    "z": -1.95,
+    "h": 1.5,
+    "rz": 70,
+    "ry": -309
+   },
+   {
+    "file": "natur/stein3.glb",
+    "x": 0,
+    "z": 0,
+    "w": 1.7,
+    "y": -0.15
+   }
+  ],
+  "schatz": [
+   {
+    "file": "natur/stein1.glb",
+    "x": -2.2,
+    "z": -1.6,
+    "w": 3.4,
+    "ry": 30,
+    "y": -0.25
+   },
+   {
+    "file": "natur/stein2.glb",
+    "x": 2.1,
+    "z": -1.9,
+    "w": 2.6,
+    "ry": 120,
+    "y": -0.25
+   },
+   {
+    "file": "archiv/dorf/Chest with Gold.glb",
+    "x": 0,
+    "z": 0.2,
+    "w": 2.0,
+    "ry": 8,
+    "y": -0.05,
+    "loot": 1
+   },
+   {
+    "file": "archiv/dorf/Coin Piles.glb",
+    "x": 1.6,
+    "z": 0.7,
+    "w": 1.1,
+    "y": -0.03,
+    "loot": 1
+   },
+   {
+    "file": "archiv/dorf/Barrel.glb",
+    "x": -1.7,
+    "z": 0.5,
+    "w": 1.0,
+    "y": -0.05
+   },
+   {
+    "file": "archiv/dorf/Crate.glb",
+    "x": 0.4,
+    "z": -1.6,
+    "w": 1.3,
+    "ry": 25,
+    "y": -0.08
+   },
+   {
+    "file": "archiv/dorf/Skull.glb",
+    "x": 0.9,
+    "z": 1.9,
+    "w": 0.6,
+    "ry": 40,
+    "y": -0.05
+   },
+   {
+    "file": "neu/Bone.glb",
+    "x": -0.5,
+    "z": 2,
+    "w": 0.9,
+    "ry": 60
+   }
+  ],
+  "lager": [
+   {
+    "file": "archiv/Shack.glb",
+    "x": -2.2,
+    "z": -1.5,
+    "w": 2.8,
+    "ry": 35,
+    "y": -0.05
+   },
+   {
+    "file": "archiv/Bonfire.glb",
+    "x": 0.5,
+    "z": 0.6,
+    "w": 1.5,
+    "y": -0.05
+   },
+   {
+    "file": "archiv/Cauldron.glb",
+    "x": 2.2,
+    "z": 0.4,
+    "w": 1.2,
+    "y": -0.05
+   },
+   {
+    "file": "archiv/dorf/Crate.glb",
+    "x": 1.5,
+    "z": -1.9,
+    "w": 1.3,
+    "ry": 20,
+    "y": -0.05,
+    "loot": 1
+   },
+   {
+    "file": "archiv/dorf/Barrel.glb",
+    "x": 2.7,
+    "z": -1.5,
+    "w": 0.95,
+    "y": -0.05,
+    "loot": 1
+   },
+   {
+    "file": "archiv/Hay.glb",
+    "x": -2.2,
+    "z": 1.5,
+    "w": 1.9,
+    "ry": -20,
+    "y": -0.05
+   },
+   {
+    "file": "natur/stumpf1.glb",
+    "x": 0.2,
+    "z": 2.3,
+    "w": 1.0,
+    "y": -0.05
+   },
+   {
+    "file": "archiv/dorf/Banner.glb",
+    "x": -0.3,
+    "z": -2.6,
+    "h": 2.8,
+    "y": -0.05
+   }
+  ]
+ }
 }

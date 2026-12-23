@@ -588,3 +588,11 @@ body.ego #advisor{display:none}
 .ustats{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;margin:6px 0 4px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid rgba(201,164,104,.2);font-size:12.5px}
 .ustats .kv{display:flex;justify-content:space-between;gap:8px;align-items:baseline;min-width:0}.ustats .kv span{color:#a89c84}.ustats .kv b{font-weight:600;color:#efe3c6;text-align:right}
 
+
+/* ---------- Schlussbild: Verlauf und Chronik (legenden.js) ---------- */
+.ekc-end{max-width:680px;width:min(680px,94vw);max-height:92vh;overflow:auto}
+.ekc-g{margin:14px 0 4px;text-align:left}.ekc-g svg{display:block;width:100%;height:120px;background:rgba(0,0,0,.28);border-radius:10px}
+.ekc-k{display:flex;gap:14px;align-items:center;font-size:13px;margin-bottom:6px;opacity:.92}.ekc-k b{margin-right:auto}.ekc-k i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.ekc-c{text-align:left;margin:12px 0}.ekc-c h3{margin:0 0 6px;font-size:15px}.ekc-c ol{list-style:none;margin:0;padding:0 6px 0 0;max-height:min(190px,calc(100vh - 610px));min-height:84px;overflow:auto;font-size:13.5px;line-height:1.5}
+.ekc-c li{display:grid;grid-template-columns:44px 20px 1fr;gap:4px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06)}.ekc-c time{opacity:.6;font-variant-numeric:tabular-nums}
+.ekc-c .k-age span,.ekc-c .k-hero span,.ekc-c .k-site span{color:#ffd873}.ekc-c .k-fall span,.ekc-c .k-foe span{color:#ff9d84}.ekc-v{color:#ffd873}

@@ -70,7 +70,7 @@ const SAVE=(()=>{
       for(const k in e){if(SKIP(k))continue;const x=enc(e[k],S);if(x!==null||e[k]===null)o[k]=x}
       if(e.upj&&G.jobs[e.upj.team]){const i=G.jobs[e.upj.team].indexOf(e.upj);if(i>=0)o.upj=[e.upj.team,i]}
       ents.push(o)}
-    const g={};for(const k of['t','nid','res','epoch','adv','jobs','rs','nation','speed','over','overShown','alertT','alertT1','aiT','stats','bones','forestCut','late','healT','eraT','rcT','tech','mem','ai'])g[k]=enc(G[k],S);
+    const g={};for(const k of['t','nid','res','epoch','adv','jobs','rs','nation','speed','over','overShown','alertT','alertT1','aiT','stats','bones','sites','chron','hist','legE','first','forestCut','late','healT','eraT','rcT','tech','mem','ai'])g[k]=enc(G[k],S);
     const ex=new Uint8Array(exF.length);for(let i=0;i<exF.length;i++)ex[i]=Math.min(255,Math.round(exF[i]*255));
     return{v:VER,ts:Date.now(),diff,sv:G.sv,aiStyle,cam:{x:cam.x,y:cam.y,z:cam.z,yaw:cam.tyaw,pitch:cam.tpitch},g,ents,fog:b64(ex),
       adv:{strat:advisor.strat,auto:advisor.auto,ignore:advisor.ignore},grp:typeof grpList==='function'&&GRP.g===G?GRP.list.map(l=>l||[]):[]}}

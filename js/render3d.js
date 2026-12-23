@@ -184,13 +184,13 @@ void main(){vec2 p=vP.xz,uv=p/uSz;vec4 d=texture2D(uDep,uv);if(d.r>.62)discard;
  float dep=max(0.0,-.38-(d.b*255.0/70.0-3.0));vec3 toC=cameraPosition-vP;float dist=length(toC);vec3 V=toC/dist;float det=1.0-smoothstep(70.0,300.0,dist);float t=uT;
  vec2 wp=p+vec2(nd(p*.21+t*.05).x,nd(p*.19-t*.04).x)*1.6;vec3 a=nd(wp*.42+vec2(t*.22,t*.13)),b=nd(wp*1.05-vec2(t*.3,-t*.21)),c=nd(wp*2.6+vec2(-t*.42,t*.36)),e=nd(wp*6.1+vec2(t*.6,t*.5));
  float cal=.35+.65*smoothstep(.1,1.6,dep);vec2 g=(a.yz*.3*cal+b.yz*.4*cal+c.yz*.42+e.yz*.3*det)*(1.0-.8*uIce);
- vec3 N=normalize(vec3(-g.x*.16,1.0,-g.y*.16)),Ns=normalize(vec3(-g.x*.42,1.0,-g.y*.42)),H=normalize(uL+V);float NV=max(dot(N,V),0.0),F=.025+.975*pow(1.0-NV,5.0);
+ vec3 N=normalize(vec3(-g.x*.16,1.0,-g.y*.16)),kq=nd(wp*13.0-vec2(t*.9,-t*.7));vec2 gs=g+kq.yz*.34*(1.0-smoothstep(45.0,150.0,dist));vec3 Ns=normalize(vec3(-gs.x*.42,1.0,-gs.y*.42)),H=normalize(uL+V);float NV=max(dot(N,V),0.0),F=.025+.975*pow(1.0-NV,5.0);
  /* Wasser schluckt Licht mit der Tiefe: am Ufer klar, dann türkis, dann dunkelblau */
  float ab=1.0-exp(-dep*1.35);vec3 body=mix(uShal,uDeep,smoothstep(.1,1.9,dep))*uLit*(.8+.32*a.x+.12*b.x);
  vec3 R=reflect(-V,N);vec3 sky=uSky*(.75+.5*pow(1.0-max(R.y,0.0),3.0));vec3 col=mix(body,sky,clamp(F*1.15+.05,0.0,.9));
  /* Lichtnetz am Grund (Kaustik) im flachen Wasser */
  float ca=pow(1.0-abs(2.0*nd(p*.9+vec2(t*.3,-t*.2)+c.x*.5).x-1.0),6.0)+pow(1.0-abs(2.0*nd(p*1.3-vec2(t*.25,t*.2)).x-1.0),6.0);col+=uSunC*ca*.1*uSun*exp(-dep*2.2)*smoothstep(0.0,.2,dep)*det;
- float sp=pow(max(dot(Ns,H),0.0),420.0)*uI*2.4*det+pow(max(dot(N,H),0.0),60.0)*.1*uSun*uLit;col+=uSunC*sp;
+ float sp=pow(max(dot(Ns,H),0.0),420.0)*uI*2.0*det*(.25+.75*smoothstep(.4,.7,nd(wp*4.3+vec2(t*.5,-t*.3)).x))+pow(max(dot(N,H),0.0),60.0)*.1*uSun*uLit;col+=uSunC*sp;
  /* Brandung: zwei wandernde Schaumlinien und ein unruhiger Saum direkt am Ufer */
  float sh=smoothstep(.62,.3,d.r),nz=b.x*.6+c.x*.4,l1=fract(sh*2.2+t*.11+nz*.22),fo=smoothstep(.8,.97,l1)*smoothstep(1.0,.985,l1)*smoothstep(.95,.35,sh)*smoothstep(.02,.2,sh);
  fo*=smoothstep(.3,.62,nz+.12);fo=max(fo*.75,smoothstep(.13+.16*nz,.02,dep)*smoothstep(.3,.75,c.x*.6+b.x*.5+.1)*.8);fo=max(fo,smoothstep(.93,1.02,a.x*.5+b.x*.3+c.x*.3)*.2*smoothstep(1.2,2.0,dep)*det);fo*=1.0-uIce;
