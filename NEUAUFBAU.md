@@ -11,8 +11,8 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [~] C Licht und Himmel (`js/sky3d.js`, `SKY`): 6 echte Himmel als Lichtquelle. Offen: Nässe bei Regen, Nacht prüfen, Tiefenunschärfe.
 - [x] D Oberflächen (`js/surface3d.js`, `SURF`): Holz, Stein, Ziegel, Putz, Stoff, Leder, Metall auf allen Modellen, Schnee auf Dächern, echte Fels-Scans, Erzadern
 - [~] E Wasser: Tiefe, Lichtnetze, Brandung. Offen: Feinschliff.
-- [ ] F Anzeigen im Spiel: Symbole, Lebensbalken, Minikarte
-- [ ] G Hauptmenü und Raum
+- [~] F Anzeigen im Spiel: schlanke Balken, dezente Zeichen statt Klötzen. Offen: Minikarte
+- [~] G Hauptmenü und Raum: Holztisch, Sessel, Büste, Leuchter, Parkett; Karte ohne Nebel. Offen: neues Titelbild aus der neuen Grafik
 - [ ] H Balance (Selbstspiel messen)
 - [ ] I Ton: Umgebungsgeräusche, bessere Effekte, Musikwechsel
 - [ ] J Eigene Ideen (Trampelpfade fertig; Veteranen, Ereignisse, Chronik am Ende)

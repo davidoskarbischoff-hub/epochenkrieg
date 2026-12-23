@@ -18,7 +18,7 @@ const TER=(()=>{
     T.wait=Promise.all([one('images/boden/farbe.jpg',T.alb),one('images/boden/relief.jpg',T.nrm)]).then(()=>{T.ready=true}).catch(e=>console.warn('Bodentexturen',e))}
   const dtex=(d,w,h,f)=>{const t=new THREE.DataTexture(d,w,h,f||THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.LinearFilter;t.unpackAlignment=1;t.needsUpdate=true;return t};
   const lin=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
-  const U={uAlb:{value:null},uNrm:{value:null},uMac:{value:null},uCtl:{value:null},uSho:{value:null},uWear:{value:null},uFow:{value:null},uBor:{value:null},uSz:{value:null},uTint:{value:[]},uMix:{value:[]},uMean:{value:MEAN.map(m=>new THREE.Vector3(...m))},
+  const U={uAlb:{value:null},uNrm:{value:null},uMac:{value:null},uQ:{value:1},uCtl:{value:null},uSho:{value:null},uWear:{value:null},uFow:{value:null},uBor:{value:null},uSz:{value:null},uTint:{value:[]},uMix:{value:[]},uMean:{value:MEAN.map(m=>new THREE.Vector3(...m))},
     uSnow:{value:0},uSn:{value:null},uDry:{value:0},uWet:{value:0},uT0:{value:null},uT1:{value:null},uBk:{value:1},uOre:{value:0}};
   /* ---------- Trampelpfade: 10-px-Raster 0..1, wächst unter laufenden Einheiten und um Gebäude, verblasst über Minuten. Rein optisch, je Rechner für sich. ---------- */
   const WC=10;let ww=0,wh=0,wear=null,wearB=null,wG=null,wt=0,wrow=0;
@@ -62,7 +62,7 @@ const TER=(()=>{
   const VN='float th21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float tvn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(th21(i),th21(i+vec2(1,0)),f.x),mix(th21(i+vec2(0,1)),th21(i+vec2(1,1)),f.x),f.y);}';
   const HEAD='varying vec3 vWp;varying vec3 vWn;varying float vAo;';
   const FRAG=`
-uniform highp sampler2DArray uAlb;uniform highp sampler2DArray uNrm;uniform sampler2D uMac;uniform sampler2D uCtl;uniform sampler2D uSho;uniform sampler2D uWear;uniform sampler2D uFow;uniform sampler2D uBor;
+uniform highp sampler2DArray uAlb;uniform highp sampler2DArray uNrm;uniform sampler2D uMac;uniform float uQ;uniform sampler2D uCtl;uniform sampler2D uSho;uniform sampler2D uWear;uniform sampler2D uFow;uniform sampler2D uBor;
 uniform vec2 uSz;uniform vec3 uTint[9];uniform float uMix[9];uniform vec3 uMean[9];uniform float uSnow;uniform vec2 uSn;uniform float uDry;uniform float uWet;uniform vec3 uT0;uniform vec3 uT1;uniform float uBk;uniform float uOre;uniform float uCT;uniform float uCK;
 ${VN}
 const float SC[9]=float[9](.15,.1,.11,.11,.055,.1,.06,.12,.095);
@@ -88,7 +88,7 @@ vec3 ground(vec3 wp,vec3 wn){
  OVER(7,sea*smoothstep(.35,.65,n2)*.8)
  float sn=smoothstep(uSn.x,uSn.y,wp.y+(nf-.5)*2.4)*step(uSn.x,90.0);sn=max(sn,uSnow*smoothstep(.02,.3,1.0-sho+.1*n3)*smoothstep(1.35,.55,wear+.5*n3+(1.0-uSnow)*n2*1.4));sn*=1.0-smoothstep(.2,.42,sl+(n3-.5)*.1);sn*=1.0-sea;OVER(6,sn)
  /* Höhen-Überblendung: Steine und Halme ragen durch, statt dass Schichten nebelhaft ineinanderlaufen */
- float am=smoothstep(.42,.58,tvn(p*.075+21.0));float hb[9];vec4 nn[9];float mh=0.0;
+ float am=uQ*smoothstep(.42,.58,tvn(p*.075+21.0));float hb[9];vec4 nn[9];float mh=0.0;
  for(int i=0;i<9;i++){hb[i]=0.0;nn[i]=vec4(.5,.5,.5,1.0);if(w[i]>.03){nn[i]=lay(uNrm,i,p,dx,dy,am);hb[i]=w[i]+nn[i].b*.45*min(1.0,w[i]*4.0);mh=max(mh,hb[i]);}}
  vec3 mac=texture(uMac,uv).rgb;vec3 col=vec3(0.0);vec2 nx=vec2(0.0);float tot=0.0,ro=0.0,hh=0.0;
  for(int i=0;i<9;i++){float b=max(0.0,hb[i]-(mh-.22));if(b<=0.0||w[i]<=.03)continue;vec3 a;vec4 q=nn[i];
@@ -127,8 +127,9 @@ vec3 overlay(vec3 col,vec3 wp){vec2 uv=wp.xz/uSz;
     U.uTint.value=[one(.64,.86,.55),one(.86,.98,.72),v(s2(P.earth),1.05),v(mixC(s2(P.earth),P.grass,.45),.62),v(P.rock,.85),v(P.sand,.78),one(.86,.9,.97),v(mixC(P.rock,P.sand,.25),.66),v(P.grass,.78)];
     U.uMix.value=[.8,.8,.6,.7,.7,.72,1,.8,.75];
     U.uSnow.value=P.snow||0;U.uSn.value=my>2.2&&R3.pk>0?new THREE.Vector2(my*.44/R3.pk,my*.6/R3.pk):new THREE.Vector2(98,99);U.uDry.value=R3.dry?1:0;
-    macroInit();const c=control(lg);wearInit();if(U.uFow.value)U.uFow.value.dispose();U.uFow.value=new THREE.CanvasTexture(fogCv);U.uFow.value.flipY=false;U.uFow.value.generateMipmaps=false;U.uFow.value.minFilter=THREE.LinearFilter;border();return c}
+    macroInit();const c=control(lg);wearInit();if(fowT)fowT.dispose();fowT=U.uFow.value=new THREE.CanvasTexture(fogCv);fowT.flipY=false;fowT.generateMipmaps=false;fowT.minFilter=THREE.LinearFilter;border();return c}
   /* Mulden und Bergfüsse dunkler, Kuppen heller (aus der Krümmung des Höhenfelds) */
   function ao(a,NX,NZ){const o=new Float32Array(NX*NZ),at=(i,j)=>a[Math.max(0,Math.min(NZ-1,j))*NX+Math.max(0,Math.min(NX-1,i))];for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const h=at(i,j);let s=0;for(const r of[2,5])for(let k=0;k<8;k++){const c=k*.785;s+=Math.max(-.6,Math.min(1.2,(at(i+Math.round(Math.cos(c)*r),j+Math.round(Math.sin(c)*r))-h)/r))}o[j*NX+i]=Math.max(.5,Math.min(1.12,1-s/16*.95))}return o}
-  function frame(dt){U.uFow.value.needsUpdate=true;U.uWet.value=(R3.rain||0);U.uOre.value=NODES&&nodeEpochOk({type:'stone'},0)?1:0;U.uT0.value=(U.uT0.value||new THREE.Color()).set(TC[0]);U.uT1.value=(U.uT1.value||new THREE.Color()).set(TC[1]);U.uBk.value=EGO.on||(typeof ROOM!=='undefined'&&ROOM.wide())?0:1;tick(dt)}
+  let fowT=null,blank=null;
+  function frame(dt){U.uQ.value=gfxQ>0?1:0;fowT.needsUpdate=true;if(!blank){blank=new THREE.DataTexture(new Uint8Array(4),1,1);blank.needsUpdate=true}U.uFow.value=typeof ROOM!=='undefined'&&ROOM.wide()?blank:fowT;/* Menü/Anflug: ganze Karte ohne Kriegsnebel */U.uWet.value=(R3.rain||0);U.uOre.value=NODES&&nodeEpochOk({type:'stone'},0)?1:0;U.uT0.value=(U.uT0.value||new THREE.Color()).set(TC[0]);U.uT1.value=(U.uT1.value||new THREE.Color()).set(TC[1]);U.uBk.value=EGO.on||(typeof ROOM!=='undefined'&&ROOM.wide())?0:1;tick(dt)}
   return{T,U,material,beach:()=>BE=beach(),setup,ao,frame,border,wearAt,macro,get wear(){return wear},setWear(a){if(wear&&a.length===wear.length)for(let i=0;i<a.length;i++)wear[i]=a[i]/255},wearBytes:()=>wearB}})();

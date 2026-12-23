@@ -69,7 +69,7 @@ function r3Light(A0){let A=A0;
 /* ---------- Tageszeit (nur Optik, Option „Tageszeit“: Aus/Dezent/Voll): Sonnenstand, Farbe und Helligkeit wandern über einen Tag von 25 Spielminuten ---------- */
 const TOD={len:1500,start:.1},TC1=new THREE.Color(),TC2=new THREE.Color();
 /* Schlüsselbilder je Tagesabschnitt ph (0 Sonnenaufgang, .25 Mittag, .5 Sonnenuntergang, .75 Mitternacht): [ph, Sonne×, warm, blau, Höhe°, Seite°, Himmelslicht×, Belichtung×] */
-const TODK={soft:[[0,.82,.9,0,22,-38,.95,1],[.1,.95,.4,0,35,-22,1,1],[.25,1,0,0,56,0,1,1],[.4,.98,.2,0,42,22,1,1],[.5,.8,.95,0,22,38,.95,1],[.6,.68,.3,.3,26,42,.9,1.02],[.75,.62,0,.5,40,0,.85,1.04],[.9,.66,.2,.35,26,-42,.9,1.02]],
+const TODK={soft:[[0,.82,.9,0,22,-38,.95,1],[.1,.95,.4,0,35,-22,1,1],[.25,1,0,0,56,0,1,1],[.4,.98,.2,0,42,22,1,1],[.5,.9,.95,0,26,38,1.05,1.05],[.6,.8,.3,.3,30,42,1.1,1.1],[.75,.72,0,.5,44,0,1.15,1.14],[.9,.78,.2,.35,30,-42,1.1,1.1]],
   full:[[0,.7,.95,.15,16,-40,.8,1.02],[.1,.95,.25,0,35,-22,1,1],[.25,1,0,0,56,0,1,1],[.4,.97,.14,0,42,22,1,1],[.5,.7,.95,.1,16,40,.8,1.02],[.6,.4,.25,.55,24,44,.6,1.08],[.75,.2,0,.9,42,0,.42,1.12],[.9,.4,.2,.55,24,-44,.6,1.08]]};
 const smooth01=t=>t*t*(3-2*t);
 function r3Tod(){
