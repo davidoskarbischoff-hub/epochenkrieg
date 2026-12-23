@@ -106,7 +106,7 @@ vec3 ground(vec3 wp,vec3 wn){
  col/=tot;nx/=tot;ro/=tot;hh/=tot;
  col*=.72+.42*hh;col*=.9+.2*nf;
  /* nasser Saum am Ufer und Regen: dunkler und glänzender */
- float wet=max(smoothstep(.16,-.2,wp.y+(n3-.5)*.1)*sho,uWet*(.45+.55*smoothstep(.6,.35,hh)));col*=1.0-.42*wet;ro=mix(ro,.38,wet*.8);
+ float wet=max(smoothstep(.16,-.2,wp.y+(n3-.5)*.1)*sho,uWet*(.45+.55*smoothstep(.6,.35,hh)));col*=1.0-.34*wet;ro=mix(ro,.38,wet*.8);
  if(uCK>0.0){vec2 cp=p*0.0032+vec2(uCT*0.0022,uCT*0.0009);float cs=smoothstep(0.47,0.6,tvn(cp)*0.7+tvn(cp*2.3+7.0)*0.3);col*=1.0-uCK*cs*vec3(0.5,0.45,0.35);}
  tN=normalize(wn+vec3(nx.x,0.0,-nx.y)*.85);tRough=ro;return col*vAo;}
 vec3 overlay(vec3 col,vec3 wp){vec2 uv=wp.xz/uSz;

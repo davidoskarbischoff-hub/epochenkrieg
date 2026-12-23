@@ -88,7 +88,7 @@ vec3 surfC(vec3 col){sL=int(vSl.x+.5);if(sL>18){sOre=float(sL-18);sL=13;}if(sL<=
  float bg=sNs(p*.55+rn*9.0);col*=.9+.2*bg;
  if(vSl.z<=0.0){/* Sockel: Erde und Feuchtigkeit ziehen hoch */float d=1.0-smoothstep(-.1,1.1,p.y+(sNs(p*2.3)-.5)*.9);col*=mix(vec3(1.0),vec3(.62,.54,.45),d*.8);
   sSn=uSnowR*smoothstep(.38,.62,vSy+(sNs(p*3.1)-.5)*.3)*smoothstep(.2,.5,bg+.25+uSnowR*.2);col=mix(col,vec3(.83,.88,.96),sSn);}
- col*=1.0-.3*uWetS*(1.0-sSn);return col;}
+ col*=1.0-.22*uWetS*(1.0-sSn);return col;}
 vec3 surfN(vec3 nrm,vec3 vp){if(sL<=0||sL>16||uSOn<.5)return nrm;float h=sH*uSP[sL].w*(1.0-sSn*.8);vec3 sx=dFdx(vp),sy=dFdy(vp),r1=cross(sy,nrm),r2=cross(nrm,sx);float det=dot(sx,r1);
  vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2);float m=abs(det)/max(length(g),1e-6);g*=min(1.0,m*1.1)*1.0;return normalize(abs(det)*nrm-g);}
 `;

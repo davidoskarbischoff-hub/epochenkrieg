@@ -63,14 +63,14 @@ const lerpHex=(a,b,t)=>new THREE.Color(a).lerp(new THREE.Color(b),t).getHex();
 function r3Light(A0){let A=A0;
   const{scene,sun,hemi,fill}=r3,room=typeof ROOM!=='undefined'&&ROOM.on;
   const ra=R3.rain||0;/* Regen (r3Rain): Sonne schwächer, Himmelslicht etwas, Nebel und Himmel grau */
-  sun.color.setHex(A.sun[0]);sun.intensity=A.sun[1]*1.12*(1-.6*ra);hemi.color.setHex(A.hemi[0]);hemi.groundColor.setHex(A.hemi[1]);/* Rundum-Licht kommt aus dem fotografierten Himmel (sky3d.js); Halbkugel- und Gegenlicht nur noch als leichte Farbstütze */hemi.intensity=A.hemi[2]*(SKY.ready?.28:1)*(1-.2*ra);ENVK.v=A.hemi[2]*.62*(1-.12*ra);fill.color.setHex(A.fill[0]);fill.intensity=A.fill[1]*(SKY.ready?.3:1);
-  r3.rd.toneMappingExposure=A.exp*(1-.08*ra);if(ra>0){A=Object.assign({},A,{fog:lerpHex(A.fog,0x8d99a3,.55*ra),sky:lerpHex(A.sky,0x5a6670,.6*ra)})}if(r3.sea)r3.sea.material.color.setHex(A.sea);if(r3.water)r3.water.material.uniforms.uDeep.value.setHex(A.sea);
+  sun.color.setHex(A.sun[0]);sun.intensity=A.sun[1]*1.12*(1-.45*ra);hemi.color.setHex(A.hemi[0]);hemi.groundColor.setHex(A.hemi[1]);/* Rundum-Licht kommt aus dem fotografierten Himmel (sky3d.js); Halbkugel- und Gegenlicht nur noch als leichte Farbstütze */hemi.intensity=A.hemi[2]*(SKY.ready?.28:1)*(1-.2*ra);ENVK.v=A.hemi[2]*.62*(1+.12*ra);fill.color.setHex(A.fill[0]);fill.intensity=A.fill[1]*(SKY.ready?.3:1);
+  r3.rd.toneMappingExposure=A.exp*(1+.2*ra);if(ra>0){A=Object.assign({},A,{fog:lerpHex(A.fog,0x8d99a3,.55*ra),sky:lerpHex(A.sky,0x5a6670,.6*ra)})}if(r3.sea)r3.sea.material.color.setHex(A.sea);if(r3.water)r3.water.material.uniforms.uDeep.value.setHex(A.sea);
   R3.fogNow=A.fog;if(room){scene.fog.color.setHex(0x8f877a).lerp(TC1.setHex(A.fog),.4)}else{if(!(scene.background&&scene.background.isColor))scene.background=new THREE.Color();scene.background.setHex(A.sky);scene.fog.color.setHex(A.fog)}}
 /* ---------- Tageszeit (nur Optik, Option „Tageszeit“: Aus/Dezent/Voll): Sonnenstand, Farbe und Helligkeit wandern über einen Tag von 25 Spielminuten ---------- */
 const TOD={len:1500,start:.1},TC1=new THREE.Color(),TC2=new THREE.Color();
 /* Schlüsselbilder je Tagesabschnitt ph (0 Sonnenaufgang, .25 Mittag, .5 Sonnenuntergang, .75 Mitternacht): [ph, Sonne×, warm, blau, Höhe°, Seite°, Himmelslicht×, Belichtung×] */
 const TODK={soft:[[0,.82,.9,0,22,-38,.95,1],[.1,.95,.4,0,35,-22,1,1],[.25,1,0,0,56,0,1,1],[.4,.98,.2,0,42,22,1,1],[.5,.9,.95,0,26,38,1.05,1.05],[.6,.8,.3,.3,30,42,1.1,1.1],[.75,.72,0,.5,44,0,1.15,1.14],[.9,.78,.2,.35,30,-42,1.1,1.1]],
-  full:[[0,.7,.95,.15,16,-40,.8,1.02],[.1,.95,.25,0,35,-22,1,1],[.25,1,0,0,56,0,1,1],[.4,.97,.14,0,42,22,1,1],[.5,.7,.95,.1,16,40,.8,1.02],[.6,.4,.25,.55,24,44,.6,1.08],[.75,.2,0,.9,42,0,.42,1.12],[.9,.4,.2,.55,24,-44,.6,1.08]]};
+  full:[[0,.7,.95,.15,16,-40,.8,1.02],[.1,.95,.25,0,35,-22,1,1],[.25,1,0,0,56,0,1,1],[.4,.97,.14,0,42,22,1,1],[.5,.7,.95,.1,16,40,.8,1.02],[.6,.52,.25,.5,24,44,.85,1.2],[.75,.42,0,.85,46,0,.85,1.5],[.9,.52,.2,.5,24,-44,.85,1.2]]};
 const smooth01=t=>t*t*(3-2*t);
 function r3Tod(){
   const m0=OPT.tod||'soft',off=m0==='off'||!G||!G.running||(typeof ROOM!=='undefined'&&ROOM.wide());
@@ -82,7 +82,7 @@ function r3Tod(){
   const col=(hex,warmHex,blueHex,w,bl)=>TC2.setHex(hex).lerp(TC1.setHex(warmHex),w).lerp(TC1.setHex(blueHex),bl).getHex();
   r3Light({sun:[col(A.sun[0],0xff9d5a,0x8aa6e6,warm,blue),A.sun[1]*sunM],hemi:[col(A.hemi[0],0xffc79a,0x6f8ac8,warm*.5,blue*.6),col(A.hemi[1],0x7a5a3a,0x1c2a44,warm*.2,blue*.5),A.hemi[2]*hemM],fill:[col(A.fill[0],0xffb0a0,0x7f9bd8,warm*.3,blue*.5),A.fill[1]*(1+blue*.6)],exp:A.exp*expM,
     sky:col(A.sky,0x6a3a3a,0x0b1424,warm*.4,blue*.8),fog:col(A.fog,0xe8a77a,0x2c3d5e,warm*.4,blue*.62),sea:col(A.sea,0x3a4a52,0x0b1a30,warm*.2,blue*.6)});
-  R3.todOn=true;R3.todW=warm;R3.night=Math.max(0,Math.min(1,m==="soft"?(.9-sunM)/.2:(.78-sunM)/.5))/* 0 am Tag, 1 in tiefer Nacht (Voll: Sonne×.2) */}
+  R3.todOn=true;R3.todW=warm;R3.night=Math.max(0,Math.min(1,m==="soft"?(.9-sunM)/.2:(.78-sunM)/.34))/* 0 am Tag, 1 in tiefer Nacht (Voll: Sonne×.42 = Mondlicht, hell genug zum Spielen) */}
 function r3Season(){
   if(!R3.ok||typeof MOPT==='undefined')return;
   const se=MOPT.season||'summer',pal=(MAPS[curMap]||{}).pal||'green',A=Object.assign({},ATMO[se]||ATMO.summer),P=mapPal(curMap,se);
@@ -687,9 +687,11 @@ function r3Smoke(dt,t){
   if(G&&G.ents&&!R3.saverOn&&GQ[gfxQ].smoke){for(const e of G.ents){if(e.dead||e.kind!=='bld'||!e.built)continue;const d=SMOKE_SRC[e.type];if(!d||G.epoch[e.team]<d.ep||!shown(e))continue;
     e._sm=(e._sm||Math.random())-dt;if(e._sm>0)continue;e._sm=d.rate*(.7+Math.random()*.6);const q=S.pool.find(p=>!p.on);if(!q)break;
     const o=R3.reg.get(entKey(e)),R=e.r/Sc*1.05,top=(o&&o.obj.userData.h)||R*2;
-    q.on=true;q.age=0;q.life=3.6+Math.random()*2.0;q.vx=.5+Math.random()*.3;q.vy=.9+Math.random()*.5;q.vz=(Math.random()-.5)*.25;q.s0=1.1;q.s1=4.2+Math.random()*1.6;q.a0=.8;q.m.color.setHex(G.epoch[e.team]>=5?0x8f8c88:0xe2dfd8);
+    q.on=true;q.age=0;q.life=3.6+Math.random()*2.0;q.vx=.5+Math.random()*.3;q.vy=.9+Math.random()*.5;q.vz=(Math.random()-.5)*.25;q.s0=1.1;q.s1=4.2+Math.random()*1.6;q.a0=.5;q.bc=G.epoch[e.team]>=5?0x7d7a76:0xd2cec6;
     q.sp.position.set(e.x/Sc+d.o[0]*R,hAt(e.x,e.y)+top*d.o[1],e.y/Sc+d.o[2]*R);q.sp.visible=true}}
-  for(const q of S.pool){if(!q.on)continue;q.age+=dt;if(q.age>=q.life){q.on=false;q.sp.visible=false;continue}
+  /* Rauch ist unbeleuchtet: Helligkeit folgt dem Tageslicht (sonst leuchtet er nachts und bei Regen weiss) */
+  const lit=r3.water?Math.max(.16,Math.min(1,r3.water.material.uniforms.uLit.value*.92)):1;
+  for(const q of S.pool){if(!q.on)continue;if(q.bc)q.m.color.setHex(q.bc).multiplyScalar(lit);q.age+=dt;if(q.age>=q.life){q.on=false;q.bc=0;q.sp.visible=false;continue}
     const u=q.age/q.life,p=q.sp.position;p.x+=(q.vx+Math.sin(t*.7+p.z)*.1)*dt;p.y+=q.vy*(1-u*.5)*dt;p.z+=q.vz*dt;const s=q.s0+(q.s1-q.s0)*u;q.sp.scale.set(s,s,1);q.m.opacity=q.a0*Math.min(1,u*8)*(1-u)}}
 
 /* Feuer an beschädigten Gebäuden (Leben < 50 %): Flammen als additive Sprites aus Dach und Wänden (Grösse/Takt wachsen mit dem Schaden), dunkler Rauch aus dem Rauch-Pool,

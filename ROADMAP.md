@@ -392,6 +392,6 @@ Wie bei „Toy Soldiers": Das Spiel ist ein Brettspiel mit Figuren, da passt der
 - [x] Weltwunder als zweiter Weg zum Sieg (ab Mittelalter, 8 Minuten halten)
 - [x] KI-Stillstand behoben (Typ Rush, Schwierigkeit Leicht), KI nutzt volle Lager
 - [x] Neues Titelbild aus der Spielgrafik
-- [ ] Nässe auf Boden und Dächern bei Regen prüfen, Nacht-Beleuchtung prüfen
+- [x] Nässe auf Boden und Dächern bei Regen, Nacht als helles Mondlicht, Rauch folgt dem Tageslicht
 - [ ] Gesichter und Hände der Figuren (brauchen feinere Modelle als die jetzigen)
 - [ ] Echte Modelle für Feldkanone, Graben und Bohrturm
