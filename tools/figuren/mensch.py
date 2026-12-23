@@ -217,6 +217,8 @@ def nahkampf(p,R,basis,art,fps):
     """art: Teile mit + verbunden: schild | blank | schulter | speer | wache | hieb | stoss"""
     A=set(art.split('+'));src,name=basis;t,out,pos,W,sole=clip(p,R,src,name,fps);out={k:np.array(v) for k,v in out.items()};pos=pos-(np.array([0,sole.min(),0]) if 'Jog' in name else np.stack([sole*0,sole,sole*0],1))
     if A&{'hieb','stoss'}:m=int(.95*fps)+1;t=t[:m];out={k:v[:m] for k,v in out.items()};pos=pos[:m].copy()
+    if 'jubel' in A: # Waffe zweimal hochstossen, dabei leicht federn
+        m=int(1.6*fps)+1;t=t[:m];out={k:v[:m] for k,v in out.items()};pos=pos[:m].copy();ju=np.abs(np.sin(np.pi*t/.8));pos[:,1]-=.035*(1-ju)*np.minimum(1,t/.2)
     n=len(t);K=HIEB if 'hieb' in A else STOSS if 'stoss' in A else None
     _,o3,_,_,_=clip(p,R,'U','Idle_Loop',fps);fz=lambda S:{k:o3['Wrist.'+S][0].T@o3[k][0] for k in o3 if k.endswith('.'+S) and re.match('Index|Middle|Ring|Pinky|Thumb',k)};fR,fL=fz('R'),fz('L')
     hf=lambda d,s,S:frame(d,s)@(R['Wrist.'+S].T@handframe(p,S)).T
@@ -252,6 +254,7 @@ def nahkampf(p,R,basis,art,fps):
                 for k,m in(fL if S=='L' else fR).items():out[k][f]=H@m
         T=None;w0=np.array([-.6,-1.,-.35])
         if K:q,b,_,_=takt(K,t[f]);T=rel(q[0],sy+q[1],q[2],np.eye(3));w0=np.array([-1.,-.6,-.3])
+        elif 'jubel' in A:T=rel(-.27,sy+.16+.24*ju[f],.16);b=C@unit(np.array([-.12,1.,.22-.2*ju[f]]))
         elif 'wache' in A:T=rel(-.28,sy-.40,.24);b=C@unit(np.array(HIEB[0][2]))
         elif 'schulter' in A:T=rel(-.20,sy-.17,.20);b=C@unit(np.array([-.12,.62,-.78]))
         elif 'speer' in A:T=rel(-.31,sy-.30,.25);b=unit(np.array([0,1.,.04]))

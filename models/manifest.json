@@ -2326,7 +2326,8 @@
    "anim": {
     "walk": "Tank_Forward"
    },
-   "scale": 0.5
+   "scale": 0.76,
+   "yaw": 180
   },
   "mark1": {
    "file": "neu/Tank-uYHpj7lz1J.glb",
@@ -2554,7 +2555,7 @@
   ],
   "warship": {
    "file": "neu/Viking_boat.glb",
-   "len": 6.5,
+   "len": 7.6,
    "yaw": 90,
    "tint": {
     "White": "team",
@@ -2563,10 +2564,13 @@
   },
   "galleon": {
    "file": "neu/Sail_ship.glb",
-   "len": 9.5,
+   "len": 12,
    "yaw": 90,
    "tint": {
-    "Fabric": "team"
+    "Fabric": "team",
+    "Wood": "#8a5f3a",
+    "LightWood": "#b88a52",
+    "DarkWood": "#5b3c24"
    }
   },
   "catapult": {
@@ -2584,19 +2588,30 @@
   },
   "plane": {
    "file": "neu/Aeroplane by Gilang Romadhan - 9VeIc0cybp4.glb",
-   "fit": "length"
+   "fit": "length",
+   "yaw": 90
   },
   "fighter": {
    "file": "neu/Airplane by Poly by Google - 6D4MwQoxK-K.glb",
-   "fit": "length"
+   "fit": "length",
+   "yaw": 180,
+   "tint": {
+    "13___Default": "#d2c9b2",
+    "08___Default": "team",
+    "07___Default": "#3a3632"
+   }
   },
   "bomber": {
    "file": "neu/Airplane by Poly by Google - 8VysVKMXN2J.glb",
-   "fit": "length"
+   "fit": "length",
+   "tint": {
+    "plane": "#8f9a72"
+   }
   },
   "zero": {
    "file": "neu/Aeroplane by Gilang Romadhan - 9VeIc0cybp4.glb",
-   "fit": "length"
+   "fit": "length",
+   "yaw": 90
   },
   "alpini": {
    "file": "menschen/welt_at.glb",
@@ -3623,7 +3638,7 @@
      5,
      6
     ],
-    "len": 3.6,
+    "len": 4.6,
     "yaw": 90,
     "tint": {
      "Yellow_LightTank": "#7a6a48",
@@ -6235,6 +6250,8 @@
   "neu/Lizard.glb",
   "neu/Stag.glb",
   "neu/White Horse.glb",
-  "neu/Wolf.glb"
+  "neu/Wolf.glb",
+  "neu/fische/Whale.glb",
+  "neu/fische/Dolphin.glb"
  ]
 }

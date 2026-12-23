@@ -414,12 +414,14 @@ function r3Sync(list,dt,t){
   if(R3.corpG!==G){for(const c of R3.corpses||[])r3.gEnt.remove(c.obj);R3.corpses=[];R3.corpG=G}
   for(const[k,o]of R3.reg)if(!seen.has(k)){
     if(o.e&&o.e.dead&&o.e.kind==='bld'&&!o.off&&RUIN.start(o)){R3.reg.delete(k);continue}/* Einsturz (truemmer.js) */
+    if(o.e&&o.e.dead&&!o.off&&RUIN.wrack(o)){R3.reg.delete(k);continue}
     if(o.e&&o.e.dead&&o.rig&&!o.rig.ship&&(o.e.kind==='animal'||o.rig.up||(o.rig.acts&&o.rig.acts.die))&&R3.corpses.length<60){R3.corpses.push({obj:o.obj,rig:o.rig,t:0,y:o.obj.position.y,animal:o.e.kind==='animal',big:o.e.kind==='animal'&&(ANIMALS[o.e.type].r>10)})}
     else if(o.e&&!o.e.dead&&(o.off||0)<20&&R3.reg.size<1500){if(!o.off)o.obj.visible=false;o.off=(o.off||0)+Math.max(dt,.001);continue} /* nur aus dem Bild: versteckt aufheben statt löschen (Neubau beim Zurückschwenken ruckelt) */
     else{r3.gEnt.remove(o.obj);r3Drop(o.obj)}R3.reg.delete(k)}
   for(let i=R3.corpses.length-1;i>=0;i--){const c=R3.corpses[i];c.t+=dt;const f=Math.min(1,c.t/.4);
-    const dA=c.rig.acts&&c.rig.acts.die;if(dA){if(!c.dp){c.dp=1;c.rig.mixer.stopAllAction();dA.reset();dA.setLoop(THREE.LoopOnce,1);dA.clampWhenFinished=true;dA.play()}c.rig.mixer.update(dt)} /* echte Sterbe-Bewegung (UAL) */
+    const dA=c.rig.acts&&c.rig.acts.die;if(dA){if(!c.dp){c.dp=1;for(const k in c.rig.acts){const a=c.rig.acts[k];if(a!==dA&&a!==c.rig.acts[c.rig.cur])a.stop()}if(c.rig.hits)c.rig.hits.forEach(a=>{if(a!==c.rig.acts[c.rig.cur])a.stop()});{const a=c.rig.acts[c.rig.cur];if(a&&a!==dA){a.timeScale=1;a.fadeOut(.15)}}if(c.rig.wp&&c.rig.wp.saved)WPOSE.restore(c.rig.wp);dA.reset().fadeIn(.15);dA.timeScale=1.15;dA.setLoop(THREE.LoopOnce,1);dA.clampWhenFinished=true;dA.play()}c.rig.mixer.update(dt)} /* echte Sterbe-Bewegung (UAL) */
     else if(c.animal)c.rig.g.rotation.x=f*1.45;else{c.rig.g.rotation.z=-f*1.5;if(c.rig.up){c.rig.up.rotation.z=0;for(const l of c.rig.legs)l.rotation.z=0;for(const a of c.rig.arms)a.rotation.z=1.6*f}}
+    if(dA&&c.rig.rider&&c.rig.rider.g){/* Reiter stürzt seitlich vom Pferd */const q=c.rig.rider,qd=q.acts&&q.acts.die;if(qd){if(!c.rp){c.rp=q.g.position.clone();for(const k in q.acts)if(q.acts[k]!==qd)q.acts[k].stop();qd.reset();qd.setLoop(THREE.LoopOnce,1);qd.clampWhenFinished=true;qd.play()}q.mixer.update(dt);const f=Math.min(1,c.t/.55),h=f*f;q.g.position.set(c.rp.x-.3*f,c.rp.y*(1-h),c.rp.z+1.15*f)}}
     const LG=dA?9:3;/* Gefallene bleiben eine Weile liegen und versinken dann langsam (relativ zum Gelände) */if(c.t>LG)c.obj.position.y=c.y-(c.t-LG)*.35;
     if(c.t>LG+1.6){r3.gEnt.remove(c.obj);r3Drop(c.obj);R3.corpses.splice(i,1)}}
   r3Bones();RUIN.tick(dt)
@@ -532,9 +534,12 @@ function r3Unit(o,e,h,dt,t){
     if(rig.gltf){
       /* Treffer-Reaktion (auch für glTF-Figuren): Leben gesunken → o.fl; kurzer Rückstoss (unten) + Zuck-Clip (animate, nicht mitten im eigenen Schlag) */
       if(o.hp===undefined)o.hp=e.hp;if(e.hp<o.hp-.5&&G.t-(o.hitAt||-9)>.35){o.fl=.3;o.hitAt=G.t}o.hp=e.hp;o.fl=Math.max(0,(o.fl||0)-dt);
-      const kd=wkKind(e),near=cam.z>=.8,hunt=!!rig.wp&&near&&kd==='hunt'&&e.state==='attack'&&!moving&&d.gather&&G.t-(e.swing||-9)<2.6;/* Arbeiter jagt mit dem Speer */
+      const kd=wkKind(e),near=EGO.on||cam.z>=.8,hunt=!!rig.wp&&near&&kd==='hunt'&&e.state==='attack'&&!moving&&d.gather&&G.t-(e.swing||-9)<2.6;/* Arbeiter jagt mit dem Speer */
       const swA=G.t-(e.swing||-9),wind=e.state==='attack'&&!moving&&e.cd>0&&e.cd<.55&&d.cd>.6;/* Ausholen schon vor dem Schlag (Takt = Abklingzeit) */
-      const wantW=!hunt&&((e.state==='attack'&&(swA<1||wind))||(!moving&&G.t-(e.healT||-9)<.6))?'attack':(work||build||hunt)?'work':moving?'walk':'idle';
+      let wantW=!hunt&&((e.state==='attack'&&(swA<1||wind))||(!moving&&G.t-(e.healT||-9)<.6))?'attack':(work||build||hunt)?'work':moving?'walk':'idle';
+      /* Jubel: Kampf vorbei, kein Feind mehr in Sicht → die meisten reissen die Waffe hoch (einmal je Kampf) */
+      if(rig.acts.jubel&&e.swing&&e.swing!==o.chS&&!d.gather&&!d.passive&&wantW==='idle'&&e.state==='idle'&&swA>1.1+(e.id%7)*.12&&swA<6){o.chS=e.swing;if(e.id%4){o.ch=G.t+1.6;if(e.id%3===0)sfx('yell',e)}}
+      if(o.ch>G.t&&wantW==='idle')wantW='jubel';
       const wp=rig.wp&&near?wkPhase(o,e,kd,dt,wantW,hunt,d):null;if(wantW!=='work')o.pg=undefined;
       /* Fernsicht: kleine Figuren (unter ~30 Pixel Höhe, weit herausgezoomt) rechnen ihr Skelett nur jedes 2. (unter ~18 Pixel jedes 3.) Bild, versetzt nach Nummer, mit der angesammelten Zeit; bei Wechsel der Tätigkeit sofort */
       const hpx=R3.k*25,thr=Math.max(hpx<18?3:hpx<30?2:1,wantW==='idle'&&!(o.fl>0)?2:1,wantW==='walk'&&hpx<45?2:1)/* Leerlauf-Atmen braucht keine 60 Hz; kleine gehende Figuren auch nicht */;o.ad=(o.ad||0)+dt;

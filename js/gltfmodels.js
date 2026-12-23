@@ -389,7 +389,7 @@ const EKMODELS=(()=>{
       const k=(en.human?(2.4/1.84):en.len?en.len/(Math.max(sz.x,sz.z)||1):en.height?en.height/(sz.y||1):(en.fit==='length'||(kind==='animal'&&!en.fit))?ref.m/(Math.max(sz.x,sz.y,sz.z)||1):ref.h/(sz.y||1))*(en.scale||1);
       root.scale.multiplyScalar(k);b=box(wrap);const c=b.getCenter(new THREE.Vector3());root.position.set(-c.x,-b.min.y+(en.lift||0),-c.z);
       cmapOf(root,en.cmap);dress(root,wrap,en,k,u.team,u);if(en.pal)palette(root,en.pal,u.team);/* Farbtabelle umfärben (Teamfarbe auf Dach/Plane) */if(!window.__noMerge)try{mergeSkin(root,en.work&&wrap.userData.handHolder?[wrap.userData.handHolder]:null,en.human?'human':kind==='animal'||/horse|wolf|bull|donkey/i.test(en.file)?'animal':'veh',u.lvl||0)}catch(err){console.warn('mergeSkin',err)}
-      if(!window.__noMerge&&!en.human&&!(gl.animations&&gl.animations.length))try{mergeStatic([root],wrap,{cache:true,ctx:UNITS[u.type]&&!UNITS[u.type].naval&&(u.lvl||0)>=5?'veh':'unit',ep:u.lvl||0})}catch(err){console.warn('mergeStatic',err)}/* Schiffe, Fahrzeuge: viele kleine Meshes → wenige */
+      if(!window.__noMerge&&!en.human&&!(gl.animations&&gl.animations.length))try{mergeStatic([root],wrap,{cache:true,ctx:UNITS[u.type]&&UNITS[u.type].air?'luft':UNITS[u.type]&&(u.lvl||0)>=5?'veh':'unit',ep:u.lvl||0})}catch(err){console.warn('mergeStatic',err)}/* Schiffe, Fahrzeuge: viele kleine Meshes → wenige */
       /* Fahne in Teamfarbe für Fahrzeuge/Schiffe ohne farbbares Material: flag:{x,y,z,h} – x = Anteil der Länge ab Mitte (+ = Bug), y = Anteil der Höhe (Mastfuss), z = Anteil der Breite, h = Mastlänge (Welteinheiten) */
       if(en.flag){const F=en.flag,fb=box(wrap),fs=fb.getSize(new THREE.Vector3()),ph=F.h||1.4,fx=(fb.min.x+fb.max.x)/2+(F.x||0)*fs.x,fz=(fb.min.z+fb.max.z)/2+(F.z||0)*fs.z,fy=fb.min.y+(F.y===undefined?1:F.y)*fs.y;
         const pole=new THREE.Mesh(new THREE.CylinderGeometry(.03,.04,ph,5),m3Plain(0x4a3a2a,.8));pole.position.set(fx,fy+ph/2,fz);pole.castShadow=true;
@@ -400,7 +400,8 @@ const EKMODELS=(()=>{
       if(cl&&cl.length){rig.cl=cl;rig.mixer=new THREE.AnimationMixer(root);const A=en.anim||{};
         const map={idle:pickClip(cl,[A.idle],/idle|stand|rest/i),walk:pickClip(cl,[A.walk],/walk|run|move/i),attack:pickClip(cl,[A.attack],/attack|hit|strike|shoot|fire/i),work:pickClip(cl,[A.work],/work|gather|chop|mine|build|dig/i)};
         for(const n in map)if(map[n])rig.acts[n]=rig.mixer.clipAction(map[n]);
-        if(en.human&&manifest.ual){const dc=pickClip(cl,['UAL:Death01'],/^$/);if(dc)rig.acts.die=rig.mixer.clipAction(dc)}
+        if(en.human&&manifest.ual){const dc=pickClip(cl,(u.id||0)%2?['Tod','UAL:Death01']:['UAL:Death01'],/^$/),jc=pickClip(cl,[/Shield/.test(A.attack||'')?'Jubel_Shield':'Jubel'],/^$/);if(jc)rig.acts.jubel=rig.mixer.clipAction(jc);if(dc)rig.acts.die=rig.mixer.clipAction(dc)}
+        if(!rig.acts.die&&!en.human){const dc=cl.find(c=>/(^|[|_])death/i.test(c.name));if(dc)rig.acts.die=rig.mixer.clipAction(dc)}/* Tiere und Pferde bringen eine eigene Sterbe-Bewegung mit */
         /* Treffer-Reaktion (einmalig, UAL) und Kampf-Bereitschaft (ready = Stand im Kampf, run = Laufen im Kampf/Angriffsmarsch) */
         if(en.human){const hc=[];for(const n of A.hit?[].concat(A.hit):['UAL:Hit_Chest','UAL:Hit_Head']){const c=pickClip(cl,[n],/^$/);if(c)hc.push(rig.mixer.clipAction(c))}if(hc.length){hc.forEach(a=>{a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true});rig.hits=hc}}
         if(A.ready){const c=pickClip(cl,[A.ready],/^$/);if(c)rig.acts.ready=rig.mixer.clipAction(c)}if(A.run){const c=pickClip(cl,[A.run],/^$/);if(c)rig.acts.run=rig.mixer.clipAction(c)}
@@ -519,7 +520,7 @@ const EKMODELS=(()=>{
     if(rig.wtools){for(const kd in rig.wtools)rig.wtools[kd].visible=(want==='work'&&kind===kd);if(rig.hand)rig.hand.visible=!(want==='work'&&rig.wtools[kind])}
     const wkey=want==='work'&&kind&&rig.acts['w:'+kind]?'w:'+kind:null;
     if(want==='idle'&&!rig.acts.idle&&rig.cur){rig.acts[rig.cur].fadeOut(.2);rig.cur=null}if(want==='idle'&&!rig.acts.idle){rig.mixer.update(dt*(speedScale||1));return}
-    const fight=opt&&opt.fight,chain={attack:['attack','idle'],work:['work','idle'],walk:fight?['run','jog','walk','idle']:(opt&&opt.v&&rig.nat&&rig.nat.walk&&rig.acts.jog&&!opt.push&&opt.v>rig.nat.walk*1.7?['jog','walk','idle']:['walk','idle']),idle:fight?['ready','idle']:['idle']};let w=wkey||(chain[want]||['idle']).find(n=>rig.acts[n])||null;
+    const fight=opt&&opt.fight,chain={jubel:['jubel','idle'],attack:['attack','idle'],work:['work','idle'],walk:fight?['run','jog','walk','idle']:(opt&&opt.v&&rig.nat&&rig.nat.walk&&rig.acts.jog&&!opt.push&&opt.v>rig.nat.walk*1.7?['jog','walk','idle']:['walk','idle']),idle:fight?['ready','idle']:['idle']};let w=wkey||(chain[want]||['idle']).find(n=>rig.acts[n])||null;
     /* Treffer: kurz Hit_Chest/Hit_Head überblenden (nicht neu starten, solange es läuft; danach 1,5 s Pause), dann zurück zum gewünschten Clip */
     if(rig.hitCd>0)rig.hitCd-=dt;if(rig.hitT>0){rig.hitT-=dt;if(rig.hitT>0)w='hit'}
     else if(opt&&opt.hit&&rig.hits&&!(rig.hitCd>0)){const a=rig.hits[(rig.hitN=(rig.hitN||0)+1)%rig.hits.length];rig.acts.hit=a;a.timeScale=1.3;rig.hitT=Math.min(.7,a.getClip().duration/1.3*.85);rig.hitCd=rig.hitT+1.5;const p=rig.cur&&rig.acts[rig.cur];a.reset().fadeIn(.08).play();if(p&&p!==a)p.fadeOut(.08);rig.cur='hit';w='hit'}

@@ -2,6 +2,7 @@
 
 ## 23.12.2026: Weiterentwicklung
 - [x] Ego-Ansicht: richtige Augenhöhe, Figur von hinten (Mausrad), Schritte, Raumklang; echte Kanone, Musketen, Gewehre, Schwerter und Werkzeuge (Poly Haven); saubere Figuren aus der Ferne
+- [x] Sterben und Siegen: Reiter fallen vom Pferd, Schiffe sinken, Flugzeuge stürzen ab, Panzer brennen aus, Sieger jubeln; Panzer, Galeone und Haubitze größer; Fahrzeuge fahren nicht mehr rückwärts
 - [x] Größenverhältnisse Menschen/Gebäude, echte Menschen in jedem Zeitalter, neue Kampf-, Reit- und Arbeitshaltungen, runde Tiere
 - [x] Fehler: Wer per Einladungslink kam, flog nach dem Laden beim ersten Klick aus der Lobby
 - Weitere Schritte: siehe `WEITERENTWICKLUNG.md`

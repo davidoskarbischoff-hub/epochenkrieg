@@ -35,6 +35,7 @@ const SURF=(()=>{
     if(ctx==='animal')return /hoov|horn|tooth|claw/i.test(n)?ID.paint:ID.fur;
     if(/metal|steel|iron|gold|silver|swat/i.test(n)&&!/swat/i.test(n))return ID.metal;
     if(ctx==='human'){if(/wood/i.test(n))return ID.wood;if(/leather|brown|belt|boot|black/i.test(n)||(h>12&&h<42&&s>.35&&v<.5))return ID.leather;if(h>12&&h<38&&s>.18&&s<.58&&v>.62&&/map/i.test(n))return ID.skin;return ID.linen}
+    if(ctx==='luft')return v<.16||/glass|wheel|tire|gun|engine|metal/i.test(n)?ID.armor:ID.linen;/* Flugzeuge: bespannte Flächen */
     if(ctx==='veh')return /wood/i.test(n)?ID.wood:/fabric|sail/i.test(n)?ID.linen:ID.armor;
     if(/fabric|cloth|sail|team|farbe|net|string|flag|bag/i.test(n))return ID.linen;if(/leather/i.test(n))return ID.leather;if(/hay|straw|wheat/i.test(n))return ID.thatch;if(/dirt/i.test(n))return ID.plaster;
     if(/wood|log|plank/i.test(n))return thin?ID.wood:ID.planks;
