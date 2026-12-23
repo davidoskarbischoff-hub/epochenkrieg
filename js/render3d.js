@@ -407,7 +407,7 @@ function r3Sync(list,dt,t){
     else if(e.kind==='bld'){obj.position.set(e.x/S,Math.max(h,-.34)/* im Wasser (Hafen, Mauer) nicht unter die Wasseroberfläche */,e.y/S);const pr=e.built?1:.12+.88*e.prog;obj.scale.set(1,pr,1);if(obj.userData.props)for(const q of obj.userData.props)q.visible=pr>=1 /* Beiwerk (Figuren, Ballon) erst nach dem Bau */;
       if(e.type==='harbor'||e.type==='wall'||e.type==='gate')obj.rotation.y=-(e.ang||0);for(const f of o.flags)f.rotation.y=Math.sin(t*3+f.position.x)*.3;
       if(obj.userData.mix&&e.built&&!(G.paused||G.netPause))for(const mx of obj.userData.mix)mx.update(dt*(G.speed||1))/* Figuren am Gebäude (König, Bürger) atmen */}
-    else if(e.kind==='node'){if(e.sea){const iv=!((R3.ice||0)>.5&&terrAt(e.x,e.y)===1)/* Eis auf flachem Wasser: Fische darunter nicht zeigen */;if(obj.visible!==iv)obj.visible=iv}const far=cam.z<.5,lim=cam.z<.4?1:cam.z<.5?2:99/* weit weg: nur 1–2 Fische je Schwarm zeichnen, Animation halb so oft (spart hunderte Zeichenaufrufe) */;if(obj.userData.mix&&(!far||(R3.fn+e.id)%2===0))for(const mx of obj.userData.mix)mx.update(far?dt*2:dt);if(obj.userData.school){let si=0;for(const it of obj.userData.school){const tg=si++<lim?1:0;it.s=it.s===undefined?tg:it.s+(tg-it.s)*Math.min(1,dt*6)/* Fische schrumpfen/wachsen weich statt zu springen */;const sv=Math.abs(it.s-tg)<.02?tg:it.s,vis=sv>0;if(it.w.visible!==vis)it.w.visible=vis;if(!vis)continue;if(it.w.scale.x!==sv)it.w.scale.setScalar(sv);it.a+=it.sp*dt;it.w.position.x=Math.cos(it.a)*it.r;it.w.position.z=Math.sin(it.a)*it.r;it.w.rotation.y=-(it.a+1.5708)}}obj.position.set(e.x/S,(e.type==='fish'?-.43:-.32)+Math.sin(t*.8+e.seed*20)*.03/* knapp unter der Wasseroberfläche (-.38), über dem flachen Meeresboden (-.46) */,e.y/S);obj.rotation.y=e.seed*6.28+Math.sin(t*.5+e.seed*9)*.15;
+    else if(e.kind==='node'){if(e.sea){const iv=!((R3.ice||0)>.5&&terrAt(e.x,e.y)===1)/* Eis auf flachem Wasser: Fische darunter nicht zeigen */;if(obj.visible!==iv)obj.visible=iv}const far=cam.z<.5,lim=cam.z<.4?1:cam.z<.5?2:99/* weit weg: nur 1–2 Fische je Schwarm zeichnen, Animation halb so oft (spart hunderte Zeichenaufrufe) */;if(obj.userData.mix&&(!far||(R3.fn+e.id)%2===0))for(const mx of obj.userData.mix)mx.update(far?dt*2:dt);if(obj.userData.school){let si=0;for(const it of obj.userData.school){const tg=si++<lim?1:0;it.s=it.s===undefined?tg:it.s+(tg-it.s)*Math.min(1,dt*6)/* Fische schrumpfen/wachsen weich statt zu springen */;const sv=Math.abs(it.s-tg)<.02?tg:it.s,vis=sv>0;if(it.w.visible!==vis)it.w.visible=vis;if(!vis)continue;if(it.w.scale.x!==sv)it.w.scale.setScalar(sv);it.a+=it.sp*dt;it.w.position.x=Math.cos(it.a)*it.r;it.w.position.z=Math.sin(it.a)*it.r;it.w.rotation.y=-(it.a+1.5708)}}obj.position.set(e.x/S,(e.type==='fish'?-.43:-.32)-(e.type==='fish'&&typeof EGO!=='undefined'&&EGO.on?.2:0)/* aus Augenhöhe ragten die Rücken sonst aus dem Wasser */+Math.sin(t*.8+e.seed*20)*.03/* knapp unter der Wasseroberfläche (-.38), über dem flachen Meeresboden (-.46) */,e.y/S);obj.rotation.y=e.seed*6.28+Math.sin(t*.5+e.seed*9)*.15;
       obj.children.forEach(f=>{if(f.userData.ring){const k=(t*.45+e.seed*3)%1;f.scale.setScalar(1.2+k*2.8);f.material.opacity=(1-k)*.55;f.position.y=.05;return}const p=f.userData.ph||0;f.position.y=-.1+Math.sin(t*2+p*2+e.seed*9)*.06;if(e.type==='fish')f.rotation.y=Math.sin(t*1.5+p)*.4})}
     else if(e.kind==='animal')r3Animal(o,e,h,dt,t);
     o.seen=true;o.e=e}
@@ -538,14 +538,14 @@ function r3Unit(o,e,h,dt,t){
       const swA=G.t-(e.swing||-9),wind=e.state==='attack'&&!moving&&e.cd>0&&e.cd<.55&&d.cd>.6;/* Ausholen schon vor dem Schlag (Takt = Abklingzeit) */
       let wantW=!hunt&&((e.state==='attack'&&(swA<1||wind))||(!moving&&G.t-(e.healT||-9)<.6))?'attack':(work||build||hunt)?'work':moving?'walk':'idle';
       /* Jubel: Kampf vorbei, kein Feind mehr in Sicht → die meisten reissen die Waffe hoch (einmal je Kampf) */
-      if(rig.acts.jubel&&e.swing&&e.swing!==o.chS&&!d.gather&&!d.passive&&wantW==='idle'&&e.state==='idle'&&swA>1.1+(e.id%7)*.12&&swA<6){o.chS=e.swing;if(e.id%4){o.ch=G.t+1.6;if(e.id%3===0)sfx('yell',e)}}
+      if(rig.acts.jubel&&e.swing&&e.swing!==o.chS&&!d.gather&&!d.passive&&wantW==='idle'&&e.state==='idle'&&swA>1.1+(e.id%7)*.12&&swA<6){o.chS=e.swing;if(e.id%4){o.ch=G.t+1.6;const q=R3.chq=(R3.chq||[]).filter(t=>G.t-t<1.3&&t<=G.t);q.push(G.t);if(q.length===4)sfx('cheer',e);else if(e.id%4===1)sfx('yell',e)}}
       if(o.ch>G.t&&wantW==='idle')wantW='jubel';
       const wp=rig.wp&&near?wkPhase(o,e,kd,dt,wantW,hunt,d):null;if(wantW!=='work')o.pg=undefined;
       /* Fernsicht: kleine Figuren (unter ~30 Pixel Höhe, weit herausgezoomt) rechnen ihr Skelett nur jedes 2. (unter ~18 Pixel jedes 3.) Bild, versetzt nach Nummer, mit der angesammelten Zeit; bei Wechsel der Tätigkeit sofort */
       const hpx=R3.k*25,thr=Math.max(hpx<18?3:hpx<30?2:1,wantW==='idle'&&!(o.fl>0)?2:1,wantW==='walk'&&hpx<45?2:1)/* Leerlauf-Atmen braucht keine 60 Hz; kleine gehende Figuren auch nicht */;o.ad=(o.ad||0)+dt;
       if(thr<2||o.lw!==wantW||(R3.fn+e.id)%thr===0||o.ad>.12){const adt=o.ad;o.ad=0;o.lw=wantW;
       EKMODELS.animate(rig,wantW,adt,moving?Math.max(.6,d.spd/60):1,kd,{v:moving?d.spd*(e.spk||1)*(e.rage>G.t?RAGE.spd:1)/10/(rig.g.scale.x||1):0,hit:o.fl>.2&&!(swA<.45||wind),atk:wantW==='attack'&&e.state==='attack'?{s:swA,cd:e.cd||0,per:d.cd}:null,fight:(e.state==='attack'||e.state==='amove')&&!d.gather&&e.type!=='worker',
-        near,ph:wp?wp.ph:undefined,n:o.wn||0,cv:e.carry>0&&e.state==='return',ct:e.ctype})}
+        near,takt:!d.gather&&!d.passive&&!!rig.human,ph:wp?wp.ph:undefined,n:o.wn||0,cv:e.carry>0&&e.state==='return',ct:e.ctype})}
       e._wi=!!(wp&&rig.wp.cur&&(kd==='chop'||kd==='mine'));/* Späne kommen dann vom Aufprall (r3Impact), nicht vom Takt in render.js */
       if(wp&&wp.imp)r3Impact(o,e,kd,rig);
       /* Figur tritt beim Arbeiten bis auf Griffweite an Baum/Strauch heran (nur Darstellung, die Spielposition bleibt) */
@@ -622,7 +622,7 @@ function r3Frame(list,rings,dt){r3Dyn(dt);
     u.uT.value=t;u.uI.value=k*1.5;u.uIce.value=R3.ice||0;u.uSun.value=smooth3(-.05,.25,el);u.uL.value.set(R3.sd[0]/sdl,R3.sd[1]/sdl,R3.sd[2]/sdl);u.uSunC.value.copy(r3.sun.color).lerp(TC1.setRGB(1,1,1),.35);
     /* Helligkeit des Wassers folgt dem Licht (Tageszeit, Jahreszeit); der Shader ist unbeleuchtet */u.uLit.value=Math.max(.15,Math.min(1.15,(r3.sun.intensity*Math.max(0,el)+r3.hemi.intensity*.9)/2.9));
     u.uSky.value.copy(SKY.hor).multiplyScalar(ENVK.v)}
-  FLORA.tick(t);TER.frame(dt);SURF.frame();
+  FLORA.tick(t);BIRD.tick(dt);TER.frame(dt);SURF.frame();
   {const V=R3.view,N=R3.nodeV,ck=Math.round(cam.yaw*12)+','+Math.round(cam.pitch*12);if(ck!==R3.camK){R3.camK=ck;R3.nodeT=0}if(Math.abs(Math.log(cam.z/(R3.nodeZ||cam.z)))>.02)R3.nodeT=0;if(V&&N&&(Math.abs((V.x0+V.x1)/2-N.x)>70||Math.abs((V.y0+V.y1)/2-N.y)>70||Math.abs((V.x1-V.x0)-N.w)>150))R3.nodeT=0}
   r3Lod();R3.nodeT-=dt;R3.gsT=(R3.gsT||0)-dt;if(R3.nodeT<=0){R3.nodeT=R3.apBusy?.06:.4;r3Nodes();if(R3.gsT<=0){R3.gsT=.4;r3GrassShade()}else r3GrassView()}else r3GrassView();if(FALL.length)r3Fall(G.paused?0:dt*Math.min(3,G.speed||1));if(SHK.size)r3Shake(dt)
   if(typeof WPOSE!=='undefined')WPOSE.n=0;R3.fn=(R3.fn||0)+1;r3Sync(list,dt,t);if(EGO.on)EGO.hide();r3Smoke(Math.min(dt,.1),t);r3Fire(Math.min(dt,.1),t);r3Lamps(Math.min(dt,.1),t);r3Proj();r3Weather(Math.min(dt,.1),t);r3RainFx(Math.min(dt,.1),t);
@@ -759,18 +759,32 @@ function r3ProjInit(){
   const balls=new THREE.InstancedMesh(new THREE.SphereGeometry(.26,10,8),new THREE.MeshStandardMaterial({color:0x2b2b30,roughness:.7,metalness:.3}),120);balls.count=0;balls.frustumCulled=false;balls.castShadow=false;
   const trac=new THREE.InstancedMesh(new THREE.BoxGeometry(.05,.05,1.2),new THREE.MeshBasicMaterial({color:0xfff2b0,fog:false}),150);trac.count=0;trac.frustumCulled=false;
   r3.scene.add(arrows,balls,trac);r3.proj={arrows,balls,trac,o:new THREE.Object3D(),v:new THREE.Vector3()}}
+let PROJN=0;const projId=p=>p.n||(p.n=++PROJN),PULVER=/^(cannon|howitzer|tank|galleon|ironclad|bertha|bomber)$/;
+/* Mündungsfeuer und Rauch an der Waffe, Einschlag grosser Geschosse: Erdfontäne, Wassersäule oder Splitter */
+function r3Muzzle(p,su){const pw=su&&PULVER.test(su.type),R=Math.random,c=Math.cos(p.a||su.fa||0),s=Math.sin(p.a||su.fa||0),d=(su.r||6)*(pw?1.5:1.1)+(pw?6:7),x=su.x+c*d,y=su.y+s*d,z=pw?13:12.5,k=pw?3:1;
+  for(let i=0;i<2+k*2;i++)addPart('spark',x,y,z,c*(40+R()*60)*k*.6+(R()-.5)*22,s*(40+R()*60)*k*.6+(R()-.5)*22,(R()-.3)*16,.09+R()*.09,pw?2.2:1.1,'255,214,140');
+  for(let i=0;i<k*2;i++)addPart('dust',x+c*i*2,y+s*i*2,z,c*(12+R()*22)*k*.5+(R()-.5)*8,s*(12+R()*22)*k*.5+(R()-.5)*8,5+R()*5,.8+R()*.6*k,pw?7:3,'214,210,204')}
+function r3Impact3(q){const R=Math.random,x=q.x,y=q.y,w=terrAt(x,y)<2;
+  if(w){for(let i=0;i<12;i++){const a=R()*6.283,v=4+R()*16;addPart('dust',x,y,1,Math.cos(a)*v,Math.sin(a)*v,45+R()*45,.9+R()*.4,3.5+R()*3,'228,240,246')}sfx('splash',{kind:'unit',team:0,x,y});return}
+  const n=q.pw?1:.6;if(q.pw)for(let i=0;i<9;i++){const a=R()*6.283,v=18+R()*50;addPart('spark',x,y,5,Math.cos(a)*v,Math.sin(a)*v,20+R()*60,.25+R()*.3,1.8,'255,196,96')}
+  for(let i=0;i<14*n;i++){const a=R()*6.283,v=14+R()*40;addPart('chip',x,y,3,Math.cos(a)*v,Math.sin(a)*v,50+R()*75,1,2,R()<.5?'92,74,52':'120,104,80');PARTS[PARTS.length-1].big=1.4+R()*2}
+  for(let i=0;i<13*n;i++){const a=R()*6.283,v=6+R()*22;addPart('dust',x,y,3+R()*6,Math.cos(a)*v,Math.sin(a)*v,18+R()*26,1.3+R()*.9,10+R()*7,q.pw?'104,92,78':'150,132,106')}
+  if(OPT.shake!==false)RUIN.beben=Math.min(1,RUIN.beben+Math.max(0,1-Math.hypot(x-cam.x,y-cam.y)/420)*(q.pw?.16:.07))}
 function r3Proj(){
   if(!R3.ok){R3.proj3=false;return}const P=r3.proj||(r3ProjInit(),r3.proj),Sc=R3.S,on=!!(G&&G.proj)&&!R3.saverOn;R3.proj3=on;
   let na=0,nb=0,nt=0;const o=P.o;
+  const run=on&&!G.paused&&!G.netPause,PL=R3.prL||(R3.prL=new Map());if(R3.prG!==G){PL.clear();R3.prG=G}R3.prN=(R3.prN||0)+1;
   if(on)for(const p of G.proj){if(p.dead)continue;const egT=EGO.on&&EGO.e&&p.free&&p.src===EGO.e.id;if(egT)continue;/* Ego-Freischuss zeichnet render.js weiter als Spur */
     let tx,ty;if(p.free){tx=p.tx;ty=p.ty}else{const t=G.byId.get(p.tid);if(!t)continue;tx=t.x;ty=t.y}
-    if(p._s==null){p._s=[p.x,p.y];p._d0=Math.max(1,Math.hypot(tx-p.x,ty-p.y));const sb=G.byId.get(p.src);p._h0=sb?(sb.kind==='bld'?entH(sb)*.8/Sc:1.6):1.6;if(p.gun)p._h0=1.3}
+    if(p._s==null){p._s=[p.x,p.y];p._d0=Math.max(1,Math.hypot(tx-p.x,ty-p.y));const sb=G.byId.get(p.src);p._h0=sb?(sb.kind==='bld'?entH(sb)*.8/Sc:1.6):1.6;if(p.gun)p._h0=1.3;if(sb&&run&&sb.kind==='unit'&&(p.gun||PULVER.test(sb.type))&&shown(sb))r3Muzzle(p,sb);p._pw=!!(sb&&PULVER.test(sb.type))}
+    if(p.big){const n=projId(p),q=PL.get(n)||{};q.x=tx;q.y=ty;q.pw=p._pw;q.f=R3.prN;q.d=Math.hypot(tx-p.x,ty-p.y);PL.set(n,q)}
     const rem=Math.hypot(tx-p.x,ty-p.y),f=Math.max(0,Math.min(1,1-rem/p._d0)),big=!!p.big,gun=!!p.gun;
     const arc=gun?0:Math.min(big?9:6,p._d0/Sc*(big?.45:.22)),h0=hAt(p._s[0],p._s[1])+p._h0,h1=hAt(tx,ty)+(p.free?.3:1.1),y=h0+(h1-h0)*f+arc*4*f*(1-f),dy=(h1-h0)/p._d0*Sc+arc*4*(1-2*f)/p._d0*Sc/* Steigung je Welteinheit */;
     o.position.set(p.x/Sc,y,p.y/Sc);P.v.set(Math.cos(p.a),dy,Math.sin(p.a)).normalize();o.lookAt(o.position.x+P.v.x,o.position.y+P.v.y,o.position.z+P.v.z);
-    if(big){o.scale.setScalar(1.3);o.updateMatrix();if(nb<120)P.balls.setMatrixAt(nb++,o.matrix)}
+    if(big){o.scale.setScalar(p._pw?.5:.85);o.updateMatrix();if(nb<120)P.balls.setMatrixAt(nb++,o.matrix)}
     else if(gun){o.scale.setScalar(1);o.updateMatrix();if(nt<150)P.trac.setMatrixAt(nt++,o.matrix)}
     else{o.scale.setScalar(1);o.updateMatrix();if(na<300)P.arrows.setMatrixAt(na++,o.matrix)}}
+  for(const[n,q]of PL)if(q.f!==R3.prN){PL.delete(n);if(run&&q.d<90&&fogVis[fogIdx(q.x,q.y)]===1)r3Impact3(q)}
   if(P.arrows.count||na){P.arrows.count=na;P.arrows.instanceMatrix.needsUpdate=true}if(P.balls.count||nb){P.balls.count=nb;P.balls.instanceMatrix.needsUpdate=true}if(P.trac.count||nt){P.trac.count=nt;P.trac.instanceMatrix.needsUpdate=true}}
 
 /* Einschlag (Lebensverlust einer sichtbaren Einheit/eines Tiers/Gebäudes): kurze helle Funken bzw. Splitter aus dem Flammen-Pool (fliegen weg und fallen) und ein kleiner Staubhauch aus dem Rauch-Pool.

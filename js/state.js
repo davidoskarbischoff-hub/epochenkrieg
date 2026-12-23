@@ -86,7 +86,7 @@ function sfx(name,e){if(NET.cap)return;if(NET.host&&e&&G&&G.ev&&G.ev.length<14&&
 let G=null,bg=null,bgSmall=null,diff='normal',aiStyle='balanced';
 /* Mehrspieler: host = rechnet das Spiel, client = zeigt den Stand und schickt Befehle. send = Funktion zum anderen Spieler. */
 const NET={mp:false,host:false,client:false,send:null,cap:null,tgtSet:false,tgt:null,trust:false,acc:0,lastSnap:0};
-const SFXNET=new Set(['grunt','yell','hit','arrow','boom','shot','die','crumble','chop','mine','pick','hammer']);
+const SFXNET=new Set(['charge','dead','sink','splash','grunt','yell','hit','arrow','boom','shot','die','crumble','chop','mine','pick','hammer']);
 const sel=new Set();
 let placing=null,armed=false,drag=null,panelSig='',uiT=0,lastClick={t:0,id:-1};
 /* Mauer ziehen: {sx,sy = Bildschirmpunkt beim Drücken, x,y = Spielpunkt, line = schon gezogen (sonst einfacher Klick), shift} */

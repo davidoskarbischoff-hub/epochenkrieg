@@ -113,6 +113,6 @@ Alle Figuren sind aus **MakeHuman** (makehumancommunity.org) gebaut: Körper, Ge
 Tiger und Säbelzahntiger sind Umformungen des Wolfs von Quaternius (CC0), Fell und Gesicht selbst gemalt (`tools/figuren/katze.py`).
 
 ## Waffen und Geräte (`models/poly/`)
-Poly Haven (polyhaven.com), alle CC0: cannon_01, bolt_action_rifle_7_62 (Gewehr; als Muskete umgeformt), antique_estoc, wooden_handle_saber, wooden_axe_02, wooden_hammer_01, kite_shield, wooden_military_crate, ammo_box. Vereinfacht mit `tools/figuren/waffen.mjs`.
+Poly Haven (polyhaven.com), alle CC0: cannon_01, bolt_action_rifle_7_62 (Gewehr; als Muskete umgeformt), antique_estoc, wooden_handle_saber, wooden_axe_02, wooden_hammer_01, kite_shield, wooden_military_crate, ammo_box, ship_pinnace (Galeone), modular_fort_01 (Burg, Turm, Mauer, Tor: Bauteile neu zusammengesetzt), stone_fire_pit, treasure_chest, wooden_barrels_01. Vereinfacht mit `tools/figuren/waffen.mjs`.
 
 Code: `js/vendor/meshopt-simplifier.js` = meshoptimizer 1.3.0 von Arseny Kapoulkine (MIT-Lizenz).

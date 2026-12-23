@@ -137,3 +137,11 @@ vec3 overlay(vec3 col,vec3 wp){vec2 uv=wp.xz/uSz;
   let fowT=null,blank=null;
   function frame(dt){U.uQ.value=gfxQ>0?1:0;fowT.needsUpdate=true;if(!blank){blank=new THREE.DataTexture(new Uint8Array(4),1,1);blank.needsUpdate=true}U.uFow.value=typeof ROOM!=='undefined'&&ROOM.wide()?blank:fowT;/* Menü/Anflug: ganze Karte ohne Kriegsnebel */U.uWet.value=(R3.rain||0);U.uOre.value=NODES&&nodeEpochOk({type:'stone'},0)?1:0;U.uT0.value=(U.uT0.value||new THREE.Color()).set(TC[0]);U.uT1.value=(U.uT1.value||new THREE.Color()).set(TC[1]);U.uBk.value=EGO.on||(typeof ROOM!=='undefined'&&ROOM.wide())?0:1;tick(dt)}
   return{T,U,material,beach:()=>BE=beach(),setup,ao,frame,border,wearAt,macro,get wear(){return wear},packWear,unpackWear,wearBytes:()=>wearB}})();
+/* Kriegsnebel auch auf Pflanzen und Felsen (Instanzen): dieselbe Entsättigung wie im Boden, eine Abfrage je Eckpunkt am Fusspunkt. Vorher leuchteten Gras und Bäume grün auf grauem Boden */
+function NEB(s){s.uniforms.uFow=TER.U.uFow;s.uniforms.uSz=TER.U.uSz;
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform sampler2D uFow;uniform vec2 uSz;varying float vNeb;').replace('#include <begin_vertex>',`#include <begin_vertex>
+vNeb=0.0;
+#ifdef USE_INSTANCING
+{vec2 nu=(modelMatrix*vec4(instanceMatrix[3].xyz,1.0)).xz/uSz;if(uSz.x>1.0&&nu.x>0.0&&nu.y>0.0&&nu.x<1.0&&nu.y<1.0)vNeb=clamp(texture2D(uFow,nu).a*1.4,0.0,.93);}
+#endif`);
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vNeb;').replace('#include <roughnessmap_fragment>','diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.3,.55,.15)))*vec3(.56,.64,.74)*1.0,vNeb);\n#include <roughnessmap_fragment>')}

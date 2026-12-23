@@ -106,7 +106,7 @@ function healAura(){const got=new Map();
     for(const u of c.slice(0,HEAL_N)){h.healT=G.t;const v=hv*(u.type==='healer'?.5:1)*(1+u.maxHp/400)*(G.t-(u.lh||-99)<4?HEAL_COMBAT:1);(got.get(u)||got.set(u,[]).get(u)).push(v)}}
   for(const [u,l] of got){l.sort((a,b)=>b-a);let v=l[0];for(let k=1;k<l.length;k++)v+=l[k]*HEAL_STACK;u.hp=Math.min(u.maxHp,u.hp+v)}}
 /* Kampfrausch: kurzzeitig mehr Schaden und Tempo für alle gewählten Truppen */
-function useRage(team,ids){let n=0;for(const id of ids){const u=G.byId.get(id);if(!u||u.dead||u.team!==team||u.kind!=='unit'||UNITS[u.type].passive||UNITS[u.type].naval||u.upj)continue;if((u.rageCd||0)>G.t)continue;u.rage=G.t+RAGE.dur;u.rageCd=G.t+RAGE.cd;n++}if(n&&team===0)sfx('yell');return n}
+function useRage(team,ids){let n=0;for(const id of ids){const u=G.byId.get(id);if(!u||u.dead||u.team!==team||u.kind!=='unit'||UNITS[u.type].passive||UNITS[u.type].naval||u.upj)continue;if((u.rageCd||0)>G.t)continue;u.rage=G.t+RAGE.dur;u.rageCd=G.t+RAGE.cd;n++}if(n&&team===0)sfx(n>4?'charge':'yell');return n}
 /* Angefangene Gebäude ohne Bauarbeiter bekommen einen: Arbeiter, der gerade nichts Wichtiges trägt, hilft beim Fertigbauen */
 function autoFinish(){
   if(G.mp||!(autoBuildOn||(typeof advisor!=="undefined"&&advisor.auto)))return;
@@ -312,7 +312,7 @@ function damage(t,amt,src){
   if(t.team===1&&G.mp&&G.t-G.alertT1>12){G.alertT1=G.t;G.ev.push({t:'alert',x:Math.round(t.x),y:Math.round(t.y)})}
   if(t.hp<=0){kill(t);LEG.onKill(src,t);if(t.kind==='animal'&&src&&src.team>=0){const f=ANIMALS[t.type].food;if(f){G.res[src.team][ 'food']+=f;if(src.team===0&&!NET.cap)toast(tr('Beute erlegt: +{0} Nahrung',f),'good')}}}
 }
-function kill(e){if(e.dead)return;e.dead=true;if(e.type==='farm')for(const n of G.ents)if(n.type==='field'&&n.farm===e.id)n.dead=true;if(navBlocks(e))navStamp(e,-1);if(e.kind==='unit'||e.kind==='animal')sfx('die',e);else if(e.kind==='bld')sfx('crumble',e);sel.delete(e.id);if(e.kind==='unit')G.stats.lost[e.team]++;
+function kill(e){if(e.dead)return;e.dead=true;if(e.type==='farm')for(const n of G.ents)if(n.type==='field'&&n.farm===e.id)n.dead=true;if(navBlocks(e))navStamp(e,-1);if(e.kind==='unit'){const d=UNITS[e.type];sfx(d.naval?'sink':d.air||/^(tank|howitzer|cart|ram|catapult|cannon)$/.test(e.type)||d.siege?'boom':Math.random()<.6?'dead':'die',e)}else if(e.kind==='animal')sfx('die',e);else if(e.kind==='bld')sfx('crumble',e);sel.delete(e.id);if(e.kind==='unit')G.stats.lost[e.team]++;
   if(e.type==='hq'&&!G.over)G.over=e.team===0?'lose':'win';}
 /* Ego-Ansicht im Turm: der Spieler feuert selbst (Schaden, Reichweite, Nachladezeit wie die Automatik; solange er zielt, pausiert die Auto-Wahl).
    Gibt true zurück, wenn ein Schuss fiel. Mehrspieler: Gast schickt 'tfire', Gastgeber prüft Besitz (nach flipTeams ist der Gast Team 0). */

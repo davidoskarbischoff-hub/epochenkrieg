@@ -35,7 +35,7 @@ const FLORA=(()=>{
       if(leaf)f=f.replace('#include <map_fragment>','#include <map_fragment>\n{vec2 dt=fwidth(vMapUv)*1024.0;float mip=max(0.0,.5*log2(max(dt.x*dt.x,dt.y*dt.y)+1e-6));diffuseColor.a*=1.0+mip*.28;}').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')
         /* Gegenlicht scheint durch dünne Blätter */.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS>0\n{float tr=pow(max(0.0,dot(normalize(vViewPosition),-directionalLights[0].direction)*.5+.5),3.0);reflectedLight.directDiffuse+=diffuseColor.rgb*directionalLights[0].color*tr*.1*vA;}\n#endif');
       f=f.replace('#include <color_fragment>',(leaf?'#include <color_fragment>\n':'#ifdef USE_COLOR\ndiffuseColor.rgb*=dot(vColor,vec3(.34,.33,.33));\n#endif\n')+`diffuseColor.rgb*=vA;{float sn=clamp(uSn${d.snow?'+1.0':''},0.0,1.0)*smoothstep(.15,.75,vUp+(vA-.6)*.7);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,.96),sn*${leaf?'.92':'.6'});}`);
-      s.fragmentShader=f};
+      s.fragmentShader=f;NEB(s)};
     m.customProgramCacheKey=()=>'flo'+kind+(d.w||0)+(d.snow||0);return mats[id]=m}
   let bm=null;
   const has=k=>!!(H&&tex&&KEY[k]);
@@ -56,7 +56,7 @@ const FLORA=(()=>{
   function gmat(w){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,side:THREE.DoubleSide});m.envMapIntensity=.8;m.onBeforeCompile=s=>{s.uniforms.uW=UW;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uW;').replace('#include <begin_vertex>',`#include <begin_vertex>
 #ifdef USE_INSTANCING
  float wp=instanceMatrix[3].x*.16+instanceMatrix[3].z*.11,wv=sin(uW*1.5-wp*2.2)*.6+sin(uW*3.7+wp*6.0)*.25+sin(uW*.45-wp*.5)*.7;transformed.x+=wv*${w}*position.y*position.y;transformed.z+=wv*${w}*.5*position.y*position.y;
-#endif`);s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')};m.customProgramCacheKey=()=>'gras'+w;return m}
+#endif`);s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');NEB(s)};m.customProgramCacheKey=()=>'gras'+w;return m}
   function grassInit(){cells=new Map();gG=G;GP=mapPal(curMap,R3.se||'summer');rkF=shoreField(t=>t===3);lgF=shoreField(t=>t>=2);const q=GQ[gfxQ].grass,want=Math.round(q>=1.5?26000:q>=1?15000:q>=.5?7000:2600);
     if(!gm||cap!==want){for(const m of[gm,fm])if(m){r3.scene.remove(m);m.dispose()}cap=want;gm=new THREE.InstancedMesh(clump(),gmat(.22),cap);fm=new THREE.InstancedMesh(flower(),gmat(.16),2800);for(const m of[gm,fm]){m.frustumCulled=false;m.receiveShadow=true;m.castShadow=false;m.count=0;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.setColorAt(0,new THREE.Color(1,1,1));r3.scene.add(m)}}
     r3.i_tuft=gm;r3.i_flower=fm;r3.blk=new Uint8Array(FW*FH);r3.gKey=''}

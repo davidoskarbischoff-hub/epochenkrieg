@@ -65,13 +65,13 @@ const BSPEC={
 };
 const TSPEC=BSPEC.tower;
 const BLDS={
-  hq:{name:'Hauptlager',sight:280,claim:260,hp:1400,r:50,pop:10,drop:true,shoot:{rng:150,atk:6,cd:1.8}},
+  hq:{name:'Hauptlager',sight:280,claim:260,hp:2600,r:50,pop:10,drop:true,shoot:{rng:175,atk:11,cd:1.4}},
   house:{name:'Hütte',sight:150,claim:100,hp:250,r:22,pop:5,cost:{wood:50},time:14,ep:0,sub:'+5 Bevölkerung'},
   store:{name:'Lager',sight:170,claim:120,hp:350,r:23,drop:true,cost:{wood:80},time:16,ep:0,sub:'Abgabestelle'},
   airfield:{name:'Flugplatz',sight:200,claim:120,hp:800,r:42,cost:{wood:300,iron:200,gold:100},time:40,ep:6,sub:'Bildet Flugzeuge aus'},
-  barracks:{name:'Kaserne',sight:190,claim:130,hp:700,r:36,cost:{wood:150},time:24,ep:0,sub:'Bildet Krieger aus'},
+  barracks:{name:'Kaserne',sight:190,claim:130,hp:950,r:36,cost:{wood:150},time:24,ep:0,sub:'Bildet Krieger aus'},
   harbor:{name:'Hafen',sight:190,claim:140,hp:600,r:28,drop:true,cost:{wood:120},time:20,ep:0,sub:'Boote und Fischfang'},
-  castle:{name:'Burg',sight:340,claim:250,hp:1600,r:58,cost:{wood:200,stone:260,iron:80},time:45,ep:3,shoot:{rng:205,atk:15,cd:1.3},sub:'Starke Festung, erobert Land'},
+  castle:{name:'Burg',sight:340,claim:250,hp:2800,r:58,cost:{wood:200,stone:260,iron:80},time:45,ep:3,shoot:{rng:205,atk:15,cd:1.3},sub:'Starke Festung, erobert Land'},
   wonder:{name:'Weltwunder',sight:360,claim:260,hp:3600,r:60,cost:{food:4000,wood:4000,stone:2500,gold:800},time:170,ep:3,sub:'Hält es 8 Minuten, gewinnst du die Partie. Nur eines je Volk'},
   wall:{name:'Mauer',sight:60,hp:520,r:11,cost:{wood:8,stone:3},time:5,ep:1,sub:'Palisade, später Stein und Sperren – Ziehen mit gedrückter Maustaste'},
   gate:{name:'Tor',sight:80,hp:480,r:13,cost:{wood:30,stone:8},time:10,ep:1,passable:true,sub:'Einheiten kommen hindurch'},
@@ -143,7 +143,7 @@ const RES=['food','wood','stone','iron','gold','oil'],RN={food:'Nahrung',wood:'H
 const RES_EP={stone:1,iron:2,gold:3,oil:5},MINE_RT={stone:'mine',iron:'mine',gold:'mine',oil:'derrick'}; /* ab welcher Epoche eine Ressource erscheint; Erz und Gold brauchen eine Mine in der Nähe */
 const MINE_RNG=150,TRADE={sell:.5,buy:1,lot:100}; /* Markt: 100 Rohstoff -> 50 Gold, 100 Gold -> 100 Rohstoff */
 /* army = Faktor für die Heeresgrösse der KI; pace = Tempo-Faktor für die frühesten Aufstiegszeiten der KI (kleiner = schneller) */
-const DIFF={leicht:{gather:.6,first:780,wave:3,pace:1.55,army:.35,wk:.95,spare:0},normal:{gather:.8,first:560,wave:7,pace:1.3,army:.72,wk:1.2,spare:.35},schwer:{gather:1.35,first:240,wave:6,pace:.8,army:1.35,wk:1.6,spare:.75}}; /* spare = wie viel Heer (Anteil der Grundgrenze) die KI zusätzlich baut, wenn Rohstoffe ungenutzt liegen */
+const DIFF={leicht:{gather:.6,first:780,wave:3,pace:1.55,army:.35,wk:.95,spare:0},normal:{gather:.8,first:560,wave:7,pace:1.2,army:.8,wk:1.2,spare:.35},schwer:{gather:1.3,first:330,wave:9,pace:.8,army:1.35,wk:1.6,spare:.75}}; /* spare = wie viel Heer (Anteil der Grundgrenze) die KI zusätzlich baut, wenn Rohstoffe ungenutzt liegen */
 /* Gegner-Typen (unabhängig von der Schwierigkeit): wk = Arbeiter-Faktor, pace = Aufstiegstempo (kleiner = früher), army = Heeresgrösse, first = Zeit bis zum ersten Angriff, wave = Truppen für den Angriff,
    tow = Zusatz-Türme, bar = Zusatz-Kasernen, def = Verteidigungsradius */
 const AI_STYLES={

@@ -94,6 +94,7 @@ function attackMove(wx,wy,append){
   if(NET.client){const us=ownSel().filter(e=>e.kind==='unit'&&!UNITS[e.type].passive);NET.send({c:'amove',ids:us.map(e=>e.id),x:wx,y:wy,append:!!append});armed=false;fxMark(wx,wy,'attack');return}
   const units=ownSel().filter(e=>e.kind==='unit'&&!UNITS[e.type].passive);const cols=Math.ceil(Math.sqrt(units.length));
   const spots=formationSpots(units,wx,wy,curForm);units.forEach((u,i)=>{giveOrder(u,{t:'amove',x:spots[i].x,y:spots[i].y},append)});
+  if(units.length>=7){let x=0,y=0;for(const u of units){x+=u.x/units.length;y+=u.y/units.length}const m=units.reduce((a,u)=>Math.hypot(u.x-x,u.y-y)<Math.hypot(a.x-x,a.y-y)?u:a);sfx('charge',m)}/* grosses Heer: Schlachtruf */
   armed=false;fxMark(wx,wy,'attack');
 }
 /* Markt: 100 Rohstoff gegen Gold verkaufen (dir='sell') oder 100 Rohstoff für Gold kaufen (dir='buy') */

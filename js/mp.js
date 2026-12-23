@@ -23,7 +23,7 @@ function encodeSnap(){
   return{t:r1(G.t),over:G.over,res:G.res.map(r=>({food:Math.floor(r.food),wood:Math.floor(r.wood),stone:Math.floor(r.stone),iron:Math.floor(r.iron),gold:Math.floor(r.gold||0),oil:Math.floor(r.oil||0)})),epoch:G.epoch.slice(),nat:G.nation.slice(),
     adv:G.adv.map(a=>a?{t:r1(a.t),time:a.time}:null),tech:G.tech.map(t=>[...t]),rs:G.rs.map(a=>a.map(r=>({id:r.id,t:r1(r.t),time:r.time}))),
     jobs:G.jobs.map(a=>a.map(j=>({label:j.label,t:r1(j.t),time:j.time,to:j.to,n:j.n,team:j.team}))),stats:{lost:G.stats.lost.slice(),trained:G.stats.trained.slice()},
-    si:(G.sites||[]).map(s=>s.done).join(''),U,B,N,A,bn:G.bones||[],P:G.proj.map(p=>[Math.round(p.x),Math.round(p.y),Math.round(p.a*100)/100,p.big?1:0,p.gun?1:0])}}
+    si:(G.sites||[]).map(s=>s.done).join(''),U,B,N,A,bn:G.bones||[],P:G.proj.map(p=>[Math.round(p.x),Math.round(p.y),Math.round(p.a*100)/100,p.big?1:0,p.gun?1:0,projId(p),p.tid||0,p.src||0,p.free?Math.round(p.tx):0,p.free?Math.round(p.ty):0])}}
 /* Nur Geändertes senden: Einheiten/Gebäude/Tiere, die sich seit dem letzten Stand nicht verändert haben, entfallen (alle 3 s ein voller Stand zum Abgleich). Sendetakt passt sich der Datenmenge an. */
 function sendSnap(){if(!NET.send)return;flipTeams();let snap;try{snap=encodeSnap()}finally{flipTeams()}snap.ev=G.ev;G.ev=[];
   const full=!NET.prev||G.t-(NET.fullT||0)>3,cur=new Map();let len=700;
@@ -56,7 +56,7 @@ function applySnap(s){
   if(s.d){for(const id of s.X||[]){const e=G.byId.get(id);if(e&&!e.dead)removeEnt(e)}}
   else for(const e of G.ents)if(!e.dead&&(e.kind==='unit'||e.kind==='bld'||e.kind==='animal')&&!seen.has(e.id))removeEnt(e);
   for(const [id,amt] of s.N){const n=G.byId.get(id);if(n&&!n.dead){n.amount=amt;if(amt<=.5&&!n.regen)removeEnt(n)}}
-  G.proj=s.P.map(([x,y,a,big,gun])=>({x,y,a,big:!!big,gun:!!gun,dead:false}));
+  {const old=new Map(G.proj.map(p=>[p.n,p]));G.proj=s.P.map(([x,y,a,big,gun,n,tid,src,tx,ty])=>Object.assign(old.get(n)||{},{x,y,a,big:!!big,gun:!!gun,dead:false,n,tid,src},!tid&&tx!==undefined?{free:1,tx,ty}:{}))}/* gleiche Kennung = gleiches Geschoss (Flugbahn und Einschlag laufen weiter) */
   for(const ev of s.ev||[]){
     if(ev.t==='site'){toast(ev.m,'good');sfx('ready')}
     else if(ev.t==='s')sfx(ev.n,{x:ev.x,y:ev.y,team:0,kind:'x'});

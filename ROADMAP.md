@@ -1,6 +1,9 @@
 # Roadmap
 
 ## 23.12.2026: Weiterentwicklung
+- [x] Imposante Burg, Steintürme, Mauern, Tor und Galeone (fotogescannte Bauteile), Schatzkiste und Fässer an den Fundorten
+- [x] Echte Stimmen im Kampf, Pulverdampf, Einschläge, Vogelschwärme, Gleichschritt, Nebel auf Pflanzen
+- [x] Balance: Partien auf Normal dauern rund 45 Minuten statt 20
 - [x] Ego-Ansicht: richtige Augenhöhe, Figur von hinten (Mausrad), Schritte, Raumklang; echte Kanone, Musketen, Gewehre, Schwerter und Werkzeuge (Poly Haven); saubere Figuren aus der Ferne
 - [x] Sterben und Siegen: Reiter fallen vom Pferd, Schiffe sinken, Flugzeuge stürzen ab, Panzer brennen aus, Sieger jubeln; Panzer, Galeone und Haubitze größer; Fahrzeuge fahren nicht mehr rückwärts
 - [x] Größenverhältnisse Menschen/Gebäude, echte Menschen in jedem Zeitalter, neue Kampf-, Reit- und Arbeitshaltungen, runde Tiere
