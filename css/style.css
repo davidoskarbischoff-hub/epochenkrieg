@@ -605,3 +605,5 @@ body.ego #advisor{display:none}
 #wonbar em{grid-column:1/-1;height:4px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}#wonbar u{display:block;height:100%;border-radius:3px;text-decoration:none}
 #wonbar .foe{border-color:rgba(239,155,134,.6)}
 @media(max-width:640px){#wonbar{flex-direction:column;gap:6px}#wonbar button{min-width:150px;padding:5px 10px 6px}}
+/* Ego-Hinweis rutscht unter die Wunder-Leiste */
+body:has(#wonbar:not([hidden])) #egohud .eg-txt{top:calc(var(--topH,60px) + 84px)}

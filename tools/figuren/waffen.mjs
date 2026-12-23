@@ -13,6 +13,14 @@ const EP='modular_electricity_poles',PI='modular_industrial_pipes_01',PB='modula
 const balken=(a,b,d,q=EP,n='pole_small',h=5,y0=0)=>{const v=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...v),y=v.map(k=>k/l),r=Math.abs(y[1])>.9?[1,0,0]:[0,1,0];let x=[r[1]*y[2]-r[2]*y[1],r[2]*y[0]-r[0]*y[2],r[0]*y[1]-r[1]*y[0]];const m=Math.hypot(...x);x=x.map(k=>k/m);const z=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]],s=l/h;
  return[q,n,[x[0]*d,x[1]*d,x[2]*d,0,y[0]*s,y[1]*s,y[2]*s,0,z[0]*d,z[1]*d,z[2]*d,0,a[0]-y[0]*s*y0,a[1]-y[1]*s*y0,a[2]-y[2]*s*y0,1]]};
 const setz=(q,n,x,y,z,ry=0,s=1,c=[0,0,0],kx=0)=>{const w=ry*Math.PI/180,C=Math.cos(w),I=Math.sin(w),e=kx*Math.PI/180,D=Math.cos(e),E=Math.sin(e),[a,b,d]=Array.isArray(s)?s:[s,s,s];/* erst um x kippen, dann um y drehen */const M=[C*a,0,-I*a,0,I*E*b,D*b,C*E*b,0,I*D*d,-E*d,C*D*d,0];return[q,n,[...M,x-(M[0]*c[0]+M[4]*c[1]+M[8]*c[2]),y-(M[1]*c[0]+M[5]*c[1]+M[9]*c[2]),z-(M[2]*c[0]+M[6]*c[1]+M[10]*c[2]),1]]};
+/* Schwere Geschuetze der Weltkriegszeit: Rohr und Raeder der gescannten Kanone, Stahlrohre als Holme, Blech der Munitionskiste als Schild. art 0 Haubitze, 1 Belagerungsmoerser auf Bettung, 2 Dicke Bertha */
+function GESCHUETZ(art){const T=[],C='cannon_01',R=(x,r,b,z=0)=>T.push(setz(C,C+'_wheel_01',x,r,z,0,[b/.08,r/.15,r/.15],[-.37,.15,.47])),P=(x,y,z,w,h,t,ry=0,kx=0)=>T.push(setz('ammo_box','ammo_box',x,y,z,ry+90,[t/.08,h/.16,w/.26],[0,0,0],0)),
+  H=(a,b,d)=>T.push(balken(a,b,d,PI,PI+'_pipe02',1.96,-.98)),B=(y,z,sx,sz,g)=>T.push(setz(C,C+'_barrel',0,y,z,0,[sx,sx,sz],[0,.6,.3],-g)),
+  K=(x,y,z,w,h,l,kx)=>T.push(setz('ammo_box','ammo_box',x,y,z,0,[w/.08,h/.16,l/.26],[0,.08,0],kx));
+ if(art===0){R(-.78,.62,.13);R(.78,.62,.13);H([-.85,.62,0],[.85,.62,0],.7);B(1.02,.05,.72,1.05,16);H([0,.9,-.5],[0,1.2,1.0],.75);for(const x of[-1,1]){H([x*.24,.78,.15],[x*.42,.12,-2.3],.95);K(x*.42,.14,-2.35,.34,.34,.1,0);K(x*.3,.86,.05,.07,.5,.75,0)}for(const x of[-1,1])P(x*.52,.5,.42,.72,1.15,.05);P(0,.36,.42,.5,.42,.05);P(0,1.36,.42,.5,.3,.05)}
+ if(art===1){K(0,.16,-.1,2.5,.32,3.3,0);K(0,.42,-.15,1.7,.28,2.5,0);for(const x of[-1,1]){K(x*.62,1.0,-.1,.14,1.05,1.7,0);K(x*.62,1.6,-.05,.13,.5,.8,0);H([x*.34,1.1,-.75],[x*.34,2.75,.35],1.15);R(x*.78,.3,.1,.35)}B(1.55,-.05,2.0,1.35,58);H([-.75,1.55,0],[.75,1.55,0],1.5);T.push(setz('ammo_box','*',1.05,.32,1.1,20,1.6),setz('ammo_box','*',-1.0,.32,1.2,-10,1.6))}
+ if(art===2){for(const x of[-1,1]){R(x*1.12,.88,.34,.1);H([x*.42,1.35,.3],[x*.5,.3,-3.2],1.5);K(x*.52,1.45,.05,.12,1.0,1.7,0);K(x*.5,.28,-3.25,.6,.5,.16,0);P(x*.98,1.05,.75,1.0,1.5,.07)}H([-1.25,.88,.1],[1.25,.88,.1],1.4);K(0,.62,-1.9,1.0,.16,2.2,16);B(1.95,-.1,1.75,1.75,34);H([0,1.75,-.9],[0,2.85,1.0],1.7);P(0,.75,.75,.95,.6,.07)}
+ return T}
 function BOHR(){const T=[],H=14.5,w=y=>2.9+(.6-2.9)*y/H,e=[[-1,-1],[1,-1],[1,1],[-1,1]],Y=[.55,4.1,7.3,10.1,12.5];
  for(const[a,b]of e)T.push(balken([a*w(0),0,b*w(0)],[a*w(H),H,b*w(H)],2.7,EP,'pole_large',7));
  e.forEach(([a,b],i)=>{const[c,d]=e[(i+1)%4];Y.forEach((y,k)=>{const p=w(y);T.push(balken([a*p*1.05,y,b*p*1.05],[c*p*1.05,y,d*p*1.05],1.7));const y2=Y[k+1];if(y2){const r=w(y2);T.push(balken([a*p,y,b*p],[c*r,y2,d*r],1.05));T.push(balken([c*p,y,d*p],[a*r,y2,b*r],1.05))}})});
@@ -126,6 +134,9 @@ const L={
  pfalz:{...BAU,...STEINW,n:22000,bau:PFALZ()},wache:{...BAU,...STEINW,bau:WACHE()},palazzo:{...BAU,...PUTZ,n:26000,bau:PALAZZO()},schlosswache:{...BAU,...PUTZ,bau:SCHLOSSWACHE()},
  haus4:{...BAU,...PUTZ,n:5000,px:512,bau:HAUS(2,2,2,3.2,'clay_roof_tiles_02.jpg')},
  kaserne:{...BAU,bau:KASERNE()},rathaus:{...BAU,ff:.03,n:26000,bau:RATHAUS()},fabrik:{...BAU,bau:FABRIK()},haus5:{...BAU,n:5000,px:512,bau:HAUS(2,2,2,3)},haus6:{...BAU,n:9000,px:512,bau:HAUS(2,2,3,2.8)},
+ haubitze:{n:5200,px:512,fehler:.05,f:(x,y,z)=>[x,y,z],bau:GESCHUETZ(0),bild:{ammo_box:'green_metal_rust.jpg',modular_industrial_pipes_01:'green_metal_rust.jpg'},ton:[[/cannon/,[1.05,1.2,1.0]],[/pipe/,[1.15,1.05,.95]],[/ammo/,[1.6,1.4,1.3]]]},
+ moerser:{n:5200,px:512,fehler:.05,f:(x,y,z)=>[x,y,z],bau:GESCHUETZ(1),bild:{ammo_box:'green_metal_rust.jpg',modular_industrial_pipes_01:'green_metal_rust.jpg'},ton:[[/cannon/,[1.05,1.2,1.0]],[/pipe/,[1.15,1.05,.95]],[/ammo/,[1.6,1.4,1.3]]]},
+ bertha:{n:6000,px:512,fehler:.05,f:(x,y,z)=>[x,y,z],bau:GESCHUETZ(2),bild:{ammo_box:'green_metal_rust.jpg',modular_industrial_pipes_01:'green_metal_rust.jpg'},ton:[[/cannon/,[1.05,1.2,1.0]],[/pipe/,[1.15,1.05,.95]],[/ammo/,[1.6,1.4,1.3]]]},
  bohrturm:{n:9500,px:512,fehler:.2,f:(x,y,z)=>[x,y,z],bau:BOHR()},
  stellung:{n:7600,px:512,fehler:.2,f:(x,y,z)=>[x,y,z],bau:STELL(),bild:{compost_bags:'hessian.jpg'}},
  gewehr:{q:'bolt_action_rifle_7_62',ohne:/scope|wrap|bullet/,n:2600,px:512,f:(x,y,z)=>[(x+.31)*6.25,(y+.02)*6.25+G,z*6.25]},

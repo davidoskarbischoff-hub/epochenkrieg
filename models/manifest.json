@@ -2331,27 +2331,34 @@
   },
   "mark1": {
    "file": "neu/Tank-uYHpj7lz1J.glb",
-   "fit": "length",
+   "len": 4.5,
    "anim": {
     "walk": "Tank_Forward"
    },
-   "scale": 0.5
+   "tint": {
+    "Main": "#6d6a4c",
+    "Main_Light": "#8a8560",
+    "Main_Dark": "#4f4d38",
+    "Main_Details": "#3c3a2c",
+    "Wheels": "#2e2c26"
+   }
   },
   "renault": {
    "file": "neu/Tank-jWS1CLA0RO.glb",
-   "fit": "length",
+   "len": 4.4,
    "anim": {
     "walk": "Tank_Forward"
-   },
-   "scale": 0.5
+   }
   },
   "carro": {
-   "file": "neu/Tank-cW3zvvkMOM.glb",
-   "fit": "length",
-   "anim": {
-    "walk": "Tank_Forward"
-   },
-   "scale": 0.5
+   "file": "military/Light Tank.glb",
+   "len": 3.9,
+   "yaw": 90,
+   "tint": {
+    "Yellow_LightTank": "#8a7a52",
+    "Green_LightTank": "#6b6a45",
+    "GasTank_LightTank": "#5a5038"
+   }
   },
   "club": [
    {
@@ -2590,9 +2597,9 @@
    }
   },
   "plane": {
-   "file": "neu/Aeroplane by Gilang Romadhan - 9VeIc0cybp4.glb",
+   "file": "neu/bomber_tarn.glb",
    "fit": "length",
-   "yaw": 90
+   "scale": 1.0
   },
   "fighter": {
    "file": "neu/Airplane by Poly by Google - 6D4MwQoxK-K.glb",
@@ -3633,42 +3640,27 @@
   ],
   "howitzer": [
    {
-    "file": "military/Light Tank.glb",
+    "file": "poly/haubitze.glb",
     "epochs": [
      5,
      6
     ],
     "len": 4.6,
-    "yaw": 90,
-    "tint": {
-     "Yellow_LightTank": "#7a6a48",
-     "Green_LightTank": "#4f5236",
-     "GasTank_LightTank": "#5a5038"
-    }
+    "yaw": 90
    }
   ],
   "skoda": [
    {
-    "file": "military/Light Tank.glb",
-    "len": 4.2,
-    "yaw": 90,
-    "tint": {
-     "Yellow_LightTank": "#7a6a48",
-     "Green_LightTank": "#4f5236",
-     "GasTank_LightTank": "#5a5038"
-    }
+    "file": "poly/moerser.glb",
+    "len": 3.4,
+    "yaw": 90
    }
   ],
   "bertha": [
    {
-    "file": "military/Light Tank.glb",
-    "len": 4.2,
-    "yaw": 90,
-    "tint": {
-     "Yellow_LightTank": "#7a6a48",
-     "Green_LightTank": "#4f5236",
-     "GasTank_LightTank": "#5a5038"
-    }
+    "file": "poly/bertha.glb",
+    "len": 5.3,
+    "yaw": 90
    }
   ],
   "_rucksack": {
