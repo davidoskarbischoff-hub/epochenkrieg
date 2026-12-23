@@ -21,9 +21,6 @@ function init(){
     const sm=ac.createGain();sm.gain.value=.32;musG.connect(sm);sm.connect(cv);const ss=ac.createGain();ss.gain.value=.14;sfxG.connect(ss);ss.connect(cv)}
   noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);
   const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-  // Wind: leises, langsam an- und abschwellendes Rauschen
-  {const wg=ac.createGain(),ws=ac.createBufferSource(),wf=ac.createBiquadFilter(),lfo=ac.createOscillator(),lg=ac.createGain();ws.buffer=noiseBuf;ws.loop=true;wf.type='bandpass';wf.frequency.value=420;wf.Q.value=.4;
-    wg.gain.value=.035;lfo.frequency.value=.11;lg.gain.value=.022;lfo.connect(lg);lg.connect(wg.gain);ws.connect(wf);wf.connect(wg);wg.connect(sfxG);ws.start();lfo.start()}
   if(!musTimer)musTimer=setInterval(schedule,250);
 }
 
@@ -141,7 +138,8 @@ const FX={
   win:t=>[0,.2,.4,.7].forEach((d,i)=>{tone([392,494,587,784][i],t+d,.8,{type:'triangle',vol:.28})}),
   lose:t=>[0,.3,.6].forEach((d,i)=>{tone([330,262,196][i],t+d,1.1,{type:'sawtooth',vol:.18})})
 };
-const GAP={grunt:.5,yell:1.2,horn:4,growl:.8,deer:.6,chop:.18,mine:.18,pick:.18,hammer:.18,hit:.06,arrow:.06,die:.05,click:.03,select:.05,order:.05,drop:.1,crumble:.2};
+FX.clash=FX.hit;FX.treefall=t=>{noise(t,.5,{f:900,to:300,q:.8,vol:.3});noise(t+.5,.3,{f:300,to:90,q:.6,vol:.8})};
+const GAP={clash:.09,shot:.05,boom:.09,treefall:.4,grunt:.5,yell:1.2,horn:4,growl:.8,deer:.6,chop:.18,mine:.18,pick:.18,hammer:.18,hit:.06,arrow:.06,die:.05,click:.03,select:.05,order:.05,drop:.1,crumble:.2};
 /* ---- Aufnahmen (Ordner sounds/ und music/jingles/): ersetzen die Synthesizer-Geräusche, sobald sie geladen sind; fehlt eine Datei, bleibt der Synthesizer ----
    Pro Name eine Liste f (zufällig gewählt), v = Lautstärke, r = Tonhöhen-Streuung. Neue Aufnahmen: hier eintragen.
    Zusätze: ['datei',zahl] = Angleich-Faktor für eine besonders leise/laute Datei, p = Grund-Tonhöhe (1 = original),
@@ -160,12 +158,18 @@ const SAMPLES={
   mine:{f:[['sounds/impactMetal_light_004.ogg',1.27],['sounds/impactPlate_light_004.ogg',1.76]],v:1.1,r:.15,fx:.5},
   /* Busch: Rascheln (Stoff/Leder, stark angehoben – die Dateien sind sehr leise) plus Blätter-Körner und Stiel-Knacken aus FX.pick */
   pick:{f:[['sounds/cloth4.ogg',6.6],['sounds/handleSmallLeather.ogg',7.85],['sounds/handleSmallLeather2.ogg',10.5]],v:.6,r:.12,fx:.36},
+  /* Klingen ab der Eisenzeit, Gewehre, Geschütze, einstürzende Mauern, fallende Bäume, Raubtiere: echte Aufnahmen (CC0) */
+  clash:{f:['sounds/klinge1.ogg','sounds/klinge2.ogg','sounds/klinge3.ogg',['sounds/klinge4.ogg',1.3],['sounds/klinge5.ogg',1.2],['sounds/impactPunch_heavy_004.ogg',1.1]],v:.42,r:.12},
+  shot:{f:['sounds/schuss1.ogg','sounds/schuss2.ogg','sounds/schuss3.ogg'],v:.55,r:.1},
+  boom:{f:['sounds/kanone1.ogg','sounds/kanone2.ogg','sounds/kanone3.ogg','sounds/kanone4.ogg'],v:.8,r:.1},
+  growl:{f:[['sounds/raubtier2.ogg',.8],['sounds/raubtier3.ogg',.7]],v:.5,p:.8,r:.1},
+  treefall:{f:['sounds/baumfall.ogg'],v:1,r:.08},
   /* Bauen: das klare Holz-Klopfen klingt nach Hammer (früher fälschlich beim Holzfällen) */
   hammer:{f:['sounds/chop.ogg'],v:.8,r:.1},
   hit:{f:['sounds/impactPunch_heavy_004.ogg','sounds/knifeSlice.ogg','sounds/impactMetal_medium_004.ogg'],v:.6,r:.15},
   arrow:{f:['sounds/knifeSlice2.ogg','sounds/drawKnife1.ogg'],v:.5,r:.1},
   die:{f:['sounds/impactPunch_heavy_004.ogg','sounds/dropLeather.ogg'],v:.7,r:.2},
-  crumble:{f:['sounds/impactPlank_medium_004.ogg','sounds/doorClose_4.ogg','sounds/impactMetal_heavy_004.ogg'],v:.9,r:.2},
+  crumble:{f:['sounds/truemmer1.ogg','sounds/truemmer2.ogg','sounds/truemmer3.ogg'],v:1.3,p:.8,r:.15,fx:.5},
   built:{f:['sounds/confirmation_003.ogg'],v:.6},
   ready:{f:['sounds/confirmation_001.ogg'],v:.55},
   alert:{f:['sounds/impactBell_heavy_004.ogg'],v:.8},
@@ -186,7 +190,7 @@ function playSample(name,n,dest){
   src.connect(g);g.connect(dest);src.start(n+(d.at||0));
   if(d.fx&&FX[name]){const l=ac.createGain();l.gain.value=d.fx;l.connect(dest);cur=l;FX[name](n)} // Schicht: Synthesizer dazu
   return true}
-function play(name,pan=0,vol=1){
+function play(name,pan=0,vol=1){if(name==='hit'&&epoch>=1&&epoch<6&&Math.random()<.75)name='clash';
   if(!ac||sfxV<=0||!FX[name])return;if(!flags.voice&&(name==='grunt'||name==='yell'||name==='horn'))return;
   const n=ac.currentTime;if(last[name]&&n-last[name]<(GAP[name]||.02))return;last[name]=n;
   if(name==='hit'||name==='arrow'||name==='die'||name==='crumble')fight=Math.min(1,fight+.3);
@@ -378,7 +382,7 @@ function render(name,len=1.2,vol=1){
   try{play(name,0,vol)}finally{ac=keep[0];sfxG=keep[1];last[name]=keep[2]}
   return oc.startRendering().then(b=>[b.getChannelData(0),b.getChannelData(1)])}
 return{render,now:()=>fileOn()?MF[mWant][1]:null,dbg:()=>({file:mWant,fileOn:fileOn(),tracks:Object.fromEntries(Object.entries(mfp).map(([k,t])=>[k,{v:+t.v.toFixed(2),paused:t.el.paused,vol:+t.el.volume.toFixed(2),muted:t.el.muted,bad:t.bad,t:+t.el.currentTime.toFixed(1)}])),n:Object.keys(SBUF).length,ok:Object.values(SBUF).filter(Boolean).length,bad:Object.entries(SBUF).filter(e=>e[1]===false).map(e=>e[0])}),
-  init,play,
+  init,play,ctx:()=>({ac,master}),get battle(){return bat},
   setEpoch(e){epoch=Math.max(0,Math.min(PIECES.length-1,e|0))},
   setFlags(f){Object.assign(flags,f)},
   setBattle(v){bat=Math.max(0,Math.min(1,v))},

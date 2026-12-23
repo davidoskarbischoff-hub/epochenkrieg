@@ -14,8 +14,8 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [~] F Anzeigen im Spiel: schlanke Balken, dezente Zeichen statt Klötzen. Offen: Minikarte
 - [~] G Hauptmenü und Raum: Holztisch, Sessel, Büste, Leuchter, Parkett; Karte ohne Nebel. Offen: neues Titelbild aus der neuen Grafik
 - [ ] H Balance (Selbstspiel messen)
-- [ ] I Ton: Umgebungsgeräusche, bessere Effekte, Musikwechsel
-- [ ] J Eigene Ideen (Trampelpfade fertig; Veteranen, Ereignisse, Chronik am Ende)
+- [~] I Ton (`js/ambience.js`, `AMB`): Vögel, Wind, Brandung, Grillen, Regen, Feuer, Schlachtlärm nach Bildinhalt; echte Klingen, Gewehre, Kanonen, Trümmer. Offen: Musikwechsel prüfen
+- [ ] J Eigene Ideen (Trampelpfade und umstürzende Bäume fertig; Veteranen, Ereignisse, Chronik am Ende)
 - [ ] K Fehlersuche, Leistung, Mehrspieler-Test
 
 Regeln: siehe CLAUDE.md. Test auf echter Grafikkarte macht David.

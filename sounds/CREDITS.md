@@ -2,3 +2,20 @@
 | Datei | Quelle (Link) | Autor | Lizenz |
 |---|---|---|---|
 | ganzer Ordner | Kenney (Interface Sounds, Impact Sounds, RPG Audio) – kenney.nl, CC0 (vermutet, bitte auf der Download-Seite prüfen) | Kenney | CC0 | nein |
+
+## Neuaufbau (23.12.2026), alle von opengameart.org, Lizenz CC0
+| Datei | Quelle | Autor |
+|---|---|---|
+| `amb_voegel.ogg` | Park ambiences | Thimras |
+| `amb_wind.ogg` | wind1 | Luke.RUSTLTD |
+| `amb_brandung.ogg` | Beach Ocean Waves | jasinski (freesound) |
+| `amb_grillen.ogg` | Crickets Ambient Noise | Wolfgang_ |
+| `amb_regen.ogg` | Rain (loopable) | Ylmir |
+| `amb_feuer.ogg` | Fire Crackling | AntumDeluge |
+| `amb_schlacht.ogg` | Crowd Shouting/Speaking Ambience | StarNinjas |
+| `klinge*.ogg` | 20 Sword Sound Effects | StarNinjas |
+| `schuss*.ogg`, `kanone*.ogg` | 25 CC0 bang / firework SFX | rubberduck |
+| `truemmer*.ogg`, `raubtier*.ogg` | 80 CC0 RPG SFX | rubberduck |
+| `baumfall.ogg` | tree chop fall thud | kheetor |
+
+Bearbeitet (nahtlose Schleifen, Lautheit angeglichen) mit `tools/natur/ton.py`.

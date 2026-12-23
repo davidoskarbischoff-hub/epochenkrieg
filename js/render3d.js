@@ -82,7 +82,7 @@ function r3Tod(){
   const col=(hex,warmHex,blueHex,w,bl)=>TC2.setHex(hex).lerp(TC1.setHex(warmHex),w).lerp(TC1.setHex(blueHex),bl).getHex();
   r3Light({sun:[col(A.sun[0],0xff9d5a,0x8aa6e6,warm,blue),A.sun[1]*sunM],hemi:[col(A.hemi[0],0xffc79a,0x6f8ac8,warm*.5,blue*.6),col(A.hemi[1],0x7a5a3a,0x1c2a44,warm*.2,blue*.5),A.hemi[2]*hemM],fill:[col(A.fill[0],0xffb0a0,0x7f9bd8,warm*.3,blue*.5),A.fill[1]*(1+blue*.6)],exp:A.exp*expM,
     sky:col(A.sky,0x6a3a3a,0x0b1424,warm*.4,blue*.8),fog:col(A.fog,0xe8a77a,0x2c3d5e,warm*.4,blue*.62),sea:col(A.sea,0x3a4a52,0x0b1a30,warm*.2,blue*.6)});
-  R3.todOn=true;R3.todW=warm;R3.night=Math.max(0,Math.min(1,(.78-sunM)/.5))/* 0 am Tag, 1 in tiefer Nacht (Voll: Sonne×.2) */}
+  R3.todOn=true;R3.todW=warm;R3.night=Math.max(0,Math.min(1,m==="soft"?(.9-sunM)/.2:(.78-sunM)/.5))/* 0 am Tag, 1 in tiefer Nacht (Voll: Sonne×.2) */}
 function r3Season(){
   if(!R3.ok||typeof MOPT==='undefined')return;
   const se=MOPT.season||'summer',pal=(MAPS[curMap]||{}).pal||'green',A=Object.assign({},ATMO[se]||ATMO.summer),P=mapPal(curMap,se);
@@ -356,12 +356,12 @@ function r3Nodes(){
     if(e.type==='tree'){let dn=zdn;if(cl)dn=Math.min(dn,1-.8*flw*sm3((dd-.1)/.4));tf*=sm3((dn*1.22-trk(e.id))/.22);if(dn<1)tbst=Math.min(1.6,1+.28*(1/dn-1))} /* weit weg: weniger Bäume, die übrigen etwas grösser (Wald bleibt dicht, weniger Dreiecke) */
     if(tf<.02)continue;
     const k=Math.max(.5,Math.sqrt(e.amount/e.maxAmt)),sh=fogShade(e.x,e.y),h=hAt(e.x,e.y),x=e.x/S,z=e.y/S,sd=e.seed;
-    if(e.type==='tree'){const s=e.r/11*.62*(.85+sd*.35)*(.55+.45*k)*tbst*tf,tk=treeKind(e),v=.9+((sd*97)%1)*.2;{const ts=treeSea(tk.k,sd),fl=FLORA.has(ts[0]),hu=((sd*53)%1)*.36-.18,ix=fl?add(ts[0],tk.v,x,h-.05,z,sd*6.28,s,s*(.9+((sd*31)%1)*.3),v*sh*(1+hu),v*sh,v*sh*(1-hu*.6)):add(ts[0],tk.v,x,h-.05,z,sd*6.28,s,s*(.9+((sd*31)%1)*.3),v*sh*ts[1],(.95+((sd*53)%1)*.12)*v*sh*ts[2],v*sh*ts[3]);if(ix&&SHK.size){const sk=SHK.get(e.id);if(sk)sk.ix=ix}}}
+    if(e.type==='tree'){const s=e.r/11*.62*(.85+sd*.35)*(.55+.45*k)*tbst*tf,tk=treeKind(e),v=.9+((sd*97)%1)*.2;{const ts=treeSea(tk.k,sd),fl=FLORA.has(ts[0]),hu=((sd*53)%1)*.36-.18,ix=fl?add(ts[0],tk.v,x,h-.05,z,sd*6.28,s,s*(.9+((sd*31)%1)*.3),v*sh*(1+hu),v*sh,v*sh*(1-hu*.6)):add(ts[0],tk.v,x,h-.05,z,sd*6.28,s,s*(.9+((sd*31)%1)*.3),v*sh*ts[1],(.95+((sd*53)%1)*.12)*v*sh*ts[2],v*sh*ts[3]);if(ix)tl.get(e.id).ix=ix;if(ix&&SHK.size){const sk=SHK.get(e.id);if(sk)sk.ix=ix}}}
     else if(e.type==='bush'){const s=e.r/10*(.55+.45*k)*tf;add(e.amount<e.maxAmt*.25?'bushE':'bush',(sd*97)|0,x,h-.03,z,sd*6.28,s,s,sh,sh,sh)} /* fast leer gepflückt: Busch ohne Beeren */
     else{if(HIDDEN_NODES.has(e.type)){if(!nodeKnown(e)){if(!nodeEpochOk(e,0))hidT[e.type]=1;continue}if(hidT[e.type]&&ap[e.type]===undefined)ap[e.type]=G.t}if(!NSET[e.type])continue;const gk=grow(e.type),kv=Math.floor(sd*3)%3,base=e.r/10*(.6+.4*k)*.78*gk*tf;
       const nn=e.type==='oil'?1:5;for(let j=0;j<nn;j++){const a=sd*20+j*1.9,dd=j?e.r/S*.62:0,sz=base*(j?.55+((j*37+sd*50)%7)/14:1.05),xx=x+Math.cos(a)*dd,zz=z+Math.sin(a)*dd,cc=sh*(.92+(j%3)*.05);add(e.type,kv+j,xx,hAt(xx*S,zz*S)-.1,zz,a,sz,sz*(j?1:1.15),cc,cc,sh*(.95+(j%2)*.05))}}}
   /* Baumstümpfe: wo ein Baum gefällt wurde (verschwindet aus der Liste), bleibt ein Stumpf stehen – nur Deko, unter Gebäuden ausgeblendet */
-  for(const[id,t]of tl)if(t.f!==fr){tl.delete(id);R3.stumps.push({x:t.x,y:t.y,s:t.r/11*(1+t.sd*.35),ry:t.sd*40,v:id});if(R3.stumps.length>1500)R3.stumps.shift()}
+  for(const[id,t]of tl)if(t.f!==fr){tl.delete(id);if(t.ix&&inV(t.x,t.y,60)&&fr>3)treeFall(t);R3.stumps.push({x:t.x,y:t.y,s:t.r/11*(1+t.sd*.35),ry:t.sd*40,v:id});if(R3.stumps.length>1500)R3.stumps.shift()}
   const fadeAt=(x,y)=>{if(!cl)return 1;const q=Math.hypot(x-R3.cx,y-R3.cy)/cl;return q>.88?sm3((1-q)/.12):1};
   for(const t of R3.stumps){if(!inV(t.x,t.y,M)||(r3.blk&&r3.blk[fogIdx(t.x,t.y)]))continue;const f=fadeAt(t.x,t.y);if(f<.02)continue;const sh=fogShade(t.x,t.y);add('stump',t.v,t.x/S,hAt(t.x,t.y)-.03,t.y/S,t.ry,t.s*f,t.s*f,sh,sh,sh)}
   /* Getreide auf den Feldern: Reihen aus manifest.nodes.wheat (rows = [z, x von, x bis] im Feld-Modell, Breite 1), Höhe wächst mit der Nahrung im Feld */
@@ -495,6 +495,16 @@ function r3Impact(o,e,kd,rig){
   for(let i=0;i<(kd==='chop'?5:4);i++)addPart('chip',x,y,z+R()*4,-bx*(10+R()*30)+(R()-.5)*40,-by*(10+R()*30)+(R()-.5)*40,40+R()*50,.45+R()*.2,1.5+R(),c);
   if(kd==='chop'&&n.type==='tree')SHK.set(n.id,{t:0,ax:bx,az:by,ix:null})}
 /* Baumwackeln: die Instanz des getroffenen Baums kurz neigen (Matrix wird je Bild überschrieben, danach stellt r3Nodes sie wieder gerade) */
+/* gefällter Baum kippt um, schlägt auf, bleibt kurz liegen und versinkt (nur Darstellung, je Baum eine eigene Ein-Stück-Instanz desselben Modells) */
+const FALL=[];
+function treeFall(t){if(FALL.length>7||R3.saverOn||(typeof ROOM!=='undefined'&&ROOM.wide()))return;const m=r3.ns[t.ix.key]&&r3.ns[t.ix.key].L[t.ix.v];if(!m)return;
+  const L=(m.isMulti?m.parts:[m]).map(q=>{const c=new THREE.InstancedMesh(q.geometry,q.material,1);c.castShadow=true;c.receiveShadow=true;c.frustumCulled=false;c.setColorAt(0,_c.setRGB(1,1,1));r3.scene.add(c);return c});
+  FALL.push({L,p:t.ix.p,a:t.sd*40,t:0,x:t.x,y:t.y,h:0});sfx('treefall',{kind:'fx',x:t.x,y:t.y,team:0})}
+function r3Fall(dt){for(let i=FALL.length-1;i>=0;i--){const f=FALL[i];f.t+=dt;const T=1.25,k=Math.min(1,f.t/T);let a=1.5*k*k*k;if(f.t>T)a=1.5-.09*Math.exp(-(f.t-T)*6)*Math.abs(Math.sin((f.t-T)*13));
+    if(!f.h&&f.t>=T){f.h=1;for(let j=0;j<10;j++){const d=(1+j*.5)*8;addPart('dust',f.x+Math.cos(f.a)*d+(Math.random()-.5)*14,f.y+Math.sin(f.a)*d+(Math.random()-.5)*14,2,(Math.random()-.5)*26,(Math.random()-.5)*12,9,1.2,6,'150,132,96')}}
+    const sink=Math.max(0,f.t-4)*.55;_sa.set(Math.sin(f.a),0,-Math.cos(f.a));_sq.setFromAxisAngle(_sa,-a);_so.position.set(f.p[0],f.p[1]-sink,f.p[2]);_so.quaternion.setFromEuler(_sb.set(0,f.p[3],0)).premultiply(_sq);_so.scale.set(f.p[4],f.p[5],f.p[4]);_so.updateMatrix();
+    for(const c of f.L){c.setMatrixAt(0,_so.matrix);c.instanceMatrix.needsUpdate=true}
+    if(f.t>6.5){for(const c of f.L){r3.scene.remove(c);c.dispose()}FALL.splice(i,1)}}}
 const _so=new THREE.Object3D(),_sq=new THREE.Quaternion(),_sa=new THREE.Vector3(),_sb=new THREE.Euler();
 function r3Shake(dt){
   for(const[id,s]of SHK){s.t+=dt;const done=s.t>.9;if(!s.ix){if(done)SHK.delete(id);continue}
@@ -605,7 +615,7 @@ function r3Frame(list,rings,dt){r3Dyn(dt);
     u.uSky.value.copy(SKY.hor).multiplyScalar(ENVK.v)}
   FLORA.tick(t);TER.frame(dt);SURF.frame();
   {const V=R3.view,N=R3.nodeV,ck=Math.round(cam.yaw*12)+','+Math.round(cam.pitch*12);if(ck!==R3.camK){R3.camK=ck;R3.nodeT=0}if(Math.abs(Math.log(cam.z/(R3.nodeZ||cam.z)))>.02)R3.nodeT=0;if(V&&N&&(Math.abs((V.x0+V.x1)/2-N.x)>70||Math.abs((V.y0+V.y1)/2-N.y)>70||Math.abs((V.x1-V.x0)-N.w)>150))R3.nodeT=0}
-  r3Lod();R3.nodeT-=dt;R3.gsT=(R3.gsT||0)-dt;if(R3.nodeT<=0){R3.nodeT=R3.apBusy?.06:.4;r3Nodes();if(R3.gsT<=0){R3.gsT=.4;r3GrassShade()}else r3GrassView()}else r3GrassView();if(SHK.size)r3Shake(dt)
+  r3Lod();R3.nodeT-=dt;R3.gsT=(R3.gsT||0)-dt;if(R3.nodeT<=0){R3.nodeT=R3.apBusy?.06:.4;r3Nodes();if(R3.gsT<=0){R3.gsT=.4;r3GrassShade()}else r3GrassView()}else r3GrassView();if(FALL.length)r3Fall(G.paused?0:dt*Math.min(3,G.speed||1));if(SHK.size)r3Shake(dt)
   if(typeof WPOSE!=='undefined')WPOSE.n=0;R3.fn=(R3.fn||0)+1;r3Sync(list,dt,t);if(EGO.on)EGO.hide();r3Smoke(Math.min(dt,.1),t);r3Fire(Math.min(dt,.1),t);r3Lamps(Math.min(dt,.1),t);r3Proj();r3Weather(Math.min(dt,.1),t);r3RainFx(Math.min(dt,.1),t);
   r3TeamMarks(EGO.on?[]:R3.tmList||[],OPT.teamMark||'soft');
   R3.ringN=0;for(const r of EGO.on?[]:rings)r3Ring(r.x,r.y,r.r,r.c,r.o);for(let i=R3.ringN;i<R3.rings.length;i++)R3.rings[i].visible=false;
