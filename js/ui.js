@@ -32,6 +32,7 @@ function renderOptions(){
   if(optTab==='game')body=row('Kamera-Geschwindigkeit',rng('oCam',.4,2.2,.1,OPT.camSpeed,OPT.camSpeed.toFixed(1)+'×'),'Wie schnell die Karte mit Tasten und Bildschirmrand wandert')
     +row('Kamera-Drehung',rng('oRot',.3,2.5,.1,OPT.camRot,OPT.camRot.toFixed(1)+'×'),'Wie schnell sich die Kamera beim Drehen und Neigen bewegt')
     +row('Ego: Mausempfindlichkeit',rng('oEgoS',.3,2.5,.1,OPT.egoSens,OPT.egoSens.toFixed(1)+'×'),'Wie schnell sich der Blick in der Ego-Ansicht dreht')
+    +row('Kamera bebt bei Einstürzen',tog('oShake',OPT.shake),'Kurzes Zittern, wenn ein Gebäude in der Nähe zusammenbricht')
     +row('Ego: Kopf-Wippen',tog('oEgoB',OPT.egoBob),'Die Kamera wippt leicht, wenn die Figur läuft')
     +row('Ego: Waffe im Bild',tog('oEgoW',OPT.egoWeapon!==false),'Zeigt in der Ego-Ansicht die Waffe der Figur unten im Bild')
     +row('Auto-Speichern',tog('oAuto',OPT.autosave!==false),'Alle 5 Spielminuten in den Platz „Automatisch“ speichern (nur Einzelspieler)')
@@ -88,7 +89,7 @@ function renderOptions(){
   const q=id=>document.getElementById(id),bind=(id,fn)=>{const e=q(id);if(e)fn(e)};
   const segB=(id,fn)=>bind(id,e=>e.querySelectorAll('button').forEach(b=>b.onclick=()=>{fn(b.dataset.v);e.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
   bind('oCam',e=>e.oninput=()=>{optSet('camSpeed',+e.value);q('oCamo').textContent=(+e.value).toFixed(1)+'×'});
-  bind('oEgoS',e=>e.oninput=()=>{optSet('egoSens',+e.value);q('oEgoSo').textContent=(+e.value).toFixed(1)+'×'});bind('oEgoB',e=>e.onchange=()=>optSet('egoBob',e.checked));bind('oEgoW',e=>e.onchange=()=>optSet('egoWeapon',e.checked));
+  bind('oEgoS',e=>e.oninput=()=>{optSet('egoSens',+e.value);q('oEgoSo').textContent=(+e.value).toFixed(1)+'×'});bind('oShake',e=>e.onchange=()=>optSet('shake',e.checked));bind('oEgoB',e=>e.onchange=()=>optSet('egoBob',e.checked));bind('oEgoW',e=>e.onchange=()=>optSet('egoWeapon',e.checked));
   bind('oCamR',e=>e.onclick=()=>camReset());
   bind('oEdge',e=>e.onchange=()=>optSet('edgeScroll',e.checked));
   bind('oRot',e=>e.oninput=()=>{optSet('camRot',+e.value);q('oRoto').textContent=(+e.value).toFixed(1)+'×'});

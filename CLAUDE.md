@@ -376,3 +376,6 @@ Idee für später: echte Nachbearbeitung (SSAO, Bloom mit Render-Target) braucht
 - Lauftempo: `natOf` misst jetzt das Tempo des Fusses am Boden (vorher ganze Schrittweite, dadurch liefen die Beine beim Rennen doppelt so schnell wie der Boden).
 - Arbeits-Haltungen `SWING` (workpose.js) sind auf echte Körperproportionen abgestimmt; `W.faust` dreht die Fäuste um den Stiel.
 - `tools/mp-test.js`: Gast zeichnet erst in der Partie; Laufzeit 3–5 Minuten, im Hintergrund starten.
+- Partikel in 3D: `js/particles3d.js` (`PRT.draw`, vor `r3Frame`) zeichnet alles aus `addPart` als zwei Instanz-Netze (Splitter, weiche Wolken/Funken/Ringe); die 2D-Kreise in render.js sind nur noch Rückfall (`window.__noPart3=true`). Neue Art: Zweig in `PRT.draw`.
+- Einstürze: `js/truemmer.js` (`RUIN.start(o)` aus `r3Sync`, `RUIN.tick`): Gebäude sackt zusammen, Staub, Splitter, Kamerabeben (`RUIN.beben`, Option `OPT.shake`), Trümmerhaufen 26 s. Gefallene liegen 9 s und versinken dann relativ zum Gelände.
+- Tiger/Säbelzahntiger: `models/tiere/`, gebaut mit `tools/figuren/katze.py` aus dem animierten Wolf (Fell und Gesicht gemalt).

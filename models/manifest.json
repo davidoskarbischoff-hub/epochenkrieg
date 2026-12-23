@@ -3851,7 +3851,10 @@
       }
      }
     ],
-    "sy": 1.15
+    "sy": 1.15,
+    "tint": {
+     "Main": "team"
+    }
    }
   ],
   "house": [
@@ -4115,7 +4118,10 @@
      4
     ],
     "fit": 1,
-    "sy": 1.2
+    "sy": 1.2,
+    "tint": {
+     "Main": "team"
+    }
    },
    {
     "file": "archiv/Large Building-sxXonOmtct.glb",
@@ -4253,7 +4259,10 @@
       "z": 0.45
      }
     ],
-    "sy": 1.35
+    "sy": 1.35,
+    "tint": {
+     "Main": "team"
+    }
    },
    {
     "file": "neu/Castle Fortress.glb",
@@ -4262,7 +4271,10 @@
      6
     ],
     "fit": 1,
-    "sy": 1.2
+    "sy": 1.2,
+    "tint": {
+     "Main": "team"
+    }
    }
   ],
   "farm": {
@@ -4820,14 +4832,22 @@
    "yaw": 90
   },
   "sabertooth": {
-   "file": "neu/Cat.glb",
-   "tintAll": "#c79a5a",
-   "yaw": 90
+   "file": "tiere/saebelzahn.glb",
+   "anim": {
+    "idle": "Idle",
+    "walk": "Walk",
+    "attack": "Attack",
+    "work": "Eating"
+   }
   },
   "tiger": {
-   "file": "neu/Cat.glb",
-   "tintAll": "#d9792b",
-   "yaw": 90
+   "file": "tiere/tiger.glb",
+   "anim": {
+    "idle": "Idle",
+    "walk": "Walk",
+    "attack": "Attack",
+    "work": "Eating"
+   }
   },
   "croc": {
    "file": "neu/Lizard.glb",
@@ -6287,7 +6307,6 @@
   "dino/Velociraptor.glb",
   "neu/Bear.glb",
   "neu/Bizon.glb",
-  "neu/Cat.glb",
   "neu/Lizard.glb",
   "neu/Stag.glb",
   "neu/White Horse.glb",

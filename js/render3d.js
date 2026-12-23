@@ -215,7 +215,7 @@ function camUpdate(){
   const pc=Math.cos(cam.pitch)*d,px=tx+Math.sin(cam.yaw)*pc,pz=tz+Math.cos(cam.yaw)*pc;let py=ty+Math.sin(cam.pitch)*d;
   /* nie unter den Boden / das Brett: Mindesthöhe über dem Gelände an der Kameraposition (und über dem Brett ausserhalb der Karte) */
   py=Math.max(py,Math.max(0,hAt(px*S,pz*S))+1.6);
-  camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);camera.updateMatrixWorld();
+  camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);if(RUIN.beben>.01){const b=RUIN.beben*RUIN.beben*d*.008,w=performance.now()/1000;camera.position.x+=Math.sin(w*47)*b;camera.position.y+=Math.sin(w*61+1)*b;camera.position.z+=Math.sin(w*53+2)*b}camera.updateMatrixWorld();
   R3.k=(VH/(2*Math.tan(R3.FOV*Math.PI/360)*d))/S; // Bildschirm-Pixel pro Spiel-Pixel in der Bildmitte
   const b=Math.min(260,d*.85);/* weiter Zoom: Schattenbild deckt die Bildmitte weiträumig ab */sun.position.set(tx+R3.sd[0]*b,ty+R3.sd[1]*b,tz+R3.sd[2]*b);sun.target.position.set(tx,ty,tz);sun.target.updateMatrixWorld();
   const sc=sun.shadow.camera;sc.left=sc.bottom=-b;sc.right=sc.top=b;sc.near=1;sc.far=b*3.2;sc.updateProjectionMatrix();
@@ -413,15 +413,16 @@ function r3Sync(list,dt,t){
     o.seen=true;o.e=e}
   if(R3.corpG!==G){for(const c of R3.corpses||[])r3.gEnt.remove(c.obj);R3.corpses=[];R3.corpG=G}
   for(const[k,o]of R3.reg)if(!seen.has(k)){
-    if(o.e&&o.e.dead&&o.rig&&!o.rig.ship&&(o.e.kind==='animal'||o.rig.up||(o.rig.acts&&o.rig.acts.die))&&R3.corpses.length<40){R3.corpses.push({obj:o.obj,rig:o.rig,t:0,animal:o.e.kind==='animal',big:o.e.kind==='animal'&&(ANIMALS[o.e.type].r>10)})}
+    if(o.e&&o.e.dead&&o.e.kind==='bld'&&!o.off&&RUIN.start(o)){R3.reg.delete(k);continue}/* Einsturz (truemmer.js) */
+    if(o.e&&o.e.dead&&o.rig&&!o.rig.ship&&(o.e.kind==='animal'||o.rig.up||(o.rig.acts&&o.rig.acts.die))&&R3.corpses.length<60){R3.corpses.push({obj:o.obj,rig:o.rig,t:0,y:o.obj.position.y,animal:o.e.kind==='animal',big:o.e.kind==='animal'&&(ANIMALS[o.e.type].r>10)})}
     else if(o.e&&!o.e.dead&&(o.off||0)<20&&R3.reg.size<1500){if(!o.off)o.obj.visible=false;o.off=(o.off||0)+Math.max(dt,.001);continue} /* nur aus dem Bild: versteckt aufheben statt löschen (Neubau beim Zurückschwenken ruckelt) */
     else{r3.gEnt.remove(o.obj);r3Drop(o.obj)}R3.reg.delete(k)}
   for(let i=R3.corpses.length-1;i>=0;i--){const c=R3.corpses[i];c.t+=dt;const f=Math.min(1,c.t/.4);
     const dA=c.rig.acts&&c.rig.acts.die;if(dA){if(!c.dp){c.dp=1;c.rig.mixer.stopAllAction();dA.reset();dA.setLoop(THREE.LoopOnce,1);dA.clampWhenFinished=true;dA.play()}c.rig.mixer.update(dt)} /* echte Sterbe-Bewegung (UAL) */
     else if(c.animal)c.rig.g.rotation.x=f*1.45;else{c.rig.g.rotation.z=-f*1.5;if(c.rig.up){c.rig.up.rotation.z=0;for(const l of c.rig.legs)l.rotation.z=0;for(const a of c.rig.arms)a.rotation.z=1.6*f}}
-    c.obj.position.y=c.t>2.4?-(c.t-2.4)*.9:c.obj.position.y;
-    if(c.t>3.2){r3.gEnt.remove(c.obj);r3Drop(c.obj);R3.corpses.splice(i,1)}}
-  r3Bones()
+    const LG=dA?9:3;/* Gefallene bleiben eine Weile liegen und versinken dann langsam (relativ zum Gelände) */if(c.t>LG)c.obj.position.y=c.y-(c.t-LG)*.35;
+    if(c.t>LG+1.6){r3.gEnt.remove(c.obj);r3Drop(c.obj);R3.corpses.splice(i,1)}}
+  r3Bones();RUIN.tick(dt)
 }
 /* Kontaktschatten: weicher dunkler Fleck unter Gebäuden – die Bauten sitzen dadurch „im“ Boden statt darauf zu schweben */
 let _aoTex=null,_aoMat=null;
@@ -770,13 +771,10 @@ function r3Proj(){
 /* Einschlag (Lebensverlust einer sichtbaren Einheit/eines Tiers/Gebäudes): kurze helle Funken bzw. Splitter aus dem Flammen-Pool (fliegen weg und fallen) und ein kleiner Staubhauch aus dem Rauch-Pool.
    Einheiten: weisslich-gelbe Funken auf Brusthöhe; Gebäude: graue Steinsplitter und brauner Staub an der Wand zur Angreiferseite (unbekannt → zufällig). Nur Darstellung, nur bei Grafik ≥ Mittel. */
 function r3Hit(e,o,h){
-  if(!R3.ok||R3.saverOn||!GQ[gfxQ].smoke||(G.paused||G.netPause))return;const F=r3.fire||(r3FireInit(),r3.fire),Sc=R3.S,bld=e.kind==='bld';
-  if(!r3.smoke)r3SmokeInit();const R=e.r/Sc,top=bld?((o.obj.userData.h)||R*2):(o.obj.userData.h||2),n=bld?5:4,a0=Math.random()*6.283;
-  const px=e.x/Sc+(bld?Math.cos(a0)*R*.8:0),pz=e.y/Sc+(bld?Math.sin(a0)*R*.8:0),py=h+(bld?top*(.2+Math.random()*.5):1.1);
-  for(let i=0;i<n;i++){const q=F.pool.find(p=>!p.on);if(!q)break;const a=Math.random()*6.283,v=1.5+Math.random()*2.5;
-    q.on=true;q.hit=1;q.age=0;q.life=.28+Math.random()*.22;q.vx=Math.cos(a)*v;q.vz=Math.sin(a)*v;q.vy=1.5+Math.random()*2.5;q.s=bld?.22+Math.random()*.12:.18+Math.random()*.1;q.ph=0;q.m.rotation=0;
-    q.m.color.setHex(bld?0xbdb6a8:0xfff2c0);q.m.opacity=.95;q.sp.scale.set(q.s,q.s,1);q.sp.position.set(px,py,pz);q.sp.visible=true}
-  const s=r3.smoke.pool.find(p=>!p.on);if(s){s.on=true;s.age=0;s.life=bld?1.3:.8;s.vx=.2;s.vy=bld?.9:.6;s.vz=0;s.s0=bld?R*.5:.35;s.s1=bld?R*1.4+.8:1.1;s.a0=bld?.5:.3;s.m.color.setHex(bld?0x9a8468:0xb8ad98);s.sp.position.set(px,py-.2,pz);s.sp.visible=true}}
+  if(!R3.ok||R3.saverOn||(G.paused||G.netPause))return;const R=Math.random,bld=e.kind==='bld',a0=R()*6.283,ep=e.lvl||0;
+  if(bld){const top=((o.obj.userData.h)||e.r/R3.S*2)*R3.S,x=e.x+Math.cos(a0)*e.r*.8,y=e.y+Math.sin(a0)*e.r*.8,z=top*(.15+R()*.5),c=ep>=3?'158,150,138':'132,98,62';
+    for(let i=0;i<4;i++)addPart('chip',x,y,z,Math.cos(a0)*(15+R()*35)+(R()-.5)*24,Math.sin(a0)*(15+R()*35)+(R()-.5)*24,20+R()*40,.8,2,c);for(let i=0;i<2;i++)addPart('dust',x,y,z,Math.cos(a0)*8,Math.sin(a0)*8,5,1.1,5,'160,142,116')}
+  else{const z=(o.obj.userData.h||2)*R3.S*.55;for(let i=0;i<4;i++){const a=R()*6.283;addPart('spark',e.x,e.y,z,Math.cos(a)*(14+R()*26),Math.sin(a)*(14+R()*26),14+R()*34,.22+R()*.18,1,'255,214,130')}addPart('dust',e.x,e.y,z*.7,(R()-.5)*8,(R()-.5)*8,3,.6,2,'176,160,136')}}
 
 /* Leuchten (Bloom): verkleinerte Kopie des Bildes liegt weichgezeichnet und aufgehellt per „Bildschirm“-Überblendung über der Welt – helle Stellen (Sonnenlicht auf Wasser, Fenster, Feuer) strahlen sanft nach.
    Billiger Ersatz für eine echte Nachbearbeitung; abschaltbar im Menü (Grafik). */

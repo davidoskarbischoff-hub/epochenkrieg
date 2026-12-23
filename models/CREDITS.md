@@ -107,3 +107,7 @@ Alle Figuren sind aus **MakeHuman** (makehumancommunity.org) gebaut: Körper, Ge
 | grinsegold_corinthian_helmet | grinsegold | CC0 | https://static.makehumancommunity.org/assets/assetpacks/hats02.html |
 | javherre_casco_caballero_templario | javherre | CC0 | https://static.makehumancommunity.org/assets/assetpacks/hats02.html |
 | wdg_mycenaean_tunic | WDG | CC0 | https://static.makehumancommunity.org/assets/assetpacks/dress01.html |
+
+## Großkatzen (23.12.2026): `models/tiere/`
+
+Tiger und Säbelzahntiger sind Umformungen des Wolfs von Quaternius (CC0), Fell und Gesicht selbst gemalt (`tools/figuren/katze.py`).
