@@ -102,3 +102,4 @@ body.mm.room:not(.art) #overlay .hm::before{content:"";position:absolute;inset:0
 /* Anflug vom Zimmer aufs Brett: Anzeigen erst einblenden, wenn die Kamera angekommen ist */
 #app #top,#app #side,#app #mini,#app #miniF,#app #advisor,#toasts,#hint{transition:opacity .7s}
 body.anflug #app #top,body.anflug #app #side,body.anflug #app #mini,body.anflug #app #miniF,body.anflug #app #advisor,body.anflug #toasts,body.anflug #hint{opacity:0!important;pointer-events:none!important;transition:none}
+@media (max-width:820px){body.mm.room:not(.art) #overlay .hm::before{background:linear-gradient(180deg,rgba(7,6,10,.5),rgba(7,6,10,.66) 30%,rgba(7,6,10,.72))}}
