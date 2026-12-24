@@ -8,6 +8,7 @@
 - [x] Der Chronist Ewald kommentiert auch normale Partien, oft angeklickte Einheiten antworten
 - [x] Große Kartenvorschau zeigte die Startplätze vertauscht, behoben; Schalter „Auto-Speichern“ wirkte auf den Berater, behoben
 - [x] Ego-Ansicht: Speicherloch behoben, Wechsel ruckelt nicht mehr, neue Anzeige
+- [x] Übungsspiel mit Ewald als Lehrer, Mehrspieler-Lobby im neuen Look
 - [x] Einschätzung zum Engine-Wechsel: `ENGINE.md`
 
 ## 23.12.2026: Weiterentwicklung

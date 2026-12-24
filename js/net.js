@@ -177,7 +177,7 @@ const Lobby=(()=>{
     on('lbRe',()=>{st.ready=false;c.seed=(Math.random()*1e9)|0;pushLobby();render()});
     on('lbRand',()=>{st.ready=false;const pick=l=>l[(Math.random()*l.length)|0];c.map=pick(MAP_ORDER);c.water=(Math.random()*3)|0;c.mount=(Math.random()*3)|0;c.season=pick(SEASON_IDS);c.seed=(Math.random()*1e9)|0;pushLobby();render()});
     /* Vorschau: Kacheln gestaffelt, grosses Bild kurz verzögert */
-    if(view==='host'||st.connected&&view!=='menu'&&view!=='enter'){MPV.fill(ov,mo,c.map);clearTimeout(lbT);lbT=setTimeout(()=>{const cv=$('lbPv');if(cv)try{MPV.big(cv,c.map,mo,2)}catch(err){console.warn(err)}},120)}
+    if(view==='host'||st.connected&&view!=='menu'&&view!=='enter'){MPV.fill(ov,mo,c.map);clearTimeout(lbT);lbT=setTimeout(()=>{const cv=$('lbPv');if(cv)try{MPV.swap=(view!=='host')!==(c.side==='B');/* Gast: sein Lager ist das zweite */MPV.big(cv,c.map,mo,2)}catch(err){console.warn(err)}finally{MPV.swap=false}},120)}
     ov.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(host_){c.side=b.dataset.s;pushLobby();render()}});
     ov.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(host_){c.colH=b.dataset.c;pushLobby();render()}else{c.colG=b.dataset.c;if(raw)raw({t:'col',c:b.dataset.c});render()}});
     on('pOk',()=>{st.ready=false;Object.assign(c,pr);if(!SIZES[c.size].maps.includes(c.map))c.map=SIZES[c.size].maps[0];st.prop={};pushLobby();render()});

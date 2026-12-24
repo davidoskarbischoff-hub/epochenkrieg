@@ -95,7 +95,7 @@ const MPV=(()=>{
           else if(c[2]==='hex'){for(let k=0;k<6;k++){const a=k*1.0472+.52;x.lineTo(px+Math.cos(a)*q,py+Math.sin(a)*q)}}else{x.moveTo(px,py-q*1.3);x.quadraticCurveTo(px+q*1.2,py+q*.2,px,py+q);x.quadraticCurveTo(px-q*1.2,py+q*.2,px,py-q*1.3)}
         x.closePath();x.fillStyle=c[0];x.fill();x.lineWidth=Math.max(1,sc*.4);x.strokeStyle=c[1];x.stroke()}}
     /* Startplätze: Gebiet als weicher Kreis, Fahne mit Haus */
-    if(opt.marks!==false)for(const[i,bs]of S.bases.entries()){const col=i?['#e0533c','rgba(224,83,60,.18)','#ffb0a0']:['#4a8fe0','rgba(74,143,224,.2)','#a8cfff'],px=bs.x*U,py=bs.y*U;
+    if(opt.marks!==false)for(const[i,bs]of S.bases.entries()){const col=(i^(MPV.swap?1:0))?['#e0533c','rgba(224,83,60,.18)','#ffb0a0']:['#4a8fe0','rgba(74,143,224,.2)','#a8cfff'],px=bs.x*U,py=bs.y*U;
       if(opt.syms){x.beginPath();x.arc(px,py,260*U,0,6.283);x.fillStyle=col[1];x.fill();x.lineWidth=Math.max(1,sc*.5);x.strokeStyle=col[2];x.setLineDash([sc*2,sc*1.6]);x.stroke();x.setLineDash([])}
       const q=opt.syms?6.5*sc/2.2:4.4;x.beginPath();x.arc(px,py,q,0,6.283);x.fillStyle=col[0];x.fill();x.lineWidth=Math.max(1.2,sc*.55);x.strokeStyle='#fff';x.stroke();
       x.beginPath();x.moveTo(px-q*.55,py+q*.4);x.lineTo(px-q*.55,py-q*.1);x.lineTo(px,py-q*.55);x.lineTo(px+q*.55,py-q*.1);x.lineTo(px+q*.55,py+q*.4);x.closePath();x.fillStyle='#fff';x.fill()}
