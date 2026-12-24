@@ -22,7 +22,7 @@ const MPV=(()=>{
       const[sk,pf]=SZ[o.size]||SZ.L;startK=sk;playF=pf;curMap=id;MOPT.water=o.water;MOPT.mount=o.mount;MOPT.sel=o.season;const season=seasonOf(o.season,o.seed);MOPT.season=season;
       genTerrain(o.seed,id);const cfg=MAPCFG;let bases,nodes=[];
       if(full){ /* ganze Erzeugung wie im Spiel (Vorkommen, Wälder, Tiere), nur ohne Bodenbild */
-        G=scratchG();navInit();genMap(o.seed);bases=G.ents.filter(e=>e.type==='hq').sort((a,b)=>b.team-a.team).map(e=>({x:e.x,y:e.y}));
+        G=scratchG();navInit();genMap(o.seed);bases=G.ents.filter(e=>e.type==='hq').sort((a,b)=>a.team-b.team).map(e=>({x:e.x,y:e.y}));
         nodes=G.ents.filter(e=>e.kind==='node'&&!e.dead).map(e=>({t:e.type,x:e.x,y:e.y,sz:e.sz||1}))}
       else{bases=pickBases(cfg);genRelief(bases[0],bases[1],o.seed,id);applyPlayRect(playF);clearBases(bases);ensureWalk(bases);if(cfg.cliff){const rc=cfg.shape==='fjord'?560:380;carveCoast(bases[0].x,bases[0].y,rc);carveCoast(W-bases[0].x,H-bases[0].y,rc)}}
       out={id,o,season,bases,nodes,terr:TERR.slice(),hl:HL.slice(),pal:mapPal(id,season)};
@@ -95,13 +95,13 @@ const MPV=(()=>{
           else if(c[2]==='hex'){for(let k=0;k<6;k++){const a=k*1.0472+.52;x.lineTo(px+Math.cos(a)*q,py+Math.sin(a)*q)}}else{x.moveTo(px,py-q*1.3);x.quadraticCurveTo(px+q*1.2,py+q*.2,px,py+q);x.quadraticCurveTo(px-q*1.2,py+q*.2,px,py-q*1.3)}
         x.closePath();x.fillStyle=c[0];x.fill();x.lineWidth=Math.max(1,sc*.4);x.strokeStyle=c[1];x.stroke()}}
     /* Startplätze: Gebiet als weicher Kreis, Fahne mit Haus */
-    if(opt.marks!==false)for(const[i,bs]of S.bases.entries()){const col=i?['#e0533c','rgba(224,83,60,.18)','#ffb0a0']:['#4a8fe0','rgba(74,143,224,.2)','#a8cfff'],px=bs.x*U,py=bs.y*U;
+    if(opt.marks!==false)for(const[i,bs]of S.bases.entries()){const col=(i^(MPV.swap?1:0))?['#e0533c','rgba(224,83,60,.18)','#ffb0a0']:['#4a8fe0','rgba(74,143,224,.2)','#a8cfff'],px=bs.x*U,py=bs.y*U;
       if(opt.syms){x.beginPath();x.arc(px,py,260*U,0,6.283);x.fillStyle=col[1];x.fill();x.lineWidth=Math.max(1,sc*.5);x.strokeStyle=col[2];x.setLineDash([sc*2,sc*1.6]);x.stroke();x.setLineDash([])}
       const q=opt.syms?6.5*sc/2.2:4.4;x.beginPath();x.arc(px,py,q,0,6.283);x.fillStyle=col[0];x.fill();x.lineWidth=Math.max(1.2,sc*.55);x.strokeStyle='#fff';x.stroke();
       x.beginPath();x.moveTo(px-q*.55,py+q*.4);x.lineTo(px-q*.55,py-q*.1);x.lineTo(px,py-q*.55);x.lineTo(px+q*.55,py-q*.1);x.lineTo(px+q*.55,py+q*.4);x.closePath();x.fillStyle='#fff';x.fill()}
     if(opt.syms){const cx=w-34*sc/3,cy=34*sc/3,R0=20*sc/3;x.save();x.translate(cx,cy);x.globalAlpha=.85;x.beginPath();x.arc(0,0,R0,0,6.283);x.fillStyle='rgba(20,15,8,.55)';x.fill();x.lineWidth=Math.max(1,sc*.35);x.strokeStyle='#e3b66a';x.stroke();
       x.beginPath();x.moveTo(0,-R0*.85);x.lineTo(R0*.2,0);x.lineTo(0,R0*.25);x.lineTo(-R0*.2,0);x.closePath();x.fillStyle='#f3d79a';x.fill();x.beginPath();x.moveTo(0,R0*.85);x.lineTo(R0*.16,0);x.lineTo(-R0*.16,0);x.closePath();x.fillStyle='#8a6a32';x.fill();
-      x.fillStyle='#f3d79a';x.font='bold '+Math.round(R0*.6)+'px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('N',0,-R0*1.35);x.restore()}
+      x.fillStyle='#f3d79a';x.font='bold '+Math.round(R0*.6)+'px Cinzel,Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('N',0,-R0*1.35);x.restore()}
     return cv}
 
   /* ----- Kacheln: gestaffelt erzeugen (je Aufruf höchstens eine Karte), mit Zwischenspeicher ----- */

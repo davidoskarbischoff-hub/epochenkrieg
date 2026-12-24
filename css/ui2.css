@@ -35,7 +35,7 @@ body.ui2 #app #top .tr .res,body.ui2 #app #top #epoch{pointer-events:auto}
 body.ui2 #app #top #epoch{order:0;position:relative;left:auto;top:auto;transform:none;grid-column:auto;grid-row:auto;align-self:flex-start;justify-self:auto;
   display:flex;flex-direction:row;align-items:center;gap:calc(7px*var(--u));height:calc(36px*var(--u));min-height:0;margin:0;padding:0 calc(14px*var(--u));
   border:1px solid var(--rim);border-image:none;border-radius:99px;background:linear-gradient(color-mix(in srgb,var(--fr) 34%,transparent),color-mix(in srgb,var(--fr) 34%,transparent)),var(--glass);
-  box-shadow:var(--glassS);font:400 calc(17px*var(--u))/1 var(--f-display,var(--f-h,Georgia,serif));color:#fff;letter-spacing:.02em;white-space:nowrap;text-shadow:0 1px 2px #000}
+  box-shadow:var(--glassS);font:400 calc(17px*var(--u))/1 var(--f-display);color:#fff;letter-spacing:.02em;white-space:nowrap;text-shadow:0 1px 2px #000}
 body.ui2 #app #top #epoch::before,body.ui2 #app #top #epoch::after{display:none}
 body.ui2 #app #top #epoch .prog{display:inline;margin:0;font:600 calc(12px*var(--u)) var(--f-ui);color:var(--warn);letter-spacing:0}
 body.ui2 #app #top #epoch:has(.prog){font-size:calc(17px*var(--u))}
@@ -91,7 +91,7 @@ body.ui2 #side #info>.chips{order:2}body.ui2 #side #acts{order:3}body.ui2 #side 
 body.ui2 #app #side #info .muted{font-size:calc(13px*var(--u));color:var(--ink2)}
 body.ui2 #side .ih{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:calc(4px*var(--u)) calc(8px*var(--u));padding-right:calc(34px*var(--u))}
 body.ui2 #side .ih .hic{width:calc(56px*var(--u));height:calc(56px*var(--u));object-fit:contain;flex:none;padding:3px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid var(--rim2)}
-body.ui2 #side .ih h2{flex:1 1 100%;min-width:5em;margin:0;font:400 calc(21px*var(--u))/1.08 var(--f-display,var(--f-h,Georgia,serif));color:var(--fr);text-shadow:0 1px 2px rgba(0,0,0,.7)}
+body.ui2 #side .ih h2{flex:1 1 100%;min-width:5em;margin:0;font:400 calc(21px*var(--u))/1.08 var(--f-display);color:var(--fr);text-shadow:0 1px 2px rgba(0,0,0,.7)}
 body.ui2 #side .ih .hic~h2{flex-basis:calc(100% - 66px*var(--u))}
 body.ui2 #side .ih .hic~h2~.tag:first-of-type{margin-left:calc(64px*var(--u))}
 body.ui2 #side .ih .tag{font-size:calc(11px*var(--u));letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
@@ -154,7 +154,7 @@ body.ui2 #advisor .bb.has .auto{margin-left:auto}
 body.ui2 #advisor .av{flex:none;width:calc(32px*var(--u));height:calc(32px*var(--u));border-radius:50%;background:color-mix(in srgb,var(--fr) 40%,#000);display:grid;place-items:center;color:#fff;font-size:calc(16px*var(--u))}
 body.ui2 #advisor .bm{flex:1 1 auto;min-width:0}
 body.ui2 #advisor .bm p{margin:0;font-size:calc(13.5px*var(--u));line-height:1.25;color:var(--ink)}
-body.ui2 #advisor .bm p.idl{font:400 calc(15px*var(--u))/1 var(--f-display,var(--f-h,Georgia,serif));color:var(--fr);padding-right:calc(4px*var(--u))}
+body.ui2 #advisor .bm p.idl{font:400 calc(15px*var(--u))/1 var(--f-display);color:var(--fr);padding-right:calc(4px*var(--u))}
 body.ui2 #advisor .bm .ac{display:flex;gap:8px;margin-top:3px;font-size:calc(12.5px*var(--u))}
 body.ui2 #advisor .yn{flex:none;width:calc(44px*var(--u));height:calc(44px*var(--u));border:0;border-radius:50%;background:rgba(255,255,255,.08);font-size:calc(19px*var(--u));font-weight:700;cursor:pointer;padding:0;line-height:1}
 body.ui2 #advisor .yn:hover{background:rgba(255,255,255,.18)}
@@ -242,7 +242,7 @@ body.ui2 #mpchat.lob .cl,body.ui2 #mpchat.lob #mpchatin{background:rgba(30,24,18
 /* Spielstand-Fenster im Glas-Look (nur Liquid Glass; klassisch bleibt in style.css) */
 body.ui2 #svdlg{background:rgba(6,9,14,.55)}
 body.ui2 #svdlg .sv-card{background:var(--glass);border:1px solid var(--rim);border-radius:22px;box-shadow:var(--glassS),0 30px 80px rgba(0,0,0,.55);color:var(--ink,#fff);text-shadow:0 1px 2px rgba(0,0,0,.6)}
-body.ui2 #svdlg h2{font-family:var(--f-display,var(--f-h,Georgia,serif));color:#fff}
+body.ui2 #svdlg h2{font-family:var(--f-display);color:#fff}
 body.ui2 #svdlg .sv-row{border:1px solid var(--rim2);border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 body.ui2 #svdlg button{color:#fff;border:1px solid var(--rim2);border-radius:99px;padding:6px 14px;background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 6px rgba(0,0,0,.3)}
 body.ui2 #svdlg button:hover{filter:none;border-color:var(--fr);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--glow,0 0 10px rgba(255,255,255,.3))}
@@ -251,6 +251,6 @@ body.ui2 #mpchatin:focus{outline:none;border-color:var(--fr);box-shadow:inset 0 
 
 /* i-Knopf (Werte) neben dem Schliessen-Kreuz im neuen Look */
 body.ui2 #side .ih:has(.ib){padding-right:calc(76px*var(--u))}
-body.ui2 #side .ih .ib{right:calc(34px*var(--u));font-size:calc(19px*var(--u));font-style:italic;font-family:Georgia,serif}
+body.ui2 #side .ih .ib{right:calc(34px*var(--u));font-size:calc(19px*var(--u));font-style:italic;font-family:var(--f-text)}
 body.ui2 #side .ih .ib.on{color:var(--gold1,#f5e3ae);background:rgba(227,182,106,.18);border-radius:50%}
 body.ui2 #side .ustats{font-size:calc(13px*var(--u))}

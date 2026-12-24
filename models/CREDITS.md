@@ -63,3 +63,65 @@ Laut David von itch.io bzw. poly.pizza heruntergeladen. Eingetragen ist, was im 
 | `models/natur/` (Felsen, Erz, Baumstümpfe) | Poly Haven Scans: rock_moss_set_01/02, namaqualand_boulder_03/04/05/06, rock_09, boulder_01, stone_01, tree_stump_01/02 | CC0 | auf ca. 700 Dreiecke reduziert (`tools/natur/fels.py`) |
 | `models/raum/` wooden_table_02, chinese_armchair, brass_candleholders, brass_goblets, seadogs_compass, marble_bust_01, `parkett.jpg` (herringbone_parquet) | Poly Haven | CC0 | Bilder stärker komprimiert |
 - Titelschrift im Titelbild: Cinzel (Natanael Gama), SIL Open Font License 1.1, nur ins Bild eingerechnet.
+
+## Menschen (23.12.2026): Ordner `models/menschen/`
+
+Alle Figuren sind aus **MakeHuman** (makehumancommunity.org) gebaut: Körper, Gesichter, Haut, Skelett und Grundkleidung aus dem Paket „MakeHuman System Assets“ (CC0). Zusätzliche Kleidung, Helme und Frisuren aus den Gemeinschaftspaketen (Lizenz laut Paketliste, teils umgefärbt und mit eigenen Stoffen belegt). Bewegungen aus „Animated Base Character“ und „Universal Animation Library“ von Quaternius (CC0), dazu eigene Haltungen. Bauwerkzeug: `tools/figuren/`.
+
+| Teil | Urheber | Lizenz | Quelle |
+|---|---|---|---|
+| cortu_short_messy_hair | Cortu | CC0 | http://www.makehumancommunity.org/node/2809 |
+| culturalibre_cl_bowler_hat | culturalibre | CC-BY | http://www.makehumancommunity.org/node/3089 |
+| drednicolson_asymmetric_tunic_and_sash | DredNicolson | CC-BY | http://www.makehumancommunity.org/node/409 |
+| drednicolson_pith_helmet | DredNicolson | CC-BY | http://www.makehumancommunity.org/node/415 |
+| dressupdoc_sandals1 | DressUpDoc | CC-BY | http://www.makehumancommunity.org/node/2654 |
+| elvs_basic_brave_feathers1 | Elvaerwyn | CC-BY | http://www.makehumancommunity.org/node/1312 |
+| elvs_dirty_lil_maid_bonnet | Elvaerwyn | CC-BY | http://www.makehumancommunity.org/node/1575 |
+| elvs_flatshoe_plain1 | Elvaerwyn | CC-BY | http://www.makehumancommunity.org/node/1713 |
+| elvs_male_boho_top1 | Elvaerwyn | CC-BY | http://www.makehumancommunity.org/node/1808 |
+| elvs_male_flat_cap1 | Elvaerwyn | CC-BY | http://www.makehumancommunity.org/node/1814 |
+| elvs_male_shirt_untucked_bd1 | Elvaerwyn | CC-BY | http://www.makehumancommunity.org/node/1800 |
+| elvs_male_tankshirt1 | Elvaerwyn | CC-BY | http://www.makehumancommunity.org/node/1804 |
+| elvs_unkempt_french_braid | Elvaerwyn | CC0 | http://www.makehumancommunity.org/node/1334 |
+| faydaen_hair_1 | Faydaen | CC0 | http://www.makehumancommunity.org/node/2667 |
+| jaldmic_m1951_72 | JALdMIC | CC-BY | http://www.makehumancommunity.org/node/2942 |
+| jujube_newsboy_cap | jujube | CC0 | http://www.makehumancommunity.org/node/78 |
+| maciekg_leather_helmet | MaciekG | CC-BY | http://www.makehumancommunity.org/node/1457 |
+| mindfront_fishing_hat_01 | Mindfront | CC-BY | http://www.makehumancommunity.org/node/337 |
+| mindfront_helmet_kz45 | Mindfront | CC-BY | http://www.makehumancommunity.org/node/1310 |
+| mindfront_lusekofta | Mindfront | CC-BY | http://www.makehumancommunity.org/node/1527 |
+| mindfront_patrol_cap | Mindfront | CC-BY | http://www.makehumancommunity.org/node/841 |
+| mindfront_sherpa_hat | Mindfront | CC-BY | http://www.makehumancommunity.org/node/3172 |
+| mindfront_shoes_biker_boots_male | Mindfront | CC-BY | http://www.makehumancommunity.org/node/624 |
+| mindfront_shoes_monk_strap_female | Mindfront | CC-BY | http://www.makehumancommunity.org/node/621 |
+| o4saken_long01 | punkduck | CC0 | http://www.makehumancommunity.org/node/1471 |
+| punkduck_lace_up_blouse | punkduck | CC-BY | http://www.makehumancommunity.org/node/1775 |
+| punkduck_medieval_boots | punkduck | CC-BY | http://www.makehumancommunity.org/node/1381 |
+| punkduck_riding_boots | punkduck | CC-BY | http://www.makehumancommunity.org/node/1566 |
+| culturalibre_cl_don_quixote_hat (Porträt) | culturalibre | CC-BY | http://www.makehumancommunity.org |
+| elvs_charity_veil1, elvs_tophat1 (Porträts) | Elvaerwyn | CC-BY | http://www.makehumancommunity.org |
+| maciekg_horned_helmet (Porträt) | MaciekG | CC-BY | http://www.makehumancommunity.org/node/1487 |
+| rehmanpolanski_hair_bun_brown | RehmanPolanski | CC0 | http://www.makehumancommunity.org/node/2477 |
+| sonntag78_junglebook_hair | sonntag78 | CC0 | http://www.makehumancommunity.org/node/174 |
+| toigo_fisherman_sweater | MargaretToigo | CC0 | http://www.makehumancommunity.org/node/1187 |
+| toigo_wool_pants | MargaretToigo | CC0 | http://www.makehumancommunity.org/node/1194 |
+| donitz_monk_robe (4 Teile) | Donitz | CC0 | http://www.makehumancommunity.org/node/3238 |
+| rehmanpolanski_viking_tunic/pants/boots | RehmanPolanski | CC0 | http://www.makehumancommunity.org/node/2617 |
+| grinsegold_corinthian_helmet | grinsegold | CC0 | https://static.makehumancommunity.org/assets/assetpacks/hats02.html |
+| javherre_casco_caballero_templario | javherre | CC0 | https://static.makehumancommunity.org/assets/assetpacks/hats02.html |
+| wdg_mycenaean_tunic | WDG | CC0 | https://static.makehumancommunity.org/assets/assetpacks/dress01.html |
+
+## Großkatzen (23.12.2026): `models/tiere/`
+
+Tiger und Säbelzahntiger sind Umformungen des Wolfs von Quaternius (CC0), Fell und Gesicht selbst gemalt (`tools/figuren/katze.py`).
+
+## Waffen und Geräte (`models/poly/`)
+Poly Haven (polyhaven.com), alle CC0: cannon_01, bolt_action_rifle_7_62 (Gewehr; als Muskete umgeformt), antique_estoc, wooden_handle_saber, wooden_axe_02, wooden_hammer_01, kite_shield, wooden_military_crate, ammo_box, ship_pinnace (Galeone), modular_fort_01 (Burg, Turm, Mauer, Tor: Bauteile neu zusammengesetzt), stone_fire_pit, treasure_chest, wooden_barrels_01, modular_factory_facade und modular_urban_apartments_facade (Residenzen, Kasernen, Häuser, Fabrik), modular_wooden_pier, modular_electricity_poles, modular_industrial_pipes_01 (Bohrturm), compost_bags mit Stoff hessian_230 (Sandsäcke); Texturen roof_slates_02, clay_roof_tiles_02, corrugated_iron_02, medieval_blocks_02, beige_wall_001, white_sandstone_bricks_03, weathered_brown_planks, thatch_roof_angled, clay_plaster (Lehmwände), green_metal_rust (Geschütze). Buntglas: selbst gerechnet. Vereinfacht mit `tools/figuren/waffen.mjs`.
+
+Code: `js/vendor/meshopt-simplifier.js` = meshoptimizer 1.3.0 von Arseny Kapoulkine (MIT-Lizenz).
+
+## Startbildschirm, Porträts und Schriften (24.12.2026)
+- Haare, Bärte und Brauen der Porträts sind im eigenen Werkzeug gewachsen (`tools/figuren/haar.js`), keine fremden Vorlagen.
+- `images/start/`: Szenen aus dem eigenen Spiel (Werkzeug `tools/titel/buehne/`), Himmel aus Poly Haven (CC0): belfast_sunset_puresky, the_sky_is_on_fire.
+- `images/figuren/`: Ewald, Oda, Grimbart, Ulf, Bolle, Tante Hilde und Meister Quirl, gebaut mit `tools/figuren/portraits.py` und `portraits.js` aus MakeHuman (CC0) und der oben genannten Kleidung (CC0/CC-BY).
+- `fonts/`: Cinzel (Natanael Gama), Alegreya und Alegreya Sans (Juan Pablo del Peral, Huerta Tipográfica), alle SIL Open Font License 1.1, Lizenztexte liegen im Ordner.

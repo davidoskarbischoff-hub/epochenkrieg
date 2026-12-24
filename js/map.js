@@ -12,7 +12,7 @@ function addAnimal(type,x,y,fid){const d=ANIMALS[type];return reg({id:fid!==unde
 function addNode(type,x,y,sz){const d=NODES[type];sz=sz||1;return reg({id:G.nid++,kind:'node',type,team:-1,x,y,sz,r:Math.round(d.r*Math.sqrt(sz)),rt:d.rt,sea:!!d.sea,amount:Math.round(d.amt*sz),maxAmt:Math.round(d.amt*sz),regen:d.regen||0,seed:Math.random()})}
 const rn=r=>tr(RN[r]);
 function get(id){const e=G.byId.get(id);return e&&!e.dead?e:null}
-function nameOf(e){return e.kind==='animal'?tr(ANIMALS[e.type].name):e.kind==='unit'?tr(UNAMES[e.type]?UNAMES[e.type][Math.min(5,e.lvl||0)]:UNITS[e.type].name):e.kind==='bld'?tr(BLDS[e.type].name):tr(NODES[e.type].name)}
+function nameOf(e){return e.kn?e.kn[LANG==='en'?1:0]:e.kind==='animal'?tr(ANIMALS[e.type].name):e.kind==='unit'?tr(UNAMES[e.type]?UNAMES[e.type][Math.min(5,e.lvl||0)]:UNITS[e.type].name):e.kind==='bld'?tr(BLDS[e.type].name):tr(NODES[e.type].name)}
 
 /* ---------- map ---------- */
 /* Ein Platz taugt nur, wenn rundherum (Abstand r) Land des Hauptlandes ist */

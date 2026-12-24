@@ -12,7 +12,7 @@ const UNITS={
   sling:{cls:'rng',name:'Steinschleuderer',sight:150,hp:50,spd:58,atk:7,rng:105,cd:1.7,r:7,cost:{food:40,wood:25},time:12,ep:0,from:'barracks',ranged:true},
   club:{cls:'inf',name:'Keulenkrieger',sight:140,hp:75,spd:52,atk:7,rng:4,cd:1.1,r:8,cost:{food:60,wood:20},time:12,ep:0,from:'barracks'},
   spear:{cls:'spear',tech:'spearbuild',name:'Speerträger',sight:140,hp:118,spd:54,atk:11,rng:8,cd:1.1,r:8,cost:{food:70,wood:40},time:14,ep:1,from:'barracks'},
-  archer:{cls:'rng',tech:'bowbuild',name:'Bogenschütze',sight:170,hp:64,spd:55,atk:11,rng:130,cd:1.6,r:7,cost:{food:40,wood:60},time:14,ep:1,from:'barracks',ranged:true},
+  archer:{cls:'rng',tech:'bowbuild',name:'Bogenschütze',sight:170,hp:70,spd:55,atk:12,rng:130,cd:1.6,r:7,cost:{food:40,wood:60},time:14,ep:1,from:'barracks',ranged:true},
   hbow:{cls:'rng',tech:'stables',name:'Berittener Schütze',sight:180,hp:170,spd:78,atk:24,rng:125,cd:1.5,r:10,cost:{food:100,wood:60,iron:30},time:20,ep:3,from:'barracks',ranged:true},
   knight:{cls:'cav',tech:'stables',name:'Ritter',sight:170,hp:212,spd:70,atk:19,rng:6,cd:1.2,r:10,cost:{food:110,iron:60},time:22,ep:3,from:'barracks'},
   crossbow:{cls:'rng',tech:'crossbowbuild',name:'Armbrustschütze',sight:180,hp:115,spd:52,atk:28,rng:150,cd:2,r:7,cost:{food:70,wood:60,iron:30},time:18,ep:3,from:'barracks',ranged:true},
@@ -28,30 +28,30 @@ const UNITS={
   healer:{cls:'med',passive:true,heal:1.8,name:'Heiler',sight:150,hp:80,spd:56,atk:0,rng:4,cd:1.2,r:7,cost:{food:60,wood:20},time:14,ep:0,from:'barracks'},
   engineer:{cls:'inf',builds:true,name:'Ingenieur',sight:160,hp:95,spd:54,atk:7,rng:5,cd:1.2,r:7,cost:{food:70,wood:50,iron:20},time:16,ep:3,from:'barracks'},
   /* ---- Weltkriegszeit (Zeitalter VII): gemeinsame Truppen für alle Nationen ---- */
-  assault:{cls:'inf',name:'Sturmsoldat',sight:170,hp:240,spd:62,atk:35,rng:6,cd:1.0,r:8,cost:{food:110,iron:50,gold:30},time:16,ep:6,from:'barracks'},
+  assault:{cls:'inf',name:'Sturmsoldat',sight:170,hp:256,spd:64,atk:36,rng:6,cd:1.0,r:8,cost:{food:110,iron:50,gold:30},time:16,ep:6,from:'barracks'},
   mg:{cls:'rng',name:'Maschinengewehr',sight:200,hp:200,spd:42,atk:16,rng:190,cd:.35,r:8,cost:{food:80,wood:40,iron:110,gold:40},time:22,ep:6,from:'barracks',ranged:true,gun:true},
   plane:{cls:'air',air:true,name:'Jagdflugzeug',sight:280,hp:300,spd:160,atk:26,rng:110,cd:.45,r:10,cost:{wood:130,iron:160,gold:70,oil:60},time:26,ep:6,from:'airfield',ranged:true,gun:true},
   /* ---- Nationen-Spezialeinheiten (je zwei pro Nation) ---- */
-  skoda:{cls:'siege',nation:'at',name:'Škoda-Mörser „Emma“',sight:230,hp:240,spd:22,atk:175,rng:330,cd:6.2,r:13,cost:{wood:320,iron:420,gold:200,oil:50},time:44,ep:6,from:'barracks',splash:50,ranged:true,siege:true},
+  skoda:{cls:'siege',nation:'at',name:'Škoda-Mörser „Emma“',sight:230,hp:240,spd:22,atk:175,rng:330,cd:6.2,r:15,cost:{wood:320,iron:420,gold:200,oil:50},time:44,ep:6,from:'barracks',splash:50,ranged:true,siege:true},
   alpini:{cls:'rng',nation:'at',name:'Kaiserjäger',sight:210,hp:195,spd:54,atk:62,rng:215,cd:1.7,r:7,cost:{food:110,wood:40,iron:90,gold:30},time:22,ep:6,from:'barracks',ranged:true,gun:true},
   sturm:{cls:'inf',nation:'de',name:'Sturmtruppe',sight:180,hp:270,spd:64,atk:42,rng:6,cd:1.0,r:8,cost:{food:115,iron:70,gold:50},time:20,ep:6,from:'barracks'},
-  bertha:{cls:'siege',nation:'de',name:'Dicke Bertha',sight:240,hp:280,spd:18,atk:200,rng:380,cd:8,r:14,cost:{wood:400,iron:500,gold:260,oil:70},time:50,ep:6,from:'barracks',splash:60,ranged:true,siege:true},
+  bertha:{cls:'siege',nation:'de',name:'Dicke Bertha',sight:240,hp:280,spd:18,atk:200,rng:380,cd:8,r:17,cost:{wood:400,iron:500,gold:260,oil:70},time:50,ep:6,from:'barracks',splash:60,ranged:true,siege:true},
   rekrut:{cls:'rng',nation:'ru',name:'Rekrut',sight:150,hp:70,spd:56,atk:9,rng:130,cd:1.8,r:7,cost:{food:50,wood:25},time:6,ep:6,from:'barracks',ranged:true,gun:true},
   kosak:{cls:'cav',nation:'ru',name:'Kosak',sight:200,hp:220,spd:92,atk:30,rng:6,cd:1.0,r:11,cost:{food:150,gold:50},time:18,ep:6,from:'barracks'},
   kamel:{cls:'cav',nation:'ot',name:'Kamelreiter',sight:210,hp:180,spd:84,atk:24,rng:6,cd:1.0,r:12,cost:{food:130,gold:30},time:17,ep:6,from:'barracks'},
   janit:{cls:'rng',nation:'ot',name:'Janitschar',sight:190,hp:170,spd:54,atk:50,rng:150,cd:1.5,r:7,cost:{food:100,wood:30,iron:60,gold:40},time:20,ep:6,from:'barracks',ranged:true,gun:true},
-  mark1:{cls:'siege',nation:'uk',name:'Mark I',sight:200,hp:1150,spd:34,atk:120,rng:150,cd:3,r:15,cost:{wood:230,iron:290,gold:120,oil:70},time:40,ep:6,from:'barracks',splash:26,ranged:true,siege:true},
+  mark1:{cls:'siege',nation:'uk',name:'Mark I',sight:200,hp:1150,spd:34,atk:120,rng:150,cd:3,r:17,cost:{wood:230,iron:290,gold:120,oil:70},time:40,ep:6,from:'barracks',splash:26,ranged:true,siege:true},
   bomber:{cls:'air',air:true,nation:'uk',name:'Bomber',sight:260,hp:320,spd:110,atk:120,rng:26,cd:3.5,r:13,cost:{wood:220,iron:260,gold:150,oil:110},time:36,ep:6,from:'airfield',bomber:true},
-  renault:{cls:'siege',nation:'fr',name:'Renault FT',sight:190,hp:420,spd:60,atk:55,rng:170,cd:1.5,r:11,cost:{wood:120,iron:150,gold:55,oil:30},time:24,ep:6,from:'barracks',ranged:true,siege:true},
+  renault:{cls:'siege',nation:'fr',name:'Renault FT',sight:190,hp:420,spd:60,atk:55,rng:170,cd:1.5,r:14,cost:{wood:125,iron:165,gold:65,oil:30},time:24,ep:6,from:'barracks',ranged:true,siege:true},
   kurass:{cls:'cav',nation:'fr',name:'Kürassier',sight:200,hp:300,spd:80,atk:40,rng:6,cd:1.0,r:11,cost:{food:140,iron:60,gold:40},time:20,ep:6,from:'barracks'},
-  bersag:{cls:'rng',nation:'it',name:'Bersagliere',sight:200,hp:150,spd:78,atk:36,rng:150,cd:1.3,r:7,cost:{food:90,wood:30,iron:50,gold:20},time:16,ep:6,from:'barracks',ranged:true,gun:true},
-  carro:{cls:'siege',nation:'it',name:'Carro Veloce',sight:200,hp:410,spd:78,atk:50,rng:150,cd:1.4,r:11,cost:{wood:110,iron:170,gold:60,oil:30},time:22,ep:6,from:'barracks',splash:20,ranged:true,siege:true},
-  banzai:{cls:'inf',nation:'jp',name:'Sturmsoldat Banzai',sight:170,hp:265,spd:70,atk:44,rng:6,cd:.9,r:8,cost:{food:120,iron:90,gold:40},time:16,ep:6,from:'barracks'},
+  bersag:{cls:'rng',nation:'it',name:'Bersagliere',sight:200,hp:142,spd:78,atk:36,rng:150,cd:1.3,r:7,cost:{food:90,wood:30,iron:50,gold:20},time:16,ep:6,from:'barracks',ranged:true,gun:true},
+  carro:{cls:'siege',nation:'it',name:'Carro Veloce',sight:200,hp:410,spd:78,atk:50,rng:150,cd:1.4,r:12,cost:{wood:115,iron:185,gold:70,oil:30},time:22,ep:6,from:'barracks',splash:20,ranged:true,siege:true},
+  banzai:{cls:'inf',nation:'jp',name:'Sturmsoldat Banzai',sight:170,hp:265,spd:70,atk:44,rng:6,cd:.9,r:8,cost:{food:115,iron:65,gold:35},time:16,ep:6,from:'barracks'},
   zero:{cls:'air',air:true,nation:'jp',name:'Jagdflugzeug Zero',sight:290,hp:250,spd:200,atk:31,rng:120,cd:.4,r:10,cost:{wood:120,iron:150,gold:80,oil:60},time:28,ep:6,from:'airfield',ranged:true,gun:true},
   doughboy:{cls:'rng',nation:'us',name:'Doughboy',sight:200,hp:210,spd:56,atk:38,rng:170,cd:1.5,r:7,cost:{food:100,wood:30,iron:70,gold:20},time:18,ep:6,from:'barracks',ranged:true,gun:true},
   fighter:{cls:'air',air:true,nation:'us',name:'Jagdflieger',sight:290,hp:260,spd:175,atk:26,rng:120,cd:.4,r:10,cost:{wood:130,iron:160,gold:85,oil:65},time:30,ep:6,from:'airfield',ranged:true,gun:true},
   cart:{cls:'wk',passive:true,name:'Lore',sight:80,hp:160,spd:42,atk:0,rng:4,cd:1,r:6,vr:4.2,cost:{},ep:9,pop:0},
-  sword:{cls:'inf',tech:'smithy',name:'Schwertkämpfer',sight:150,hp:150,spd:52,atk:15,rng:5,cd:1.1,r:9,cost:{food:80,iron:40},time:18,ep:2,from:'barracks'}
+  sword:{cls:'inf',tech:'smithy',name:'Schwertkämpfer',sight:150,hp:144,spd:52,atk:14,rng:5,cd:1.1,r:9,cost:{food:80,iron:40},time:18,ep:2,from:'barracks'}
 };
 /* Turm-Ausbau: Verteidigung (stärker schiessen, mehr Leben) oder Aussicht (Sicht und Gebiet) */
 const BSPEC={
@@ -65,23 +65,23 @@ const BSPEC={
 };
 const TSPEC=BSPEC.tower;
 const BLDS={
-  hq:{name:'Hauptlager',sight:280,claim:260,hp:1400,r:36,pop:10,drop:true,shoot:{rng:150,atk:6,cd:1.8}},
-  house:{name:'Hütte',sight:150,claim:100,hp:250,r:16,pop:5,cost:{wood:50},time:14,ep:0,sub:'+5 Bevölkerung'},
-  store:{name:'Lager',sight:170,claim:120,hp:350,r:18,drop:true,cost:{wood:80},time:16,ep:0,sub:'Abgabestelle'},
-  airfield:{name:'Flugplatz',sight:200,claim:120,hp:800,r:30,cost:{wood:300,iron:200,gold:100},time:40,ep:6,sub:'Bildet Flugzeuge aus'},
-  barracks:{name:'Kaserne',sight:190,claim:130,hp:700,r:27,cost:{wood:150},time:24,ep:0,sub:'Bildet Krieger aus'},
-  harbor:{name:'Hafen',sight:190,claim:140,hp:600,r:24,drop:true,cost:{wood:120},time:20,ep:0,sub:'Boote und Fischfang'},
-  castle:{name:'Burg',sight:340,claim:250,hp:1600,r:40,cost:{wood:200,stone:260,iron:80},time:45,ep:3,shoot:{rng:205,atk:15,cd:1.3},sub:'Starke Festung, erobert Land'},
-  wonder:{name:'Weltwunder',sight:360,claim:260,hp:3600,r:44,cost:{food:4000,wood:4000,stone:2500,gold:800},time:170,ep:3,sub:'Hält es 8 Minuten, gewinnst du die Partie. Nur eines je Volk'},
+  hq:{name:'Hauptlager',sight:280,claim:260,hp:2600,r:50,pop:10,drop:true,shoot:{rng:175,atk:11,cd:1.4}},
+  house:{name:'Hütte',sight:150,claim:100,hp:250,r:22,pop:5,cost:{wood:50},time:14,ep:0,sub:'+5 Bevölkerung'},
+  store:{name:'Lager',sight:170,claim:120,hp:350,r:23,drop:true,cost:{wood:80},time:16,ep:0,sub:'Abgabestelle'},
+  airfield:{name:'Flugplatz',sight:200,claim:120,hp:800,r:42,cost:{wood:300,iron:200,gold:100},time:40,ep:6,sub:'Bildet Flugzeuge aus'},
+  barracks:{name:'Kaserne',sight:190,claim:130,hp:950,r:36,cost:{wood:150},time:24,ep:0,sub:'Bildet Krieger aus'},
+  harbor:{name:'Hafen',sight:190,claim:140,hp:600,r:28,drop:true,cost:{wood:120},time:20,ep:0,sub:'Boote und Fischfang'},
+  castle:{name:'Burg',sight:340,claim:250,hp:2800,r:58,cost:{wood:200,stone:260,iron:80},time:45,ep:3,shoot:{rng:205,atk:15,cd:1.3},sub:'Starke Festung, erobert Land'},
+  wonder:{name:'Weltwunder',sight:360,claim:260,hp:3600,r:60,cost:{food:4000,wood:4000,stone:2500,gold:800},time:170,ep:3,sub:'Hält es 8 Minuten, gewinnst du die Partie. Nur eines je Volk'},
   wall:{name:'Mauer',sight:60,hp:520,r:11,cost:{wood:8,stone:3},time:5,ep:1,sub:'Palisade, später Stein und Sperren – Ziehen mit gedrückter Maustaste'},
   gate:{name:'Tor',sight:80,hp:480,r:13,cost:{wood:30,stone:8},time:10,ep:1,passable:true,sub:'Einheiten kommen hindurch'},
-  farm:{name:'Feld',sight:120,claim:60,hp:200,r:20,passable:true,cost:{wood:70},time:16,ep:1,sub:'Nahrung, die immer nachwächst'},
+  farm:{name:'Feld',sight:120,claim:60,hp:200,r:26,passable:true,cost:{wood:70},time:16,ep:1,sub:'Nahrung, die immer nachwächst'},
   trench:{name:'Stellung',sight:110,hp:260,r:15,cost:{wood:25,stone:10},time:8,ep:1,passable:true,cover:true,sub:'Truppen darin erleiden 35 % weniger Schaden'},
-  derrick:{name:'Bohrturm',sight:150,claim:80,hp:420,r:16,cost:{wood:150,iron:80},time:24,ep:5,sub:'Nötig, um Öl zu fördern'},
-  refinery:{name:'Raffinerie',sight:170,claim:110,hp:650,r:24,dropOil:true,cost:{wood:200,stone:100,iron:120},time:34,ep:5,sub:'Hier wird Öl abgeliefert'},
+  derrick:{name:'Bohrturm',sight:150,claim:80,hp:420,r:18,cost:{wood:150,iron:80},time:24,ep:5,sub:'Nötig, um Öl zu fördern'},
+  refinery:{name:'Raffinerie',sight:170,claim:110,hp:650,r:32,dropOil:true,cost:{wood:200,stone:100,iron:120},time:34,ep:5,sub:'Hier wird Öl abgeliefert'},
   mine:{name:'Mine',sight:150,claim:90,hp:520,r:20,cost:{wood:120},time:20,ep:1,sub:'Für Stein, Eisen und Gold: Arbeiter arbeiten drinnen, eine Lore bringt das Erz zum Lager'},
-  market:{name:'Markt',sight:170,claim:110,hp:520,r:22,cost:{wood:150,stone:80},time:24,ep:3,sub:'Rohstoffe gegen Gold tauschen'},
-  tower:{name:'Wachturm',sight:300,claim:320,hp:550,r:14,cost:{wood:70,stone:60},time:26,ep:0,shoot:{rng:170,atk:9,cd:1.5},sub:'Schiesst auf Gegner'}
+  market:{name:'Markt',sight:170,claim:110,hp:520,r:29,cost:{wood:150,stone:80},time:24,ep:3,sub:'Rohstoffe gegen Gold tauschen'},
+  tower:{name:'Wachturm',sight:300,claim:320,hp:550,r:17,cost:{wood:70,stone:60},time:26,ep:0,shoot:{rng:170,atk:9,cd:1.5},sub:'Schiesst auf Gegner'}
 };
 const NODES={tree:{cap:3,rt:'wood',amt:420,r:11,name:'Baum'},bush:{cap:3,rt:'food',amt:340,r:8,name:'Beerenstrauch',regen:1.4},stone:{cap:6,rt:'stone',amt:3200,r:38,name:'Steinvorkommen'},iron:{cap:5,rt:'iron',amt:4000,r:36,name:'Eisenvorkommen'},gold:{cap:4,rt:'gold',amt:2100,r:32,name:'Goldvorkommen'},oil:{cap:3,rt:'oil',amt:2600,r:26,name:'Ölfeld'},field:{cap:5,rt:'food',amt:700,r:25,name:'Feld',regen:3.2,hidden:true},
   // Wasser: nur Boote können hier sammeln (Delfine ab Stufe II, Wale ab Stufe III)
@@ -143,7 +143,7 @@ const RES=['food','wood','stone','iron','gold','oil'],RN={food:'Nahrung',wood:'H
 const RES_EP={stone:1,iron:2,gold:3,oil:5},MINE_RT={stone:'mine',iron:'mine',gold:'mine',oil:'derrick'}; /* ab welcher Epoche eine Ressource erscheint; Erz und Gold brauchen eine Mine in der Nähe */
 const MINE_RNG=150,TRADE={sell:.5,buy:1,lot:100}; /* Markt: 100 Rohstoff -> 50 Gold, 100 Gold -> 100 Rohstoff */
 /* army = Faktor für die Heeresgrösse der KI; pace = Tempo-Faktor für die frühesten Aufstiegszeiten der KI (kleiner = schneller) */
-const DIFF={leicht:{gather:.6,first:780,wave:3,pace:1.55,army:.35,wk:.95,spare:0},normal:{gather:.8,first:560,wave:7,pace:1.3,army:.72,wk:1.2,spare:.35},schwer:{gather:1.35,first:240,wave:6,pace:.8,army:1.35,wk:1.6,spare:.75}}; /* spare = wie viel Heer (Anteil der Grundgrenze) die KI zusätzlich baut, wenn Rohstoffe ungenutzt liegen */
+const DIFF={leicht:{gather:.6,first:780,wave:3,pace:1.55,army:.35,wk:.95,spare:0},normal:{gather:.8,first:560,wave:7,pace:1.2,army:.8,wk:1.2,spare:.35},schwer:{gather:1.12,first:560,wave:10,pace:.9,army:1,wk:1.45,spare:.75}}; /* spare = wie viel Heer (Anteil der Grundgrenze) die KI zusätzlich baut, wenn Rohstoffe ungenutzt liegen */
 /* Gegner-Typen (unabhängig von der Schwierigkeit): wk = Arbeiter-Faktor, pace = Aufstiegstempo (kleiner = früher), army = Heeresgrösse, first = Zeit bis zum ersten Angriff, wave = Truppen für den Angriff,
    tow = Zusatz-Türme, bar = Zusatz-Kasernen, def = Verteidigungsradius */
 const AI_STYLES={

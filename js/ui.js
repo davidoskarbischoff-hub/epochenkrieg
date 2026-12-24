@@ -32,14 +32,16 @@ function renderOptions(){
   if(optTab==='game')body=row('Kamera-Geschwindigkeit',rng('oCam',.4,2.2,.1,OPT.camSpeed,OPT.camSpeed.toFixed(1)+'×'),'Wie schnell die Karte mit Tasten und Bildschirmrand wandert')
     +row('Kamera-Drehung',rng('oRot',.3,2.5,.1,OPT.camRot,OPT.camRot.toFixed(1)+'×'),'Wie schnell sich die Kamera beim Drehen und Neigen bewegt')
     +row('Ego: Mausempfindlichkeit',rng('oEgoS',.3,2.5,.1,OPT.egoSens,OPT.egoSens.toFixed(1)+'×'),'Wie schnell sich der Blick in der Ego-Ansicht dreht')
+    +row('Kamera bebt bei Einstürzen',tog('oShake',OPT.shake),'Kurzes Zittern, wenn ein Gebäude in der Nähe zusammenbricht')
     +row('Ego: Kopf-Wippen',tog('oEgoB',OPT.egoBob),'Die Kamera wippt leicht, wenn die Figur läuft')
     +row('Ego: Waffe im Bild',tog('oEgoW',OPT.egoWeapon!==false),'Zeigt in der Ego-Ansicht die Waffe der Figur unten im Bild')
-    +row('Auto-Speichern',tog('oAuto',OPT.autosave!==false),'Alle 5 Spielminuten in den Platz „Automatisch“ speichern (nur Einzelspieler)')
+    +row('Chronist Ewald',tog('oChron',OPT.chron!==false),'Ewald und Grimbart kommentieren deine Partie (nur Einzelspieler)')
+    +row('Auto-Speichern',tog('oASave',OPT.autosave!==false),'Alle 5 Spielminuten in den Platz „Automatisch“ speichern (nur Einzelspieler)')
     +row('Kamera zurücksetzen','<button id="oCamR" type="button" class="kmbtn">'+tr('Zurücksetzen')+'</button>','Drehung und Neigung auf Standard. Umschauen: Taste halten (Standard R) und die Maus bewegen')
     +row('Bildschirmrand-Scrollen',tog('oEdge',OPT.edgeScroll),'Maus an den Rand schieben, um die Karte zu bewegen')
     +row('Zoom-Stärke',rng('oZoom',.4,2.5,.1,OPT.zoomSpeed,OPT.zoomSpeed.toFixed(1)+'×'),'Wie stark das Mausrad zoomt')
     +row('Lebensbalken',seg('oHp',[['hurt','Verletzte'],['all','Alle'],['off','Aus']],OPT.hpBars),'Wann Balken über Einheiten und Gebäuden stehen')
-    +row('Oberfläche',seg('oUi',[['new','Liquid Glass'],['classic','Klassisch']],OPT.uiClassic?'classic':'new'),'Liquid-Glass-Oberfläche (Glasflächen, Seitenleiste) oder die klassische Konsole unten')
+    +row('Oberfläche',seg('oUi',[['new','Kommandopult'],['classic','Klassisch']],OPT.uiClassic?'classic':'new'),'Kommandopult mit Symbolkacheln oder die frühere Konsole unten')
     +row('Hinweise beim Verweilen',tog('oTips',OPT.tips),'Text erscheint, wenn die Maus kurz auf einem Symbol liegt')
     +row('Meldungen',tog('oToasts',OPT.toasts),'Kleine Texte am Rand (Warnungen bleiben immer)')
     +row('Wildtiere (nächstes Spiel)',seg('oWild',[['none','Keine'],['half','Wenige'],['normal','Normal'],['double','Viele']],wildAmt()),'Wie viele wilde Tiere auf der Karte leben')
@@ -52,11 +54,12 @@ function renderOptions(){
     +row('Leuchten (Bloom)',tog('oBloom',OPT.bloom),'Helle Stellen strahlen weich nach – kostet etwas Leistung')
     +row('Umgebungsverdunkelung',tog('oAo',OPT.ao!==false),'Ecken, Fugen und Fusspunkte werden leicht abgedunkelt (GTAO) – nur bei Grafik Ultra, kostet Leistung')
     +row('Wolkenschatten',tog('oCloud',OPT.cloudShade),'Weiche Schatten ziehen langsam über das Gelände – nur Optik, aus bei Grafik Niedrig')
+    +row('Vogelschwärme',tog('oBirds',OPT.birds),'Krähen, Möwen, Geier und Wildgänse ziehen über die Karte')
     +row('Wetter (Laub, Schnee, Regen)',tog('oWeather',OPT.weather),'Fallende Blätter im Herbst, Blütenblätter im Frühling, Schnee im Winter, gelegentlich Regen – nur Optik')
     +row('Tageszeit',seg('oTod',[['off','Aus'],['soft','Dezent'],['full','Voll']],OPT.tod),'Die Sonne wandert über den Tag (25 Spielminuten): Morgen- und Abendlicht; „Voll“ mit dunkler Nacht – nur Optik')
     +row('Reichweiten-Ringe',tog('oRange',OPT.rangeRing),'Zeigt für ausgewählte Fernkämpfer und Türme einen Ring mit ihrer Reichweite')
     +row('Spielzimmer',tog('oRoom',OPT.room),'Karte liegt als Brett auf einem Schreibtisch in einer Werkstatt')
-    +row('Intro-Animation',tog('oIntro',OPT.intro!==false),'Der Spielkarton öffnet sich beim Start; Klick oder Taste überspringt')
+    +row('Intro-Animation',tog('oIntro',OPT.intro!==false),'Der Titel blendet beim Start weich ins Hauptmenü über')
     +row('Raum: Fotostudio',tog('oRoomSt',OPT.roomStudio),'Statt der Maler-Werkstatt ein helles Fotostudio')
     +row('Bildrate anzeigen',tog('oFps',OPT.fps));
   if(optTab==='snd')body=row('Ton an',tog('oMute',!SND.muted),'Taste M schaltet alles stumm')
@@ -69,9 +72,9 @@ function renderOptions(){
     const fixed=K.filter(([k])=>!['Q','F','G','H','E','.','Y / X','Leertaste','M'].includes(k));
     body='<h3 class="ktitle">'+tr('Tastenkürzel (zum Ändern anklicken)')+'</h3><div class="keymap">'+KEYDEF.map(([a,d,lab])=>`<div class="kmrow"><span>${tr(lab)}</span><button class="kmbtn" data-a="${a}">${keyLabel(OPT.keys[a]||'')||'–'}</button></div>`).join('')+'</div><div class="kmnote">'+tr('Esc bricht ab. Eine Taste, die schon vergeben ist, wird der alten Aktion weggenommen.')+' <button class="kmreset" id="kmReset">'+tr('Standard')+'</button></div><h3 class="ktitle">'+tr('Maus und Karte')+'</h3><div class="keys">'+fixed.map(([k,d])=>`<div><kbd>${k}</kbd><span>${tr(d)}</span></div>`).join('')+'</div>'}
   if(optTab==='cred')body=`<div class="credits"><p>${tr('Epochenkrieg – Idee und Spielgestaltung: Daveson für Deus Vult Infidel. Programmiert mit Claude (Anthropic).')}</p>
-    <h4>${tr('3D-Modelle')}</h4><ul><li>Quaternius (quaternius.com) – CC0</li><li>Kenney (kenney.nl) – CC0</li><li>Poly by Google – CC BY 3.0 (${tr('Boote, Katapult, Flugzeug, Luftschiff, Ballon')})</li><li>Gilang Romadhan – CC BY (${tr('Flugzeug')})</li><li>J-Toastie – CC BY (${tr('Fischernetz')})</li><li>${tr('Weitere Pakete von itch.io und poly.pizza (Dinosaurier, Fahrzeuge, Natur, Türme, Menschen, Architektur) – siehe models/CREDITS.md')}</li></ul>
-    <h4>${tr('Klänge und Musik')}</h4><ul><li>Kenney (kenney.nl) – CC0 (${tr('Geräusche, Fanfaren')})</li><li>${tr('Hintergrundmusik: eigene Synthesizer-Fassungen nach Satie, Pachelbel und Grieg (gemeinfrei)')}</li></ul>
-    <h4>${tr('Technik')}</h4><ul><li>three.js – MIT</li><li>PeerJS – MIT</li></ul>
+    <h4>${tr('3D-Modelle')}</h4><ul><li>Quaternius (quaternius.com) – CC0</li><li>Poly Haven (polyhaven.com) – CC0</li><li>Kenney (kenney.nl) – CC0</li><li>Poly by Google – CC BY 3.0 (${tr('Boote, Katapult, Flugzeug, Luftschiff, Ballon')})</li><li>Gilang Romadhan – CC BY (${tr('Flugzeug')})</li><li>J-Toastie – CC BY (${tr('Fischernetz')})</li><li>MakeHuman (makehumancommunity.org) – CC0; ${tr('Kleidung und Frisuren')}: Elvaerwyn, punkduck, Mindfront, culturalibre, DredNicolson, JALdMIC, MaciekG, DressUpDoc u. a. – CC BY</li><li>${tr('Weitere Pakete von itch.io und poly.pizza (Dinosaurier, Fahrzeuge, Natur, Türme, Menschen, Architektur) – siehe models/CREDITS.md')}</li></ul>
+    <h4>${tr('Klänge und Musik')}</h4><ul><li>Kenney (kenney.nl) – CC0 (${tr('Geräusche, Fanfaren')})</li><li>${tr('Orchester: Musopen (Borodin, Grieg, Mendelssohn, Brahms, Tschaikowski, Beethoven) – gemeinfrei')}</li><li>${tr('Weitere Stücke: siehe music/CREDITS.md')}</li></ul>
+    <h4>${tr('Technik')}</h4><ul><li>three.js – MIT</li><li>PeerJS – MIT</li><li>meshoptimizer – MIT</li><li>${tr('Schriften')}: Cinzel, Alegreya, Alegreya Sans – SIL OFL 1.1</li></ul>
     <p><small>${tr('Vielen Dank an alle, die ihre Werke frei zur Verfügung stellen.')}</small></p></div>`;
   if(optTab==='ai')body=row('Berater',tog('advChk',advOn),'Schlägt Aktionen vor (Annehmen: Y, Ablehnen: X)')
     +row('Berater im Auto-Modus',tog('oAuto',advisor.auto),'Der Berater führt seine Vorschläge selbst aus')
@@ -88,7 +91,7 @@ function renderOptions(){
   const q=id=>document.getElementById(id),bind=(id,fn)=>{const e=q(id);if(e)fn(e)};
   const segB=(id,fn)=>bind(id,e=>e.querySelectorAll('button').forEach(b=>b.onclick=()=>{fn(b.dataset.v);e.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
   bind('oCam',e=>e.oninput=()=>{optSet('camSpeed',+e.value);q('oCamo').textContent=(+e.value).toFixed(1)+'×'});
-  bind('oEgoS',e=>e.oninput=()=>{optSet('egoSens',+e.value);q('oEgoSo').textContent=(+e.value).toFixed(1)+'×'});bind('oEgoB',e=>e.onchange=()=>optSet('egoBob',e.checked));bind('oEgoW',e=>e.onchange=()=>optSet('egoWeapon',e.checked));
+  bind('oEgoS',e=>e.oninput=()=>{optSet('egoSens',+e.value);q('oEgoSo').textContent=(+e.value).toFixed(1)+'×'});bind('oShake',e=>e.onchange=()=>optSet('shake',e.checked));bind('oEgoB',e=>e.onchange=()=>optSet('egoBob',e.checked));bind('oEgoW',e=>e.onchange=()=>optSet('egoWeapon',e.checked));
   bind('oCamR',e=>e.onclick=()=>camReset());
   bind('oEdge',e=>e.onchange=()=>optSet('edgeScroll',e.checked));
   bind('oRot',e=>e.oninput=()=>{optSet('camRot',+e.value);q('oRoto').textContent=(+e.value).toFixed(1)+'×'});
@@ -99,7 +102,7 @@ function renderOptions(){
   document.querySelectorAll('.kmbtn').forEach(b=>b.onclick=()=>{b.textContent=tr('Taste drücken …');b.classList.add('wait');
     const h=ev=>{ev.preventDefault();ev.stopPropagation();removeEventListener('keydown',h,true);if(ev.key!=='Escape'&&ev.key!=='Shift'&&ev.key!=='Control'&&ev.key!=='Alt'&&ev.key!=='Meta'){keySet(b.dataset.a,ev.key.length===1?ev.key.toLowerCase():ev.key)}renderOptions()};addEventListener('keydown',h,true)});
   bind('kmReset',e=>e.onclick=()=>{keysReset();renderOptions()});
-  segB('oGfx',v=>setGfx(+v));bind('oShadow',e=>e.onchange=()=>optSet('shadows',e.checked));bind('oRange',e=>e.onchange=()=>optSet('rangeRing',e.checked));bind('oGrass',e=>e.onchange=()=>optSet('grass',e.checked));bind('oBloom',e=>e.onchange=()=>optSet('bloom',e.checked));bind('oAo',e=>e.onchange=()=>optSet('ao',e.checked));bind('oCloud',e=>e.onchange=()=>optSet('cloudShade',e.checked));bind('oWeather',e=>e.onchange=()=>optSet('weather',e.checked));bind('oRoom',e=>e.onchange=()=>{optSet('room',e.checked);if(typeof ROOM!=='undefined'){if(!ROOM.g&&e.checked)ROOM.init();else ROOM.apply()}});bind('oIntro',e=>e.onchange=()=>optSet('intro',e.checked));bind('oAuto',e=>e.onchange=()=>optSet('autosave',e.checked));bind('oRoomSt',e=>e.onchange=()=>{optSet('roomStudio',e.checked);if(typeof ROOM!=='undefined')ROOM.setBg()});bind('oGrade',e=>e.onchange=()=>optSet('grade',e.checked));bind('oFps',e=>e.onchange=()=>optSet('fps',e.checked));
+  segB('oGfx',v=>setGfx(+v));bind('oShadow',e=>e.onchange=()=>optSet('shadows',e.checked));bind('oRange',e=>e.onchange=()=>optSet('rangeRing',e.checked));bind('oBirds',e=>e.onchange=()=>optSet('birds',e.checked));bind('oGrass',e=>e.onchange=()=>optSet('grass',e.checked));bind('oBloom',e=>e.onchange=()=>optSet('bloom',e.checked));bind('oAo',e=>e.onchange=()=>optSet('ao',e.checked));bind('oCloud',e=>e.onchange=()=>optSet('cloudShade',e.checked));bind('oWeather',e=>e.onchange=()=>optSet('weather',e.checked));bind('oRoom',e=>e.onchange=()=>{optSet('room',e.checked);if(typeof ROOM!=='undefined'){if(!ROOM.g&&e.checked)ROOM.init();else ROOM.apply()}});bind('oIntro',e=>e.onchange=()=>optSet('intro',e.checked));bind('oASave',e=>e.onchange=()=>optSet('autosave',e.checked));bind('oChron',e=>e.onchange=()=>optSet('chron',e.checked));bind('oRoomSt',e=>e.onchange=()=>{optSet('roomStudio',e.checked);if(typeof ROOM!=='undefined')ROOM.setBg()});bind('oGrade',e=>e.onchange=()=>optSet('grade',e.checked));bind('oFps',e=>e.onchange=()=>optSet('fps',e.checked));
   bind('oMute',e=>e.onchange=()=>SND.setMute(!e.checked));
   bind('mv',e=>e.oninput=()=>{SND.init();SND.setMusic(e.value/100);q('mvo').textContent=pc(SND.music)});
   bind('sv',e=>{e.oninput=()=>{SND.init();SND.setSfx(e.value/100);q('svo').textContent=pc(SND.sfx)};e.onchange=()=>SND.play('select')});
@@ -233,7 +236,7 @@ function updateUI(){
   if(document.body.dataset.ep!==String(G.epoch[0]))document.body.dataset.ep=G.epoch[0];
   const pe=$('v-pop');pe.textContent=G.pop[0]+'/'+G.cap[0];pe.style.color=G.pop[0]>=G.cap[0]?'var(--warn)':'';
   if(document.body.dataset.ep!==String(G.epoch[0]))document.body.dataset.ep=G.epoch[0];
-  $('epoch').innerHTML=tr(EPOCHS[G.epoch[0]].name)+(G.adv[0]?`<span class="prog">→ ${tr(EPOCHS[G.epoch[0]+1].name)} ${Math.floor(G.adv[0].t/G.adv[0].time*100)} %</span>`:'');
+  $('epoch').title=tr(EPOCHS[G.epoch[0]].name);$('epoch').innerHTML=tr(EPOCHS[G.epoch[0]].name)+(G.adv[0]?`<span class="prog">→ ${tr(EPOCHS[G.epoch[0]+1].name)} ${Math.floor(G.adv[0].t/G.adv[0].time*100)} %</span>`:'');
   const ub=$('upgbar'),js=G.jobs[0],rs0=G.rs[0];ub.hidden=true;if(false){const h=js.map(j=>{const pc=Math.floor(j.t/j.time*100);return `<div class="uj"><span>${tr('Upgrade')}: ${j.label} → ${tr('Stufe {0}',LVLN[j.to])} · ${pc} %</span><div><i style="width:${pc}%"></i></div></div>`}).join('')+rs0.map(r=>{const pc=Math.floor(r.t/r.time*100);return `<div class="uj tech"><span>${tr('Forschung')}: ${tr(TECH[r.id].name)} · ${pc} %</span><div><i style="width:${pc}%"></i></div></div>`}).join('');if(h!==ub._h){ub._h=h;ub.innerHTML=h}}
   const idle=G.ents.filter(e=>!e.dead&&e.team===0&&e.kind==='unit'&&UNITS[e.type].gather&&e.state==='idle').length;const ib=$('idleBtn');ib.textContent=idle===0?tr('Alle Arbeiter beschäftigt'):idle===1?tr('1 untätiger Arbeiter'):tr('{0} untätige Arbeiter',idle);ib.classList.toggle('alert',idle>0);ib.classList.toggle('ok',idle===0);ib.dataset.n=idle;
   {const sb=$('speedBtn'),pb=$('pauseBtn');sb.dataset.sp=G.speed;pb.dataset.on=G.paused?1:0;const ep=G.epoch[0];if(ib.dataset.ico!==String(ep)&&typeof ICON3!=='undefined'){const u=ICON3.thing('unit','worker');if(u){ib.style.setProperty('--ico','url('+u+')');ib.dataset.ico=ep}}}
@@ -278,7 +281,7 @@ function showEnd(){
   ov.innerHTML=`<div class="card ekc-end"><p class="eyebrow">${G.lostMsg&&NET.mp?tr('Die Verbindung zum Gastgeber ist abgebrochen'):G.leftMsg&&NET.mp?tr('Dein Mitspieler hat das Spiel verlassen'):WON.byWonder()?tr(win?'Dein Weltwunder hat die Zeiten überdauert':'Das Weltwunder des Gegners hat die Zeiten überdauert'):win?tr('Das gegnerische Hauptlager ist gefallen'):tr('Dein Hauptlager wurde zerstört')}</p><h1>${win?tr('Sieg'):tr('Niederlage')}</h1>
   <div class="stats"><div><b>${m}:${String(s).padStart(2,'0')}</b><small>${tr('Spielzeit')}</small></div><div><b>${G.stats.trained[0]}</b><small>${tr('Ausgebildet')}</small></div><div><b>${G.stats.lost[1]}</b><small>${tr('Gegner besiegt')}</small></div></div>
   <p>${tr('Erreichtes Zeitalter: {0}. Schwierigkeit: {1}.',tr(EPOCHS[G.epoch[0]].name),tr(diff))}</p>
-  ${LEG.endHTML()}
+  ${CHR.endHTML()}${LEG.endHTML()}
   <button class="go" id="againBtn">${tr('Neues Spiel')}</button></div>`;
   $('againBtn').onclick=showStart;
 }
@@ -301,7 +304,7 @@ function unitTip(k){const d=UNITS[k];if(!d)return'';const e=Math.min(6,G.epoch[0
   document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[data-tt],[data-tip],.act');if(el===cur)return;hide();if(!el)return;cur=el;if(el.title)el.title='';
     timer=setTimeout(()=>{if(!OPT.tips)return;const c=content(el);if(!c||!document.body.contains(el)){return}tip.innerHTML=`<b>${c.h}</b>${c.t?`<p>${c.t}</p>`:''}${c.c?`<div class="tc">${c.c}</div>`:''}`;tip.hidden=false;
       const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;
-      if(el.closest('#side')&&ui2()){x=r.left-w-10;y=Math.min(r.top,innerHeight-h-8);if(x<8){x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2));y=r.top-h-8<8?r.bottom+8:r.top-h-8}}else if(el.closest('#mini')){x=r.right+10;y=r.bottom-h}tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px'},650)});
+      if(el.closest('#side')&&ui2()&&innerWidth>900){y=Math.min(r.top,innerHeight-(uiInsets().b||0))-h-10;x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))}else if(el.closest('#side')&&ui2()){x=r.left-w-10;y=Math.min(r.top,innerHeight-h-8);if(x<8){x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2));y=r.top-h-8<8?r.bottom+8:r.top-h-8}}else if(el.closest('#mini')){x=r.right+10;y=r.bottom-h}tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px'},el.classList.contains('act')?140:550)});
   document.addEventListener('mousedown',hide);document.addEventListener('mouseout',e=>{if(!e.relatedTarget)hide()});}
 
 /* ---------- Zeitalter-Baum: alle Zeitalter in einer Reihe, nach der Industriezeit verzweigt er sich in Nationen (Kaiserreiche | Demokratien) ---------- */
@@ -328,7 +331,7 @@ addEventListener('keydown',e=>{if(kA(e)==='tree'){if(!G||!G.running||menuOpen)re
 
 /* Vorschaubild für Ausbildungs- und Baukacheln */
 function actIcon(a){const k=a.key||'';let kind=null,type=null;if(k[0]==='t'&&UNITS[k.slice(1)]){kind='unit';type=k.slice(1)}else if(k[0]==='b'&&BLDS[k.slice(1)]){kind='bld';type=k.slice(1)}else if(a.ib){kind='bld';type=a.ib}
-  if(!kind||typeof ICON3==='undefined')return'';const u=ICON3.thing(kind,type);return u?`<img class="aic" src="${u}" alt="">`:''}
+  const sy=ui2()?symSvg(k):'';if(!kind||typeof ICON3==='undefined')return sy;const u=ICON3.thing(kind,type);return u?`<img class="aic" src="${u}" alt="">`:sy}
 
 /* Versionsanzeige im Menü: in der Desktop-App die App-Version, im Browser „Web-Version“ */
 function versionLabel(){return window.EK_APP?tr('App-Version')+' '+window.EK_APP.version:tr('Web-Version')}

@@ -19,3 +19,18 @@
 | `baumfall.ogg` | tree chop fall thud | kheetor |
 
 Bearbeitet (nahtlose Schleifen, Lautheit angeglichen) mit `tools/natur/ton.py`.
+
+## Stimmen und Seeschlacht (23.12.2026), opengameart.org, Lizenz CC0
+| Datei | Quelle | Autor |
+|---|---|---|
+| `schrei*.ogg`, `aechz*.ogg`, `sturm*.ogg`, `jubel*.ogg` | Male Grunt/Yelling sounds | HaelDB |
+| `tod*.ogg` | grunts of male death and pain | thebardofblasphemy |
+| `schiffsende.ogg`, `wasserschuss.ogg` | Battle at sea | Thimras |
+
+Zugeschnitten, tiefer gestimmt, zu Chören gemischt mit `tools/klang/stimmen.py`.
+
+## Siedlung (23.12.2026), opengameart.org, Lizenz CC0
+| Datei | Quelle | Autor |
+|---|---|---|
+| `amboss.ogg` | Blacksmith's hammer | vishwajai |
+| `saege.ogg`, `amb_maschine.ogg` | 30 CC0 SFX loops | rubberduck |

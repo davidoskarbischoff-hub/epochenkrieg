@@ -1,0 +1,8 @@
+/* Porträts der Kampagne: node portraits.js ZIEL [muster]   (POR_SRC = Ordner mit p_*.glb und p_*.json aus portraits.py)
+   Haare, Bärte und Brauen wachsen hier Strähne für Strähne aus der Haut (haar.js), Licht wie im Fotostudio. */
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
+const R=path.resolve(__dirname,'../..'),S=process.env.POR_SRC||__dirname+'/por-src',OUT=process.argv[2]||'./por';fs.mkdirSync(OUT,{recursive:true});const pat=new RegExp(process.argv[3]||'.');
+const srv=http.createServer((q,a)=>{const u=decodeURIComponent(q.url.split('?')[0]);const f=u.startsWith('/por/')?S+u.slice(4):R+u;if(u==='/')return a.end('<!doctype html><body style="margin:0;background:#000"><script src="/js/vendor/three.min.js"></script><script src="/js/vendor/gltf-bundle.js"></script><script src="/tools/figuren/haar.js"></script>');fs.readFile(f,(e,d)=>{if(e){a.statusCode=404;return a.end()}a.setHeader('content-type',f.endsWith('.js')?'text/javascript':'application/octet-stream');a.end(d)})}).listen(+process.env.PORT||7055);
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:1280,height:1280}});p.on('console',m=>/error/i.test(m.type())&&console.log(m.text()));p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://localhost:'+srv.address().port+'/');
+ for(const f of fs.readdirSync(S).filter(f=>/glb$/.test(f)&&pat.test(f))){const n=f.slice(2,-4),t=Date.now(),r=await p.evaluate(([n])=>PORTRAIT(n),[n]);await p.screenshot({path:OUT+'/'+n+'.png',timeout:300000});console.log(n,JSON.stringify(r),((Date.now()-t)/1000|0)+' s')}
+ await b.close();srv.close()})();

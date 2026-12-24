@@ -1,5 +1,29 @@
 # Roadmap
 
+## 24.12.2026: Menü, Anzeige, Kampagne
+- [x] Startbildschirm und Hauptmenü komplett neu mit drei lebendigen Szenen
+- [x] Neue Spielanzeige: Wappenschild, Befehlskonsole, eigene Symbole und Schriften
+- [x] Kampagne „Der Löffelkrieg“ mit sieben Kapiteln, Porträts und Humor
+- [x] Kampagne: Entscheidungen, die Kapitel später nachwirken, Nebenaufträge und vier neue Figuren (Bolle, Tante Hilde, Meister Quirl, Ulf der Schiffbrüchige)
+- [x] Wehende Fahnen mit Löffel und Gabel, Türme der Weltkriegszeit treffen Flugzeuge, Berater baut gemischte Armeen
+- [x] Der Chronist Ewald kommentiert auch normale Partien, oft angeklickte Einheiten antworten
+- [x] Große Kartenvorschau zeigte die Startplätze vertauscht, behoben; Schalter „Auto-Speichern“ wirkte auf den Berater, behoben
+- [x] Ego-Ansicht: Speicherloch behoben, Wechsel ruckelt nicht mehr, neue Anzeige
+- [x] Übungsspiel mit Ewald als Lehrer, Mehrspieler-Lobby im neuen Look
+- [x] Einschätzung zum Engine-Wechsel: `ENGINE.md`
+
+## 23.12.2026: Weiterentwicklung
+- [x] Weltwunder ist jetzt eine Kathedrale mit Buntglas; Ausbauten zeigen echte Banner, Kanonen, Boote, Schatztruhen; Langhallen, Markthalle, Speicher, Häfen, Hangar
+- [x] Neue große Gebäude aus echten Fassaden: Pfalz, Palazzo, Rathaus, Kasernen, Bürgerhäuser, Fabrik, Bohrturm, Sandsack-Stellung
+- [x] Imposante Burg, Steintürme, Mauern, Tor und Galeone (fotogescannte Bauteile), Schatzkiste und Fässer an den Fundorten
+- [x] Echte Stimmen im Kampf, Pulverdampf, Einschläge, Vogelschwärme, Gleichschritt, Nebel auf Pflanzen
+- [x] Balance: Partien auf Normal dauern rund 45 Minuten statt 20
+- [x] Ego-Ansicht: richtige Augenhöhe, Figur von hinten (Mausrad), Schritte, Raumklang; echte Kanone, Musketen, Gewehre, Schwerter und Werkzeuge (Poly Haven); saubere Figuren aus der Ferne
+- [x] Sterben und Siegen: Reiter fallen vom Pferd, Schiffe sinken, Flugzeuge stürzen ab, Panzer brennen aus, Sieger jubeln; Panzer, Galeone und Haubitze größer; Fahrzeuge fahren nicht mehr rückwärts
+- [x] Größenverhältnisse Menschen/Gebäude, echte Menschen in jedem Zeitalter, neue Kampf-, Reit- und Arbeitshaltungen, runde Tiere
+- [x] Fehler: Wer per Einladungslink kam, flog nach dem Laden beim ersten Klick aus der Lobby
+- Weitere Schritte: siehe `WEITERENTWICKLUNG.md`
+
 ## Schon drin (Prototyp v0.1)
 - [x] Karte mit Bäumen, Beerensträuchern und Steinvorkommen, fair gespiegelt
 - [x] Ressourcen: Nahrung, Holz, Stein
@@ -394,4 +418,7 @@ Wie bei „Toy Soldiers": Das Spiel ist ein Brettspiel mit Figuren, da passt der
 - [x] Neues Titelbild aus der Spielgrafik
 - [x] Nässe auf Boden und Dächern bei Regen, Nacht als helles Mondlicht, Rauch folgt dem Tageslicht
 - [ ] Gesichter und Hände der Figuren (brauchen feinere Modelle als die jetzigen)
-- [ ] Echte Modelle für Feldkanone, Graben und Bohrturm
+- [x] Echte Modelle für Feldkanone, Graben und Bohrturm
+- [x] Alle Gebäude von der Steinzeit bis zur Weltkriegszeit aus echten Foto-Scans zusammengesetzt
+- [x] Panzer mit Tarnanstrich, Rückstoß, Bauernhöfe je Zeitalter, Förderturm, Falten in der Kleidung
+- [x] Städte mit Abwechslung: drei Haustypen je Zeitalter ab der Bronzezeit; neue Porträts der Kampagne; Schnee auf Dächern

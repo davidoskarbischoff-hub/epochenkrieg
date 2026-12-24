@@ -16,7 +16,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));const T0=Date.now(),P=s=>consol
  await new Promise(r=>srv.listen(0,r));const port=srv.address().port;
  const b=await chromium.launch({executablePath:process.env.CHROME||'/opt/pw-browsers/chromium',args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
  const ctx=await b.newContext({viewport:{width:800,height:500}});
- await ctx.addInitScript(()=>{window.__seed=5;if(!location.search.includes('join'))window.__norender=true}); /* Gastgeber ohne Zeichnen (schneller), Gast zeichnet */ /* KEIN __eagerModels: Spät-Modelle laden nach */
+ await ctx.addInitScript(()=>{try{const o=JSON.parse(localStorage.getItem('ek-opt')||'{}');o.room=false;localStorage.setItem('ek-opt',JSON.stringify(o))}catch(_){}/* Spielzimmer aus: mit Software-Grafik dauert ein Bild davon 2 s */window.__seed=5;localStorage.setItem('ek-gfx2','0');window.__norender=true}); /* Gastgeber ohne Zeichnen (schneller), Gast zeichnet */ /* KEIN __eagerModels: Spät-Modelle laden nach */
  const h=await ctx.newPage(),g=await ctx.newPage(),errs=[];
  for(const [n,p] of [['H',h],['G',g]]){p.on('pageerror',e=>errs.push(n+' PE '+e.message));p.on('console',m=>{if(m.type()==='error'||(m.type()==='warning'&&/snap|cmd/.test(m.text())))errs.push(n+' '+m.type()+' '+m.text().slice(0,200))})}
  await h.goto(`http://localhost:${port}/index.html`,{timeout:180000});await h.waitForFunction(()=>window.Lobby&&window.__ek,null,{timeout:180000});await sleep(5000);
@@ -25,7 +25,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));const T0=Date.now(),P=s=>consol
  await g.waitForFunction(()=>window.Lobby&&window.__ek,null,{timeout:180000});
  P('Gast verbunden');await sleep(15000);
  /* (0) Lobby: Bereit-Status und Chat in beide Richtungen */
- await g.waitForSelector('#lReady',{timeout:30000});
+ await g.waitForSelector('#lReady',{timeout:120000});
  const st0=await h.textContent('#lStart');
  await g.click('#lReady');await sleep(1500);
  const st1=await h.textContent('#lStart'),rd=await h.textContent('#lRdyS');
@@ -36,11 +36,11 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));const T0=Date.now(),P=s=>consol
  const lh=await lg(h),lgg=await lg(g);
  rep('(0) Lobby-Chat in beide Richtungen, HTML bleibt Text',lh.some(x=>x.includes('Hallo <b>Gastgeber</b>'))&&lgg.some(x=>x.includes('Hi Gast'))&&lh.every(x=>x.endsWith('|1')),JSON.stringify([lh,lgg]));
  /* (0c) Lobby bleibt Lobby bei Fenstergrösse und Sprachwechsel (Gast und Gastgeber) */
- {const inLob=p=>p.evaluate(()=>!!document.querySelector('#lReady,#lStart')&&!document.querySelector('.mm-lang'));let okL=true;
+ {const inLob=p=>p.evaluate(()=>!!document.querySelector('#lReady,#lStart')&&!document.querySelector('.hm-lang'));let okL=true;
   for(const p of [g,h]){await p.setViewportSize({width:1100,height:700});await sleep(800);await p.setViewportSize({width:800,height:500});await sleep(800);
    await p.evaluate(()=>{applyLang('en')});await sleep(500);okL=okL&&await inLob(p);await p.evaluate(()=>{applyLang('de')});await sleep(500);okL=okL&&await inLob(p)}
   rep('(0c) Lobby bleibt nach Resize/Sprachwechsel bei Gast und Gastgeber',okL)}
- await h.click('#lStart',{noWaitAfter:true,timeout:120000});
+ await h.click('#lStart',{noWaitAfter:true,timeout:120000});await g.evaluate(()=>{window.__norender=false}).catch(()=>{});/* Gast zeichnet erst in der Partie (Lobby-Hintergrund ist mit Software-Grafik zu langsam) */
  P('Start gedrückt');
  let ok1=false;for(let i=0;i<90&&!ok1;i++){await sleep(1000);ok1=await g.evaluate(()=>!!(typeof G!=='undefined'&&G&&G.ents&&G.ents.length>20&&NET.client&&NET.lastSnap>0)).catch(()=>false)}
  rep('(1) Verbindung, Start, Snapshot beim Gast',ok1,'Gast '+await g.evaluate(()=>typeof G!=='undefined'&&G&&G.ents?G.ents.length:-1).catch(()=>'?')+' Objekte, Host '+await h.evaluate(()=>G.ents.length));

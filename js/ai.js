@@ -76,7 +76,7 @@ function aiLook(mine){const ai=G.ai,ex=ai.ex;
 function aiWaterTarget(tx,ty){let best=null,bd=1e9;for(let r=120;r<=800;r+=40)for(let k=0;k<28;k++){const a=k*.2244,x=tx+Math.cos(a)*r,y=ty+Math.sin(a)*r;if(x<30||y<30||x>W-30||y>H-30||terrAt(x,y)>1||navDyn[navCell(x,y)])continue;const d=Math.hypot(x-tx,y-ty);if(d<bd){bd=d;best={x,y}}}return best}
 let AI_NOSHORE=true; /* M3: Arbeiter der KI (ausser Leicht) fischen nicht vom Ufer, Fischerboote übernehmen */
 function aiTick(){
-  const ai=G.ai,r=G.res[1],ep=G.epoch[1],ST=AI_STYLES[ai.style]||AI_STYLES.balanced;
+  const ai=G.ai,r=G.res[1],ep=G.epoch[1],S0=AI_STYLES[ai.style]||AI_STYLES.balanced,ST=ai.style==='rush'&&G.t>540?Object.assign({},S0,{wk:1,army:1.25,pace:1.1,tow:0}):S0;/* Rush: nach neun Minuten baut auch dieser Typ eine Wirtschaft auf, statt in der Steinzeit stehen zu bleiben */
   const mine=G.ents.filter(e=>!e.dead&&e.team===1);
   const hq=mine.find(e=>e.type==='hq');if(!hq)return;
   const workers=mine.filter(e=>e.type==='worker'),blds=mine.filter(e=>e.kind==='bld');
@@ -84,7 +84,7 @@ function aiTick(){
   const unbuilt=blds.filter(b=>!b.built);
   aiLook(mine);
   const adv=ep<EPOCHS.length-1?advCost(1,ep):null;
-  const baseW=Math.max(diff==='leicht'?7:8,Math.round([7,13,21,30,36,38,40][ep]*ST.wk*(DIFF[diff].wk||1))),targetW=baseW+(diff!=='leicht'&&r.food>900?3+ep:0); /* mindestens 7-8: die Kaserne verlangt 6 Arbeiter (der Typ Rush wollte früher nur 5, Leicht nur 6: beide blieben stehen); ungenutzte Nahrung wird zu Arbeitern */
+  const baseW=Math.max(diff==='leicht'?7:8,Math.round([7,13,21,30,36,38,40][ep]*ST.wk*(DIFF[diff].wk||1))),growW=Math.min(diff==='leicht'?6:10,Math.floor(Math.max(0,G.t-240)/(diff==='leicht'?200:120)))/* mit der Zeit immer mehr Arbeiter, auch wenn der Aufstieg auf sich warten lässt */,targetW=baseW+growW+(diff!=='leicht'&&r.food>900?3+ep:0); /* mindestens 7-8: die Kaserne verlangt 6 Arbeiter (der Typ Rush wollte früher nur 5, Leicht nur 6: beide blieben stehen); ungenutzte Nahrung wird zu Arbeitern */
   /* volle Lager verkürzen die Wartezeit auf den Aufstieg um bis zu ein Viertel, statt Vorräte zu horten */
   const rich=adv&&diff!=='leicht'&&Object.keys(adv).every(k=>r[k]>=adv[k]*2),minT=ep<EPOCHS.length-1?AI_MINT[ep]*DIFF[diff].pace*ST.pace*(rich?.75:1):0;
   const saving=ep<EPOCHS.length-1&&!G.adv[1]&&workers.length>=baseW-2&&G.t>=minT-60;
@@ -93,7 +93,7 @@ function aiTick(){
   if(G.t>60&&r.food>=130&&!scouts.length&&!hq.queue.some(q=>q.type==='scout')&&hq.queue.length<2&&G.pop[1]<G.cap[1])enqueue(hq,'scout',1);
   for(const sc of scouts)if(sc.state==='idle')sc.state='explore';
   // Sammeln verteilen
-  const w8=[{food:.6,wood:.4,stone:0,iron:0},{food:.4,wood:.32,stone:.28,iron:0},{food:.4,wood:.24,stone:.16,iron:.2},{food:.36,wood:.22,stone:.18,iron:.24},{food:.34,wood:.2,stone:.18,iron:.28},{food:.32,wood:.2,stone:.16,iron:.32},{food:.3,wood:.18,stone:.14,iron:.3}][ep];
+  const w8=[{food:.6,wood:.4,stone:0,iron:0},{food:.4,wood:.32,stone:.28,iron:0},{food:.38,wood:.3,stone:.14,iron:.18},{food:.34,wood:.3,stone:.16,iron:.2},{food:.32,wood:.3,stone:.16,iron:.22},{food:.3,wood:.3,stone:.14,iron:.26},{food:.3,wood:.28,stone:.12,iron:.26}][ep];
   w8.gold=[0,0,0,.1,.14,.16,.18][ep];w8.oil=blds.some(b=>b.type==='refinery'&&b.built)?[0,0,0,0,0,.12,.14][ep]:0;
   for(const k of RES){if(w8[k]){const f=r[k]>2200?.04:r[k]>700?.3:r[k]>350?.65:r[k]<120?1.7:1;w8[k]*=f}} // Vorrat steuert die Verteilung: Überfluss -> weniger Arbeiter dort
   const cnt={food:0,wood:0,stone:0,iron:0,gold:0,oil:0};workers.forEach(w=>{if(w.state!=='idle'&&w.rtype)cnt[w.rtype]++});
@@ -103,7 +103,7 @@ function aiTick(){
   // Umverteilen: Sammler wechseln nie von selbst; bei Überfluss an einem Rohstoff und Mangel an einem anderen gehen zwei in den Leerlauf und werden neu verteilt
   if(G.t>(ai.balT||0)){const ez=diff==='leicht';ai.balT=G.t+(ez?25:12);
     const rich=RES.filter(k=>w8[k]&&r[k]>(ez?500:1500)),poor=RES.filter(k=>w8[k]&&r[k]<(ez?300:450)&&k!=='oil');
-    if(rich.length&&(poor.length||RES.some(k=>w8[k]&&k!=='oil'&&!rich.includes(k)&&r[k]<1100))){let n=0;for(const w of workers)if(n<2&&w.state==='gather'&&rich.includes(w.rtype)&&!(w.carry>1)&&!w.upj){w.state='idle';w.tid=null;w.rtype=null;n++}}}
+    if(rich.length&&(poor.length||RES.some(k=>w8[k]&&k!=='oil'&&!rich.includes(k)&&r[k]<1100))){let n=0;const mx=poor.length&&!ez?3:2;for(const w of workers)if(n<mx&&(w.state==='gather'||w.state==='mine'&&w.inm)&&rich.includes(w.rtype)&&!(w.carry>1)&&!w.upj){if(w.inm)mineOut(w);/* auch Bergleute kommen heraus, wenn das Lager voll ist */w.state='idle';w.tid=null;w.rtype=null;n++}}}
   // Bauarbeiter
   for(const b of unbuilt){const busy=workers.some(w=>w.state==='build'&&w.tid===b.id);if(!busy){let bw=null,bd=1e9;for(const w of workers){if(w.state==='build')continue;const d=dist(w,b);if(d<bd){bd=d;bw=w}}if(bw){bw.state='build';bw.tid=b.id}}}
   // Lager neben weit entfernten Vorkommen, damit die Wege kurz bleiben
@@ -187,7 +187,7 @@ function aiTick(){
     // Angriff: erst wenn der Gegner gefunden ist, sonst wird gesucht
     const seenB=[...ai.seen.values()].map(s=>get(s.id)).filter(e=>e&&e.kind==='bld');
     const tgt=WON.ai(hq,army,r,ep)||seenB.find(e=>e.type==='hq')||seenB.sort((a,b)=>dist(a,hq)-dist(b,hq))[0];
-    if(!ai.attack&&G.t>=ai.next&&army.length>=Math.min(ai.wave,armyCap-1)){ai.attack=true;ai.wave+=1.5;if(typeof SND!=='undefined')SND.play('horn')}
+    if(!ai.attack&&G.t>=ai.next&&army.length>=Math.min(ai.wave,armyCap-1)){ai.attack=true;ai.wave+=1.5;if(typeof SND!=='undefined')SND.play('horn');if(army.length>=6)sfx('charge',army[0])}
     if(ai.attack){
       if(army.length<Math.max(3,ai.wave*.35)){ai.attack=false;ai.next=G.t+70;const a=Math.atan2(H/2-hq.y,W/2-hq.x);for(const m of army){m.state='amove';m.amove={x:hq.x+Math.cos(a)*170,y:hq.y+Math.sin(a)*170}}}
       else{

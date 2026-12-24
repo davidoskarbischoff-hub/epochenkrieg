@@ -21,7 +21,7 @@ function advIntel(){
   const mem=[...G.mem.values()],vis=G.ents.filter(e=>!e.dead&&e.team===1&&e.kind==='unit'&&shown(e)&&!UNITS[e.type].passive);
   const cnt=(a,f)=>a.filter(f).length,navalVis=cnt(vis,u=>UNITS[u.type].naval);
   const I={known:mem.length>0,ep:G.epoch[1],bars:cnt(mem,m=>m.type==='barracks'),towers:cnt(mem,m=>m.type==='tower'||m.type==='castle'),harbor:cnt(mem,m=>m.type==='harbor')>0,
-    vis:vis.length,ranged:cnt(vis,u=>UNITS[u.type].ranged&&!UNITS[u.type].naval),horse:cnt(vis,u=>u.type==='knight'),siege:cnt(vis,u=>UNITS[u.type].siege),naval:navalVis,mel:cnt(vis,u=>!UNITS[u.type].ranged&&!UNITS[u.type].naval&&u.type!=='knight')};
+    vis:vis.length,ranged:cnt(vis,u=>UNITS[u.type].ranged&&!UNITS[u.type].naval&&!UNITS[u.type].air),horse:cnt(vis,u=>u.type==='knight'),siege:cnt(vis,u=>UNITS[u.type].siege),air:cnt(vis,u=>UNITS[u.type].air),naval:navalVis,mel:cnt(vis,u=>!UNITS[u.type].ranged&&!UNITS[u.type].naval&&!UNITS[u.type].air&&u.type!=='knight')};
   return I}
 function advIntelText(I){
   if(!I.known&&!I.vis)return tr('Noch nichts vom Gegner gesehen – Späher losschicken.');
@@ -119,7 +119,7 @@ function advRules(){
   const ub=bars.find(b=>b.built&&b.queue.length<(R.food>350&&R.wood>250?2:1));
   /* volle Lager werden zu Truppen; wechselt der Berater wegen eines Angriffs auf Verteidigung, bleibt das grössere Heeresziel der eigentlichen Taktik */
   const nextC=ep<EPOCHS.length-1?EPOCHS[ep].cost:{},spareM=Math.max(0,Math.min(22,Math.floor(Math.min(R.food-(nextC.food||0)-600,(R.wood-(nextC.wood||0)-400)*1.4)/160))),milT=Math.max(S.mil(ep),advisor.reacted&&STRATS[advisor.reacted]?STRATS[advisor.reacted].mil(ep):0,atkMode?atkN:0)+spareM;
-  if(ub&&mil<milT){const t=Object.keys(UNITS).filter(k=>UNITS[k].from==='barracks'&&uOk(k,ep)&&!UNITS[k].siege&&!UNITS[k].passive&&(!UNITS[k].tech||G.tech[0].has(UNITS[k].tech))).sort((a,b)=>UNITS[b].ep-UNITS[a].ep).find(k=>afford(0,UNITS[k].cost));if(t)push({id:'army',txt:'{0} ausbilden',args:[tr(UNITS[t].name)],cost:UNITS[t].cost,go:()=>enqueue(ub,t,0)&&(panelSig='')})}
+  if(ub&&mil<milT){const armN=k=>mine.filter(e=>e.type===k).length+bars.reduce((n,b)=>n+b.queue.filter(q=>q.type===k).length,0)+(ep-UNITS[k].ep)*2.5,t=Object.keys(UNITS).filter(k=>UNITS[k].from==='barracks'&&uOk(k,ep)&&!UNITS[k].siege&&!UNITS[k].passive&&(!UNITS[k].tech||G.tech[0].has(UNITS[k].tech))).filter(k=>UNITS[k].ep<=ep&&k!=='scout'&&(!UNITS[k].nation||UNITS[k].nation===G.nation[0])&&afford(0,UNITS[k].cost)).sort((a,b)=>armN(a)-armN(b)||UNITS[b].ep-UNITS[a].ep)/* gemischtes Heer: die Truppe, von der am wenigsten da ist (alte Truppen zählen schwerer), nicht immer dieselbe */[0];if(t)push({id:'army',txt:'{0} ausbilden',args:[tr(UNITS[t].name)],cost:UNITS[t].cost,go:()=>enqueue(ub,t,0)&&(panelSig='')})}
   {const have=new Set([...G.tech[0],...G.rs[0].map(r=>r.id)]);const cand=TECHS.filter(t=>t.ep<=ep&&!have.has(t.id)&&afford(0,t.cost)&&mine.some(e=>e.kind==='bld'&&e.built&&(e.type===t.bld||(t.blds&&t.blds.includes(e.type)))));
     const prefer=cand.find(t=>t.bld==='barracks'&&bars.length&&!t.fx.ratk&&!t.fx.matk&&!t.fx.hp)||cand.find(t=>t.bld==='hq')||cand[0];
     if(prefer&&!G.rs[0].length&&workers.length>=6)push({id:'tech:'+prefer.id,txt:'die Technologie {0} erforschen',args:[tr(prefer.name)],cost:prefer.cost,go:()=>startResearch(0,prefer.id)})}
@@ -160,6 +160,9 @@ function advRules(){
   if(I.known||I.vis){
     const trainable=ks=>{const b=bars.find(b=>b.built&&b.queue.length<2);if(!b)return null;const t=ks.find(k=>UNITS[k]&&UNITS[k].ep<=ep&&(!UNITS[k].tech||G.tech[0].has(UNITS[k].tech))&&afford(0,UNITS[k].cost));return t?{b,t}:null};
     const counter=(id,txt,ks)=>{const c=trainable(ks);if(c)push({id,txt,args:[tr(UNITS[c.t].name)],cost:UNITS[c.t].cost,go:()=>enqueue(c.b,c.t,0)&&(panelSig='')})};
+    /* Flugzeuge: nur Schusswaffen, Türme ab der Industriezeit und eigene Jäger treffen sie; das Lagebild merkt sich die letzte Sichtung 90 s */
+    if(I.air)advisor.airT=G.t;if(ep>=5&&G.t-(advisor.airT===undefined||advisor.airT>G.t?-999:advisor.airT)<90){const af=mine.find(e=>e.type==='airfield'&&e.built&&e.queue.length<2),pl=mine.filter(e=>e.kind==='unit'&&UNITS[e.type].air).length,gun=mine.filter(e=>e.kind==='unit'&&UNITS[e.type].gun&&!UNITS[e.type].air).length;
+      if(af&&pl<5&&afford(0,UNITS.plane.cost))push({id:'cn:air',txt:'Der Gegner hat Flugzeuge – {0} ausbilden, um den Himmel zu verteidigen',args:[tr(UNITS.plane.name)],cost:UNITS.plane.cost,go:()=>enqueue(af,'plane',0)&&(panelSig='')});else if(gun<10)counter('cn:air','Der Gegner hat Flugzeuge – {0} ausbilden, um den Himmel zu verteidigen',['mg','rifle'])}
     if(I.horse>=2)counter('cn:horse','Der Gegner hat Reiter – {0} ausbilden (stark gegen Reiter)',['spear']);
     if(I.ranged>=4)counter('cn:ranged','Der Gegner setzt auf Fernkämpfer – {0} ausbilden, um sie schnell zu erreichen',['knight','sword','club']);
     if(I.mel>=5&&I.mel>mil)counter('cn:mel','Viele gegnerische Nahkämpfer – {0} ausbilden (schießen aus der Distanz)',['musket','crossbow','archer']);

@@ -100,7 +100,7 @@ const ROOM={BGS:{werkstatt:'artist_workshop.jpg',studio:'ferndale_studio.jpg'},o
         const ln=(y,a)=>{x.fillStyle='rgba(30,16,6,'+a+')';x.fillRect(h*.4,y,w-h*.8,Math.max(1,h*.035));x.fillStyle='rgba(255,225,170,'+a*.35+')';x.fillRect(h*.4,y+h*.035,w-h*.8,Math.max(1,h*.02))};
         ln(h*.12,.75);ln(h*.84,.75);
         const dia=(cx,r)=>{x.beginPath();x.moveTo(cx,h/2-r);x.lineTo(cx+r,h/2);x.lineTo(cx,h/2+r);x.lineTo(cx-r,h/2);x.closePath();x.fillStyle='#c9a24f';x.fill();x.lineWidth=h*.03;x.strokeStyle='rgba(40,22,8,.9)';x.stroke()};
-        let tw=0;if(txt){x.font='700 '+Math.round(h*.56)+'px Georgia,"Times New Roman",serif';if('letterSpacing' in x)x.letterSpacing=Math.round(h*.16)+'px';tw=x.measureText(txt).width;x.textBaseline='middle';x.textAlign='center';
+        let tw=0;if(txt){x.font='700 '+Math.round(h*.56)+'px Cinzel,Georgia,serif';if('letterSpacing' in x)x.letterSpacing=Math.round(h*.16)+'px';tw=x.measureText(txt).width;x.textBaseline='middle';x.textAlign='center';
           x.lineJoin='round';x.lineWidth=h*.07;x.strokeStyle='rgba(40,22,8,.95)';x.strokeText(txt,w/2,h*.53);x.fillStyle='#e2bd63';x.fillText(txt,w/2,h*.53)}
         const gap=tw/2+h*.9;for(const sd of[-1,1]){const x0=w/2+sd*gap,x1=w/2+sd*(w/2-h*1.4);const n=Math.max(2,Math.floor(Math.abs(x1-x0)/(h*1.3)));
           for(let i=0;i<=n;i++){dia(x0+(x1-x0)*i/n,h*.12)}

@@ -1,14 +1,17 @@
 /* Ego-Ansicht (Paket J, Phase 1): in die Augen einer eigenen Einheit, eines eigenen Gebäudes (Wachturm = Aussicht mit Zoom) oder eines sichtbaren Tieres schauen.
    Nur Ansehen, rein lokal (Spielstand und Mehrspieler bleiben unberührt). camUpdate() ruft bei EGO.on egoCam() statt der freien Kamera. */
-const EGO={on:false,e:null,yaw:0,pitch:0,zoom:1,eye:1.5,tower:false,saved:null,drag:null,ctl:false,mv:null,mvT:0,fire:0,bobP:0,bobA:0,sp:0,kick:0,kickK:1,hintT:0,aimT:0,tgt:null};
+const EGO={on:false,e:null,yaw:0,pitch:0,zoom:1,eye:1.5,tower:false,saved:null,drag:null,ctl:false,mv:null,mvT:0,fire:0,bobP:0,bobA:0,sp:0,kick:0,kickK:1,hintT:0,aimT:0,tgt:null,tp:0,tpG:0,len:0};
 /* Darf man in dieses Objekt schlüpfen? Eigene Dinge immer, Tiere nur wenn sie im sichtbaren Nebel-Bereich liegen (Nebel des Krieges wird nicht gespäht) */
 EGO.can=e=>!!e&&!e.dead&&R3.ok&&(e.kind==='unit'&&e.team===0&&!e.inm||e.kind==='bld'&&e.team===0&&e.built&&e.type!=='wall'&&e.type!=='gate'&&e.type!=='trench'||e.kind==='animal'&&shown(e));
 /* Steuerbar: nur eigene Einheit (kein Gebäude/Tier); Befehle laufen wie normale Spielerbefehle (command/giveOrder, im Mehrspieler als 'cmd') */
 EGO.canCtl=e=>!!e&&e.kind==='unit'&&e.team===0&&!e.dead&&!e.upj;
 EGO.pick=()=>{const l=[...sel].map(id=>G.ents.find(o=>o.id===id)).filter(Boolean);return l.find(EGO.can)||null};
 /* an eine Figur/ein Gebäude "anheften": Augenhöhe aus der Modellhöhe, Steuerung nur bei eigenen Einheiten */
-EGO.attach=(e,o)=>{const bb=new THREE.Box3().setFromObject(o.obj),h=Math.max(.8,bb.max.y-o.obj.position.y);
-  EGO.e=e;EGO.tower=e.type==='tower';EGO.ctl=EGO.canCtl(e);EGO.mv=null;if(EGO.ctl){sel.clear();sel.add(e.id)}EGO.eye=h*(e.kind==='bld'?.94:.9);
+/* Augenhöhe aus dem Kopf-Knochen (bei Reitern der Kopf des Reiters); ohne Kopf aus der Modellhöhe. Die Modellhöhe allein taugt nicht: Speere und Fahnen zählen mit. */
+EGO.headY=o=>{let y=0,ft=1e9;const v=new THREE.Vector3();o.obj.updateMatrixWorld(true);o.obj.traverse(b=>{if(b.isBone){b.getWorldPosition(v);if(/^Head$/i.test(b.name)&&v.y>y)y=v.y;if(/^Foot/i.test(b.name)&&v.y<ft)ft=v.y}});return y?y-o.obj.position.y:0};
+EGO.feet=o=>{const l=[];o.obj.traverse(b=>{if(b.isBone&&/^Foot[._]?[LR]$/i.test(b.name)&&l.length<2)l.push(b)});return l.length===2?l:null};
+EGO.attach=(e,o)=>{const bb=new THREE.Box3().setFromObject(o.obj),h=Math.max(.8,bb.max.y-o.obj.position.y),hy=e.kind==='unit'?EGO.headY(o):0;EGO.fig=o;EGO.ft=e.kind==='unit'?EGO.feet(o):null;EGO.ftS=0;EGO.len=e.kind==='bld'?0:Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z);
+  EGO.e=e;EGO.tower=e.type==='tower';EGO.ctl=EGO.canCtl(e);EGO.mv=null;if(EGO.ctl){sel.clear();sel.add(e.id)}EGO.eye=hy>.5?hy*1.07:h*(e.kind==='bld'?.94:.9);if(e.kind==='bld')EGO.tp=EGO.tpG=0;
   EGO.lx=e.x;EGO.ly=e.y;EGO.sp=0;EGO.hp0=e.hp;EGO.tgt=null;EGO.nextFire=0};
 EGO.start=e=>{
   if(EGO.on||!EGO.can(e))return false;const o=R3.reg.get(entKey(e));if(!o)return false;
@@ -17,7 +20,7 @@ EGO.start=e=>{
   EGO.zoom=1;EGO.pitch=EGO.tower?-.12:0;EGO.hintT=performance.now()+8000;
   EGO.yaw=e.fa!==undefined&&e.kind!=='bld'?Math.PI/2-e.fa:cam.yaw+Math.PI;
   EGO.saved={x:cam.x,y:cam.y,z:cam.z,yaw:cam.yaw,pitch:cam.pitch,tyaw:cam.tyaw,tpitch:cam.tpitch};
-  EGO.on=true;document.body.classList.add('ego');EGO.ui();
+  EGO.nr=(EGO.nr||0)+1;EGO.on=true;document.body.classList.add('ego');EGO.ui();
   try{const p=cv.requestPointerLock&&cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(_){}
   panelSig='';return true};
 EGO.stop=(pos)=>{
@@ -42,7 +45,7 @@ EGO.scopeOn=()=>EGO.tower||EGO.zoom>2.2;
 EGO.txt=()=>{const el=document.querySelector('#egohud .eg-txt');if(!el||!EGO.e)return;const e=EGO.e,nm=e.kind==='bld'?(BLDS[e.type]&&BLDS[e.type].name)||e.type:e.kind==='unit'?(UNITS[e.type]&&UNITS[e.type].name)||e.type:(ANIMALS[e.type]&&ANIMALS[e.type].name)||e.type;
   const hud=document.getElementById('egohud');if(hud)hud.classList.toggle('scope',EGO.scopeOn());
   const kv=keyLabel(OPT.keys.ego||'v'),kn=keyLabel(OPT.keys.egoNext||'Tab'),full=performance.now()<EGO.hintT;
-  const how=EGO.tower?tr('Klick/Leertaste: Turm feuert · Maus: umschauen · Mausrad: Zoom · Esc oder {0}: zurück',kv):EGO.ctl?(full?tr('WASD: gehen · Maus: umschauen · Klick/Leertaste: schlagen, schießen, sammeln · Rad: Zoom · {1}: nächste Einheit · Esc oder {0}: zurück',kv,kn):tr('Esc oder {0}: zurück · {1}: nächste Einheit',kv,kn)):tr('Maus: umschauen · Mausrad: Zoom · Esc oder {0}: zurück',kv);
+  const how=EGO.tower?tr('Klick/Leertaste: Turm feuert · Maus: umschauen · Mausrad: Zoom · Esc oder {0}: zurück',kv):EGO.ctl?(full?tr('WASD: gehen · Maus: umschauen · Klick/Leertaste: schlagen, schießen, sammeln · Rad heraus: Figur von hinten, hinein: Zoom · {1}: nächste Einheit · Esc oder {0}: zurück',kv,kn):tr('Esc oder {0}: zurück · {1}: nächste Einheit',kv,kn)):tr('Maus: umschauen · Mausrad: Zoom · Esc oder {0}: zurück',kv);
   el.textContent=tr('Ego-Ansicht: {0}',tr(nm))+' · '+how+(EGO.zoom>1.05?' · ×'+EGO.zoom.toFixed(1):'');el.classList.toggle('quiet',!full&&!EGO.tower)};
 /* Nachlade-Anzeige im Turm (#egohud .eg-rl): Balken füllt sich, solange der Turm nachlädt */
 EGO.reloadUi=dt=>{const hud=document.getElementById('egohud');if(!hud)return;let el=hud.querySelector('.eg-rl');
@@ -50,21 +53,24 @@ EGO.reloadUi=dt=>{const hud=document.getElementById('egohud');if(!hud)return;let
   if(!EGO.on||!e||!(bd||(EGO.ctl&&ud&&ud.atk>0))){if(el)el.hidden=true;if(EGO.on)EGO.hudTick(hud,now);return}
   if(!el){el=document.createElement('div');el.className='eg-rl';el.innerHTML='<i></i>';hud.appendChild(el)}
   const cd=bd?bd.cd*(e.spec==='obs'?1.3:1):ud.cd;let f=1;if(NET.client){const rem=Math.max(EGO.nextFire>now?EGO.nextFire-now:0,(e.cd||0)*1000);f=rem>0?Math.max(0,1-rem/(cd*1000)):1}else f=e.cd>0?1-e.cd/cd:1;
-  el.hidden=false;el.firstChild.style.width=Math.round(Math.max(0,Math.min(1,f))*100)+'%';el.classList.toggle('ready',f>=1);
+  el.hidden=false;EGO.bar(el.firstChild,f);el.classList.toggle('ready',f>=1);
   if(EGO.flash>0){EGO.flash=0;hud.classList.add('shot');setTimeout(()=>hud.classList.remove('shot'),120)}
   EGO.hudTick(hud,now)};
 /* HUD: eigenes Leben, Ziel im Fadenkreuz (Name, Leben, Entfernung, in Reichweite), Hinweiszeile verblasst nach dem Einstieg */
 EGO.inRange=t=>{const e=EGO.e;if(!e||!t)return false;const d=e.kind==='unit'?UNITS[e.type]:(BLDS[e.type]||{}).shoot;if(!d)return false;
   const g=Math.hypot(t.x-e.x,t.y-e.y)-(e.kind==='unit'?e.r+(t.r||0):0);return g<=d.rng*(e.spec==='def'?1.3:e.spec==='obs'?.8:1)};
+/* nur bei Änderung schreiben, sonst malt der Browser die Anzeige in jedem Bild neu */
+EGO.put=(el,x)=>{if(el._x!==x){el._x=x;el.textContent=x}};
+EGO.bar=(el,f)=>{const w=Math.round(Math.max(0,Math.min(1,f))*100)+'%';if(el._w!==w){el._w=w;el.style.width=w}};
 EGO.hudTick=(hud,now)=>{const e=EGO.e;if(!e)return;
   if(now-EGO.aimT>110){EGO.aimT=now;EGO.tgt=(EGO.ctl||EGO.tower)?EGO.aim():null;if(EGO.hintT&&now>EGO.hintT){EGO.hintT=0;EGO.txt()}}
   const me=hud.querySelector('.eg-me'),tg=hud.querySelector('.eg-tg'),dot=hud.querySelector('.eg-dot');
-  if(e.maxHp>0&&e.hp!==undefined){me.hidden=false;me.firstChild.textContent=tr(e.kind==='bld'?(BLDS[e.type]||{}).name||e.type:(UNITS[e.type]||ANIMALS[e.type]||{}).name||e.type)+' '+Math.max(0,Math.round(e.hp))+'/'+Math.round(e.maxHp);
-    me.querySelector('i').style.width=Math.round(Math.max(0,Math.min(1,e.hp/e.maxHp))*100)+'%';if(e.hp<EGO.hp0-.4){hud.classList.add('hurt');setTimeout(()=>hud.classList.remove('hurt'),220)}EGO.hp0=e.hp}else me.hidden=true;
+  if(e.maxHp>0&&e.hp!==undefined){me.hidden=false;EGO.put(me.firstChild,tr(e.kind==='bld'?(BLDS[e.type]||{}).name||e.type:(UNITS[e.type]||ANIMALS[e.type]||{}).name||e.type)+' '+Math.max(0,Math.round(e.hp))+'/'+Math.round(e.maxHp));
+    EGO.bar(me.querySelector('i'),e.hp/e.maxHp);if(e.hp<EGO.hp0-.4){hud.classList.add('hurt');setTimeout(()=>hud.classList.remove('hurt'),220)}EGO.hp0=e.hp}else me.hidden=true;
   const t=EGO.tgt;if(t&&!t.dead&&shown(t)){const nm=t.kind==='node'?(NODES[t.type]||{}).name||t.type:t.kind==='bld'?(BLDS[t.type]||{}).name||t.type:t.kind==='unit'?(UNITS[t.type]||{}).name||t.type:(ANIMALS[t.type]||{}).name||t.type;
     const foe=t.kind!=='node'&&t.team!==0,dist=Math.round(Math.hypot(t.x-e.x,t.y-e.y)/10);tg.hidden=false;tg.classList.toggle('foe',foe);
-    tg.firstChild.textContent=tr(nm);tg.children[1].textContent=(t.kind==='node'?tr('Vorrat {0}',Math.round(t.amount||0)):t.maxHp?Math.max(0,Math.round(t.hp))+'/'+Math.round(t.maxHp):'')+' · '+tr('{0} m',dist);
-    const bar=tg.querySelector('.eg-bar');bar.hidden=!(t.maxHp>0);if(t.maxHp>0)bar.firstChild.style.width=Math.round(Math.max(0,Math.min(1,t.hp/t.maxHp))*100)+'%';
+    EGO.put(tg.firstChild,tr(nm));EGO.put(tg.children[1],(t.kind==='node'?tr('Vorrat {0}',Math.round(t.amount||0)):t.maxHp?Math.max(0,Math.round(t.hp))+'/'+Math.round(t.maxHp):'')+' · '+tr('{0} m',dist));
+    const bar=tg.querySelector('.eg-bar');bar.hidden=!(t.maxHp>0);if(t.maxHp>0)EGO.bar(bar.firstChild,t.hp/t.maxHp);
     dot.classList.toggle('in',foe&&EGO.inRange(t))}else{tg.hidden=true;dot.classList.remove('in')}};
 /* Befehl wie vom Spieler: nur diese Einheit auswählen, command() (Wegfindung, Kollision, im Mehrspieler 'cmd' mit Wächter) */
 EGO.order=(x,y,t)=>{const e=EGO.e;if(!e||!EGO.ctl||e.dead)return;if(!(sel.size===1&&sel.has(e.id))){sel.clear();sel.add(e.id)}
@@ -73,11 +79,12 @@ EGO.order=(x,y,t)=>{const e=EGO.e;if(!e||!EGO.ctl||e.dead)return;if(!(sel.size==
 EGO.go=(f,r)=>{const e=EGO.e;if(!e)return;let dx=Math.sin(EGO.yaw)*f-Math.cos(EGO.yaw)*r,dy=Math.cos(EGO.yaw)*f+Math.sin(EGO.yaw)*r;const l=Math.hypot(dx,dy);
   if(!l){EGO.order(e.x,e.y,null);EGO.mv=null;return}const L=70;EGO.order(e.x+dx/l*L,e.y+dy/l*L,null);EGO.mv=[f,r];EGO.mvT=0};
 /* anvisiertes Ziel: kleinster Winkel zur Blickrichtung (nur sichtbare Dinge, kein Nebel-Spähen) */
-EGO.aim=()=>{const e=EGO.e,o=e&&R3.reg.get(entKey(e));if(!o)return null;const cp=Math.cos(EGO.pitch),dir=[cp*Math.sin(EGO.yaw),Math.sin(EGO.pitch),cp*Math.cos(EGO.yaw)],S=R3.S,wk=!!(UNITS[e.type]||{}).gather,ey=Math.max(o.obj.position.y,hAt(e.x,e.y))+EGO.eye;let best=null,ba=.16/Math.sqrt(EGO.zoom);
+EGO.aim=()=>{const e=EGO.e,o=e&&R3.reg.get(entKey(e));if(!o)return null;const cp=Math.cos(EGO.pitch),dir=[cp*Math.sin(EGO.yaw),Math.sin(EGO.pitch),cp*Math.cos(EGO.yaw)],S=R3.S,wk=!!(UNITS[e.type]||{}).gather,tp=EGO.tp>.3&&EGO.cp,ox=tp?EGO.cp.x:o.obj.position.x,oz=tp?EGO.cp.z:o.obj.position.z,ey=tp?EGO.cp.y:Math.max(o.obj.position.y,hAt(e.x,e.y))+EGO.eye;let best=null,ba=.16/Math.sqrt(EGO.zoom);
   for(const t of G.ents){if(t.dead||t===e||!shown(t))continue;
     const ok=t.kind==='node'?(wk&&nodeKnown(t)&&nodeEpochOk(t,0)):(t.team===1&&(t.kind==='unit'||t.kind==='bld')||t.kind==='animal');if(!ok)continue;
-    const vx=t.x/S-o.obj.position.x,vz=t.y/S-o.obj.position.z,to=R3.reg.get(entKey(t)),vy=Math.max(to?to.obj.position.y:0,hAt(t.x,t.y))+1.2-ey,d=Math.hypot(vx,vy,vz);if(d<.1||d*S>360)continue;
-    const a=Math.acos(Math.max(-1,Math.min(1,(vx*dir[0]+vy*dir[1]+vz*dir[2])/d)));const ar=Math.atan((t.r||8)/S/d);if(a-ar<ba&&EGO.clear(o.obj.position.x,ey,o.obj.position.z,t.x/S,vy+ey,t.y/S)){ba=a-ar;best=t}}
+    if(tp&&(t.x/S-o.obj.position.x)*dir[0]+(t.y/S-o.obj.position.z)*dir[2]<-.5)continue;/* Schulterblick: nichts hinter der Figur */
+    const vx=t.x/S-ox,vz=t.y/S-oz,to=R3.reg.get(entKey(t)),vy=Math.max(to?to.obj.position.y:0,hAt(t.x,t.y))+1.2-ey,d=Math.hypot(vx,vy,vz);if(d<.1||d*S>360)continue;
+    const a=Math.acos(Math.max(-1,Math.min(1,(vx*dir[0]+vy*dir[1]+vz*dir[2])/d)));const ar=Math.atan((t.r||8)/S/d);if(a-ar<ba&&EGO.clear(ox,ey,oz,t.x/S,vy+ey,t.y/S)){ba=a-ar;best=t}}
   return best};
 /* einfacher Sichttest: Gelände (hAt) zwischen Auge und Ziel darf die Sichtlinie nicht überragen (Berge/Hügel verdecken) */
 EGO.clear=(x0,y0,z0,x1,y1,z1)=>{for(let i=1;i<8;i++){const f=i/8,gx=(x0+(x1-x0)*f)*R3.S,gz=(z0+(z1-z0)*f)*R3.S;if(Math.max(0,hAt(gx,gz))>y0+(y1-y0)*f+.15)return false}return true};
@@ -104,7 +111,9 @@ EGO.tick=dt=>{EGO.reloadUi(dt);if(!EGO.on||!EGO.ctl||!EGO.e||(typeof menuOpen!==
   else if(EGO.mv){EGO.go(0,0)}};
 /* Himmel der Ego-Ansicht: Verlauf Horizont (= Nebelfarbe, damit der Horizont nahtlos wird) → Zenit, Sonne mit Glanz, weiche Wolken; folgt der Kamera, nur in der Ego-Ansicht sichtbar */
 /* Gelände in der Ego-Ansicht: nahe Stücke fein, ferne grob (nach Abstand zum Auge, statt global nach Zoom); reset = zurück zum Zustand der freien Kamera */
-EGO.chunkLod=(ex,ez)=>{for(const gp of R3.chunkGrps||[])for(const c of gp.children){const u=c.userData;if(!u.lo)continue;
+EGO.chunkLod=(ex,ez)=>{
+  if(ex===undefined)R3.figLod=undefined;else{R3.figLod=false;for(const u of G.ents)if((u.kind==='unit'||u.kind==='animal')&&!u.dead){const o=R3.reg.get(entKey(u));if(!o)continue;const far=Math.hypot(u.x/R3.S-ex,u.y/R3.S-ez)>26;if(o.egL!==far||o.egK!==EGO.nr){o.egL=far;o.egK=EGO.nr;r3UnitLod(o.obj,far)}}}/* Figuren: nah volle Fassung */
+  for(const gp of R3.chunkGrps||[])for(const c of gp.children){const u=c.userData;if(!u.lo)continue;
   if(u.cx===undefined){const b=u.hi.boundingBox;u.cx=(b.min.x+b.max.x)/2;u.cz=(b.min.z+b.max.z)/2}
   const g=ex===undefined?(R3.lodOn?u.lo:u.hi):((u.cx-ex)*(u.cx-ex)+(u.cz-ez)*(u.cz-ez)>2500?u.lo:u.hi);if(c.geometry!==g)c.geometry=g}};
 /* Kamera aus den Augen (statt camUpdate der freien Kamera) */
@@ -117,10 +126,21 @@ function egoCam(){
   /* Kopf-Wippen beim Gehen (nur Fußtruppen am Boden, Option) und kurzer Rückstoß beim Schlag/Schuss */
   const ud=e.kind==='unit'&&UNITS[e.type]||{},spn=Math.hypot(e.x-EGO.lx,e.y-EGO.ly)/dtm;EGO.lx=e.x;EGO.ly=e.y;EGO.sp+=(Math.min(spn,140)-EGO.sp)*Math.min(1,dtm*6);
   EGO.bobA+=((OPT.egoBob&&EGO.ctl&&!ud.air&&!ud.naval&&EGO.sp>8?1:0)-EGO.bobA)*Math.min(1,dtm*8);EGO.bobP+=dtm*EGO.sp*.1;EGO.kick=Math.max(0,EGO.kick-dtm*4.5);
+  EGO.steps(e,o,ud);
   const bob=Math.sin(EGO.bobP*2)*.045*EGO.bobA/Math.sqrt(EGO.zoom),roll=Math.cos(EGO.bobP)*.012*EGO.bobA,kk=EGO.kick*EGO.kick*.07*EGO.kickK;
   const ex=p.x,ez=p.z,ey=Math.max(p.y,gy)+EGO.eye+bob,cp=Math.cos(EGO.pitch),sy=Math.sin(EGO.yaw),cy=Math.cos(EGO.yaw);
   camera.aspect=VW/VH;camera.fov=R3.FOV*1.5/EGO.zoom;camera.near=.15;camera.updateProjectionMatrix();
-  camera.position.set(ex,ey,ez);camera.up.set(Math.sin(roll)*Math.cos(EGO.yaw),Math.cos(roll),-Math.sin(roll)*Math.sin(EGO.yaw));camera.lookAt(ex+cp*sy,ey+Math.sin(EGO.pitch-kk),ez+cp*cy);camera.updateMatrixWorld();
+  /* Schulterblick (Mausrad heraus): Kamera hinter und rechts neben der Figur, weicht Gelände und Gebäuden aus */
+  EGO.tp+=(EGO.tpG-EGO.tp)*Math.min(1,dtm*9);if(EGO.tpG===0&&EGO.tp<.35)EGO.tp=0;
+  if(EGO.tp>0){const sp=EGO.sm||(EGO.sm={x:ex,y:ey,z:ez,id:e.id});if(sp.id!==e.id||Math.hypot(sp.x-ex,sp.z-ez)>6){sp.x=ex;sp.y=ey;sp.z=ez;sp.id=e.id}
+    const f=1-Math.exp(-dtm*14);sp.x+=(ex-sp.x)*f;sp.y+=(ey-bob-sp.y)*(1-Math.exp(-dtm*8));sp.z+=(ez-sp.z)*f;
+    const D=EGO.tp,rs=Math.min(1.1,.32+D*.12)*Math.min(1,D),up=.12*D,bx=-cp*sy,by=-Math.sin(EGO.pitch),bz=-cp*cy,px=sp.x-cy*rs,pz=sp.z+sy*rs;let d=D;
+    const near=[];for(const b of G.ents)if(b.kind==='bld'&&!b.dead&&b.type!=='farm'&&Math.hypot(b.x-e.x,b.y-e.y)<(b.r||20)+D*S+20){const bo=R3.reg.get(entKey(b));near.push([b.x/S,b.y/S,(b.r||20)/S*.95,Math.max(0,hAt(b.x,b.y))+((bo&&bo.rig&&bo.rig.h)||(bo&&bo.obj.userData.h)||6)])}
+    for(let i=1;i<=12;i++){const q=D*i/12,x=px+bx*q,y=sp.y+up*q/D+by*q,z=pz+bz*q;if(Math.max(0,hAt(x*S,z*S))+.3>y||near.some(b=>y<b[3]&&(x-b[0])*(x-b[0])+(z-b[1])*(z-b[1])<b[2]*b[2])){d=D*(i-1)/12;break}}
+    d=Math.max(.5,d);EGO.dd=EGO.dd===undefined||d<EGO.dd?d:EGO.dd+(d-EGO.dd)*Math.min(1,dtm*4);d=EGO.dd;
+    EGO.cp={x:px+bx*d,y:Math.max(sp.y+up*d/D+by*d,Math.max(0,hAt((px+bx*d)*S,(pz+bz*d)*S))+.25),z:pz+bz*d}}else{EGO.cp=null;EGO.dd=undefined;EGO.sm=null}
+  const X=EGO.cp?EGO.cp.x:ex,Y=EGO.cp?EGO.cp.y:ey,Z=EGO.cp?EGO.cp.z:ez;
+  camera.position.set(X,Y,Z);camera.up.set(Math.sin(roll)*Math.cos(EGO.yaw),Math.cos(roll),-Math.sin(roll)*Math.sin(EGO.yaw));camera.lookAt(X+cp*sy,Y+Math.sin(EGO.pitch-kk),Z+cp*cy);camera.updateMatrixWorld();
   const reach=(EGO.tower?420:280)*Math.sqrt(Math.max(1,EGO.zoom));/* Zeichenweite in Welteinheiten: Nebel + Auslassen (Leistung) */
   r3.scene.fog.near=reach*.3;r3.scene.fog.far=reach;R3.farT=reach*1.05;R3.cull=reach*1.02*S;R3.fl=1;if(!EGO.clT||performance.now()>EGO.clT){EGO.clT=performance.now()+250;EGO.chunkLod(ex,ez)}R3.cx=e.x;R3.cy=e.y;
   R3.k=(VH/(2*Math.tan(camera.fov*Math.PI/360)*30))/S;
@@ -134,7 +154,8 @@ function egoCam(){
    at = Griffpunkt im Bild (x rechts, y oben, z vorn = negativ), tilt = [Spitze nach vorn, Spitze zur Mitte] in Grad, how = Bewegung beim Angriff (melee/thrust/shoot/none). */
 const VMP={
  'waffen/Sword_1_A.glb':{len:.62,fix:[0,90,0],grip:.12,at:[.30,-.36,-.62],tilt:[40,16],how:'melee'},
- 'neu/Sword.glb':{len:.62,fix:[0,90,0],grip:.12,at:[.30,-.36,-.62],tilt:[40,16],how:'melee'},
+ 'poly/schwert.glb':{len:.62,fix:[0,90,0],grip:.12,at:[.30,-.36,-.62],tilt:[40,16],how:'melee'},
+ 'poly/saebel.glb':{len:.62,fix:[0,90,0],grip:.12,at:[.30,-.36,-.62],tilt:[40,16],how:'melee'},
  'waffen/BattleAxe_1_1_A.glb':{len:.62,fix:[0,90,0],grip:.2,at:[.30,-.36,-.62],tilt:[40,12],how:'melee'},
  'waffen/SpikedClub_1_A.glb':{len:.55,fix:[0,0,0],grip:.15,at:[.30,-.36,-.62],tilt:[40,14],how:'melee'},
  'neu/Wooden Torch.glb':{len:.7,fix:[0,0,0],grip:.15,at:[.30,-.36,-.62],tilt:[38,14],how:'melee'},
@@ -142,11 +163,13 @@ const VMP={
  'waffen/DruidStaff_2_1_A.glb':{len:.95,fix:[0,0,0],grip:.3,at:[.30,-.34,-.6],tilt:[48,10],how:'melee'},
  'waffen/Bow_1_1_A_001.glb':{len:.62,fix:[-90,0,0],grip:.5,at:[-.24,-.2,-.7],tilt:[0,-5],yaw:-28,how:'shoot'},
  'neu/Wooden Bow.glb':{len:.62,fix:[0,0,0],grip:.5,at:[-.24,-.2,-.7],tilt:[0,-5],yaw:-28,how:'shoot'},
- 'neu/Sniper Rifle.glb':{len:.9,fix:[0,0,90],grip:.3,at:[.2,-.22,-.5],tilt:[78,-6],how:'shoot'},
+ 'poly/muskete.glb':{len:1.15,fix:[0,0,90],grip:.27,at:[.2,-.22,-.5],tilt:[78,-6],how:'shoot'},
+ 'poly/drachenschild.glb':{len:.42,fix:[0,-90,0],grip:.5,at:[-.36,-.17,-.64],tilt:[0,-8],how:'none'},
+ 'poly/gewehr.glb':{len:1,fix:[0,0,90],grip:.3,at:[.2,-.22,-.5],tilt:[78,-6],how:'shoot'},
  'neu/Assault Rifle.glb':{len:.8,fix:[0,0,90],grip:.3,at:[.2,-.22,-.5],tilt:[78,-6],how:'shoot'},
  'archiv/Submachine Gun.glb':{len:.4,fix:[0,0,90],grip:.3,at:[.2,-.2,-.5],tilt:[78,-6],how:'shoot'},
- 'neu/Axe Small.glb':{len:.62,fix:[0,180,0],grip:.15,at:[.30,-.34,-.62],tilt:[34,12],how:'tool'},
- 'neu/Doublesided Hammer.glb':{len:.4,fix:[0,0,0],grip:.12,at:[.36,-.3,-.64],tilt:[30,12],how:'tool'},
+ 'poly/axt.glb':{len:.62,fix:[0,180,0],grip:.15,at:[.30,-.34,-.62],tilt:[34,12],how:'tool'},
+ 'poly/hammer.glb':{len:.4,fix:[0,0,0],grip:.12,at:[.36,-.3,-.64],tilt:[30,12],how:'tool'},
  'neu/Scythe.glb':{len:.8,fix:[0,180,0],grip:.25,at:[.36,-.3,-.64],tilt:[40,14],how:'tool'},
  'waffen/Shield_1_A.glb':{len:.3,fix:[0,-90,0],grip:.5,at:[-.36,-.17,-.64],tilt:[0,-8],how:'none'},
  'waffen/Shield_2_A.glb':{len:.3,fix:[0,-90,0],grip:.5,at:[-.36,-.17,-.64],tilt:[0,-8],how:'none'}};
@@ -169,7 +192,7 @@ EGO.vmUpdate=dt=>{const e=EGO.e;if(!e||e.kind!=='unit'||!r3.camera){if(EGO.vm)EG
   const vm=EGO.vm||(EGO.vm=EGO.vmMake());
   const wk=!!(UNITS[e.type]||{}).gather;if(vm.eid!==e.id){vm.eid=e.id;vm.kd=''}if(wk){const k=wkKind(e);if(k)vm.kd=k}
   const key=e.id+'|'+(e.lvl||0)+'|'+(wk?vm.kd:'');if(!vm.key.startsWith(key+'|')||(!vm.items.length&&EGO.vmRetry<performance.now())){EGO.vmRetry=performance.now()+2000;EGO.vmBuild(e)}
-  vm.on=vm.items.length>0&&EGO.zoom<1.5&&!EGO.tower&&OPT.egoWeapon!==false;if(!vm.on)return;const D=Math.PI/180;
+  vm.on=vm.items.length>0&&EGO.tp<=0&&EGO.zoom<1.5&&!EGO.tower&&OPT.egoWeapon!==false;if(!vm.on)return;const D=Math.PI/180;
   const cam=r3.camera,a=VW/VH;if(vm.cam.aspect!==a){vm.cam.aspect=a;vm.cam.updateProjectionMatrix()}
   /* Nachschwingen: Blickdrehung zieht die Waffe kurz in die Gegenrichtung */
   let dy=EGO.yaw-vm.yaw,dp=EGO.pitch-vm.pitch;vm.yaw=EGO.yaw;vm.pitch=EGO.pitch;dy=Math.max(-.25,Math.min(.25,dy));dp=Math.max(-.25,Math.min(.25,dp));
@@ -198,7 +221,17 @@ EGO.vmRetry=0;
 /* zweiter Zeichendurchgang: nur die Waffe, Tiefe vorher gelöscht */
 EGO.vmDraw=()=>{const vm=EGO.vm;if(!EGO.on||!vm||!vm.on||!r3.rd)return;const rd=r3.rd,ac=rd.autoClear;rd.autoClear=false;rd.clearDepth();rd.render(vm.scene,vm.cam);rd.autoClear=ac};
 /* eigene Figur/Gebäude ausblenden (nach r3Sync, vor dem Zeichnen) */
-EGO.hide=()=>{const o=EGO.e&&R3.reg.get(entKey(EGO.e));if(o)o.obj.visible=false};
+EGO.hide=()=>{const o=EGO.e&&R3.reg.get(entKey(EGO.e));if(o)o.obj.visible=EGO.tp>0&&(EGO.dd===undefined||EGO.dd>.9)};
+/* Mausrad: hinein = Schulterblick näher, dann Augen, dann Fernrohr; heraus = umgekehrt (Gebäude: nur Fernrohr) */
+EGO.wheel=k=>{const max=Math.max(5,2+EGO.len*1.6),min=Math.max(1.6,EGO.len*.7);
+  if(EGO.zoom>1||(k>0&&EGO.tpG===0)||(EGO.e&&EGO.e.kind==='bld')){EGO.zoom=Math.max(1,Math.min(6,EGO.zoom*Math.exp(k)));if(EGO.zoom<1.02)EGO.zoom=1;return}
+  const a=EGO.tpG;if(k<0)EGO.tpG=a===0?min*1.35:Math.min(max,a*Math.exp(-k*1.4));else{const n=a*Math.exp(-k*1.4);EGO.tpG=n<min?0:n}};
+/* Schritte: hörbar genau dann, wenn ein Fuss den Boden berührt (welcher Fuss-Knochen tiefer steht, wechselt je Schritt) */
+EGO.surf=e=>{const t=terrAt(e.x,e.y);if(t<2)return'stepWater';if((typeof MOPT!=='undefined'&&MOPT.season)==='winter')return'stepSnow';if(t===3||R3.dry)return'stepHard';return'step'};
+EGO.steps=(e,o,ud)=>{if(o!==EGO.fig&&e.kind==='unit'){EGO.fig=o;EGO.ft=EGO.feet(o)}if(ud.air||ud.naval||EGO.sp<8||G.paused){EGO.ftS=0;return}
+  if(o.rig&&o.rig.rider){const s=Math.floor(EGO.bobP*2.2);if(s!==EGO.hs){EGO.hs=s;SND.play('hoof',0,.5+Math.random()*.2)}return}
+  if(!EGO.ft)return;const v=EGO.fv||(EGO.fv=new THREE.Vector3()),y0=EGO.ft[0].getWorldPosition(v).y,y1=EGO.ft[1].getWorldPosition(v).y,s=y0-y1>.05?1:y1-y0>.05?-1:0;
+  if(s&&s!==EGO.ftS){EGO.ftS=s;SND.play(EGO.surf(e),s*.12,.55+Math.random()*.2)}};
 /* Eingabe: Fang-Listener (Capture), damit die normale Maus-/Tastensteuerung nicht mitläuft */
 const _egoStop=e=>{e.stopImmediatePropagation();e.preventDefault()};
 cv.addEventListener('pointerdown',e=>{if(!EGO.on)return;_egoStop(e);EGO.drag={x:e.clientX,y:e.clientY};EGO.dn={x:e.clientX,y:e.clientY};try{if(!document.pointerLockElement&&cv.requestPointerLock)cv.requestPointerLock()}catch(_){}},true);
@@ -206,7 +239,7 @@ cv.addEventListener('pointerup',e=>{if(!EGO.on)return;_egoStop(e);const d=EGO.dr
 cv.addEventListener('pointermove',e=>{if(!EGO.on)return;e.stopImmediatePropagation();
   let dx=0,dy=0;if(document.pointerLockElement){dx=e.movementX||0;dy=e.movementY||0}else if(EGO.drag){dx=e.clientX-EGO.drag.x;dy=e.clientY-EGO.drag.y;EGO.drag={x:e.clientX,y:e.clientY}}
   if(dx||dy){const k=.0042*OPT.camRot*(OPT.egoSens||1)/Math.sqrt(EGO.zoom);EGO.yaw-=dx*k;EGO.pitch=Math.max(-1.35,Math.min(1.35,EGO.pitch-dy*k))}},true);
-cv.addEventListener('wheel',e=>{if(!EGO.on)return;e.stopImmediatePropagation();e.preventDefault();EGO.zoom=Math.max(1,Math.min(6,EGO.zoom*Math.exp(-e.deltaY*.0016*OPT.zoomSpeed)));EGO.txt()},true);
+cv.addEventListener('wheel',e=>{if(!EGO.on)return;e.stopImmediatePropagation();e.preventDefault();EGO.wheel(-e.deltaY*.0016*OPT.zoomSpeed);EGO.txt()},true);
 cv.addEventListener('contextmenu',e=>{if(EGO.on)_egoStop(e)},true);
 addEventListener('keydown',e=>{
   if(!G||!G.running)return;

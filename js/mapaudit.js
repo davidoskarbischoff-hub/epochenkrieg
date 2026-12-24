@@ -11,7 +11,7 @@
    Ergebnis in `MAPDBG.audit` (Zähler), bei Unbehebbarem console.warn. Kostet ca. 10-20 ms.
    Hinweis Kennungen: neue Vorkommen bekommen neue Kennungen, deshalb gilt `MAPGEN_VER` – Spielstände einer anderen Version werden abgelehnt (savegame.js). */
 'use strict';
-const MAPGEN_VER=2; /* Version der Kartenerzeugung (Vorkommen-Kennungen); steht in G.sv.mv, SAVE lehnt andere Versionen ab. Bei Änderungen an map.js/mapaudit.js, die Positionen oder Kennungen verschieben, erhöhen */
+const MAPGEN_VER=3; /* Version der Kartenerzeugung (Vorkommen-Kennungen); steht in G.sv.mv, SAVE lehnt andere Versionen ab. Bei Änderungen an map.js/mapaudit.js, die Positionen oder Kennungen verschieben, erhöhen */
 const SLOPE_MINE=.88; /* flacher als validSpot-Grenze (.9): so viel Gefälle verträgt eine Mine */
 const AU_GAP={tree:15,bush:12,stone:14,iron:14,gold:14,oil:16,fish:10,dolphin:14,whale:30};
 const AU_TREE_GAP=36; /* Erz/Öl: Abstand zu Bäumen (Mine bzw. Bohrturm und Arbeiter brauchen Platz rundherum) */

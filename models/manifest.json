@@ -4,38 +4,22 @@
  "units": {
   "worker": [
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/stein_m1.glb",
     "epochs": [
      0
     ],
-    "tint": {
-     "Green": "#6e5034",
-     "LightGreen": "#a8865c",
-     "Brown": "#5b4330",
-     "Brown2": "#4a3424",
-     "Grey": "#7a5c3e",
-     "Black": "#3a2a1c",
-     "Gold": "#e8dcc0"
-    },
     "anim": {
      "idle": "Idle",
      "walk": "Walk",
      "attack": "Sword_Slash",
      "work": "Interact"
     },
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
     "work": {
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -52,7 +36,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -72,7 +56,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -133,140 +117,50 @@
       }
      }
     },
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    },
     "vary": [
      {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#6e5034",
-       "LightGreen": "#a8865c",
-       "Brown": "#5b4330",
-       "Brown2": "#4a3424"
-      },
-      "skin": "#e0ac85",
-      "hair": "#2a1a10"
+      "file": "menschen/stein_m1.glb",
+      "clips": "menschen/bewegung_mann.glb"
      },
      {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#8a4a2a",
-       "LightGreen": "#c49a68",
-       "Brown": "#4a3a2c",
-       "Brown2": "#3a2c20"
-      },
-      "skin": "#c68c63",
-      "hair": "#4a2e18"
+      "file": "menschen/stein_w1.glb",
+      "clips": "menschen/bewegung_frau.glb"
      },
      {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#6b6558",
-       "LightGreen": "#b4aa94",
-       "Brown": "#6a5a48",
-       "Brown2": "#54463a"
-      },
-      "skin": "#eab994",
-      "hair": "#1c1410"
+      "file": "menschen/stein_m2.glb",
+      "clips": "menschen/bewegung_mann.glb"
      },
      {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#9a7a3a",
-       "LightGreen": "#d8c08a",
-       "Brown": "#3e3026",
-       "Brown2": "#2e241c"
-      },
-      "skin": "#a8734d",
-      "hair": "#6b4a2a"
+      "file": "menschen/stein_m3.glb",
+      "clips": "menschen/bewegung_mann.glb"
      },
      {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#3e3026",
-       "LightGreen": "#8c7358",
-       "Brown": "#5e4a34",
-       "Brown2": "#4a3826"
-      },
-      "skin": "#d49a72",
-      "hair": "#3a2414"
-     },
-     {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#b9a888",
-       "LightGreen": "#e2d6b8",
-       "Brown": "#46382c",
-       "Brown2": "#352a20"
-      },
-      "skin": "#8a5a3a",
-      "hair": "#8a6a3a"
-     },
-     {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#56603a",
-       "LightGreen": "#a1a070",
-       "Brown": "#6a5038",
-       "Brown2": "#54402c"
-      },
-      "skin": "#f0c8a6",
-      "hair": "#2a1a10"
-     },
-     {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#6a3a30",
-       "LightGreen": "#b88a6a",
-       "Brown": "#3c342c",
-       "Brown2": "#2c261f"
-      },
-      "skin": "#b8825a",
-      "hair": "#a8884a"
+      "file": "menschen/stein_w2.glb",
+      "clips": "menschen/bewegung_frau.glb"
      }
     ]
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/bronze_m1.glb",
     "epochs": [
      1
     ],
-    "tint": {
-     "Green": "#cdbb92",
-     "LightGreen": "#a34a2c",
-     "Brown": "#6b5034",
-     "Brown2": "#5a3c22",
-     "Grey": "#5e4128",
-     "Black": "#3b2a1a",
-     "Gold": "#b98034"
-    },
     "anim": {
      "idle": "Idle",
      "walk": "Walk",
      "attack": "Sword_Slash",
      "work": "Interact"
     },
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
     "work": {
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -283,7 +177,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -303,7 +197,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -364,140 +258,42 @@
       }
      }
     },
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    },
     "vary": [
      {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#cdbb92",
-       "LightGreen": "#a34a2c",
-       "Brown": "#5b4330",
-       "Brown2": "#4a3424"
-      },
-      "skin": "#e0ac85",
-      "hair": "#2a1a10"
+      "file": "menschen/bronze_m1.glb",
+      "clips": "menschen/bewegung_mann.glb"
      },
      {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#9b3a2a",
-       "LightGreen": "#d8c8a0",
-       "Brown": "#4a3a2c",
-       "Brown2": "#3a2c20"
-      },
-      "skin": "#c68c63",
-      "hair": "#4a2e18"
+      "file": "menschen/bronze_w1.glb",
+      "clips": "menschen/bewegung_frau.glb"
      },
      {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#5a6e84",
-       "LightGreen": "#cdbb92",
-       "Brown": "#6a5a48",
-       "Brown2": "#54463a"
-      },
-      "skin": "#eab994",
-      "hair": "#1c1410"
-     },
-     {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#c8a040",
-       "LightGreen": "#7a4a2a",
-       "Brown": "#3e3026",
-       "Brown2": "#2e241c"
-      },
-      "skin": "#a8734d",
-      "hair": "#6b4a2a"
-     },
-     {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#7d8450",
-       "LightGreen": "#d8cba0",
-       "Brown": "#5e4a34",
-       "Brown2": "#4a3826"
-      },
-      "skin": "#d49a72",
-      "hair": "#3a2414"
-     },
-     {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#a89c88",
-       "LightGreen": "#6b5034",
-       "Brown": "#46382c",
-       "Brown2": "#352a20"
-      },
-      "skin": "#8a5a3a",
-      "hair": "#8a6a3a"
-     },
-     {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#b8623a",
-       "LightGreen": "#e0d2ae",
-       "Brown": "#6a5038",
-       "Brown2": "#54402c"
-      },
-      "skin": "#f0c8a6",
-      "hair": "#2a1a10"
-     },
-     {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#7a4a6a",
-       "LightGreen": "#d8c8a0",
-       "Brown": "#3c342c",
-       "Brown2": "#2c261f"
-      },
-      "skin": "#b8825a",
-      "hair": "#a8884a"
+      "file": "menschen/bronze_m2.glb",
+      "clips": "menschen/bewegung_mann.glb"
      }
     ]
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/eisen_m1.glb",
     "epochs": [
      2
     ],
-    "tint": {
-     "Green": "#4f6a3f",
-     "LightGreen": "#7d7448",
-     "Brown": "#4a3c2e",
-     "Brown2": "#3a2e22",
-     "Grey": "#3e2e20",
-     "Black": "#221a12",
-     "Gold": "#8f959a"
-    },
     "anim": {
      "idle": "Idle",
      "walk": "Walk",
      "attack": "Sword_Slash",
      "work": "Interact"
     },
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
     "work": {
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -514,7 +310,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -534,7 +330,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -595,109 +391,27 @@
       }
      }
     },
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    },
     "vary": [
      {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#4f6a3f",
-       "LightGreen": "#7d7448",
-       "Brown": "#5b4330",
-       "Brown2": "#4a3424"
-      },
-      "skin": "#e0ac85",
-      "hair": "#2a1a10"
+      "file": "menschen/eisen_m1.glb",
+      "clips": "menschen/bewegung_mann.glb"
      },
      {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#6b4a30",
-       "LightGreen": "#a48a5c",
-       "Brown": "#4a3a2c",
-       "Brown2": "#3a2c20"
-      },
-      "skin": "#c68c63",
-      "hair": "#4a2e18"
+      "file": "menschen/eisen_w1.glb",
+      "clips": "menschen/bewegung_frau.glb"
      },
      {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#5a6a7a",
-       "LightGreen": "#a8a090",
-       "Brown": "#6a5a48",
-       "Brown2": "#54463a"
-      },
-      "skin": "#eab994",
-      "hair": "#1c1410"
-     },
-     {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#8a4a34",
-       "LightGreen": "#c4b078",
-       "Brown": "#3e3026",
-       "Brown2": "#2e241c"
-      },
-      "skin": "#a8734d",
-      "hair": "#6b4a2a"
-     },
-     {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#9c9482",
-       "LightGreen": "#5a4a38",
-       "Brown": "#5e4a34",
-       "Brown2": "#4a3826"
-      },
-      "skin": "#d49a72",
-      "hair": "#3a2414"
-     },
-     {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#b09a48",
-       "LightGreen": "#6b6a42",
-       "Brown": "#46382c",
-       "Brown2": "#352a20"
-      },
-      "skin": "#8a5a3a",
-      "hair": "#8a6a3a"
-     },
-     {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#34523a",
-       "LightGreen": "#8a8458",
-       "Brown": "#6a5038",
-       "Brown2": "#54402c"
-      },
-      "skin": "#f0c8a6",
-      "hair": "#2a1a10"
-     },
-     {
-      "file": "neu/Adventurer.glb",
-      "tint": {
-       "Green": "#7a6a52",
-       "LightGreen": "#b8a888",
-       "Brown": "#3c342c",
-       "Brown2": "#2c261f"
-      },
-      "skin": "#b8825a",
-      "hair": "#a8884a"
+      "file": "menschen/eisen_m2.glb",
+      "clips": "menschen/bewegung_mann.glb"
      }
     ]
    },
    {
-    "file": "neu/Farmer.glb",
+    "file": "menschen/mittel_m1.glb",
     "epochs": [
      3
     ],
@@ -712,7 +426,7 @@
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -729,7 +443,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -749,7 +463,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -810,21 +524,27 @@
       }
      }
     },
-    "vary": [
-     "neu/Farmer.glb",
-     "people/peasant_1.glb",
-     "people/peasant_2.glb",
-     "people/peasant_3.glb",
-     "people/peasant_4.glb",
-     "people/peasant_5.glb",
-     "people/peasant_6.glb"
-    ],
+    "clips": "menschen/bewegung_mann.glb",
     "tint": {
-     "People_texture_map": "#d0c8c0"
-    }
+     "skin_team": "team"
+    },
+    "vary": [
+     {
+      "file": "menschen/mittel_m1.glb",
+      "clips": "menschen/bewegung_mann.glb"
+     },
+     {
+      "file": "menschen/mittel_w1.glb",
+      "clips": "menschen/bewegung_frau.glb"
+     },
+     {
+      "file": "menschen/mittel_m2.glb",
+      "clips": "menschen/bewegung_mann.glb"
+     }
+    ]
    },
    {
-    "file": "people/city_dwellers_1.glb",
+    "file": "menschen/ren_m1.glb",
     "epochs": [
      4
     ],
@@ -839,7 +559,7 @@
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -856,7 +576,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -876,7 +596,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -937,18 +657,27 @@
       }
      }
     },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    },
     "vary": [
-     "people/city_dwellers_1.glb",
-     "people/city_dwellers_2.glb",
-     "people/rich_citizens_1.glb",
-     "people/rich_citizens_2.glb",
-     "people/rich_citizens_3.glb",
-     "people/peasant_2.glb",
-     "people/peasant_4.glb"
+     {
+      "file": "menschen/ren_m1.glb",
+      "clips": "menschen/bewegung_mann.glb"
+     },
+     {
+      "file": "menschen/ren_w1.glb",
+      "clips": "menschen/bewegung_frau.glb"
+     },
+     {
+      "file": "menschen/ren_m2.glb",
+      "clips": "menschen/bewegung_mann.glb"
+     }
     ]
    },
    {
-    "file": "neu/Worker.glb",
+    "file": "menschen/ind_m1.glb",
     "epochs": [
      5,
      6
@@ -964,7 +693,7 @@
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -981,7 +710,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -1001,7 +730,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -1062,143 +791,45 @@
       }
      }
     },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    },
     "vary": [
      {
-      "file": "neu/Worker.glb",
-      "skin": "#e0ac85",
-      "hair": "#2a1a10"
+      "file": "menschen/ind_m1.glb",
+      "clips": "menschen/bewegung_mann.glb"
      },
      {
-      "file": "neu/Worker.glb",
-      "tint": {
-       "Worker_Yellow": "#e8e6dc",
-       "Worker_Vest": "#b8c030",
-       "Brown": "#3a4452",
-       "Brown2": "#2a323e"
-      },
-      "skin": "#c68c63",
-      "hair": "#4a2e18"
+      "file": "menschen/ind_m2.glb",
+      "clips": "menschen/bewegung_mann.glb"
      },
      {
-      "file": "neu/Worker.glb",
-      "tint": {
-       "Worker_Yellow": "#3a5a9a",
-       "Worker_Vest": "#4a4a4a",
-       "Brown": "#5a4a38",
-       "Brown2": "#44382a"
-      },
-      "skin": "#eab994",
-      "hair": "#1c1410"
+      "file": "menschen/ind_w1.glb",
+      "clips": "menschen/bewegung_frau.glb"
      },
      {
-      "file": "neu/Worker.glb",
-      "tint": {
-       "Worker_Yellow": "#d8641a",
-       "Worker_Vest": "#a89060",
-       "Brown": "#4a5a3a",
-       "Brown2": "#38442c"
-      },
-      "skin": "#a8734d",
-      "hair": "#6b4a2a"
-     },
-     {
-      "file": "neu/Farmer.glb",
-      "tint": {
-       "LightBlue": "#3a4a6a",
-       "Beige": "#d8d0b8",
-       "Red": "#8a2a20"
-      },
-      "skin": "#d49a72",
-      "hair": "#3a2414"
-     },
-     {
-      "file": "neu/Farmer.glb",
-      "tint": {
-       "LightBlue": "#5a4a38",
-       "Beige": "#c8b890",
-       "Red": "#2a4a6a"
-      },
-      "skin": "#8a5a3a",
-      "hair": "#8a6a3a"
-     },
-     {
-      "file": "neu/Farmer.glb",
-      "tint": {
-       "LightBlue": "#4a5a4a",
-       "Beige": "#b8b098",
-       "Red": "#a83a2a"
-      },
-      "skin": "#f0c8a6",
-      "hair": "#2a1a10"
-     },
-     {
-      "file": "neu/Worker.glb",
-      "tint": {
-       "Worker_Yellow": "#c8c8c0",
-       "Worker_Vest": "#d8641a",
-       "Brown": "#3a4452",
-       "Brown2": "#2a323e"
-      },
-      "skin": "#b8825a",
-      "hair": "#a8884a"
-     },
-     {
-      "file": "neu/Worker.glb",
-      "tint": {
-       "Worker_Yellow": "#d8b020",
-       "Worker_Vest": "#2a6a3a",
-       "Brown": "#5a4a38",
-       "Brown2": "#44382a"
-      },
-      "skin": "#d8a07a",
-      "hair": "#4a2e18"
+      "file": "menschen/ind_m3.glb",
+      "clips": "menschen/bewegung_mann.glb"
      }
     ]
    }
   ],
   "scout": [
    {
-    "file": "neu/Adventurer.glb",
-    "tint": {
-     "Green": "#4f6b34",
-     "LightGreen": "#62803f",
-     "Brown": "skin",
-     "Brown2": "skin",
-     "Grey": "skin",
-     "Black": "#9c6a48",
-     "Gold": "#e8dcc0"
-    },
+    "file": "menschen/stein_m3.glb",
     "anim": {
      "idle": "Idle",
      "walk": "Walk",
      "attack": "Interact",
-     "work": "Interact"
+     "work": "Interact",
+     "ready": "Idle",
+     "run": "Run"
     },
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
-    "hide": [
-     "Backpack",
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
     "epochs": [
      0
     ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
     "hand": {
      "file": "waffen/HornB_1_1_A.glb",
      "scale": 1.4,
@@ -1212,50 +843,26 @@
       0,
       0
      ]
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
-    "file": "neu/Adventurer.glb",
-    "tint": {
-     "Green": "#556f3a",
-     "LightGreen": "#6a8548",
-     "Brown": "#6b4a2e",
-     "Brown2": "#5a3c22",
-     "Grey": "#7a5532",
-     "Black": "#3b2a1a",
-     "Gold": "#c08a3a"
-    },
+    "file": "menschen/bronze_b.glb",
     "anim": {
      "idle": "Idle",
      "walk": "Walk",
      "attack": "Interact",
-     "work": "Interact"
+     "work": "Interact",
+     "ready": "Idle",
+     "run": "Run"
     },
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
-    "hide": [
-     "Backpack",
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
     "epochs": [
      1
     ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
     "hand": {
      "file": "waffen/HornB_1_1_A.glb",
      "scale": 1.4,
@@ -1269,50 +876,26 @@
       0,
       0
      ]
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
-    "file": "neu/Adventurer.glb",
-    "tint": {
-     "Green": "#4a5e36",
-     "LightGreen": "#5d7244",
-     "Brown": "#5a4632",
-     "Brown2": "#4a3a2a",
-     "Grey": "#4a3a2a",
-     "Black": "#2a2018",
-     "Gold": "#9aa0a6"
-    },
+    "file": "menschen/eisen_b.glb",
     "anim": {
      "idle": "Idle",
      "walk": "Walk",
      "attack": "Interact",
-     "work": "Interact"
+     "work": "Interact",
+     "ready": "Idle",
+     "run": "Run"
     },
     "epochs": [
      2
     ],
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
-    "hide": [
-     "Backpack",
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
     "hand": {
      "file": "waffen/HornB_1_1_A.glb",
      "scale": 1.4,
@@ -1326,10 +909,14 @@
       0,
       0
      ]
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/mittel_b.glb",
     "epochs": [
      3
     ],
@@ -1341,38 +928,11 @@
      "hit": [
       "HitRecieve",
       "HitRecieve_2"
-     ]
+     ],
+     "ready": "Idle",
+     "run": "Run"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
-    "tint": {
-     "Green": "#4a5e36",
-     "LightGreen": "team",
-     "Brown": "#4a3a2a",
-     "Brown2": "#3e3024",
-     "Grey": "#4a3a2a",
-     "Black": "#2a2018",
-     "Gold": "#9aa0a6"
-    },
     "hand": {
      "file": "waffen/HornB_1_1_A.glb",
      "scale": 1.4,
@@ -1386,10 +946,14 @@
       0,
       0
      ]
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/ren_musk.glb",
     "epochs": [
      4
     ],
@@ -1401,38 +965,11 @@
      "hit": [
       "HitRecieve",
       "HitRecieve_2"
-     ]
+     ],
+     "ready": "Idle",
+     "run": "Run"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
-    "tint": {
-     "Green": "#4a5e36",
-     "LightGreen": "team",
-     "Brown": "#e4dccb",
-     "Brown2": "#d6ccb4",
-     "Grey": "#2a2018",
-     "Black": "#1c1c1c",
-     "Gold": "#c9a24a"
-    },
     "hand": {
      "file": "waffen/HornB_1_1_A.glb",
      "scale": 1.4,
@@ -1446,49 +983,26 @@
       0,
       0
      ]
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/ind_sold.glb",
     "epochs": [
      5
     ],
     "anim": {
      "idle": "Idle",
      "walk": "Walk",
-     "attack": "Sword_Slash",
-     "work": "Interact"
+     "attack": "Interact",
+     "work": "Interact",
+     "ready": "Idle",
+     "run": "Run"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
-    "tint": {
-     "Green": "#4a5e36",
-     "LightGreen": "team",
-     "Brown": "#3a3f4a",
-     "Brown2": "#2f3346",
-     "Grey": "#1c1c1c",
-     "Black": "#1c1c1c",
-     "Gold": "#9aa0a6"
-    },
     "hand": {
      "file": "waffen/HornB_1_1_A.glb",
      "scale": 1.4,
@@ -1502,6 +1016,10 @@
       0,
       0
      ]
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
@@ -1523,357 +1041,231 @@
   ],
   "healer": [
    {
-    "file": "neu/Adventurer.glb",
-    "tint": {
-     "Green": "#d8cdb0",
-     "LightGreen": "#c9bd9c",
-     "Brown": "skin",
-     "Brown2": "skin",
-     "Grey": "skin",
-     "Black": "#9c6a48",
-     "Gold": "#e8dcc0"
-    },
+    "file": "menschen/stein_h.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
+     "idle": "Idle_Stab",
+     "walk": "Walk_Stab",
      "attack": "UAL:Spell_Simple_Shoot",
-     "work": "Interact"
+     "work": "Interact",
+     "ready": "Idle_Stab",
+     "run": "Run_Stab"
     },
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
-    "hide": [
-     "Backpack",
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
     "epochs": [
      0
     ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
     "hand": {
      "file": "waffen/DruidStaff_2_1_A.glb",
-     "scale": 0.9,
+     "scale": 1.12,
      "rot": [
-      180,
-      0,
-      8
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0.4,
-      0
-     ]
+      -0.101,
+      -0.388,
+      -0.67
+     ],
+     "tint": {
+      "Atlas 1": "#a89a80"
+     }
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
-    "file": "neu/Adventurer.glb",
-    "tint": {
-     "Green": "#e4dccb",
-     "LightGreen": "#d6ccb4",
-     "Brown": "#6b4a2e",
-     "Brown2": "#5a3c22",
-     "Grey": "#7a5532",
-     "Black": "#3b2a1a",
-     "Gold": "#c08a3a"
-    },
+    "file": "menschen/bronze_w1.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
+     "idle": "Idle_Stab",
+     "walk": "Walk_Stab",
      "attack": "UAL:Spell_Simple_Shoot",
-     "work": "Interact"
+     "work": "Interact",
+     "ready": "Idle_Stab",
+     "run": "Run_Stab"
     },
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
-    "hide": [
-     "Backpack",
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
     "epochs": [
      1
     ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
     "hand": {
      "file": "waffen/DruidStaff_2_1_A.glb",
-     "scale": 0.9,
+     "scale": 1.12,
      "rot": [
-      180,
-      0,
-      8
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0.4,
-      0
-     ]
+      -0.101,
+      -0.388,
+      -0.67
+     ],
+     "tint": {
+      "Atlas 1": "#a89a80"
+     }
+    },
+    "clips": "menschen/bewegung_frau.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
-    "file": "neu/Adventurer.glb",
-    "tint": {
-     "Green": "#ece6d6",
-     "LightGreen": "#dcd4c0",
-     "Brown": "#5a4632",
-     "Brown2": "#4a3a2a",
-     "Grey": "#4a3a2a",
-     "Black": "#2a2018",
-     "Gold": "#9aa0a6"
-    },
+    "file": "menschen/moench.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
+     "idle": "Idle_Stab",
+     "walk": "Walk_Stab",
      "attack": "UAL:Spell_Simple_Shoot",
-     "work": "Interact"
+     "work": "Interact",
+     "ready": "Idle_Stab",
+     "run": "Run_Stab"
     },
     "epochs": [
      2
     ],
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
-    "hide": [
-     "Backpack",
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
     "hand": {
      "file": "waffen/DruidStaff_2_1_A.glb",
-     "scale": 0.9,
+     "scale": 1.12,
      "rot": [
-      180,
-      0,
-      8
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0.4,
-      0
-     ]
+      -0.101,
+      -0.388,
+      -0.67
+     ],
+     "tint": {
+      "Atlas 1": "#a89a80"
+     }
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/moench.glb",
     "epochs": [
      3
     ],
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
+     "idle": "Idle_Stab",
+     "walk": "Walk_Stab",
      "attack": "UAL:Spell_Simple_Shoot",
      "work": "Interact",
      "hit": [
       "HitRecieve",
       "HitRecieve_2"
-     ]
+     ],
+     "ready": "Idle_Stab",
+     "run": "Run_Stab"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack",
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
-    "tint": {
-     "Green": "#ece6d6",
-     "LightGreen": "team",
-     "Brown": "#4a3a2a",
-     "Brown2": "#3e3024",
-     "Grey": "#4a3a2a",
-     "Black": "#2a2018",
-     "Gold": "#9aa0a6"
-    },
     "hand": {
      "file": "waffen/DruidStaff_2_1_A.glb",
-     "scale": 0.9,
+     "scale": 1.12,
      "rot": [
-      180,
-      0,
-      8
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0.4,
-      0
-     ]
+      -0.101,
+      -0.388,
+      -0.67
+     ],
+     "tint": {
+      "Atlas 1": "#a89a80"
+     }
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/moench.glb",
     "epochs": [
      4
     ],
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
+     "idle": "Idle_Stab",
+     "walk": "Walk_Stab",
      "attack": "UAL:Spell_Simple_Shoot",
      "work": "Interact",
      "hit": [
       "HitRecieve",
       "HitRecieve_2"
-     ]
+     ],
+     "ready": "Idle_Stab",
+     "run": "Run_Stab"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack",
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
-    "tint": {
-     "Green": "#ece6d6",
-     "LightGreen": "team",
-     "Brown": "#e4dccb",
-     "Brown2": "#d6ccb4",
-     "Grey": "#2a2018",
-     "Black": "#1c1c1c",
-     "Gold": "#c9a24a"
-    },
     "hand": {
      "file": "waffen/DruidStaff_2_1_A.glb",
-     "scale": 0.9,
+     "scale": 1.12,
      "rot": [
-      180,
-      0,
-      8
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0.4,
-      0
-     ]
+      -0.101,
+      -0.388,
+      -0.67
+     ],
+     "tint": {
+      "Atlas 1": "#a89a80"
+     }
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/ind_pfl.glb",
     "epochs": [
      5
     ],
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
+     "idle": "Idle_Stab",
+     "walk": "Walk_Stab",
      "attack": "UAL:Spell_Simple_Shoot",
      "work": "Interact",
      "hit": [
       "HitRecieve",
       "HitRecieve_2"
-     ]
+     ],
+     "ready": "Idle_Stab",
+     "run": "Run_Stab"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack",
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
-    "tint": {
-     "Green": "#ece6d6",
-     "LightGreen": "team",
-     "Brown": "#3a3f4a",
-     "Brown2": "#2f3346",
-     "Grey": "#1c1c1c",
-     "Black": "#1c1c1c",
-     "Gold": "#9aa0a6"
-    },
     "hand": {
      "file": "waffen/DruidStaff_2_1_A.glb",
-     "scale": 0.9,
+     "scale": 1.12,
      "rot": [
-      180,
-      0,
-      8
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0.4,
-      0
-     ]
+      -0.101,
+      -0.388,
+      -0.67
+     ],
+     "tint": {
+      "Atlas 1": "#a89a80"
+     }
+    },
+    "clips": "menschen/bewegung_frau.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
@@ -1887,53 +1279,25 @@
   ],
   "engineer": [
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/mittel_m1.glb",
     "epochs": [
      3,
      4
     ],
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Punch_Right",
-     "work": "Interact"
+     "idle": "Idle_Keule",
+     "walk": "Walk_Keule",
+     "attack": "Hieb",
+     "work": "Interact",
+     "ready": "Ready",
+     "run": "Run_Keule"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack",
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#c8742a",
-     "Brown": "#5a4a32",
-     "Brown2": "#4a3c28",
-     "Grey": "#3a2a1c",
-     "Black": "#2a2018",
-     "Gold": "#c8742a"
-    },
     "work": {
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -1950,7 +1314,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -1970,7 +1334,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -2033,67 +1397,53 @@
     },
     "hand": {
      "file": "waffen/BattleAxe_1_1_A.glb",
-     "scale": 0.8,
+     "scale": 1.05,
      "rot": [
-      180,
-      0,
-      0
+      55.2,
+      3.9,
+      -5.7
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.019,
+      0.099,
+      0.021
      ]
-    }
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    },
+    "vary": [
+     {
+      "file": "menschen/mittel_m1.glb",
+      "clips": "menschen/bewegung_mann.glb"
+     },
+     {
+      "file": "menschen/ren_m2.glb",
+      "clips": "menschen/bewegung_mann.glb"
+     }
+    ]
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/ind_m1.glb",
     "epochs": [
      5,
      6
     ],
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Punch_Right",
-     "work": "Interact"
+     "idle": "Idle_Keule",
+     "walk": "Walk_Keule",
+     "attack": "Hieb",
+     "work": "Interact",
+     "ready": "Ready",
+     "run": "Run_Keule"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack",
-     "^Sword",
-     "Shield",
-     "Gun",
-     "Rifle"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#c8742a",
-     "Brown": "#5a4a32",
-     "Brown2": "#4a3c28",
-     "Grey": "#3a2a1c",
-     "Black": "#2a2018",
-     "Gold": "#c8742a"
-    },
     "work": {
      "chop": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Axe Small.glb",
+       "file": "poly/axt.glb",
        "scale": 0.4,
        "rot": [
         0,
@@ -2110,7 +1460,7 @@
      "mine": {
       "clip": "Punch_Right",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.3,
        "rot": [
         -90,
@@ -2130,7 +1480,7 @@
      "build": {
       "clip": "UAL:Fixing_Kneeling",
       "tool": {
-       "file": "neu/Doublesided Hammer.glb",
+       "file": "poly/hammer.glb",
        "scale": 0.25,
        "rot": [
         -90,
@@ -2191,177 +1541,136 @@
       }
      }
     },
-    "wear": [
-     {
-      "file": "archiv/Stahlhelm.glb",
-      "mesh": "^Helmet",
-      "pos": [
-       -0.04,
-       0.12,
-       0.04
-      ],
-      "tint": {
-       "texture": "#d8b040"
-      },
-      "scale": 1.4
-     }
-    ],
     "hand": {
      "file": "waffen/BattleAxe_1_1_A.glb",
-     "scale": 0.8,
+     "scale": 1.05,
      "rot": [
-      180,
-      0,
-      0
+      55.2,
+      3.9,
+      -5.7
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.019,
+      0.099,
+      0.021
      ]
-    }
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    },
+    "vary": [
+     {
+      "file": "menschen/ind_m1.glb",
+      "clips": "menschen/bewegung_mann.glb"
+     },
+     {
+      "file": "menschen/ind_m2.glb",
+      "clips": "menschen/bewegung_mann.glb"
+     }
+    ]
    }
   ],
   "spear": [
    {
-    "file": "neu/Adventurer.glb",
-    "tint": {
-     "Green": "#b9a27a",
-     "LightGreen": "#a08a62",
-     "Brown": "#6b4a2e",
-     "Brown2": "#5a3c22",
-     "Grey": "#7a5532",
-     "Black": "#3b2a1a",
-     "Gold": "#c08a3a"
-    },
+    "file": "menschen/bronze_k.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Sword_Slash",
-     "work": "Interact"
+     "idle": "Idle_Speer",
+     "walk": "Walk_Speer",
+     "attack": "Stoss_Shield",
+     "work": "Interact",
+     "ready": "Idle_Speer",
+     "run": "Run_Speer"
     },
     "epochs": [
      1
     ],
     "hand": {
      "file": "neu/Spear.glb",
-     "scale": 0.14,
+     "scale": 0.2,
      "rot": [
-      180,
-      0,
-      0
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.079,
+      -0.257,
+      -0.484
      ]
     },
     "left": {
      "file": "waffen/Shield_1_A.glb",
      "scale": 0.65,
      "rot": [
-      0,
-      0,
-      0
+      84.0,
+      -23.5,
+      82.8
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.055,
+      -0.035,
+      0.001
      ],
      "tint": {
       "Metalic": "team"
      }
     },
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    },
    {
-    "file": "neu/Adventurer.glb",
-    "tint": {
-     "Green": "#6f6a48",
-     "LightGreen": "#857e58",
-     "Brown": "#5a4632",
-     "Brown2": "#4a3a2a",
-     "Grey": "#4a3a2a",
-     "Black": "#2a2018",
-     "Gold": "#9aa0a6"
-    },
+    "file": "menschen/eisen_k.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Sword_Slash",
-     "work": "Interact"
+     "idle": "Idle_Speer",
+     "walk": "Walk_Speer",
+     "attack": "Stoss_Shield",
+     "work": "Interact",
+     "ready": "Idle_Speer",
+     "run": "Run_Speer"
     },
     "epochs": [
      2
     ],
     "hand": {
      "file": "neu/Spear.glb",
-     "scale": 0.14,
+     "scale": 0.2,
      "rot": [
-      180,
-      0,
-      0
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.079,
+      -0.257,
+      -0.484
      ]
     },
     "left": {
      "file": "waffen/Shield_1_A.glb",
      "scale": 0.65,
      "rot": [
-      0,
-      0,
-      0
+      84.0,
+      -23.5,
+      82.8
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.055,
+      -0.035,
+      0.001
      ],
      "tint": {
       "Metalic": "team"
      }
     },
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    },
    {
     "epochs": [
@@ -2370,41 +1679,44 @@
     "human": true,
     "hand": {
      "file": "neu/Spear.glb",
-     "scale": 0.15,
+     "scale": 0.2,
      "rot": [
-      180,
-      0,
-      0
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.079,
+      -0.257,
+      -0.484
      ]
     },
-    "file": "people/city_dwellers_1.glb",
+    "file": "menschen/mittel_k.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Sword_Slash",
-     "work": "Interact"
+     "idle": "Idle_Speer",
+     "walk": "Walk_Speer",
+     "attack": "Stoss_Shield",
+     "work": "Interact",
+     "ready": "Idle_Speer",
+     "run": "Run_Speer"
     },
     "left": {
-     "file": "waffen/Shield_1_A.glb",
+     "file": "poly/drachenschild.glb",
      "scale": 0.85,
      "rot": [
-      0,
-      0,
-      0
+      84.0,
+      -23.5,
+      82.8
      ],
      "pos": [
-      0,
-      0,
-      0
-     ],
-     "tint": {
-      "Metalic": "team"
-     }
+      -0.056,
+      -0.036,
+      -0.007
+     ]
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
@@ -2414,129 +1726,100 @@
     "human": true,
     "hand": {
      "file": "neu/Spear.glb",
-     "scale": 0.15,
+     "scale": 0.2,
      "rot": [
-      180,
-      0,
-      0
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.079,
+      -0.257,
+      -0.484
      ]
     },
-    "file": "people/city_dwellers_1.glb",
+    "file": "menschen/ren_k.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Sword_Slash",
-     "work": "Interact"
+     "idle": "Idle_Speer",
+     "walk": "Walk_Speer",
+     "attack": "Stoss_Shield",
+     "work": "Interact",
+     "ready": "Idle_Speer",
+     "run": "Run_Speer"
     },
-    "wear": [
-     {
-      "file": "archiv/Armor Metal.glb",
-      "bone": "^Chest$",
-      "scale": 0.42,
-      "pos": [
-       0,
-       -0.03,
-       0
-      ],
-      "tint": {
-       "LightSteel": "#c9b37a"
-      }
-     }
-    ],
     "left": {
      "file": "waffen/Shield_1_A.glb",
      "scale": 0.85,
      "rot": [
-      0,
-      0,
-      0
+      84.0,
+      -23.5,
+      82.8
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.056,
+      -0.036,
+      -0.007
      ],
      "tint": {
       "Metalic": "team"
      }
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    }
   ],
   "sword": [
    {
-    "file": "neu/Adventurer.glb",
-    "tint": {
-     "Green": "#6f6a48",
-     "LightGreen": "#857e58",
-     "Brown": "#5a4632",
-     "Brown2": "#4a3a2a",
-     "Grey": "#4a3a2a",
-     "Black": "#2a2018",
-     "Gold": "#9aa0a6"
-    },
+    "file": "menschen/eisen_k.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Sword_Slash",
-     "work": "Interact"
+     "idle": "Idle_Shield",
+     "walk": "Walk_Shield",
+     "attack": "Hieb_Shield",
+     "work": "Interact",
+     "ready": "Ready_Shield",
+     "run": "Run_Shield"
     },
     "epochs": [
      2
     ],
     "hand": {
      "file": "waffen/Sword_1_A.glb",
-     "scale": 0.8,
+     "scale": 0.76,
      "rot": [
-      180,
-      0,
-      0
+      -124.8,
+      -3.9,
+      -174.3
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.03,
+      0.035,
+      -0.07
      ]
     },
     "left": {
      "file": "waffen/Shield_2_A.glb",
      "scale": 0.65,
      "rot": [
-      0,
-      0,
-      0
+      84.0,
+      -23.5,
+      82.8
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.055,
+      -0.035,
+      0.001
      ],
      "tint": {
       "Metalic": "team"
      }
     },
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    },
    {
     "epochs": [
@@ -2544,42 +1827,45 @@
     ],
     "human": true,
     "hand": {
-     "file": "waffen/Sword_1_A.glb",
-     "scale": 0.8,
+     "file": "poly/schwert.glb",
+     "scale": 0.76,
      "rot": [
-      180,
-      0,
-      0
+      -124.8,
+      -3.9,
+      -174.3
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.03,
+      0.035,
+      -0.07
      ]
     },
     "left": {
-     "file": "waffen/Shield_2_A.glb",
+     "file": "poly/drachenschild.glb",
      "scale": 0.85,
      "rot": [
-      0,
-      0,
-      0
+      84.0,
+      -23.5,
+      82.8
      ],
      "pos": [
-      0,
-      0,
-      0
-     ],
-     "tint": {
-      "Metalic": "team"
-     }
+      -0.056,
+      -0.036,
+      -0.007
+     ]
     },
-    "file": "people/city_dwellers_1.glb",
+    "file": "menschen/mittel_ritter.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Sword_Slash",
-     "work": "Interact"
+     "idle": "Idle_Shield",
+     "walk": "Walk_Shield",
+     "attack": "Hieb_Shield",
+     "work": "Interact",
+     "ready": "Ready_Shield",
+     "run": "Run_Shield"
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
@@ -2588,111 +1874,78 @@
     ],
     "human": true,
     "hand": {
-     "file": "waffen/Sword_1_A.glb",
-     "scale": 0.8,
+     "file": "poly/schwert.glb",
+     "scale": 0.76,
      "rot": [
-      180,
-      0,
-      0
+      -124.8,
+      -3.9,
+      -174.3
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.03,
+      0.035,
+      -0.07
      ]
     },
     "left": {
      "file": "waffen/Shield_2_A.glb",
      "scale": 0.85,
      "rot": [
-      0,
-      0,
-      0
+      84.0,
+      -23.5,
+      82.8
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.056,
+      -0.036,
+      -0.007
      ],
      "tint": {
       "Metalic": "team"
      }
     },
-    "file": "people/city_dwellers_1.glb",
+    "file": "menschen/ren_k.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Sword_Slash",
-     "work": "Interact"
+     "idle": "Idle_Shield",
+     "walk": "Walk_Shield",
+     "attack": "Hieb_Shield",
+     "work": "Interact",
+     "ready": "Ready_Shield",
+     "run": "Run_Shield"
     },
-    "wear": [
-     {
-      "file": "archiv/Armor Metal.glb",
-      "bone": "^Chest$",
-      "scale": 0.42,
-      "pos": [
-       0,
-       -0.03,
-       0
-      ],
-      "tint": {
-       "LightSteel": "#c9b37a"
-      }
-     }
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    }
   ],
   "archer": [
    {
-    "file": "neu/Adventurer.glb",
-    "tint": {
-     "Green": "#b9a27a",
-     "LightGreen": "#a08a62",
-     "Brown": "#6b4a2e",
-     "Brown2": "#5a3c22",
-     "Grey": "#7a5532",
-     "Black": "#3b2a1a",
-     "Gold": "#c08a3a"
-    },
+    "file": "menschen/bronze_b.glb",
     "anim": {
-     "idle": "Idle_Gun",
+     "idle": "Idle",
      "walk": "Walk",
-     "attack": "Gun_Shoot",
-     "work": "Interact"
+     "attack": "Bow_Shoot",
+     "work": "Interact",
+     "ready": "Idle",
+     "run": "Run"
     },
     "epochs": [
      1
     ],
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
     "hand": {
      "file": "waffen/Bow_1_1_A_001.glb",
      "scale": 0.55,
      "rot": [
-      0,
-      -90,
-      0
+      -76.8,
+      -54.2,
+      -72.5
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.036,
+      0.064,
+      0.007
      ]
     },
     "wear": [
@@ -2726,58 +1979,38 @@
        -10
       ]
      }
-    ]
+    ],
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    },
    {
-    "file": "neu/Adventurer.glb",
-    "tint": {
-     "Green": "#6f6a48",
-     "LightGreen": "#857e58",
-     "Brown": "#5a4632",
-     "Brown2": "#4a3a2a",
-     "Grey": "#4a3a2a",
-     "Black": "#2a2018",
-     "Gold": "#9aa0a6"
-    },
+    "file": "menschen/eisen_b.glb",
     "anim": {
-     "idle": "Idle_Gun",
+     "idle": "Idle",
      "walk": "Walk",
-     "attack": "Gun_Shoot",
-     "work": "Interact"
+     "attack": "Bow_Shoot",
+     "work": "Interact",
+     "ready": "Idle",
+     "run": "Run"
     },
     "epochs": [
      2
     ],
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
     "hand": {
      "file": "waffen/Bow_1_1_A_001.glb",
      "scale": 0.55,
      "rot": [
-      0,
-      -90,
-      0
+      -76.8,
+      -54.2,
+      -72.5
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.036,
+      0.064,
+      0.007
      ]
     },
     "wear": [
@@ -2811,89 +2044,61 @@
        -10
       ]
      }
-    ]
+    ],
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    }
   ],
   "crossbow": [
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/mittel_b.glb",
     "epochs": [
      3
     ],
     "anim": {
      "idle": "Idle",
      "walk": "Walk",
-     "attack": "Gun_Shoot",
+     "attack": "Bow_Shoot",
      "work": "Interact",
      "hit": [
       "HitRecieve",
       "HitRecieve_2"
-     ]
+     ],
+     "ready": "Idle",
+     "run": "Run"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#8c8f94",
-     "Brown": "#4a3a2a",
-     "Brown2": "#3e3024",
-     "Grey": "#4a3a2a",
-     "Black": "#2a2018",
-     "Gold": "#9aa0a6"
-    },
     "hand": {
      "file": "neu/Wooden Bow.glb",
      "scale": 0.45,
      "rot": [
-      0,
-      0,
-      0
+      178.8,
+      -10.1,
+      124.5
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.051,
+      0.043,
+      0.01
      ]
     },
-    "wear": [
-     {
-      "file": "archiv/Armor Leather.glb",
-      "bone": "^Chest$",
-      "scale": 0.4,
-      "pos": [
-       0,
-       -0.03,
-       0
-      ]
-     }
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    }
   ],
   "musket": [
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/ren_musk.glb",
     "epochs": [
      4
     ],
     "anim": {
      "idle": "Idle_Gun",
-     "walk": "Walk",
+     "walk": "Walk_Gun",
      "attack": "Gun_Shoot",
      "work": "Interact",
      "hit": [
@@ -2904,57 +2109,35 @@
      "run": "Run_Shoot"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#e8e0cc",
-     "Brown": "#e4dccb",
-     "Brown2": "#d6ccb4",
-     "Grey": "#2a2018",
-     "Black": "#1c1c1c",
-     "Gold": "#c9a24a"
-    },
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/muskete.glb",
      "scale": 0.16,
      "rot": [
-      0,
-      180,
-      0
+      1.7,
+      8.2,
+      56
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.015,
+      0.131,
+      0.004
      ]
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    }
   ],
   "rifle": [
    {
-    "file": "neu/Soldier.glb",
+    "file": "menschen/ren_musk.glb",
     "epochs": [
      4
     ],
     "anim": {
      "idle": "Idle_Gun",
-     "walk": "Walk",
+     "walk": "Walk_Gun",
      "attack": "Gun_Shoot",
      "work": "Interact",
      "hit": [
@@ -2966,33 +2149,32 @@
     },
     "human": true,
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/muskete.glb",
      "scale": 0.16,
      "rot": [
-      0,
-      180,
-      0
+      1.7,
+      8.2,
+      56
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.015,
+      0.131,
+      0.004
      ]
     },
+    "clips": "menschen/bewegung_mann.glb",
     "tint": {
-     "Black": "team",
-     "Swat": "#cbb98e",
-     "Grey": "#2a2018"
+     "skin_team": "team"
     }
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/ind_sold.glb",
     "epochs": [
      5
     ],
     "anim": {
      "idle": "Idle_Gun",
-     "walk": "Walk",
+     "walk": "Walk_Gun",
      "attack": "Gun_Shoot",
      "work": "Interact",
      "hit": [
@@ -3003,68 +2185,33 @@
      "run": "Run_Shoot"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#3a3f4a",
-     "Brown": "#3a3f4a",
-     "Brown2": "#2f3346",
-     "Grey": "#1c1c1c",
-     "Black": "#1c1c1c",
-     "Gold": "#9aa0a6"
-    },
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/gewehr.glb",
      "scale": 0.16,
      "rot": [
-      0,
-      180,
-      0
+      1.7,
+      8.2,
+      56
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.015,
+      0.131,
+      0.004
      ]
     },
-    "wear": [
-     {
-      "file": "archiv/Stahlhelm.glb",
-      "mesh": "^Helmet",
-      "pos": [
-       -0.04,
-       0.12,
-       0.04
-      ],
-      "tint": {},
-      "scale": 1.4
-     }
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/welt_de.glb",
     "epochs": [
      6
     ],
     "anim": {
      "idle": "Idle_Gun",
-     "walk": "Walk",
+     "walk": "Walk_Gun",
      "attack": "Gun_Shoot",
      "work": "Interact",
      "hit": [
@@ -3075,70 +2222,35 @@
      "run": "Run_Shoot"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#5a5c44",
-     "Brown": "#52543a",
-     "Brown2": "#4a4c34",
-     "Grey": "#3d2c1e",
-     "Black": "#2a2018",
-     "Gold": "#6b6a50"
-    },
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/gewehr.glb",
      "scale": 0.16,
      "rot": [
-      0,
-      180,
-      0
+      1.7,
+      8.2,
+      56
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.015,
+      0.131,
+      0.004
      ]
     },
-    "wear": [
-     {
-      "file": "archiv/Stahlhelm.glb",
-      "mesh": "^Helmet",
-      "pos": [
-       -0.04,
-       0.12,
-       0.04
-      ],
-      "tint": {},
-      "scale": 1.4
-     }
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    }
   ],
   "assault": [
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/welt_de.glb",
     "epochs": [
      6
     ],
     "anim": {
      "idle": "Idle_Gun",
-     "walk": "Walk",
+     "walk": "Walk_Gun",
      "attack": "Gun_Shoot",
      "work": "Interact",
      "hit": [
@@ -3149,70 +2261,35 @@
      "run": "Run_Shoot"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#5a5c44",
-     "Brown": "#52543a",
-     "Brown2": "#4a4c34",
-     "Grey": "#3d2c1e",
-     "Black": "#2a2018",
-     "Gold": "#6b6a50"
-    },
     "hand": {
      "file": "neu/Assault Rifle.glb",
      "scale": 0.16,
      "rot": [
-      0,
-      0,
-      0
+      1.7,
+      8.2,
+      56
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.039,
+      0.103,
+      0.007
      ]
     },
-    "wear": [
-     {
-      "file": "archiv/Stahlhelm.glb",
-      "mesh": "^Helmet",
-      "pos": [
-       -0.04,
-       0.12,
-       0.04
-      ],
-      "scale": 1.4,
-      "tint": {}
-     }
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    }
   ],
   "mg": [
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/welt_us.glb",
     "epochs": [
      6
     ],
     "anim": {
      "idle": "Idle_Gun",
-     "walk": "Walk",
+     "walk": "Walk_Gun",
      "attack": "Gun_Shoot",
      "work": "Interact",
      "hit": [
@@ -3223,59 +2300,24 @@
      "run": "Run_Shoot"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#5a5c44",
-     "Brown": "#52543a",
-     "Brown2": "#4a4c34",
-     "Grey": "#3d2c1e",
-     "Black": "#2a2018",
-     "Gold": "#6b6a50"
-    },
     "hand": {
      "file": "neu/Assault Rifle.glb",
      "scale": 0.16,
      "rot": [
-      0,
-      0,
-      0
+      1.7,
+      8.2,
+      56
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.039,
+      0.103,
+      0.007
      ]
     },
-    "wear": [
-     {
-      "file": "archiv/Stahlhelm.glb",
-      "mesh": "^Helmet",
-      "pos": [
-       -0.04,
-       0.12,
-       0.04
-      ],
-      "scale": 1.4,
-      "tint": {}
-     }
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    }
   ],
   "tank": {
@@ -3284,159 +2326,127 @@
    "anim": {
     "walk": "Tank_Forward"
    },
-   "scale": 0.5
+   "scale": 0.76,
+   "yaw": 180,
+   "tint": {
+    "Main": "#77704e",
+    "Main_Light": "#8f8762",
+    "Main_Dark": "#5a563d",
+    "Main_Details": "#6a6446",
+    "Wheels": "#35322a"
+   }
   },
   "mark1": {
    "file": "neu/Tank-uYHpj7lz1J.glb",
-   "fit": "length",
+   "len": 4.5,
    "anim": {
     "walk": "Tank_Forward"
    },
-   "scale": 0.5
+   "tint": {
+    "Main": "#7a7355",
+    "Main_Light": "#8a8560",
+    "Main_Dark": "#4f4d38",
+    "Main_Details": "#3a382d",
+    "Wheels": "#2e2c26"
+   }
   },
   "renault": {
    "file": "neu/Tank-jWS1CLA0RO.glb",
-   "fit": "length",
+   "len": 4.4,
    "anim": {
     "walk": "Tank_Forward"
-   },
-   "scale": 0.5
+   }
   },
   "carro": {
-   "file": "neu/Tank-cW3zvvkMOM.glb",
-   "fit": "length",
-   "anim": {
-    "walk": "Tank_Forward"
-   },
-   "scale": 0.5
+   "file": "military/Light Tank.glb",
+   "len": 3.9,
+   "yaw": 90,
+   "tint": {
+    "Yellow_LightTank": "#8a7a52",
+    "Green_LightTank": "#6b6a45",
+    "GasTank_LightTank": "#5a5038"
+   }
   },
   "club": [
    {
-    "file": "neu/Adventurer.glb",
-    "tint": {
-     "Green": "#7a5634",
-     "LightGreen": "#93693f",
-     "Brown": "skin",
-     "Brown2": "skin",
-     "Grey": "skin",
-     "Black": "#9c6a48",
-     "Gold": "#e8dcc0"
-    },
+    "file": "menschen/stein_k.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Sword_Slash",
-     "work": "Interact"
+     "idle": "Idle_Keule",
+     "walk": "Walk_Keule",
+     "attack": "Hieb",
+     "work": "Interact",
+     "ready": "Ready",
+     "run": "Run_Keule"
     },
     "hand": {
      "file": "neu/Wooden Torch.glb",
-     "scale": 0.45,
+     "scale": 0.42,
      "rot": [
-      180,
-      0,
-      0
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.013,
+      0.135,
+      0.072
      ]
     },
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
     "epochs": [
      0
     ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    },
    {
-    "file": "neu/Adventurer.glb",
-    "tint": {
-     "Green": "#b9a27a",
-     "LightGreen": "#a08a62",
-     "Brown": "#6b4a2e",
-     "Brown2": "#5a3c22",
-     "Grey": "#7a5532",
-     "Black": "#3b2a1a",
-     "Gold": "#c08a3a"
-    },
+    "file": "menschen/bronze_b.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Sword_Slash",
-     "work": "Interact"
+     "idle": "Idle_Keule",
+     "walk": "Walk_Keule",
+     "attack": "Hieb",
+     "work": "Interact",
+     "ready": "Ready",
+     "run": "Run_Keule"
     },
     "hand": {
      "file": "waffen/SpikedClub_1_A.glb",
-     "scale": 0.9,
+     "scale": 0.8,
      "rot": [
-      180,
-      0,
-      0
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.021,
+      0.087,
+      0.004
      ],
      "tint": {
       "Metalic": "#c8964e"
      }
     },
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
     "human": true,
     "epochs": [
      1
     ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    }
   ],
   "sling": {
-   "file": "neu/Adventurer.glb",
-   "tint": {
-    "Green": "#7a5634",
-    "LightGreen": "#93693f",
-    "Brown": "skin",
-    "Brown2": "skin",
-    "Grey": "skin",
-    "Black": "#9c6a48",
-    "Gold": "#e8dcc0"
-   },
+   "file": "menschen/stein_k.glb",
    "anim": {
     "idle": "Idle",
     "walk": "Walk",
-    "attack": "Sword_Slash",
-    "work": "Interact"
+    "attack": "Hieb",
+    "work": "Interact",
+    "ready": "Idle",
+    "run": "Run"
    },
    "hand": {
     "file": "neu/Bone.glb",
@@ -3452,27 +2462,14 @@
      0
     ]
    },
-   "skins": [
-    "#e0ac85",
-    "#c68c63",
-    "#eab994",
-    "#a8734d",
-    "#d49a72"
-   ],
    "human": true,
    "epochs": [
     0
    ],
-   "hairs": [
-    "#2a1a10",
-    "#4a2e18",
-    "#1c1410",
-    "#6b4a2a",
-    "#3a2414"
-   ],
-   "hide": [
-    "Backpack"
-   ]
+   "clips": "menschen/bewegung_mann.glb",
+   "tint": {
+    "skin_team": "team"
+   }
   },
   "boat": [
    {
@@ -3491,15 +2488,12 @@
      "dy": -3.91,
      "free": true,
      "x": 0.5,
-     "sit": [
-      1.7,
-      1.7
-     ],
      "net": {
       "turn": 90,
       "pitch": 16
      },
-     "scale": 0.73
+     "scale": 0.73,
+     "sitz": "Bootsitz"
     },
     "tint": {
      "Mat": "#d9b88d"
@@ -3529,7 +2523,8 @@
       "turn": 90,
       "pitch": 16
      },
-     "scale": 0.73
+     "scale": 0.73,
+     "sitz": "steht"
     },
     "tint": {
      "colormap": "#b49a80"
@@ -3559,7 +2554,8 @@
       "turn": 90,
       "pitch": 16
      },
-     "scale": 0.73
+     "scale": 0.73,
+     "sitz": "steht"
     },
     "tint": {
      "colormap": "#a9b7c0"
@@ -3573,7 +2569,7 @@
   ],
   "warship": {
    "file": "neu/Viking_boat.glb",
-   "len": 6.5,
+   "len": 7.6,
    "yaw": 90,
    "tint": {
     "White": "team",
@@ -3581,11 +2577,17 @@
    }
   },
   "galleon": {
-   "file": "neu/Sail_ship.glb",
-   "len": 9.5,
+   "file": "poly/galeone.glb",
+   "len": 14,
    "yaw": 90,
+   "lift": -0.6,
    "tint": {
-    "Fabric": "team"
+    "skin_segel": "team+"
+   },
+   "flag": {
+    "x": -0.42,
+    "y": 0.42,
+    "h": 2.2
    }
   },
   "catapult": {
@@ -3602,26 +2604,34 @@
    }
   },
   "plane": {
-   "file": "neu/Aeroplane by Gilang Romadhan - 9VeIc0cybp4.glb",
-   "fit": "length"
+   "file": "neu/bomber_tarn.glb",
+   "fit": "length",
+   "scale": 1.0
   },
   "fighter": {
    "file": "neu/Airplane by Poly by Google - 6D4MwQoxK-K.glb",
-   "fit": "length"
+   "fit": "length",
+   "yaw": 180,
+   "tint": {
+    "13___Default": "team",
+    "08___Default": "#6f7350",
+    "07___Default": "#3a3632"
+   }
   },
   "bomber": {
-   "file": "neu/Airplane by Poly by Google - 8VysVKMXN2J.glb",
+   "file": "neu/bomber_tarn.glb",
    "fit": "length"
   },
   "zero": {
    "file": "neu/Aeroplane by Gilang Romadhan - 9VeIc0cybp4.glb",
-   "fit": "length"
+   "fit": "length",
+   "yaw": 90
   },
   "alpini": {
-   "file": "neu/Adventurer.glb",
+   "file": "menschen/welt_at.glb",
    "anim": {
     "idle": "Idle_Gun",
-    "walk": "Walk",
+    "walk": "Walk_Gun",
     "attack": "Gun_Shoot",
     "work": "Interact",
     "hit": [
@@ -3632,52 +2642,30 @@
     "run": "Run_Shoot"
    },
    "human": true,
-   "skins": [
-    "#e0ac85",
-    "#c68c63",
-    "#eab994",
-    "#a8734d",
-    "#d49a72"
-   ],
-   "hairs": [
-    "#2a1a10",
-    "#4a2e18",
-    "#1c1410",
-    "#6b4a2a",
-    "#3a2414"
-   ],
-   "hide": [
-    "Backpack"
-   ],
-   "tint": {
-    "Green": "team",
-    "LightGreen": "#7d8a8c",
-    "Brown": "#7d8a8c",
-    "Brown2": "#6a7678",
-    "Grey": "#3a2c20",
-    "Black": "#2a2018",
-    "Gold": "#6a7678"
-   },
    "hand": {
-    "file": "neu/Sniper Rifle.glb",
+    "file": "poly/gewehr.glb",
     "scale": 0.16,
     "rot": [
-     0,
-     180,
-     0
+     1.7,
+     8.2,
+     56
     ],
     "pos": [
-     0,
-     0,
-     0
+     -0.015,
+     0.131,
+     0.004
     ]
+   },
+   "clips": "menschen/bewegung_mann.glb",
+   "tint": {
+    "skin_team": "team"
    }
   },
   "sturm": {
-   "file": "neu/Adventurer.glb",
+   "file": "menschen/welt_de.glb",
    "anim": {
     "idle": "Idle_Gun",
-    "walk": "Walk",
+    "walk": "Walk_Gun",
     "attack": "Gun_Shoot",
     "work": "Interact",
     "hit": [
@@ -3688,67 +2676,30 @@
     "run": "Run_Shoot"
    },
    "human": true,
-   "skins": [
-    "#e0ac85",
-    "#c68c63",
-    "#eab994",
-    "#a8734d",
-    "#d49a72"
-   ],
-   "hairs": [
-    "#2a1a10",
-    "#4a2e18",
-    "#1c1410",
-    "#6b4a2a",
-    "#3a2414"
-   ],
-   "hide": [
-    "Backpack"
-   ],
-   "tint": {
-    "Green": "team",
-    "LightGreen": "#5c6150",
-    "Brown": "#5c6150",
-    "Brown2": "#4a4e40",
-    "Grey": "#1c1c1c",
-    "Black": "#2a2018",
-    "Gold": "#4a4e40"
-   },
    "hand": {
     "file": "archiv/Submachine Gun.glb",
     "scale": 0.16,
     "rot": [
-     0,
-     180,
-     0
+     1.7,
+     8.2,
+     56
     ],
     "pos": [
-     0,
-     0,
-     0
+     -0.038,
+     0.118,
+     0.007
     ]
    },
-   "wear": [
-    {
-     "file": "archiv/Stahlhelm.glb",
-     "mesh": "^Helmet",
-     "pos": [
-      -0.04,
-      0.12,
-      0.04
-     ],
-     "tint": {
-      "texture": "#4a4c48"
-     },
-     "scale": 1.4
-    }
-   ]
+   "clips": "menschen/bewegung_mann.glb",
+   "tint": {
+    "skin_team": "team"
+   }
   },
   "rekrut": {
-   "file": "neu/Adventurer.glb",
+   "file": "menschen/welt_ru.glb",
    "anim": {
     "idle": "Idle_Gun",
-    "walk": "Walk",
+    "walk": "Walk_Gun",
     "attack": "Gun_Shoot",
     "work": "Interact",
     "hit": [
@@ -3759,52 +2710,30 @@
     "run": "Run_Shoot"
    },
    "human": true,
-   "skins": [
-    "#e0ac85",
-    "#c68c63",
-    "#eab994",
-    "#a8734d",
-    "#d49a72"
-   ],
-   "hairs": [
-    "#2a1a10",
-    "#4a2e18",
-    "#1c1410",
-    "#6b4a2a",
-    "#3a2414"
-   ],
-   "hide": [
-    "Backpack"
-   ],
-   "tint": {
-    "Green": "team",
-    "LightGreen": "#8a7a4e",
-    "Brown": "#8a7a4e",
-    "Brown2": "#76683f",
-    "Grey": "#2e2418",
-    "Black": "#2a2018",
-    "Gold": "#76683f"
-   },
    "hand": {
-    "file": "neu/Sniper Rifle.glb",
+    "file": "poly/gewehr.glb",
     "scale": 0.16,
     "rot": [
-     0,
-     180,
-     0
+     1.7,
+     8.2,
+     56
     ],
     "pos": [
-     0,
-     0,
-     0
+     -0.015,
+     0.131,
+     0.004
     ]
+   },
+   "clips": "menschen/bewegung_mann.glb",
+   "tint": {
+    "skin_team": "team"
    }
   },
   "doughboy": {
-   "file": "neu/Adventurer.glb",
+   "file": "menschen/welt_us.glb",
    "anim": {
     "idle": "Idle_Gun",
-    "walk": "Walk",
+    "walk": "Walk_Gun",
     "attack": "Gun_Shoot",
     "work": "Interact",
     "hit": [
@@ -3815,67 +2744,30 @@
     "run": "Run_Shoot"
    },
    "human": true,
-   "skins": [
-    "#e0ac85",
-    "#c68c63",
-    "#eab994",
-    "#a8734d",
-    "#d49a72"
-   ],
-   "hairs": [
-    "#2a1a10",
-    "#4a2e18",
-    "#1c1410",
-    "#6b4a2a",
-    "#3a2414"
-   ],
-   "hide": [
-    "Backpack"
-   ],
-   "tint": {
-    "Green": "team",
-    "LightGreen": "#6b6440",
-    "Brown": "#6b6440",
-    "Brown2": "#5c5636",
-    "Grey": "#4a3424",
-    "Black": "#2a2018",
-    "Gold": "#5c5636"
-   },
    "hand": {
-    "file": "neu/Sniper Rifle.glb",
+    "file": "poly/gewehr.glb",
     "scale": 0.16,
     "rot": [
-     0,
-     180,
-     0
+     1.7,
+     8.2,
+     56
     ],
     "pos": [
-     0,
-     0,
-     0
+     -0.015,
+     0.131,
+     0.004
     ]
    },
-   "wear": [
-    {
-     "file": "archiv/Stahlhelm.glb",
-     "mesh": "^Helmet",
-     "pos": [
-      -0.04,
-      0.12,
-      0.04
-     ],
-     "tint": {
-      "texture": "#7a7448"
-     },
-     "scale": 1.4
-    }
-   ]
+   "clips": "menschen/bewegung_mann.glb",
+   "tint": {
+    "skin_team": "team"
+   }
   },
   "janit": {
-   "file": "neu/Adventurer.glb",
+   "file": "menschen/welt_uk.glb",
    "anim": {
     "idle": "Idle_Gun",
-    "walk": "Walk",
+    "walk": "Walk_Gun",
     "attack": "Gun_Shoot",
     "work": "Interact",
     "hit": [
@@ -3886,67 +2778,30 @@
     "run": "Run_Shoot"
    },
    "human": true,
-   "skins": [
-    "#e0ac85",
-    "#c68c63",
-    "#eab994",
-    "#a8734d",
-    "#d49a72"
-   ],
-   "hairs": [
-    "#2a1a10",
-    "#4a2e18",
-    "#1c1410",
-    "#6b4a2a",
-    "#3a2414"
-   ],
-   "hide": [
-    "Backpack"
-   ],
-   "tint": {
-    "Green": "team",
-    "LightGreen": "#a08a5a",
-    "Brown": "#a08a5a",
-    "Brown2": "#8a764a",
-    "Grey": "#3a2c1e",
-    "Black": "#2a2018",
-    "Gold": "#8a764a"
-   },
    "hand": {
-    "file": "neu/Sniper Rifle.glb",
+    "file": "poly/gewehr.glb",
     "scale": 0.16,
     "rot": [
-     0,
-     180,
-     0
+     1.7,
+     8.2,
+     56
     ],
     "pos": [
-     0,
-     0,
-     0
+     -0.015,
+     0.131,
+     0.004
     ]
    },
-   "wear": [
-    {
-     "file": "archiv/Stahlhelm.glb",
-     "mesh": "^Helmet",
-     "pos": [
-      -0.04,
-      0.12,
-      0.04
-     ],
-     "tint": {
-      "texture": "#b09a66"
-     },
-     "scale": 1.4
-    }
-   ]
+   "clips": "menschen/bewegung_mann.glb",
+   "tint": {
+    "skin_team": "team"
+   }
   },
   "banzai": {
-   "file": "neu/Adventurer.glb",
+   "file": "menschen/welt_jp.glb",
    "anim": {
     "idle": "Idle_Gun",
-    "walk": "Walk",
+    "walk": "Walk_Gun",
     "attack": "Gun_Shoot",
     "work": "Interact",
     "hit": [
@@ -3957,52 +2812,30 @@
     "run": "Run_Shoot"
    },
    "human": true,
-   "skins": [
-    "#e0ac85",
-    "#c68c63",
-    "#eab994",
-    "#a8734d",
-    "#d49a72"
-   ],
-   "hairs": [
-    "#2a1a10",
-    "#4a2e18",
-    "#1c1410",
-    "#6b4a2a",
-    "#3a2414"
-   ],
-   "hide": [
-    "Backpack"
-   ],
-   "tint": {
-    "Green": "team",
-    "LightGreen": "#9a8a4e",
-    "Brown": "#9a8a4e",
-    "Brown2": "#867840",
-    "Grey": "#3a2c1e",
-    "Black": "#2a2018",
-    "Gold": "#867840"
-   },
    "hand": {
     "file": "neu/Assault Rifle.glb",
     "scale": 0.16,
     "rot": [
-     0,
-     180,
-     0
+     1.7,
+     8.2,
+     56
     ],
     "pos": [
-     0,
-     0,
-     0
+     -0.039,
+     0.103,
+     0.007
     ]
+   },
+   "clips": "menschen/bewegung_mann.glb",
+   "tint": {
+    "skin_team": "team"
    }
   },
   "bersag": {
-   "file": "neu/Adventurer.glb",
+   "file": "menschen/welt_at.glb",
    "anim": {
     "idle": "Idle_Gun",
-    "walk": "Walk",
+    "walk": "Walk_Gun",
     "attack": "Gun_Shoot",
     "work": "Interact",
     "hit": [
@@ -4013,61 +2846,24 @@
     "run": "Run_Shoot"
    },
    "human": true,
-   "skins": [
-    "#e0ac85",
-    "#c68c63",
-    "#eab994",
-    "#a8734d",
-    "#d49a72"
-   ],
-   "hairs": [
-    "#2a1a10",
-    "#4a2e18",
-    "#1c1410",
-    "#6b4a2a",
-    "#3a2414"
-   ],
-   "hide": [
-    "Backpack"
-   ],
-   "tint": {
-    "Green": "team",
-    "LightGreen": "#5f6a52",
-    "Brown": "#5f6a52",
-    "Brown2": "#525c46",
-    "Grey": "#2a2018",
-    "Black": "#2a2018",
-    "Gold": "#525c46"
-   },
    "hand": {
     "file": "neu/Assault Rifle.glb",
     "scale": 0.16,
     "rot": [
-     0,
-     180,
-     0
+     1.7,
+     8.2,
+     56
     ],
     "pos": [
-     0,
-     0,
-     0
+     -0.039,
+     0.103,
+     0.007
     ]
    },
-   "wear": [
-    {
-     "file": "archiv/Stahlhelm.glb",
-     "mesh": "^Helmet",
-     "pos": [
-      -0.04,
-      0.12,
-      0.04
-     ],
-     "tint": {
-      "texture": "#4a5040"
-     },
-     "scale": 1.4
-    }
-   ]
+   "clips": "menschen/bewegung_mann.glb",
+   "tint": {
+    "skin_team": "team"
+   }
   },
   "ram": {
    "file": "neu/siege-ram.glb",
@@ -4092,9 +2888,62 @@
     "as": [
      "rider_m"
     ],
-    "seat": 0.72
+    "seat": 0.72,
+    "sitz": "Reitsitz"
    },
-   "yaw": 90
+   "yaw": 90,
+   "vary": [
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#6b4a30",
+      "Hair": "#1d1712",
+      "Main_Light": "#5c3f2a",
+      "Muzzle": "#3a2a20",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#4a3325",
+      "Hair": "#17120e",
+      "Main_Light": "#3e2a1f",
+      "Muzzle": "#2a1e18",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#8a5a34",
+      "Hair": "#6e4526",
+      "Main_Light": "#7a4f2e",
+      "Muzzle": "#4a3022",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#8d8a84",
+      "Hair": "#4d4a46",
+      "Main_Light": "#7d7a75",
+      "Muzzle": "#4a4542",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#2f2824",
+      "Hair": "#141110",
+      "Main_Light": "#28211e",
+      "Muzzle": "#1e1917",
+      "Hooves": "#3a322a"
+     }
+    }
+   ]
   },
   "kurass": {
    "file": "neu/White Horse.glb",
@@ -4108,9 +2957,62 @@
     "as": [
      "rider_m"
     ],
-    "seat": 0.72
+    "seat": 0.72,
+    "sitz": "Reitsitz"
    },
-   "yaw": 90
+   "yaw": 90,
+   "vary": [
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#6b4a30",
+      "Hair": "#1d1712",
+      "Main_Light": "#5c3f2a",
+      "Muzzle": "#3a2a20",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#4a3325",
+      "Hair": "#17120e",
+      "Main_Light": "#3e2a1f",
+      "Muzzle": "#2a1e18",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#8a5a34",
+      "Hair": "#6e4526",
+      "Main_Light": "#7a4f2e",
+      "Muzzle": "#4a3022",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#8d8a84",
+      "Hair": "#4d4a46",
+      "Main_Light": "#7d7a75",
+      "Muzzle": "#4a4542",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#2f2824",
+      "Hair": "#141110",
+      "Main_Light": "#28211e",
+      "Muzzle": "#1e1917",
+      "Hooves": "#3a322a"
+     }
+    }
+   ]
   },
   "kosak": {
    "file": "neu/White Horse.glb",
@@ -4124,9 +3026,62 @@
     "as": [
      "rider_m"
     ],
-    "seat": 0.72
+    "seat": 0.72,
+    "sitz": "Reitsitz"
    },
-   "yaw": 90
+   "yaw": 90,
+   "vary": [
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#6b4a30",
+      "Hair": "#1d1712",
+      "Main_Light": "#5c3f2a",
+      "Muzzle": "#3a2a20",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#4a3325",
+      "Hair": "#17120e",
+      "Main_Light": "#3e2a1f",
+      "Muzzle": "#2a1e18",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#8a5a34",
+      "Hair": "#6e4526",
+      "Main_Light": "#7a4f2e",
+      "Muzzle": "#4a3022",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#8d8a84",
+      "Hair": "#4d4a46",
+      "Main_Light": "#7d7a75",
+      "Muzzle": "#4a4542",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#2f2824",
+      "Hair": "#141110",
+      "Main_Light": "#28211e",
+      "Muzzle": "#1e1917",
+      "Hooves": "#3a322a"
+     }
+    }
+   ]
   },
   "kamel": {
    "file": "neu/White Horse.glb",
@@ -4140,9 +3095,62 @@
     "as": [
      "rider_m"
     ],
-    "seat": 0.72
+    "seat": 0.72,
+    "sitz": "Reitsitz"
    },
-   "yaw": 90
+   "yaw": 90,
+   "vary": [
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#6b4a30",
+      "Hair": "#1d1712",
+      "Main_Light": "#5c3f2a",
+      "Muzzle": "#3a2a20",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#4a3325",
+      "Hair": "#17120e",
+      "Main_Light": "#3e2a1f",
+      "Muzzle": "#2a1e18",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#8a5a34",
+      "Hair": "#6e4526",
+      "Main_Light": "#7a4f2e",
+      "Muzzle": "#4a3022",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#8d8a84",
+      "Hair": "#4d4a46",
+      "Main_Light": "#7d7a75",
+      "Muzzle": "#4a4542",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#2f2824",
+      "Hair": "#141110",
+      "Main_Light": "#28211e",
+      "Muzzle": "#1e1917",
+      "Hooves": "#3a322a"
+     }
+    }
+   ]
   },
   "rider_m": [
    {
@@ -4152,41 +3160,44 @@
     "human": true,
     "hand": {
      "file": "neu/Spear.glb",
-     "scale": 0.15,
+     "scale": 0.2,
      "rot": [
-      180,
-      0,
-      0
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.079,
+      -0.257,
+      -0.484
      ]
     },
     "left": {
-     "file": "waffen/Shield_2_A.glb",
+     "file": "poly/drachenschild.glb",
      "scale": 0.85,
      "rot": [
-      0,
-      0,
-      0
+      84.0,
+      -23.5,
+      82.8
      ],
      "pos": [
-      0,
-      0,
-      0
-     ],
-     "tint": {
-      "Metalic": "team"
-     }
+      -0.056,
+      -0.036,
+      -0.007
+     ]
     },
-    "file": "people/city_dwellers_1.glb",
+    "file": "menschen/mittel_ritter.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Sword_Slash",
-     "work": "Interact"
+     "idle": "Idle_Speer",
+     "walk": "Walk_Speer",
+     "attack": "Stoss_Shield",
+     "work": "Interact",
+     "ready": "Idle_Speer",
+     "run": "Run_Speer"
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
@@ -4196,269 +3207,170 @@
     "human": true,
     "hand": {
      "file": "neu/Spear.glb",
-     "scale": 0.15,
+     "scale": 0.2,
      "rot": [
-      180,
-      0,
-      0
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.079,
+      -0.257,
+      -0.484
      ]
     },
     "left": {
      "file": "waffen/Shield_2_A.glb",
      "scale": 0.85,
      "rot": [
-      0,
-      0,
-      0
+      84.0,
+      -23.5,
+      82.8
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.056,
+      -0.036,
+      -0.007
      ],
      "tint": {
       "Metalic": "team"
      }
     },
-    "file": "people/city_dwellers_1.glb",
+    "file": "menschen/ren_k.glb",
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Sword_Slash",
-     "work": "Interact"
+     "idle": "Idle_Speer",
+     "walk": "Walk_Speer",
+     "attack": "Stoss_Shield",
+     "work": "Interact",
+     "ready": "Idle_Speer",
+     "run": "Run_Speer"
     },
-    "wear": [
-     {
-      "file": "archiv/Armor Metal.glb",
-      "bone": "^Chest$",
-      "scale": 0.42,
-      "pos": [
-       0,
-       -0.03,
-       0
-      ],
-      "tint": {
-       "LightSteel": "#c9b37a"
-      }
-     }
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/ind_sold.glb",
     "epochs": [
      5
     ],
     "anim": {
-     "idle": "Idle_Gun",
-     "walk": "Walk",
-     "attack": "Gun_Shoot",
+     "idle": "Idle_Blank",
+     "walk": "Walk_Blank",
+     "attack": "Hieb",
      "work": "Interact",
      "hit": [
       "HitRecieve",
       "HitRecieve_2"
      ],
-     "ready": "Idle_Gun_Pointing",
-     "run": "Run_Shoot"
+     "ready": "Ready",
+     "run": "Run_Blank"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#3a3f4a",
-     "Brown": "#3a3f4a",
-     "Brown2": "#2f3346",
-     "Grey": "#1c1c1c",
-     "Black": "#1c1c1c",
-     "Gold": "#9aa0a6"
-    },
     "hand": {
-     "file": "neu/Sword.glb",
-     "scale": 0.25,
+     "file": "poly/saebel.glb",
+     "scale": 0.38,
      "rot": [
-      180,
-      0,
-      0
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.032,
+      0.022,
+      -0.089
      ]
     },
-    "wear": [
-     {
-      "file": "archiv/Stahlhelm.glb",
-      "mesh": "^Helmet",
-      "pos": [
-       -0.04,
-       0.12,
-       0.04
-      ],
-      "scale": 1.4,
-      "tint": {}
-     }
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/welt_de.glb",
     "epochs": [
      6
     ],
     "anim": {
-     "idle": "Idle_Gun",
-     "walk": "Walk",
-     "attack": "Gun_Shoot",
+     "idle": "Idle_Blank",
+     "walk": "Walk_Blank",
+     "attack": "Hieb",
      "work": "Interact",
      "hit": [
       "HitRecieve",
       "HitRecieve_2"
      ],
-     "ready": "Idle_Gun_Pointing",
-     "run": "Run_Shoot"
+     "ready": "Ready",
+     "run": "Run_Blank"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#5a5c44",
-     "Brown": "#52543a",
-     "Brown2": "#4a4c34",
-     "Grey": "#3d2c1e",
-     "Black": "#2a2018",
-     "Gold": "#6b6a50"
-    },
     "hand": {
-     "file": "neu/Sword.glb",
-     "scale": 0.25,
+     "file": "poly/saebel.glb",
+     "scale": 0.38,
      "rot": [
-      180,
-      0,
-      0
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.032,
+      0.022,
+      -0.089
      ]
     },
-    "wear": [
-     {
-      "file": "archiv/Stahlhelm.glb",
-      "mesh": "^Helmet",
-      "pos": [
-       -0.04,
-       0.12,
-       0.04
-      ],
-      "scale": 1.4,
-      "tint": {}
-     }
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    }
   ],
   "rider_r": [
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/mittel_b.glb",
     "epochs": [
      3
     ],
     "anim": {
      "idle": "Idle",
      "walk": "Walk",
-     "attack": "Gun_Shoot",
+     "attack": "Bow_Shoot",
      "work": "Interact",
      "hit": [
       "HitRecieve",
       "HitRecieve_2"
-     ]
+     ],
+     "ready": "Idle",
+     "run": "Run"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#8c8f94",
-     "Brown": "#4a3a2a",
-     "Brown2": "#3e3024",
-     "Grey": "#4a3a2a",
-     "Black": "#2a2018",
-     "Gold": "#9aa0a6"
-    },
     "hand": {
      "file": "neu/Wooden Bow.glb",
      "scale": 0.45,
      "rot": [
-      0,
-      0,
-      0
+      178.8,
+      -10.1,
+      124.5
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.051,
+      0.043,
+      0.01
      ]
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/ren_musk.glb",
     "epochs": [
      4
     ],
     "anim": {
      "idle": "Idle_Gun",
-     "walk": "Walk",
+     "walk": "Walk_Gun",
      "attack": "Gun_Shoot",
      "work": "Interact",
      "hit": [
@@ -4469,55 +3381,33 @@
      "run": "Run_Shoot"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#e8e0cc",
-     "Brown": "#e4dccb",
-     "Brown2": "#d6ccb4",
-     "Grey": "#2a2018",
-     "Black": "#1c1c1c",
-     "Gold": "#c9a24a"
-    },
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/muskete.glb",
      "scale": 0.16,
      "rot": [
-      0,
-      180,
-      0
+      1.7,
+      8.2,
+      56
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.015,
+      0.131,
+      0.004
      ]
+    },
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
     }
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/ind_sold.glb",
     "epochs": [
      5
     ],
     "anim": {
      "idle": "Idle_Gun",
-     "walk": "Walk",
+     "walk": "Walk_Gun",
      "attack": "Gun_Shoot",
      "work": "Interact",
      "hit": [
@@ -4528,68 +3418,33 @@
      "run": "Run_Shoot"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#3a3f4a",
-     "Brown": "#3a3f4a",
-     "Brown2": "#2f3346",
-     "Grey": "#1c1c1c",
-     "Black": "#1c1c1c",
-     "Gold": "#9aa0a6"
-    },
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/gewehr.glb",
      "scale": 0.16,
      "rot": [
-      0,
-      180,
-      0
+      1.7,
+      8.2,
+      56
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.015,
+      0.131,
+      0.004
      ]
     },
-    "wear": [
-     {
-      "file": "archiv/Stahlhelm.glb",
-      "mesh": "^Helmet",
-      "pos": [
-       -0.04,
-       0.12,
-       0.04
-      ],
-      "scale": 1.4,
-      "tint": {}
-     }
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    },
    {
-    "file": "neu/Adventurer.glb",
+    "file": "menschen/welt_de.glb",
     "epochs": [
      6
     ],
     "anim": {
      "idle": "Idle_Gun",
-     "walk": "Walk",
+     "walk": "Walk_Gun",
      "attack": "Gun_Shoot",
      "work": "Interact",
      "hit": [
@@ -4600,59 +3455,24 @@
      "run": "Run_Shoot"
     },
     "human": true,
-    "skins": [
-     "#e0ac85",
-     "#c68c63",
-     "#eab994",
-     "#a8734d",
-     "#d49a72"
-    ],
-    "hairs": [
-     "#2a1a10",
-     "#4a2e18",
-     "#1c1410",
-     "#6b4a2a",
-     "#3a2414"
-    ],
-    "hide": [
-     "Backpack"
-    ],
-    "tint": {
-     "Green": "team",
-     "LightGreen": "#5a5c44",
-     "Brown": "#52543a",
-     "Brown2": "#4a4c34",
-     "Grey": "#3d2c1e",
-     "Black": "#2a2018",
-     "Gold": "#6b6a50"
-    },
     "hand": {
-     "file": "neu/Sniper Rifle.glb",
+     "file": "poly/gewehr.glb",
      "scale": 0.16,
      "rot": [
-      0,
-      180,
-      0
+      1.7,
+      8.2,
+      56
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.015,
+      0.131,
+      0.004
      ]
     },
-    "wear": [
-     {
-      "file": "archiv/Stahlhelm.glb",
-      "mesh": "^Helmet",
-      "pos": [
-       -0.04,
-       0.12,
-       0.04
-      ],
-      "scale": 1.4,
-      "tint": {}
-     }
-    ]
+    "clips": "menschen/bewegung_mann.glb",
+    "tint": {
+     "skin_team": "team"
+    }
    }
   ],
   "hbow": {
@@ -4667,9 +3487,62 @@
     "as": [
      "rider_r"
     ],
-    "seat": 0.72
+    "seat": 0.72,
+    "sitz": "Reitsitz"
    },
-   "yaw": 90
+   "yaw": 90,
+   "vary": [
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#6b4a30",
+      "Hair": "#1d1712",
+      "Main_Light": "#5c3f2a",
+      "Muzzle": "#3a2a20",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#4a3325",
+      "Hair": "#17120e",
+      "Main_Light": "#3e2a1f",
+      "Muzzle": "#2a1e18",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#8a5a34",
+      "Hair": "#6e4526",
+      "Main_Light": "#7a4f2e",
+      "Muzzle": "#4a3022",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#8d8a84",
+      "Hair": "#4d4a46",
+      "Main_Light": "#7d7a75",
+      "Muzzle": "#4a4542",
+      "Hooves": "#3a322a"
+     }
+    },
+    {
+     "file": "neu/White Horse.glb",
+     "tint": {
+      "Main": "#2f2824",
+      "Hair": "#141110",
+      "Main_Light": "#28211e",
+      "Muzzle": "#1e1917",
+      "Hooves": "#3a322a"
+     }
+    }
+   ]
   },
   "cart": [
    {
@@ -4689,9 +3562,10 @@
     "rider": {
      "as": "worker",
      "push": true,
-     "x": -0.25,
+     "x": 0.05,
      "armAx": "y",
-     "arm": 0.35
+     "arm": 0.35,
+     "clip": "Walk_Schub"
     },
     "load": {
      "stone": {
@@ -4773,638 +3647,657 @@
   ],
   "howitzer": [
    {
-    "file": "military/Light Tank.glb",
+    "file": "poly/haubitze.glb",
     "epochs": [
      5,
      6
     ],
-    "len": 3.6,
-    "yaw": 90,
-    "tint": {
-     "Yellow_LightTank": "#7a6a48",
-     "Green_LightTank": "#4f5236",
-     "GasTank_LightTank": "#5a5038"
-    }
+    "len": 4.6,
+    "yaw": 90
    }
   ],
   "skoda": [
    {
-    "file": "military/Light Tank.glb",
-    "len": 4.2,
-    "yaw": 90,
-    "tint": {
-     "Yellow_LightTank": "#7a6a48",
-     "Green_LightTank": "#4f5236",
-     "GasTank_LightTank": "#5a5038"
-    }
+    "file": "poly/moerser.glb",
+    "len": 3.4,
+    "yaw": 90
    }
   ],
   "bertha": [
    {
-    "file": "military/Light Tank.glb",
-    "len": 4.2,
-    "yaw": 90,
-    "tint": {
-     "Yellow_LightTank": "#7a6a48",
-     "Green_LightTank": "#4f5236",
-     "GasTank_LightTank": "#5a5038"
-    }
+    "file": "poly/bertha.glb",
+    "len": 5.3,
+    "yaw": 90
+   }
+  ],
+  "_rucksack": {
+   "file": "neu/Adventurer.glb",
+   "human": true,
+   "hide": [
+    "^Backpack"
+   ],
+   "anim": {
+    "idle": "Idle"
+   }
+  },
+  "cannon": [
+   {
+    "file": "poly/kanone.glb",
+    "epochs": [
+     4
+    ],
+    "len": 3.1,
+    "yaw": 90
    }
   ]
  },
  "buildings": {
   "hq": [
    {
-    "file": "neu/Wooden house tower.glb",
+    "file": "poly/rathaus.glb",
     "epochs": [
-     1
-    ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Bonfire.glb",
-      "h": 0.8,
-      "x": 0.9,
-      "z": 1.05
-     },
-     {
-      "file": "archiv/Cooking Pot.glb",
-      "h": 0.5,
-      "x": -0.9,
-      "z": 1.05
-     }
-    ]
-   },
-   {
-    "file": "archiv/Town Center-76GTkSh4KM.glb",
-    "epochs": [
-     0
-    ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "neu/Hut.glb",
-      "h": 2.6,
-      "x": -1,
-      "z": -0.75,
-      "ry": 20
-     },
-     {
-      "file": "archiv/Hut-4MJWbyd6vw.glb",
-      "h": 2.4,
-      "x": 1,
-      "z": -0.8,
-      "ry": -25
-     },
-     {
-      "file": "archiv/Bonfire.glb",
-      "h": 0.9,
-      "x": 0.55,
-      "z": 1.1
-     },
-     {
-      "file": "archiv/Skull.glb",
-      "h": 0.45,
-      "x": -0.55,
-      "z": 1.15,
-      "ry": 30
-     },
-     {
-      "file": "archiv/Hay.glb",
-      "h": 0.8,
-      "x": -1.15,
-      "z": 0.7
-     }
-    ]
-   },
-   {
-    "file": "neu/Tower House.glb",
-    "epochs": [
-     2
-    ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "arch/Arch.glb",
-      "h": 3.2,
-      "x": 0.2,
-      "z": 1.25
-     }
-    ]
-   },
-   {
-    "file": "neu/Houses-gEjAC1UvVU.glb",
-    "epochs": [
-     5
-    ],
-    "fit": 1,
-    "scale": 1.1,
-    "props": [
-     {
-      "file": "archiv/Windmill.glb",
-      "h": 6.6,
-      "x": 1.25,
-      "z": -1.0,
-      "ry": -30
-     }
-    ]
-   },
-   {
-    "file": "neu/Large Building-ppwtREejXg.glb",
-    "epochs": [
+     5,
      6
     ],
-    "fit": 1
+    "fit": 1.0,
+    "flag": {
+     "x": 0,
+     "z": 0.62,
+     "y": 0.985,
+     "h": 0.5
+    }
    },
    {
-    "file": "neu/Houses-vCoDG5hFyI.glb",
+    "file": "poly/pfalz.glb",
     "epochs": [
      3
     ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "arch/Church.glb",
-      "h": 7,
-      "x": -1.35,
-      "z": -0.5,
-      "ry": 90
-     },
-     {
-      "file": "people/king.glb",
-      "h": 2.5,
-      "x": 0.3,
-      "z": 1.18,
-      "anim": "Idle",
-      "tint": {
-       "People_texture_map": "#d0c8c0"
-      }
-     },
-     {
-      "file": "people/queen.glb",
-      "h": 2.4,
-      "x": 0.62,
-      "z": 1.13,
-      "ry": -15,
-      "anim": "Idle",
-      "tint": {
-       "People_texture_map": "#d0c8c0"
-      }
-     }
-    ]
+    "fit": 1.05,
+    "flag": {
+     "x": 0.72,
+     "z": -0.63,
+     "y": 0.98,
+     "h": 0.5
+    }
    },
    {
-    "file": "neu/Castle Fortress.glb",
+    "file": "poly/palazzo.glb",
     "epochs": [
      4
     ],
+    "fit": 1.0,
+    "flag": {
+     "x": 0,
+     "z": -0.12,
+     "y": 0.98,
+     "h": 0.5
+    }
+   },
+   {
+    "epochs": [
+     1
+    ],
+    "file": "poly/halle1.glb",
+    "fit": 0.95,
+    "flag": {
+     "x": 0.95,
+     "z": 0.95,
+     "y": 0,
+     "h": 1.1
+    }
+   },
+   {
+    "epochs": [
+     2
+    ],
+    "file": "poly/halle2.glb",
     "fit": 1.1,
+    "flag": {
+     "x": 0.95,
+     "z": 0.95,
+     "y": 0,
+     "h": 1.2
+    }
+   },
+   {
+    "epochs": [
+     0
+    ],
+    "file": "poly/stammhaus.glb",
+    "fit": 0.95,
+    "flag": {
+     "x": 0.95,
+     "z": 0.75,
+     "y": 0,
+     "h": 1.0
+    },
     "props": [
      {
-      "file": "people/king.glb",
-      "h": 2.5,
-      "x": -0.2,
-      "z": 1.25,
-      "anim": "Idle",
-      "tint": {
-       "People_texture_map": "#d0c8c0"
-      }
+      "file": "poly/feuerstelle.glb",
+      "w": 2,
+      "x": -0.35,
+      "z": 1.12
      },
      {
-      "file": "people/queen.glb",
-      "h": 2.4,
-      "x": 0.15,
-      "z": 1.25,
-      "ry": -15,
-      "anim": "Idle",
-      "tint": {
-       "People_texture_map": "#d0c8c0"
-      }
+      "file": "natur/stein1.glb",
+      "h": 2.2,
+      "x": 0.9,
+      "z": 0.35
+     },
+     {
+      "file": "natur/stein2.glb",
+      "h": 1.6,
+      "x": 1.05,
+      "z": -0.05
+     },
+     {
+      "file": "natur/stumpf1.glb",
+      "w": 1.1,
+      "x": -0.72,
+      "z": 1.15
+     },
+     {
+      "file": "archiv/Skull.glb",
+      "h": 0.7,
+      "x": 0.62,
+      "z": 0.98
      }
     ]
    }
   ],
   "house": [
    {
-    "file": "archiv/Hut-4MJWbyd6vw.glb",
+    "file": "poly/fachwerk1.glb",
     "epochs": [
-     1
+     3
     ],
-    "fit": 1,
+    "fit": 0.9,
+    "variants": [
+     {
+      "file": "poly/fachwerk1.glb",
+      "fit": 0.9
+     },
+     {
+      "file": "poly/fachwerk2.glb",
+      "fit": 1.08
+     },
+     {
+      "file": "poly/fachwerk3.glb",
+      "fit": 0.9
+     }
+    ]
+   },
+   {
+    "file": "poly/haus5.glb",
+    "epochs": [
+     5
+    ],
+    "fit": 0.85,
+    "variants": [
+     {
+      "file": "poly/haus5.glb",
+      "fit": 0.85
+     },
+     {
+      "file": "poly/haus5b.glb",
+      "fit": 0.85
+     },
+     {
+      "file": "poly/haus5c.glb",
+      "fit": 1.05
+     }
+    ]
+   },
+   {
+    "file": "poly/haus6.glb",
+    "epochs": [
+     6
+    ],
+    "fit": 0.85,
+    "variants": [
+     {
+      "file": "poly/haus6.glb",
+      "fit": 0.85
+     },
+     {
+      "file": "poly/haus6b.glb",
+      "fit": 0.85
+     },
+     {
+      "file": "poly/haus6c.glb",
+      "fit": 1.03
+     }
+    ]
+   },
+   {
+    "file": "poly/haus4.glb",
+    "epochs": [
+     4
+    ],
+    "fit": 0.85,
+    "variants": [
+     {
+      "file": "poly/haus4.glb",
+      "fit": 0.85
+     },
+     {
+      "file": "poly/haus4b.glb",
+      "fit": 0.85
+     },
+     {
+      "file": "poly/haus4c.glb",
+      "fit": 1.05
+     }
+    ]
+   },
+   {
+    "epochs": [
+     2
+    ],
+    "file": "poly/kate.glb",
+    "fit": 0.9,
+    "variants": [
+     {
+      "file": "poly/kate.glb",
+      "fit": 0.9
+     },
+     {
+      "file": "poly/kate2.glb",
+      "fit": 1.05
+     },
+     {
+      "file": "poly/kate3.glb",
+      "fit": 1.0
+     }
+    ]
+   },
+   {
+    "epochs": [
+     0
+    ],
+    "file": "poly/rundhuette.glb",
+    "fit": 0.9,
     "props": [
      {
-      "file": "archiv/Hay.glb",
-      "h": 0.7,
+      "file": "natur/stumpf1.glb",
+      "w": 0.9,
       "x": 0.95,
       "z": 0.8
      }
     ]
    },
    {
-    "file": "neu/Hut.glb",
     "epochs": [
-     0
+     1
     ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Bonfire.glb",
-      "h": 0.6,
-      "x": 0.9,
-      "z": 0.85
-     },
-     {
-      "file": "archiv/Fish Bone.glb",
-      "h": 0.15,
-      "x": -0.8,
-      "z": 0.95
-     }
-    ]
-   },
-   {
-    "file": "neu/House-YlADpCJU8U.glb",
-    "epochs": [
-     2
-    ],
-    "fit": 1
-   },
-   {
-    "file": "neu/House-RSwoYSLblu.glb",
-    "epochs": [
-     3,
-     4
-    ],
-    "fit": 1
-   },
-   {
-    "file": "neu/House-k6tP5nFUd2.glb",
-    "epochs": [
-     5
-    ],
-    "fit": 1,
-    "scale": 1.1
-   },
-   {
-    "file": "kenney/building-small-d.glb",
-    "epochs": [
-     6
-    ],
-    "fit": 0.85,
-    "cmap": "kenney/colormap.png",
+    "file": "poly/lehmhaus.glb",
+    "fit": 0.9,
     "variants": [
      {
-      "file": "kenney/building-small-d.glb",
-      "fit": 0.85
+      "file": "poly/lehmhaus.glb",
+      "fit": 0.9
      },
      {
-      "file": "kenney/building-small-b.glb",
-      "fit": 0.7
+      "file": "poly/lehmhaus3.glb",
+      "fit": 0.9
      },
      {
-      "file": "kenney/building-small-a.glb",
-      "fit": 0.85
-     },
-     {
-      "file": "kenney/building-small-c.glb",
-      "fit": 0.62
+      "file": "poly/lehmhaus2.glb",
+      "fit": 1.0
      }
     ]
    }
   ],
   "store": [
    {
-    "file": "neu/Storage Hut.glb",
     "epochs": [
-     1
+     3,
+     4
     ],
+    "file": "poly/speicher.glb",
     "fit": 1
    },
    {
-    "file": "archiv/Shack.glb",
+    "epochs": [
+     5,
+     6
+    ],
+    "file": "poly/lagerhaus.glb",
+    "fit": 1.05
+   },
+   {
     "epochs": [
      0
     ],
-    "fit": 1,
+    "file": "poly/schuppen0.glb",
+    "fit": 0.95
+   },
+   {
+    "epochs": [
+     1
+    ],
+    "file": "poly/schuppen1.glb",
+    "fit": 0.95
+   },
+   {
+    "epochs": [
+     2
+    ],
+    "file": "poly/schuppen1.glb",
+    "fit": 0.95
+   }
+  ],
+  "barracks": [
+   {
+    "file": "poly/kaserne.glb",
+    "epochs": [
+     5
+    ],
+    "fit": 1.1,
+    "flag": {
+     "x": 0,
+     "z": 0.1,
+     "y": 0.97,
+     "h": 0.8
+    },
     "props": [
      {
-      "file": "archiv/Hay.glb",
-      "h": 0.8,
-      "x": 1,
-      "z": 0.8
+      "file": "archiv/dorf/Practice Dummy.glb",
+      "h": 1.6,
+      "x": 1.0,
+      "z": 0.95
      },
      {
-      "file": "archiv/Hay.glb",
-      "h": 0.7,
-      "x": 0.75,
-      "z": 1.05,
-      "ry": 40
-     },
-     {
-      "file": "archiv/Fish Bone.glb",
-      "h": 0.15,
-      "x": -0.9,
+      "file": "archiv/dorf/Target.glb",
+      "h": 1.4,
+      "x": -1.0,
       "z": 0.95
      }
     ]
    },
    {
-    "file": "neu/Storage shed-fkTsDdpQAA.glb",
-    "epochs": [
-     2
-    ],
-    "fit": 1
-   },
-   {
-    "file": "neu/Storage House.glb",
-    "epochs": [
-     3,
-     4
-    ],
-    "fit": 1
-   },
-   {
-    "file": "neu/building-s.glb",
-    "epochs": [
-     5
-    ],
-    "fit": 0.95,
-    "cmap": "neu/ind-b.png",
-    "props": [
-     {
-      "file": "neu/shipping-container-a.glb",
-      "x": 0.6,
-      "z": 1.0,
-      "h": 0.95,
-      "cmap": true
-     },
-     {
-      "file": "neu/shipping-container-c.glb",
-      "x": -0.7,
-      "z": 1.0,
-      "h": 0.95,
-      "cmap": true
-     }
-    ],
-    "scale": 1.1
-   },
-   {
-    "file": "neu/building-s.glb",
+    "file": "poly/kaserne.glb",
     "epochs": [
      6
     ],
-    "fit": 0.95,
-    "cmap": "neu/ind-c.png",
+    "fit": 1.1,
+    "flag": {
+     "x": 0,
+     "z": 0.1,
+     "y": 0.97,
+     "h": 0.8
+    },
     "props": [
-     {
-      "file": "neu/shipping-container-a.glb",
-      "x": 0.6,
-      "z": 1.0,
-      "h": 0.95,
-      "cmap": true
-     },
-     {
-      "file": "neu/shipping-container-c.glb",
-      "x": -0.7,
-      "z": 1.0,
-      "h": 0.95,
-      "cmap": true
-     }
-    ],
-    "scale": 1.15
-   }
-  ],
-  "barracks": [
-   {
-    "file": "neu/Wooden Fortress.glb",
-    "epochs": [
-     1
-    ],
-    "fit": 1
-   },
-   {
-    "file": "neu/Wooden Encampment.glb",
-    "epochs": [
-     0
-    ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Bonfire.glb",
-      "h": 0.9,
-      "x": 0,
-      "z": 0
-     },
-     {
-      "file": "archiv/Skull.glb",
-      "h": 0.5,
-      "x": -0.35,
-      "z": 1.1
-     },
-     {
-      "file": "archiv/Skull-ExZmhOIjka.glb",
-      "h": 0.45,
-      "x": 0.4,
-      "z": 1.1
-     }
-    ]
-   },
-   {
-    "file": "neu/Wooden Fortress.glb",
-    "epochs": [
-     2,
-     3
-    ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "torture/Pilory-2aK6iL6NAY.glb",
-      "h": 1.1,
-      "x": 1.3,
-      "z": 1,
-      "ry": -20
-     }
-    ]
-   },
-   {
-    "file": "neu/Castle.glb",
-    "epochs": [
-     4
-    ],
-    "fit": 1
-   },
-   {
-    "file": "archiv/Large Building-sxXonOmtct.glb",
-    "epochs": [
-     5
-    ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/dorf/Practice Dummy.glb",
-      "h": 1.6,
-      "x": 1.2,
-      "z": 1
-     },
-     {
-      "file": "archiv/dorf/Target.glb",
-      "h": 1.4,
-      "x": -1.2,
-      "z": 1
-     }
-    ]
-   },
-   {
-    "file": "archiv/Large Building-1bt4yYKmuK.glb",
-    "epochs": [
-     6
-    ],
-    "fit": 0.65,
-    "props": [
-     {
-      "file": "archiv/Tent.glb",
-      "h": 2.4,
-      "x": -1.2,
-      "z": 0.9,
-      "ry": 90
-     },
      {
       "file": "military/Jeep.glb",
       "h": 1.2,
-      "x": 0.9,
-      "z": 1.2,
+      "x": 0.95,
+      "z": 0.95,
       "ry": 30
      },
      {
       "file": "military/Truck.glb",
-      "h": 1.4,
-      "x": -0.1,
-      "z": 1.45,
+      "h": 1.5,
+      "x": -0.95,
+      "z": 0.95,
       "ry": -20
-     },
+     }
+    ]
+   },
+   {
+    "file": "poly/wache.glb",
+    "epochs": [
+     3
+    ],
+    "fit": 1.15,
+    "flag": {
+     "x": 0.97,
+     "z": 0.45,
+     "y": 0.98,
+     "h": 0.7
+    },
+    "props": [
      {
       "file": "archiv/dorf/Practice Dummy.glb",
       "h": 1.6,
-      "x": 1.25,
-      "z": 0.4
+      "x": 1.0,
+      "z": 1.05
+     },
+     {
+      "file": "archiv/dorf/Target.glb",
+      "h": 1.4,
+      "x": -1.0,
+      "z": 0.95
+     }
+    ]
+   },
+   {
+    "file": "poly/schlosswache.glb",
+    "epochs": [
+     4
+    ],
+    "fit": 1.1,
+    "flag": {
+     "x": 0,
+     "z": 0.1,
+     "y": 0.97,
+     "h": 0.8
+    },
+    "props": [
+     {
+      "file": "archiv/dorf/Practice Dummy.glb",
+      "h": 1.6,
+      "x": 1.0,
+      "z": 1.05
+     },
+     {
+      "file": "archiv/dorf/Target.glb",
+      "h": 1.4,
+      "x": -1.0,
+      "z": 0.95
+     }
+    ]
+   },
+   {
+    "epochs": [
+     2
+    ],
+    "file": "poly/hof2.glb",
+    "fit": 1.1,
+    "flag": {
+     "x": 0.95,
+     "z": 0.9,
+     "y": 0,
+     "h": 1.3
+    },
+    "props": [
+     {
+      "file": "archiv/dorf/Practice Dummy.glb",
+      "h": 1.6,
+      "x": 1.0,
+      "z": 1.05
+     },
+     {
+      "file": "archiv/dorf/Target.glb",
+      "h": 1.4,
+      "x": -1.0,
+      "z": 0.95
+     }
+    ]
+   },
+   {
+    "epochs": [
+     0
+    ],
+    "file": "poly/lager0.glb",
+    "fit": 0.95,
+    "flag": {
+     "x": 0.8,
+     "z": 1.02,
+     "y": 0,
+     "h": 1.2
+    },
+    "props": [
+     {
+      "file": "poly/feuerstelle.glb",
+      "w": 1.7,
+      "x": 0.35,
+      "z": 0.2
+     },
+     {
+      "file": "archiv/Skull.glb",
+      "h": 0.7,
+      "x": -0.3,
+      "z": 1.1
+     }
+    ]
+   },
+   {
+    "epochs": [
+     1
+    ],
+    "file": "poly/lager1.glb",
+    "fit": 1,
+    "flag": {
+     "x": 0.8,
+     "z": 1.02,
+     "y": 0,
+     "h": 1.2
+    },
+    "props": [
+     {
+      "file": "archiv/dorf/Practice Dummy.glb",
+      "h": 1.6,
+      "x": 0.5,
+      "z": 0.45
+     },
+     {
+      "file": "archiv/dorf/Target.glb",
+      "h": 1.4,
+      "x": -0.55,
+      "z": 0.5
      }
     ]
    }
   ],
   "harbor": [
    {
-    "file": "neu/Dock Wide.glb",
     "epochs": [
      0,
-     1
+     1,
+     2
     ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Fish Bone.glb",
-      "h": 0.15,
-      "x": 0.4,
-      "z": 0.3
-     }
-    ]
+    "file": "poly/hafen0.glb",
+    "fit": 1.15,
+    "flag": {
+     "x": -1.0,
+     "z": 1.0,
+     "y": 0.1,
+     "h": 1.2
+    }
    },
    {
-    "file": "neu/Port.glb",
     "epochs": [
-     2,
-     3
-    ],
-    "fit": 1
-   },
-   {
-    "file": "neu/Docks.glb",
-    "epochs": [
+     3,
      4
     ],
-    "fit": 1
+    "file": "poly/hafen3.glb",
+    "fit": 1.15,
+    "flag": {
+     "x": -1.0,
+     "z": 1.0,
+     "y": 0.1,
+     "h": 1.2
+    }
    },
    {
-    "file": "archiv/Shipping Port-rDX8W8uqip.glb",
     "epochs": [
      5,
      6
     ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/cargo-pile-a.glb",
-      "h": 1.2,
-      "x": -0.9,
-      "z": -0.8
-     }
-    ]
+    "file": "poly/hafen5.glb",
+    "fit": 1.15,
+    "flag": {
+     "x": -1.0,
+     "z": 1.0,
+     "y": 0.1,
+     "h": 1.2
+    }
    }
   ],
   "castle": [
    {
-    "file": "neu/Castle-y15yE6kWLY.glb",
+    "file": "poly/burg.glb",
     "epochs": [
      3,
      4
     ],
     "fit": 1,
-    "props": [
-     {
-      "file": "torture/Gallows.glb",
-      "h": 2.6,
-      "x": 1.35,
-      "z": 0.9,
-      "ry": -30
-     },
-     {
-      "file": "torture/Pilory.glb",
-      "h": 1.2,
-      "x": -1.3,
-      "z": 1
-     },
-     {
-      "file": "torture/Cage-TAqDCvxcxd.glb",
-      "h": 1.6,
-      "x": -1.45,
-      "z": 0.45
-     }
-    ]
+    "flag": {
+     "x": -0.07,
+     "z": -0.13,
+     "y": 0.98,
+     "h": 0.6
+    }
    },
    {
-    "file": "neu/Castle Fortress.glb",
+    "file": "poly/burg.glb",
     "epochs": [
      5,
      6
     ],
-    "fit": 1
+    "fit": 1,
+    "flag": {
+     "x": -0.07,
+     "z": -0.13,
+     "y": 0.98,
+     "h": 0.6
+    },
+    "props": [
+     {
+      "file": "poly/kanone.glb",
+      "w": 2.2,
+      "x": -0.38,
+      "z": 1.12,
+      "ry": -90
+     },
+     {
+      "file": "poly/kanone.glb",
+      "w": 2.2,
+      "x": 0.38,
+      "z": 1.12,
+      "ry": -90
+     },
+     {
+      "file": "poly/kiste.glb",
+      "w": 1.2,
+      "x": -0.62,
+      "z": 1.1,
+      "ry": 15
+     }
+    ]
    }
   ],
-  "farm": {
-   "file": "neu/Farm-91wMLb9kKo.glb",
-   "epochs": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "fit": 1
-  },
-  "mine": {
-   "file": "neu/Mine.glb",
-   "epochs": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "fit": 1.6
-  },
-  "market": [
+  "farm": [
    {
-    "file": "neu/Village Market.glb",
+    "file": "poly/feld.glb",
+    "epochs": [
+     1,
+     2
+    ],
+    "fit": 1,
+    "props": [
+     {
+      "file": "poly/scheune0.glb",
+      "w": 3.7,
+      "x": -0.75,
+      "z": -0.75,
+      "ry": 0
+     }
+    ]
+   },
+   {
+    "file": "poly/feld.glb",
     "epochs": [
      3,
      4
@@ -5412,31 +4305,16 @@
     "fit": 1,
     "props": [
      {
-      "file": "people/rich_citizens_2.glb",
-      "h": 2.4,
-      "x": 0.5,
-      "z": 1.15,
-      "ry": -30,
-      "anim": "Idle",
-      "tint": {
-       "People_texture_map": "#d0c8c0"
-      }
-     },
-     {
-      "file": "people/rich_citizens_1.glb",
-      "h": 2.45,
-      "x": 0.85,
-      "z": 0.95,
-      "ry": -60,
-      "anim": "Idle",
-      "tint": {
-       "People_texture_map": "#d0c8c0"
-      }
+      "file": "poly/scheune1.glb",
+      "w": 3.7,
+      "x": -0.75,
+      "z": -0.75,
+      "ry": 0
      }
     ]
    },
    {
-    "file": "neu/Market Stalls.glb",
+    "file": "poly/feld.glb",
     "epochs": [
      5,
      6
@@ -5444,400 +4322,445 @@
     "fit": 1,
     "props": [
      {
-      "file": "arch/Ferris Wheel.glb",
-      "h": 4.5,
-      "x": -1.4,
-      "z": -0.3,
-      "ry": 90
+      "file": "poly/scheune2.glb",
+      "w": 3.7,
+      "x": -0.75,
+      "z": -0.75,
+      "ry": 0
+     }
+    ]
+   }
+  ],
+  "mine": [
+   {
+    "file": "neu/Mine.glb",
+    "epochs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "fit": 1.6
+   },
+   {
+    "file": "neu/Mine.glb",
+    "epochs": [
+     5,
+     6
+    ],
+    "fit": 1.6,
+    "props": [
+     {
+      "file": "poly/foerderturm.glb",
+      "h": 8.6,
+      "x": 1.2,
+      "z": -0.45,
+      "ry": 138
+     }
+    ]
+   }
+  ],
+  "market": [
+   {
+    "epochs": [
+     3,
+     4
+    ],
+    "file": "poly/markthalle.glb",
+    "fit": 1.1,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.98,
+     "h": 0.7
+    },
+    "props": [
+     {
+      "file": "neu/Market Stalls.glb",
+      "w": 4.6,
+      "x": -0.75,
+      "z": 1.0
+     },
+     {
+      "file": "poly/faesser.glb",
+      "w": 2,
+      "x": 0.75,
+      "z": 0.95
+     }
+    ]
+   },
+   {
+    "epochs": [
+     5,
+     6
+    ],
+    "file": "poly/markthalle6.glb",
+    "fit": 1.1,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.98,
+     "h": 0.7
+    },
+    "props": [
+     {
+      "file": "neu/Market Stalls.glb",
+      "w": 4.6,
+      "x": -0.75,
+      "z": 1.0
+     },
+     {
+      "file": "poly/faesser.glb",
+      "w": 2,
+      "x": 0.75,
+      "z": 0.95
      }
     ]
    }
   ],
   "tower": [
    {
-    "file": "neu/Watch Tower-VJZZW37Vsk.glb",
-    "epochs": [
-     1
-    ],
-    "fit": 1
-   },
-   {
-    "file": "neu/Watch Tower.glb",
-    "epochs": [
-     0
-    ],
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Skull.glb",
-      "h": 0.5,
-      "x": 0.9,
-      "z": 0.9
-     }
-    ]
-   },
-   {
-    "file": "neu/Watch Tower-VJZZW37Vsk.glb",
-    "epochs": [
-     2
-    ],
-    "fit": 1
-   },
-   {
-    "file": "neu/Stone Tower.glb",
+    "file": "poly/turm.glb",
     "epochs": [
      3
     ],
     "fit": 1,
-    "scale": 1.45
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 1.6
+    }
    },
    {
-    "file": "neu/Stone Tower.glb",
+    "file": "poly/turm.glb",
     "epochs": [
      4
     ],
     "fit": 1,
-    "scale": 1.55
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 1.6
+    },
+    "scale": 1.05
    },
    {
-    "file": "neu/Stone Tower.glb",
+    "file": "poly/turm.glb",
     "epochs": [
      5,
      6
     ],
     "fit": 1,
-    "scale": 1.65
-   },
-   {
-    "file": "towers/ballista_1.glb",
-    "epochs": [
-     2
-    ],
-    "spec": "def",
-    "fit": 1,
-    "pal": {
-     "#ffebd3": "#a49a86",
-     "#fff1c9": "#b3a993",
-     "#92929b": "#8a8478",
-     "#727272": "#7f786c",
-     "#6c6e7c": "#665f56",
-     "#527654": "team",
-     "#3e5b40": "#544f4a"
-    },
     "flag": {
-     "x": 0.5,
-     "z": 0.2,
-     "y": 0.78,
-     "h": 1.3
-    }
-   },
-   {
-    "file": "towers/ballista_2.glb",
-    "epochs": [
-     3
-    ],
-    "spec": "def",
-    "fit": 1,
-    "pal": {
-     "#ffebd3": "#a49a86",
-     "#fff1c9": "#b3a993",
-     "#92929b": "#8a8478",
-     "#727272": "#7f786c",
-     "#6c6e7c": "#665f56",
-     "#527654": "team",
-     "#3e5b40": "#544f4a"
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 1.6
     },
-    "flag": {
-     "x": 0.5,
-     "z": 0.2,
-     "y": 0.78,
-     "h": 1.3
-    }
+    "scale": 1.1
    },
    {
-    "file": "neu/Watch Tower.glb",
-    "epochs": [
-     0
-    ],
-    "spec": "def",
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": 0,
-      "z": 1.15,
-      "ry": 0
-     },
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": 0,
-      "z": -1.15,
-      "ry": 0
-     },
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": 1.15,
-      "z": 0,
-      "ry": 90
-     },
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": -1.15,
-      "z": 0,
-      "ry": 90
-     }
-    ]
-   },
-   {
-    "file": "neu/Watch Tower-VJZZW37Vsk.glb",
-    "epochs": [
-     1
-    ],
-    "spec": "def",
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": 0,
-      "z": 1.15,
-      "ry": 0
-     },
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": 0,
-      "z": -1.15,
-      "ry": 0
-     },
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": 1.15,
-      "z": 0,
-      "ry": 90
-     },
-     {
-      "file": "archiv/Wooden Wall-L0TxLurnES.glb",
-      "h": 1.3,
-      "x": -1.15,
-      "z": 0,
-      "ry": 90
-     }
-    ]
-   },
-   {
-    "file": "neu/Watch Tower.glb",
-    "epochs": [
-     0
-    ],
-    "spec": "obs",
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Hot air balloon by Poly by Google - 7Fej0Jd3_Di.glb",
-      "h": 3.2,
-      "x": 0,
-      "z": 0,
-      "y": 1.25
-     }
-    ]
-   },
-   {
-    "file": "neu/Watch Tower-VJZZW37Vsk.glb",
-    "epochs": [
-     1,
-     2
-    ],
-    "spec": "obs",
-    "fit": 1,
-    "props": [
-     {
-      "file": "archiv/Hot air balloon by Poly by Google - 7Fej0Jd3_Di.glb",
-      "h": 3.2,
-      "x": 0,
-      "z": 0,
-      "y": 1.25
-     }
-    ]
-   },
-   {
-    "file": "neu/Stone Tower.glb",
+    "file": "poly/turm.glb",
     "epochs": [
      3,
      4,
      5,
      6
     ],
-    "spec": "obs",
     "fit": 1,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 1.6
+    },
+    "spec": "obs",
     "props": [
      {
       "file": "archiv/Hot air balloon by Poly by Google - 7Fej0Jd3_Di.glb",
-      "h": 3.2,
+      "h": 3.6,
       "x": 0,
       "z": 0,
-      "y": 1.25
+      "y": 1.2
      }
     ]
    },
    {
-    "file": "archiv/Watch Tower-cMxuj2gt7D.glb",
+    "file": "poly/turm.glb",
     "epochs": [
+     3,
      4,
      5,
      6
     ],
     "spec": "def",
-    "fit": 1
+    "fit": 1,
+    "scale": 1.12,
+    "sy": 1.12,
+    "flag": {
+     "x": -0.35,
+     "z": -0.35,
+     "y": 0.88,
+     "h": 1.6
+    },
+    "props": [
+     {
+      "file": "poly/kanone.glb",
+      "w": 1.9,
+      "x": 0.42,
+      "z": 0.3,
+      "y": 0.885,
+      "ry": -25
+     },
+     {
+      "file": "poly/munition.glb",
+      "w": 0.9,
+      "x": -0.3,
+      "z": 0.35,
+      "y": 0.885
+     }
+    ]
+   },
+   {
+    "epochs": [
+     0
+    ],
+    "file": "poly/warte0.glb",
+    "fit": 1.33,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 0.8
+    }
+   },
+   {
+    "epochs": [
+     1
+    ],
+    "file": "poly/warte1.glb",
+    "fit": 1.44,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 0.8
+    }
+   },
+   {
+    "epochs": [
+     2
+    ],
+    "file": "poly/warte2.glb",
+    "fit": 1.6,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 0.8
+    }
+   },
+   {
+    "epochs": [
+     0
+    ],
+    "file": "poly/warte1r.glb",
+    "fit": 1.52,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 0.8
+    },
+    "spec": "def"
+   },
+   {
+    "epochs": [
+     1
+    ],
+    "file": "poly/warte1r.glb",
+    "fit": 1.52,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 0.8
+    },
+    "spec": "def"
+   },
+   {
+    "epochs": [
+     2
+    ],
+    "file": "poly/warte1r.glb",
+    "fit": 1.52,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.97,
+     "h": 0.8
+    },
+    "spec": "def"
+   },
+   {
+    "epochs": [
+     0,
+     1,
+     2
+    ],
+    "file": "poly/warte2.glb",
+    "fit": 1.6,
+    "props": [
+     {
+      "file": "archiv/Hot air balloon by Poly by Google - 7Fej0Jd3_Di.glb",
+      "h": 3.6,
+      "x": 0,
+      "z": 0,
+      "y": 1.2
+     }
+    ],
+    "spec": "obs"
    }
   ],
   "wall": [
    {
-    "file": "archiv/Wooden Wall.glb",
-    "epochs": [
-     0,
-     1,
-     2
-    ],
-    "fit": 0.85
-   },
-   {
-    "file": "archiv/Stone Wall.glb",
+    "file": "poly/mauer.glb",
     "epochs": [
      3,
      4,
      5,
      6
     ],
-    "fit": 0.85
+    "footprint": 2.55,
+    "yaw": 90,
+    "sy": 0.88
+   },
+   {
+    "epochs": [
+     0,
+     1,
+     2
+    ],
+    "file": "poly/palisade.glb",
+    "footprint": 2.6
    }
   ],
   "gate": [
    {
-    "file": "archiv/Wooden Fortress Gate.glb",
-    "epochs": [
-     0,
-     1,
-     2
-    ],
-    "fit": 0.85
-   },
-   {
-    "file": "archiv/Castle Gate.glb",
+    "file": "poly/tor.glb",
     "epochs": [
      3,
      4,
      5,
      6
     ],
-    "fit": 0.85
+    "footprint": 3.9,
+    "yaw": 90,
+    "sy": 0.95,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 0.9,
+     "h": 1.1
+    }
+   },
+   {
+    "epochs": [
+     0,
+     1,
+     2
+    ],
+    "file": "poly/palisadentor.glb",
+    "footprint": 3.9,
+    "flag": {
+     "x": -0.52,
+     "z": 0,
+     "y": 0.98,
+     "h": 0.9
+    }
    }
   ],
   "refinery": [
    {
-    "file": "neu/building-e.glb",
+    "file": "poly/fabrik.glb",
     "epochs": [
      5
     ],
-    "fit": 0.8,
-    "cmap": "neu/ind-b.png",
+    "fit": 1,
     "props": [
      {
-      "file": "neu/detail-tank-large.glb",
-      "x": 1.0,
-      "z": 0.6,
-      "h": 1.6,
-      "cmap": true
+      "file": "poly/faesser.glb",
+      "x": 0.95,
+      "z": 1.0,
+      "w": 2.4
      },
      {
-      "file": "neu/detail-tank.glb",
-      "x": -1.0,
-      "z": 0.9,
-      "h": 0.9,
-      "cmap": true
+      "file": "poly/faesser.glb",
+      "x": 1.15,
+      "z": 0.55,
+      "w": 2.4,
+      "ry": 70
      },
      {
-      "file": "neu/detail-tank.glb",
-      "x": 1.1,
-      "z": -0.5,
-      "h": 0.9,
-      "ry": 90,
-      "cmap": true
+      "file": "poly/kiste.glb",
+      "x": -0.35,
+      "z": 1.05,
+      "w": 1.3,
+      "ry": 12
      }
     ]
    },
    {
-    "file": "neu/building-e.glb",
+    "file": "poly/fabrik.glb",
     "epochs": [
      6
     ],
-    "fit": 0.8,
-    "cmap": "neu/ind-c.png",
+    "fit": 1,
     "props": [
      {
-      "file": "neu/detail-tank-large.glb",
-      "x": 1.0,
-      "z": 0.6,
-      "h": 1.6,
-      "cmap": true
+      "file": "poly/faesser.glb",
+      "x": 0.95,
+      "z": 1.0,
+      "w": 2.4
      },
      {
-      "file": "neu/detail-tank.glb",
-      "x": -1.0,
-      "z": 0.9,
-      "h": 0.9,
-      "cmap": true
+      "file": "poly/faesser.glb",
+      "x": 1.15,
+      "z": 0.55,
+      "w": 2.4,
+      "ry": 70
      },
      {
-      "file": "neu/detail-tank.glb",
-      "x": 1.1,
-      "z": -0.5,
-      "h": 0.9,
-      "ry": 90,
-      "cmap": true
+      "file": "poly/kiste.glb",
+      "x": -0.35,
+      "z": 1.05,
+      "w": 1.3,
+      "ry": 12
      }
     ]
    }
   ],
   "airfield": [
    {
-    "file": "neu/building-j.glb",
+    "file": "poly/hangar.glb",
     "epochs": [
      6
     ],
-    "fit": 0.5,
-    "cmap": "neu/ind-c.png",
-    "tint": {
-     "colormap": "#c4cca6",
-     "colormap-specular": "#c4cca6"
-    },
+    "fit": 0.62,
     "props": [
      {
-      "file": "neu/building-j.glb",
+      "file": "poly/hangar.glb",
       "x": -0.92,
       "z": 0.0,
-      "h": 1.9,
-      "cmap": "neu/ind-c.png",
-      "tint": {
-       "colormap": "#c4cca6",
-       "colormap-specular": "#c4cca6"
-      }
+      "h": 1.9
      },
      {
-      "file": "neu/building-j.glb",
+      "file": "poly/hangar.glb",
       "x": 0.92,
       "z": 0.0,
-      "h": 1.9,
-      "cmap": "neu/ind-c.png",
-      "tint": {
-       "colormap": "#c4cca6",
-       "colormap-specular": "#c4cca6"
-      }
+      "h": 1.9
      }
     ],
     "flag": {
@@ -5845,19 +4768,50 @@
      "z": 0.95,
      "y": 0,
      "h": 0.8
-    }
+    },
+    "sy": 1.25
    }
   ],
   "wonder": [
    {
-    "file": "archiv/Temple-CE2Mn7lh6A.glb",
+    "file": "poly/dom.glb",
     "epochs": [
      3,
      4,
      5,
      6
     ],
-    "fit": 1.0
+    "fit": 1.15,
+    "flag": {
+     "x": 0,
+     "z": -0.3,
+     "y": 0.96,
+     "h": 0.5
+    }
+   }
+  ],
+  "derrick": [
+   {
+    "file": "poly/bohrturm.glb",
+    "fit": 1.12,
+    "flag": {
+     "x": 0,
+     "z": 0,
+     "y": 1,
+     "h": 0.9
+    }
+   }
+  ],
+  "trench": [
+   {
+    "file": "poly/stellung.glb",
+    "fit": 1.15,
+    "flag": {
+     "x": -1.02,
+     "z": -0.75,
+     "y": 0.75,
+     "h": 1.5
+    }
    }
   ]
  },
@@ -5890,14 +4844,22 @@
    "yaw": 90
   },
   "sabertooth": {
-   "file": "neu/Cat.glb",
-   "tintAll": "#c79a5a",
-   "yaw": 90
+   "file": "tiere/saebelzahn.glb",
+   "anim": {
+    "idle": "Idle",
+    "walk": "Walk",
+    "attack": "Attack",
+    "work": "Eating"
+   }
   },
   "tiger": {
-   "file": "neu/Cat.glb",
-   "tintAll": "#d9792b",
-   "yaw": 90
+   "file": "tiere/tiger.glb",
+   "anim": {
+    "idle": "Idle",
+    "walk": "Walk",
+    "attack": "Attack",
+    "work": "Eating"
+   }
   },
   "croc": {
    "file": "neu/Lizard.glb",
@@ -6159,7 +5121,7 @@
   "wheat": {
    "file": "nature/Wheat.glb",
    "k": 0.011,
-   "for": "neu/Farm-91wMLb9kKo.glb",
+   "for": "feld",
    "y": 0.015,
    "step": 0.06,
    "rows": [
@@ -7109,25 +6071,25 @@
   },
   "cargo_stone": {
    "file": "archiv/Rocks.glb",
-   "w": 0.34,
+   "w": 0.25,
    "tint": "#8d8d86",
    "sc": [
     0.9,
-    1.3,
+    1.5,
     0.9
    ],
-   "dy": -0.03
+   "dy": -0.05
   },
   "cargo_iron": {
    "file": "archiv/Rocks.glb",
-   "w": 0.34,
+   "w": 0.25,
    "tint": "#8a4e3a",
    "sc": [
     0.9,
-    1.3,
+    1.5,
     0.9
    ],
-   "dy": -0.03
+   "dy": -0.05
   },
   "cargo_gold": {
    "file": "neu/Gold Ingots.glb",
@@ -7237,10 +6199,10 @@
     "y": -0.25
    },
    {
-    "file": "archiv/dorf/Chest with Gold.glb",
+    "file": "poly/truhe.glb",
     "x": 0,
     "z": 0.2,
-    "w": 2.0,
+    "w": 1.5,
     "ry": 8,
     "y": -0.05,
     "loot": 1
@@ -7254,17 +6216,17 @@
     "loot": 1
    },
    {
-    "file": "archiv/dorf/Barrel.glb",
+    "file": "poly/faesser.glb",
     "x": -1.7,
     "z": 0.5,
-    "w": 1.0,
+    "w": 2.3,
     "y": -0.05
    },
    {
-    "file": "archiv/dorf/Crate.glb",
+    "file": "poly/kiste.glb",
     "x": 0.4,
     "z": -1.6,
-    "w": 1.3,
+    "w": 1.1,
     "ry": 25,
     "y": -0.08
    },
@@ -7294,10 +6256,10 @@
     "y": -0.05
    },
    {
-    "file": "archiv/Bonfire.glb",
+    "file": "poly/feuerstelle.glb",
     "x": 0.5,
     "z": 0.6,
-    "w": 1.5,
+    "w": 2.2,
     "y": -0.05
    },
    {
@@ -7308,19 +6270,19 @@
     "y": -0.05
    },
    {
-    "file": "archiv/dorf/Crate.glb",
+    "file": "poly/kiste.glb",
     "x": 1.5,
     "z": -1.9,
-    "w": 1.3,
+    "w": 1.1,
     "ry": 20,
     "y": -0.05,
     "loot": 1
    },
    {
-    "file": "archiv/dorf/Barrel.glb",
+    "file": "poly/faesser.glb",
     "x": 2.7,
     "z": -1.5,
-    "w": 0.95,
+    "w": 2.3,
     "y": -0.05,
     "loot": 1
    },
@@ -7344,8 +6306,397 @@
     "x": -0.3,
     "z": -2.6,
     "h": 2.8,
-    "y": -0.05
+    "y": -0.05,
+    "stoff": "Celing"
    }
   ]
+ },
+ "rund": [
+  "dino/Apatosaurus.glb",
+  "dino/Parasaurolophus.glb",
+  "dino/Stegosaurus.glb",
+  "dino/T-Rex.glb",
+  "dino/Triceratops.glb",
+  "dino/Velociraptor.glb",
+  "neu/Bear.glb",
+  "neu/Bizon.glb",
+  "neu/Lizard.glb",
+  "neu/Stag.glb",
+  "neu/White Horse.glb",
+  "neu/Wolf.glb",
+  "neu/fische/Whale.glb",
+  "neu/fische/Dolphin.glb"
+ ],
+ "spec": {
+  "hq": {
+   "eco": [
+    {
+     "file": "neu/Market Stalls.glb",
+     "x": -0.7,
+     "z": 1.18,
+     "ry": 0,
+     "w": 4.2
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 0.45,
+     "z": 1.15,
+     "ry": 20,
+     "w": 1.3
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 0.68,
+     "z": 1.2,
+     "ry": 75,
+     "w": 1.2
+    },
+    {
+     "file": "poly/faesser.glb",
+     "x": 1.0,
+     "z": 1.0,
+     "ry": 0,
+     "w": 2.4
+    },
+    {
+     "file": "poly/truhe.glb",
+     "x": 0.25,
+     "z": 1.2,
+     "ry": -10,
+     "w": 1.2
+    }
+   ],
+   "mil": [
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": -0.5,
+     "z": 1.15,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    },
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": 0.5,
+     "z": 1.15,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    },
+    {
+     "file": "poly/munition.glb",
+     "x": -0.8,
+     "z": 1.1,
+     "ry": 10,
+     "w": 1.0
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 0.8,
+     "z": 1.1,
+     "ry": -15,
+     "w": 1.3
+    },
+    {
+     "file": "poly/kanone.glb",
+     "x": -1.05,
+     "z": 0.95,
+     "ry": -60,
+     "w": 2.2,
+     "from": 3
+    },
+    {
+     "file": "poly/kanone.glb",
+     "x": 1.05,
+     "z": 0.95,
+     "ry": -120,
+     "w": 2.2,
+     "from": 3
+    }
+   ]
+  },
+  "barracks": {
+   "drill": [
+    {
+     "file": "archiv/dorf/Practice Dummy.glb",
+     "x": -0.55,
+     "z": 1.25,
+     "ry": 0,
+     "h": 1.7
+    },
+    {
+     "file": "archiv/dorf/Practice Dummy.glb",
+     "x": -0.2,
+     "z": 1.25,
+     "ry": 0,
+     "h": 1.7
+    },
+    {
+     "file": "archiv/dorf/Practice Dummy.glb",
+     "x": 0.2,
+     "z": 1.25,
+     "ry": 0,
+     "h": 1.7
+    },
+    {
+     "file": "archiv/dorf/Practice Dummy.glb",
+     "x": 0.55,
+     "z": 1.25,
+     "ry": 0,
+     "h": 1.7
+    },
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": -1.15,
+     "z": 0.9,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    }
+   ],
+   "range": [
+    {
+     "file": "archiv/dorf/Target.glb",
+     "x": 1.35,
+     "z": -0.6,
+     "ry": 90,
+     "h": 1.6
+    },
+    {
+     "file": "archiv/dorf/Target.glb",
+     "x": 1.35,
+     "z": -0.1,
+     "ry": 90,
+     "h": 1.6
+    },
+    {
+     "file": "archiv/dorf/Target.glb",
+     "x": 1.35,
+     "z": 0.4,
+     "ry": 90,
+     "h": 1.6
+    },
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": 1.15,
+     "z": 1.0,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 1.3,
+     "z": 0.8,
+     "ry": 30,
+     "w": 1.2
+    }
+   ]
+  },
+  "harbor": {
+   "fish": [
+    {
+     "file": "neu/Rowboat by Poly by Google - adoP7kR7S17.glb",
+     "x": 1.05,
+     "z": -0.2,
+     "ry": 80,
+     "w": 3.2,
+     "tint": {
+      "Mat": "#d9b88d"
+     }
+    },
+    {
+     "file": "poly/faesser.glb",
+     "x": 0.2,
+     "z": 0.85,
+     "ry": 30,
+     "w": 2.0,
+     "y": 0.2
+    },
+    {
+     "file": "neu/Rowboat by Poly by Google - adoP7kR7S17.glb",
+     "x": -0.95,
+     "z": 0.1,
+     "ry": 95,
+     "w": 3.2,
+     "tint": {
+      "Mat": "#b98d5d"
+     }
+    }
+   ],
+   "navy": [
+    {
+     "file": "poly/kanone.glb",
+     "x": 0.1,
+     "z": 0.72,
+     "ry": -90,
+     "w": 1.9,
+     "y": 0.2
+    },
+    {
+     "file": "poly/munition.glb",
+     "x": 0.42,
+     "z": 0.8,
+     "ry": 20,
+     "w": 0.9,
+     "y": 0.2
+    },
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": 0.75,
+     "z": 0.2,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    }
+   ]
+  },
+  "market": {
+   "trade": [
+    {
+     "file": "archiv/cart.glb",
+     "x": 1.15,
+     "z": 0.7,
+     "ry": 60,
+     "w": 2.6,
+     "tint": {
+      "colormap": "#9c8a78"
+     }
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 1.05,
+     "z": 0.2,
+     "ry": 10,
+     "w": 1.3
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 1.2,
+     "z": -0.05,
+     "ry": 80,
+     "w": 1.3
+    },
+    {
+     "file": "neu/Market Stalls.glb",
+     "x": 0.35,
+     "z": 1.25,
+     "ry": 0,
+     "w": 3.6
+    }
+   ],
+   "bank": [
+    {
+     "file": "poly/truhe.glb",
+     "x": -0.18,
+     "z": 1.0,
+     "ry": 0,
+     "w": 1.6
+    },
+    {
+     "file": "archiv/dorf/Coin Piles.glb",
+     "x": 0.22,
+     "z": 1.02,
+     "ry": 0,
+     "w": 1.3
+    },
+    {
+     "file": "poly/truhe.glb",
+     "x": 0.42,
+     "z": 0.95,
+     "ry": 35,
+     "w": 1.3
+    },
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": -0.55,
+     "z": 0.95,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    }
+   ]
+  },
+  "airfield": {
+   "ace": [
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": -0.6,
+     "z": 1.0,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    },
+    {
+     "file": "archiv/dorf/Banner.glb",
+     "h": 2.8,
+     "x": 0.6,
+     "z": 1.0,
+     "ry": 0,
+     "tint": {
+      "Celing": "team"
+     },
+     "stoff": "Celing"
+    },
+    {
+     "file": "military/Jeep.glb",
+     "x": 0.95,
+     "z": 0.85,
+     "ry": 30,
+     "h": 1.2
+    }
+   ],
+   "armor": [
+    {
+     "file": "poly/munition.glb",
+     "x": -0.5,
+     "z": 0.95,
+     "ry": 0,
+     "w": 1.1
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 0.5,
+     "z": 0.95,
+     "ry": 10,
+     "w": 1.4
+    },
+    {
+     "file": "poly/kiste.glb",
+     "x": 0.75,
+     "z": 0.9,
+     "ry": 70,
+     "w": 1.4
+    },
+    {
+     "file": "military/Truck.glb",
+     "x": -0.95,
+     "z": 0.85,
+     "ry": -30,
+     "h": 1.5
+    }
+   ]
+  }
  }
 }

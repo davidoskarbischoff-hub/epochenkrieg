@@ -215,7 +215,7 @@ function camUpdate(){
   const pc=Math.cos(cam.pitch)*d,px=tx+Math.sin(cam.yaw)*pc,pz=tz+Math.cos(cam.yaw)*pc;let py=ty+Math.sin(cam.pitch)*d;
   /* nie unter den Boden / das Brett: Mindesthöhe über dem Gelände an der Kameraposition (und über dem Brett ausserhalb der Karte) */
   py=Math.max(py,Math.max(0,hAt(px*S,pz*S))+1.6);
-  camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);camera.updateMatrixWorld();
+  camera.position.set(px,py,pz);camera.lookAt(tx,ty,tz);if(RUIN.beben>.01){const b=RUIN.beben*RUIN.beben*d*.008,w=performance.now()/1000;camera.position.x+=Math.sin(w*47)*b;camera.position.y+=Math.sin(w*61+1)*b;camera.position.z+=Math.sin(w*53+2)*b}camera.updateMatrixWorld();
   R3.k=(VH/(2*Math.tan(R3.FOV*Math.PI/360)*d))/S; // Bildschirm-Pixel pro Spiel-Pixel in der Bildmitte
   const b=Math.min(260,d*.85);/* weiter Zoom: Schattenbild deckt die Bildmitte weiträumig ab */sun.position.set(tx+R3.sd[0]*b,ty+R3.sd[1]*b,tz+R3.sd[2]*b);sun.target.position.set(tx,ty,tz);sun.target.updateMatrixWorld();
   const sc=sun.shadow.camera;sc.left=sc.bottom=-b;sc.right=sc.top=b;sc.near=1;sc.far=b*3.2;sc.updateProjectionMatrix();
@@ -265,8 +265,12 @@ const FIG_LOD_PX=60;
 /* Entfernte Objekte: Eckpunkt-Daten, die nur dem Objekt gehören (zusammengefasste Gebäude ohne Zwischenspeicher), und die Knochen-Textur der Figuren im Grafikspeicher freigeben */
 function r3Drop(obj){obj.traverse(x=>{if(x.isMesh&&x.geometry.userData.own)x.geometry.dispose();if(x.isSkinnedMesh&&x.skeleton)x.skeleton.dispose()/* Knochen-Textur der Figur */})}
 function r3UnitLod(obj,on){obj.traverse(x=>{if(x.isSkinnedMesh&&x.userData.lo)x.geometry=on?x.userData.lo:x.userData.hi})}
-function r3FigLod(){const on=R3.k*25<FIG_LOD_PX&&!window.__noLod;if(on===R3.figLod)return;R3.figLod=on;for(const e of G.ents)if(e.kind==='unit'||e.kind==='animal'){const o=R3.reg.get(entKey(e));if(o)r3UnitLod(o.obj,on)}}
-function r3Lod(){r3FigLod();const on=!EGO.on&&cam.z<LOD_Z;if(on===R3.lodOn||!r3.ns)return;R3.lodOn=on;for(const e of G.ents)if(e.kind==='unit'||e.kind==='animal'){const o=R3.reg.get(entKey(e));if(o)r3UnitSh(o.obj,on)}for(const gp of R3.chunkGrps||[]){if(!gp.parent){R3.chunkGrps.delete(gp);continue}for(const c of gp.children)if(c.userData.lo)c.geometry=on?c.userData.lo:c.userData.hi}for(const k in r3.ns)for(const m of r3.ns[k].L)if(m.isMulti)for(const q of m.parts)if(q.userData.lo)q.geometry=on?q.userData.lo:q.userData.hi}
+function r3FigLod(){if(EGO.on)return;const on=R3.k*25<FIG_LOD_PX&&!window.__noLod;if(on===R3.figLod)return;R3.figLod=on;for(const e of G.ents)if(e.kind==='unit'||e.kind==='animal'){const o=R3.reg.get(entKey(e));if(o)r3UnitLod(o.obj,on)}}
+/* Gebäude aus Fassaden-Scans (8 000 bis 40 000 Dreiecke): beim Herauszoomen eine Fassung mit rund einem Viertel der Dreiecke (gleiche Eckpunkte, nur anderer Index); je Bild höchstens eine neue Berechnung */
+const BLD_LOD_Z=.8;
+function r3BldLod(){const on=!EGO.on&&cam.z<BLD_LOD_Z&&!window.__noLod;let neu=0;for(const o of R3.reg.values()){if(!o.e||o.e.kind!=='bld'||o.bl===on||o.off&&on)continue;let warte=false;o.obj.traverse(x=>{if(!x.isMesh||x.name!=='merged')return;const g=x.userData.hi||x.geometry;if(!on){if(x.userData.hi)x.geometry=g;return}
+  if(g.userData.lo===undefined){if((g.index?g.index.count:0)<7500)g.userData.lo=null;else if(neu>=1){warte=true;return}else{neu++;g.userData.lo=EKMODELS.lodTris(g,2500,.25,.012)||null}}if(g.userData.lo){x.userData.hi=g;x.geometry=g.userData.lo}});if(!warte)o.bl=on}}
+function r3Lod(){r3FigLod();r3BldLod();const on=!EGO.on&&cam.z<LOD_Z;if(on===R3.lodOn||!r3.ns)return;R3.lodOn=on;for(const e of G.ents)if(e.kind==='unit'||e.kind==='animal'){const o=R3.reg.get(entKey(e));if(o)r3UnitSh(o.obj,on)}for(const gp of R3.chunkGrps||[]){if(!gp.parent){R3.chunkGrps.delete(gp);continue}for(const c of gp.children)if(c.userData.lo)c.geometry=on?c.userData.lo:c.userData.hi}for(const k in r3.ns)for(const m of r3.ns[k].L)if(m.isMulti)for(const q of m.parts)if(q.userData.lo)q.geometry=on?q.userData.lo:q.userData.hi}
 function r3Multi(parts,n,wind){
   const ms=parts.map(p=>{const mt=p.mat;if(wind)windify(mt,wind);const m=new THREE.InstancedMesh(p.geo,mt,Math.max(1,n));/* keine vereinfachten Bäume mehr: die Raster-Vereinfachung liess Nadelbäume beim Rauszoomen verschwinden */if(wind&&window.__treeLod){if(p.lo===undefined)p.lo=lodGeo(p.geo,9);if(p.lo){m.userData.hi=p.geo;m.userData.lo=p.lo;if(R3.lodOn)m.geometry=p.lo}}m.userData.veg=true;m.castShadow=gfxQ>=2;/* Schatten der vielen Bäume nur ab Grafik „Hoch“ (spart die Hälfte der Zeichenarbeit) */m.receiveShadow=true;m.frustumCulled=false;m.count=0;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);return m});
   return{isMulti:true,parts:ms,setMatrixAt(i,mx){ms.forEach(m=>m.setMatrixAt(i,mx))},setColorAt(i,c){ms.forEach(m=>m.setColorAt(i,c))},dispose(){ms.forEach(m=>m.dispose())}}}
@@ -297,7 +301,7 @@ function r3Deco(){const R=mulberry(9173),L=[],rock=(x,y)=>x>=0&&y>=0&&x<TW&&y<TH
   const pick=(key,r)=>{const L=EKMODELS.nodeL(key);let t=0;for(const x of L)t+=x.w||1;let a=r*t;for(let i=0;i<L.length;i++){a-=L[i].w||1;if(a<=0)return i}return 0}; /* Variante nach Gewicht w im Manifest */
   const cl=(x,y)=>.2+1.6*smooth3(.45,.8,.5+.25*Math.sin(x*.011+1.3)*Math.cos(y*.013-.4)+.25*Math.sin((x+y)*.023)); /* Dichte in Gruppen statt gleichmässig gestreut */
   if(EKMODELS.nodeN('alpine')||EKMODELS.nodeN('snowy'))for(let ty=2;ty<TH-2;ty++)for(let tx=2;tx<TW-2;tx++){if(!rock(tx,ty)||R()>.075*cl(tx*TG,ty*TG))continue;let ok=true;for(let dy=-2;dy<=2&&ok;dy++)for(let dx=-2;dx<=2;dx++)if(!rock(tx+dx,ty+dy)){ok=false;break}if(!ok)continue;
-    const x=(tx+.15+R()*.7)*TG,y=(ty+.15+R()*.7)*TG,sn=my>2.2&&R3.pk>0?smooth3(my*.46/R3.pk,my*.56/R3.pk,hlAt(x,y)):0;let h=hAt(x,y);for(let k=0;k<4;k++)h=Math.min(h,hAt(x+Math.cos(k*1.57)*8,y+Math.sin(k*1.57)*8));
+    const x=(tx+.15+R()*.7)*TG,y=(ty+.15+R()*.7)*TG,sn=my>2.2&&R3.pk>0?smooth3(R3.sno+my*.02/R3.pk,R3.sno+my*.12/R3.pk,hlAt(x,y)):0;let h=hAt(x,y);for(let k=0;k<4;k++)h=Math.min(h,hAt(x+Math.cos(k*1.57)*8,y+Math.sin(k*1.57)*8));
     const key=sn>.5?'snowy':'alpine';L.push({x,y,h:h-.05,key,v:pick(key,R()),ry:R()*6.283,s:.75+R()*.5})}
   /* Wüste/Canyon: Kakteen als Deko, in Gruppen, nicht auf Vorkommen und nicht nahe der Startplätze */
   if(R3.dry&&EKMODELS.nodeN('cactus')){const grid=new Map(),gk=(x,y)=>((x/60)|0)*1000+((y/60)|0),hq=G.ents.filter(e=>e.type==='hq');
@@ -395,33 +399,39 @@ function seaModel(e){const g=new THREE.Group(),dark=m3Plain(e.type==='whale'?0x3
 function entKey(e,ghost){return(ghost?'g':e.kind[0])+e.id}
 function r3Sync(list,dt,t){
   const S=R3.S,seen=new Set();
+  /* Neue Figuren auf mehrere Bilder verteilen (höchstens rund 10 ms je Bild), sonst ruckelt der Wechsel in die Ego-Ansicht oder ein Zeitalter-Wechsel. Beim ersten Bild einer Partie alles auf einmal. */
+  let mkT=0;const lim0=R3.syncG===G&&!window.__norender?10:1e9,ex=EGO.on?R3.cx:0,ey=EGO.on?R3.cy:0;R3.syncG=G;
   for(const[e,ghost]of list){
+    if(EGO.on&&e.team<0&&(e.kind==='animal'||e.sea)&&Math.hypot(e.x-ex,e.y-ey)>(e.kind==='animal'?2200:e.type==='fish'?750:1700))continue;/* aus Augenhöhe nicht zu erkennen */
     const key=entKey(e,ghost);seen.add(key);
     let sig;const ep=e.kind==='bld'?(e.lvl??G.epoch[e.team]):0;sig=e.kind==='unit'?e.type+e.team+':'+(e.lvl||0)+(e.type==='worker'?':'+wkTier(e)+(G.tech[e.team].has('baskets')?'b':'')+(G.tech[e.team].has('carts')?'c':'')+(G.tech[e.team].has('shoes')?'s':''):''):e.kind==='bld'?e.type+':'+ep+':'+e.team+(e.spec||'')+(e.pc||''):e.kind==='animal'?e.type:e.type;
     sig+=EKMODELS.tag(e)+(e.empty?'x':'')+(e.ore||'');
     let o=R3.reg.get(key);
-    if(!o||o.sig!==sig){if(o){r3.gEnt.remove(o.obj);r3Drop(o.obj)}o=r3Make(e,sig);if(R3.lodOn&&(e.kind==='unit'||e.kind==='animal'))r3UnitSh(o.obj,true);if(R3.figLod&&(e.kind==='unit'||e.kind==='animal'))r3UnitLod(o.obj,true);R3.reg.set(key,o);r3.gEnt.add(o.obj)}
+    if(!o&&mkT>lim0)continue;if(!o||o.sig!==sig&&mkT<=lim0){const t0=performance.now();if(o){r3.gEnt.remove(o.obj);r3Drop(o.obj)}o=r3Make(e,sig);if(R3.lodOn&&(e.kind==='unit'||e.kind==='animal'))r3UnitSh(o.obj,true);if(R3.figLod&&(e.kind==='unit'||e.kind==='animal'))r3UnitLod(o.obj,true);R3.reg.set(key,o);r3.gEnt.add(o.obj);mkT+=performance.now()-t0}
     const h=hAt(e.x,e.y),obj=o.obj;if(o.off){o.off=0;obj.visible=true}
     if(o.hpv===undefined)o.hpv=e.hp;else if(e.hp<o.hpv-.5&&e.kind!=='node')r3Hit(e,o,h);o.hpv=e.hp;/* Einschlag-Effekt bei Lebensverlust */
     if(e.kind==='unit')r3Unit(o,e,h,dt,t);
     else if(e.kind==='bld'){obj.position.set(e.x/S,Math.max(h,-.34)/* im Wasser (Hafen, Mauer) nicht unter die Wasseroberfläche */,e.y/S);const pr=e.built?1:.12+.88*e.prog;obj.scale.set(1,pr,1);if(obj.userData.props)for(const q of obj.userData.props)q.visible=pr>=1 /* Beiwerk (Figuren, Ballon) erst nach dem Bau */;
-      if(e.type==='harbor'||e.type==='wall'||e.type==='gate')obj.rotation.y=-(e.ang||0);for(const f of o.flags)f.rotation.y=Math.sin(t*3+f.position.x)*.3;
+      if(e.type==='harbor'||e.type==='wall'||e.type==='gate')obj.rotation.y=-(e.ang||0);for(const f of o.flags)f.rotation.y=-.35+Math.sin(t*.6+f.position.x)*.16;
       if(obj.userData.mix&&e.built&&!(G.paused||G.netPause))for(const mx of obj.userData.mix)mx.update(dt*(G.speed||1))/* Figuren am Gebäude (König, Bürger) atmen */}
-    else if(e.kind==='node'){if(e.sea){const iv=!((R3.ice||0)>.5&&terrAt(e.x,e.y)===1)/* Eis auf flachem Wasser: Fische darunter nicht zeigen */;if(obj.visible!==iv)obj.visible=iv}const far=cam.z<.5,lim=cam.z<.4?1:cam.z<.5?2:99/* weit weg: nur 1–2 Fische je Schwarm zeichnen, Animation halb so oft (spart hunderte Zeichenaufrufe) */;if(obj.userData.mix&&(!far||(R3.fn+e.id)%2===0))for(const mx of obj.userData.mix)mx.update(far?dt*2:dt);if(obj.userData.school){let si=0;for(const it of obj.userData.school){const tg=si++<lim?1:0;it.s=it.s===undefined?tg:it.s+(tg-it.s)*Math.min(1,dt*6)/* Fische schrumpfen/wachsen weich statt zu springen */;const sv=Math.abs(it.s-tg)<.02?tg:it.s,vis=sv>0;if(it.w.visible!==vis)it.w.visible=vis;if(!vis)continue;if(it.w.scale.x!==sv)it.w.scale.setScalar(sv);it.a+=it.sp*dt;it.w.position.x=Math.cos(it.a)*it.r;it.w.position.z=Math.sin(it.a)*it.r;it.w.rotation.y=-(it.a+1.5708)}}obj.position.set(e.x/S,(e.type==='fish'?-.43:-.32)+Math.sin(t*.8+e.seed*20)*.03/* knapp unter der Wasseroberfläche (-.38), über dem flachen Meeresboden (-.46) */,e.y/S);obj.rotation.y=e.seed*6.28+Math.sin(t*.5+e.seed*9)*.15;
+    else if(e.kind==='node'){if(e.sea){const iv=!((R3.ice||0)>.5&&terrAt(e.x,e.y)===1)/* Eis auf flachem Wasser: Fische darunter nicht zeigen */;if(obj.visible!==iv)obj.visible=iv}const far=cam.z<.5,lim=cam.z<.4?1:cam.z<.5?2:99/* weit weg: nur 1–2 Fische je Schwarm zeichnen, Animation halb so oft (spart hunderte Zeichenaufrufe) */;if(obj.userData.mix&&(!far||(R3.fn+e.id)%2===0))for(const mx of obj.userData.mix)mx.update(far?dt*2:dt);if(obj.userData.school){let si=0;for(const it of obj.userData.school){const tg=si++<lim?1:0;it.s=it.s===undefined?tg:it.s+(tg-it.s)*Math.min(1,dt*6)/* Fische schrumpfen/wachsen weich statt zu springen */;const sv=Math.abs(it.s-tg)<.02?tg:it.s,vis=sv>0;if(it.w.visible!==vis)it.w.visible=vis;if(!vis)continue;if(it.w.scale.x!==sv)it.w.scale.setScalar(sv);it.a+=it.sp*dt;it.w.position.x=Math.cos(it.a)*it.r;it.w.position.z=Math.sin(it.a)*it.r;it.w.rotation.y=-(it.a+1.5708)}}obj.position.set(e.x/S,(e.type==='fish'?-.43:-.32)-(e.type==='fish'&&typeof EGO!=='undefined'&&EGO.on?.2:0)/* aus Augenhöhe ragten die Rücken sonst aus dem Wasser */+Math.sin(t*.8+e.seed*20)*.03/* knapp unter der Wasseroberfläche (-.38), über dem flachen Meeresboden (-.46) */,e.y/S);obj.rotation.y=e.seed*6.28+Math.sin(t*.5+e.seed*9)*.15;
       obj.children.forEach(f=>{if(f.userData.ring){const k=(t*.45+e.seed*3)%1;f.scale.setScalar(1.2+k*2.8);f.material.opacity=(1-k)*.55;f.position.y=.05;return}const p=f.userData.ph||0;f.position.y=-.1+Math.sin(t*2+p*2+e.seed*9)*.06;if(e.type==='fish')f.rotation.y=Math.sin(t*1.5+p)*.4})}
     else if(e.kind==='animal')r3Animal(o,e,h,dt,t);
     o.seen=true;o.e=e}
   if(R3.corpG!==G){for(const c of R3.corpses||[])r3.gEnt.remove(c.obj);R3.corpses=[];R3.corpG=G}
   for(const[k,o]of R3.reg)if(!seen.has(k)){
-    if(o.e&&o.e.dead&&o.rig&&!o.rig.ship&&(o.e.kind==='animal'||o.rig.up||(o.rig.acts&&o.rig.acts.die))&&R3.corpses.length<40){R3.corpses.push({obj:o.obj,rig:o.rig,t:0,animal:o.e.kind==='animal',big:o.e.kind==='animal'&&(ANIMALS[o.e.type].r>10)})}
+    if(o.e&&o.e.dead&&o.e.kind==='bld'&&!o.off&&RUIN.start(o)){R3.reg.delete(k);continue}/* Einsturz (truemmer.js) */
+    if(o.e&&o.e.dead&&!o.off&&RUIN.wrack(o)){R3.reg.delete(k);continue}
+    if(o.e&&o.e.dead&&o.rig&&!o.rig.ship&&(o.e.kind==='animal'||o.rig.up||(o.rig.acts&&o.rig.acts.die))&&R3.corpses.length<60){R3.corpses.push({obj:o.obj,rig:o.rig,t:0,y:o.obj.position.y,animal:o.e.kind==='animal',big:o.e.kind==='animal'&&(ANIMALS[o.e.type].r>10)})}
     else if(o.e&&!o.e.dead&&(o.off||0)<20&&R3.reg.size<1500){if(!o.off)o.obj.visible=false;o.off=(o.off||0)+Math.max(dt,.001);continue} /* nur aus dem Bild: versteckt aufheben statt löschen (Neubau beim Zurückschwenken ruckelt) */
     else{r3.gEnt.remove(o.obj);r3Drop(o.obj)}R3.reg.delete(k)}
   for(let i=R3.corpses.length-1;i>=0;i--){const c=R3.corpses[i];c.t+=dt;const f=Math.min(1,c.t/.4);
-    const dA=c.rig.acts&&c.rig.acts.die;if(dA){if(!c.dp){c.dp=1;c.rig.mixer.stopAllAction();dA.reset();dA.setLoop(THREE.LoopOnce,1);dA.clampWhenFinished=true;dA.play()}c.rig.mixer.update(dt)} /* echte Sterbe-Bewegung (UAL) */
+    const dA=c.rig.acts&&c.rig.acts.die;if(dA){if(!c.dp){c.dp=1;for(const k in c.rig.acts){const a=c.rig.acts[k];if(a!==dA&&a!==c.rig.acts[c.rig.cur])a.stop()}if(c.rig.hits)c.rig.hits.forEach(a=>{if(a!==c.rig.acts[c.rig.cur])a.stop()});{const a=c.rig.acts[c.rig.cur];if(a&&a!==dA){a.timeScale=1;a.fadeOut(.15)}}if(c.rig.wp&&c.rig.wp.saved)WPOSE.restore(c.rig.wp);dA.reset().fadeIn(.15);dA.timeScale=1.15;dA.setLoop(THREE.LoopOnce,1);dA.clampWhenFinished=true;dA.play()}c.rig.mixer.update(dt)} /* echte Sterbe-Bewegung (UAL) */
     else if(c.animal)c.rig.g.rotation.x=f*1.45;else{c.rig.g.rotation.z=-f*1.5;if(c.rig.up){c.rig.up.rotation.z=0;for(const l of c.rig.legs)l.rotation.z=0;for(const a of c.rig.arms)a.rotation.z=1.6*f}}
-    c.obj.position.y=c.t>2.4?-(c.t-2.4)*.9:c.obj.position.y;
-    if(c.t>3.2){r3.gEnt.remove(c.obj);r3Drop(c.obj);R3.corpses.splice(i,1)}}
-  r3Bones()
+    if(dA&&c.rig.rider&&c.rig.rider.g){/* Reiter stürzt seitlich vom Pferd */const q=c.rig.rider,qd=q.acts&&q.acts.die;if(qd){if(!c.rp){c.rp=q.g.position.clone();for(const k in q.acts)if(q.acts[k]!==qd)q.acts[k].stop();qd.reset();qd.setLoop(THREE.LoopOnce,1);qd.clampWhenFinished=true;qd.play()}q.mixer.update(dt);const f=Math.min(1,c.t/.55),h=f*f;q.g.position.set(c.rp.x-.3*f,c.rp.y*(1-h),c.rp.z+1.15*f)}}
+    const LG=dA?9:3;/* Gefallene bleiben eine Weile liegen und versinken dann langsam (relativ zum Gelände) */if(c.t>LG)c.obj.position.y=c.y-(c.t-LG)*.35;
+    if(c.t>LG+1.6){r3.gEnt.remove(c.obj);r3Drop(c.obj);R3.corpses.splice(i,1)}}
+  r3Bones();RUIN.tick(dt)
 }
 /* Kontaktschatten: weicher dunkler Fleck unter Gebäuden – die Bauten sitzen dadurch „im“ Boden statt darauf zu schweben */
 let _aoTex=null,_aoMat=null;
@@ -429,11 +439,14 @@ function aoDecal(radius,op){
   if(!_aoTex){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,6,64,64,64);g.addColorStop(0,'rgba(0,0,0,.85)');g.addColorStop(.55,'rgba(0,0,0,.4)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
     _aoTex=new THREE.CanvasTexture(c);_aoMat=new THREE.MeshBasicMaterial({map:_aoTex,transparent:true,depthWrite:false,opacity:.6,fog:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})}
   const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),_aoMat);m.scale.set(radius*2,1,radius*2);m.position.y=.07;m.renderOrder=1;m.castShadow=false;m.receiveShadow=false;m.userData.noShadow=true;return m}
+/* Größenverhältnis Figur zu Welt: Menschen und Reiter bewusst klein, damit Häuser, Burgen und Bäume groß wirken (Haus rund 3 Menschen hoch). Nur Darstellung, die Spielradien bleiben */
+const FIGK={hum:.72,cav:.76,siege:.84,tank:.95,naval:1,air:1,small:.8,big:1.05};
+function figK(e,rig){const d=UNITS[e.type];if(d.naval)return e.type==='boat'?FIGK.small:1.2;if(d.air)return FIGK.air;if(e.type==='tank'||e.type==='mark1')return FIGK.tank;if(e.type==='cart')return FIGK.cav;if(d.siege)return FIGK.siege;if(d.cls==='cav')return FIGK.cav;return FIGK.hum}
 function r3Make(e,sig){
   const S=R3.S;
-  if(e.kind==='unit'){const rig=buildUnit(e);let sc=(UNITS[e.type].vr||e.r)/7*1.25*(UNITS[e.type].naval?.46:e.type==='tank'||e.type==='mark1'?.72:UNITS[e.type].siege?.7:UNITS[e.type].cls==='cav'?.74:e.type==='worker'?.8:1);if(rig.human)sc=UNITS.worker.vr/7*1.25*.8/* alle Menschen so groß wie der Arbeiter */;rig.g.scale.setScalar(sc*(.94+((e.id*37)%13)/13*.12));const wrap=new THREE.Group();wrap.add(rig.g);return{obj:wrap,rig,ph:Math.random()*6,yaw:-(e.fa||0),sig,flags:[]}}
+  if(e.kind==='unit'){const rig=buildUnit(e);let sc=(UNITS[e.type].vr||e.r)/7*1.25*(UNITS[e.type].naval?.46:e.type==='tank'||e.type==='mark1'?.72:UNITS[e.type].siege?.7:UNITS[e.type].cls==='cav'?.74:e.type==='worker'?.8:1);if(rig.human)sc=UNITS.worker.vr/7*1.25*.8/* alle Menschen so groß wie der Arbeiter */;sc*=figK(e,rig)*(e.big||1);rig.g.scale.setScalar(sc*(.94+((e.id*37)%13)/13*.12));const wrap=new THREE.Group();wrap.add(rig.g);if(e.big){/* Anführer-Fahrzeug der Kampagne: grosse Fahne am Heck */const bx=new THREE.Box3().setFromObject(rig.g);flagPole(wrap,bx.min.x*.8,bx.max.y*.6,bx.min.z*.55,4.6,e.team).rotation.y=Math.PI}return{obj:wrap,rig,ph:Math.random()*6,yaw:-(e.fa||0),sig,flags:[]}}
   if(e.kind==='bld'){M3.curId=e.id;const g=buildBld(e.type,e.r/S*1.05,e.lvl??G.epoch[e.team]/* Aussehen erst nach dem Upgrade */,e.team,e.spec);if(e.empty)g.traverse(o=>{if(o.isMesh){const f=m=>{const c=m.clone();if(c.color)c.color.multiplyScalar(.45);return c};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)}}) /* erschöpfte Mine: dunkel/grau */;if(e.ore&&e.ore!=='stone'&&!e.empty){const tc=new THREE.Color(e.ore==='gold'?0xffd166:0xd08a6a);g.traverse(o=>{if(o.isMesh){const f=m=>{if(!/stone|rock/i.test(m.name||''))return m;const c=m.clone();if(c.color)c.color.lerp(tc,.45);return c};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)}})} /* Eisen-/Goldmine: rötlich bzw. golden getönt */;if(e.type!=='wall'&&e.type!=='gate'&&e.type!=='trench'&&e.type!=='farm')g.add(aoDecal(e.r/S*1.55));if(e.pc&&typeof wallPostModel==='function')wallPostModel(g,e.pc,e.r/S*1.05,G.epoch[e.team],e.team);if(e.spec&&!g.userData.spec&&typeof specModel==='function')specModel(g,e.type,e.spec,e.r/S*1.05,e.team,G.epoch[e.team]);return{obj:g,sig,flags:g.userData.flags||[]}}
-  if(e.kind==='animal'){const rig=buildAnimal(e);const wrap=new THREE.Group();wrap.add(rig.g);return{obj:wrap,rig,ph:Math.random()*6,yaw:-(e.fa||0),sig,flags:[]}}
+  if(e.kind==='animal'){const rig=buildAnimal(e);rig.g.scale.multiplyScalar((ANIMALS[e.type]||{}).ext?FIGK.big:FIGK.small)/* Urtiere riesig, heutige Tiere passend zu den Menschen */;const wrap=new THREE.Group();wrap.add(rig.g);return{obj:wrap,rig,ph:Math.random()*6,yaw:-(e.fa||0),sig,flags:[]}}
   const g=EKMODELS.makeSea(e)||seaModel(e);g.traverse(o=>{if(o.isMesh)o.castShadow=false})/* Fische unter Wasser: Schatten nicht sichtbar, spart Zeichenaufrufe in der Schattenkarte */;return{obj:g,sig,flags:[]}}
 /* Gliederbewegung der Menschen: Gehen (Gegenschwung, Neigen, Wippen), Atmen im Stand, Arbeiten je Werkzeug, Kampf mit Ausholen/Schlag/Rückstoß, Zucken bei Treffern */
 function r3Human(o,e,rig,d,s,sw,work,build,moving,dt,t){
@@ -528,19 +541,22 @@ function r3Unit(o,e,h,dt,t){
     if(rig.gltf){
       /* Treffer-Reaktion (auch für glTF-Figuren): Leben gesunken → o.fl; kurzer Rückstoss (unten) + Zuck-Clip (animate, nicht mitten im eigenen Schlag) */
       if(o.hp===undefined)o.hp=e.hp;if(e.hp<o.hp-.5&&G.t-(o.hitAt||-9)>.35){o.fl=.3;o.hitAt=G.t}o.hp=e.hp;o.fl=Math.max(0,(o.fl||0)-dt);
-      const kd=wkKind(e),near=cam.z>=.8,hunt=!!rig.wp&&near&&kd==='hunt'&&e.state==='attack'&&!moving&&d.gather&&G.t-(e.swing||-9)<2.6;/* Arbeiter jagt mit dem Speer */
+      const kd=wkKind(e),near=EGO.on||cam.z>=.8,hunt=!!rig.wp&&near&&kd==='hunt'&&e.state==='attack'&&!moving&&d.gather&&G.t-(e.swing||-9)<2.6;/* Arbeiter jagt mit dem Speer */
       const swA=G.t-(e.swing||-9),wind=e.state==='attack'&&!moving&&e.cd>0&&e.cd<.55&&d.cd>.6;/* Ausholen schon vor dem Schlag (Takt = Abklingzeit) */
-      const wantW=!hunt&&((e.state==='attack'&&(swA<1||wind))||(!moving&&G.t-(e.healT||-9)<.6))?'attack':(work||build||hunt)?'work':moving?'walk':'idle';
+      let wantW=!hunt&&((e.state==='attack'&&(swA<1||wind))||(!moving&&G.t-(e.healT||-9)<.6))?'attack':(work||build||hunt)?'work':moving?'walk':'idle';
+      /* Jubel: Kampf vorbei, kein Feind mehr in Sicht → die meisten reissen die Waffe hoch (einmal je Kampf) */
+      if(rig.acts.jubel&&e.swing&&e.swing!==o.chS&&!d.gather&&!d.passive&&wantW==='idle'&&e.state==='idle'&&swA>1.1+(e.id%7)*.12&&swA<6){o.chS=e.swing;if(e.id%4){o.ch=G.t+1.6;const q=R3.chq=(R3.chq||[]).filter(t=>G.t-t<1.3&&t<=G.t);q.push(G.t);if(q.length===4)sfx('cheer',e);else if(e.id%4===1)sfx('yell',e)}}
+      if(o.ch>G.t&&wantW==='idle')wantW='jubel';
       const wp=rig.wp&&near?wkPhase(o,e,kd,dt,wantW,hunt,d):null;if(wantW!=='work')o.pg=undefined;
       /* Fernsicht: kleine Figuren (unter ~30 Pixel Höhe, weit herausgezoomt) rechnen ihr Skelett nur jedes 2. (unter ~18 Pixel jedes 3.) Bild, versetzt nach Nummer, mit der angesammelten Zeit; bei Wechsel der Tätigkeit sofort */
       const hpx=R3.k*25,thr=Math.max(hpx<18?3:hpx<30?2:1,wantW==='idle'&&!(o.fl>0)?2:1,wantW==='walk'&&hpx<45?2:1)/* Leerlauf-Atmen braucht keine 60 Hz; kleine gehende Figuren auch nicht */;o.ad=(o.ad||0)+dt;
       if(thr<2||o.lw!==wantW||(R3.fn+e.id)%thr===0||o.ad>.12){const adt=o.ad;o.ad=0;o.lw=wantW;
-      EKMODELS.animate(rig,wantW,adt,moving?Math.max(.6,d.spd/60):1,kd,{v:moving?d.spd*(e.spk||1)*(e.rage>G.t?RAGE.spd:1)/10/(obj.scale.x||1):0,hit:o.fl>.2&&!(swA<.45||wind),atk:wantW==='attack'&&e.state==='attack'?{s:swA,cd:e.cd||0,per:d.cd}:null,fight:(e.state==='attack'||e.state==='amove')&&!d.gather&&e.type!=='worker',
-        near,ph:wp?wp.ph:undefined,n:o.wn||0,cv:e.carry>0&&e.state==='return',ct:e.ctype})}
+      EKMODELS.animate(rig,wantW,adt,moving?Math.max(.6,d.spd/60):1,kd,{v:moving?d.spd*(e.spk||1)*(e.rage>G.t?RAGE.spd:1)/10/(rig.g.scale.x||1):0,hit:o.fl>.2&&!(swA<.45||wind),atk:wantW==='attack'&&e.state==='attack'?{s:swA,cd:e.cd||0,per:d.cd}:null,fight:(e.state==='attack'||e.state==='amove')&&!d.gather&&e.type!=='worker',
+        near,takt:!d.gather&&!d.passive&&!!rig.human,ph:wp?wp.ph:undefined,n:o.wn||0,cv:e.carry>0&&e.state==='return',ct:e.ctype})}
       e._wi=!!(wp&&rig.wp.cur&&(kd==='chop'||kd==='mine'));/* Späne kommen dann vom Aufprall (r3Impact), nicht vom Takt in render.js */
       if(wp&&wp.imp)r3Impact(o,e,kd,rig);
       /* Figur tritt beim Arbeiten bis auf Griffweite an Baum/Strauch heran (nur Darstellung, die Spielposition bleibt) */
-      let sh=0;if(wp&&rig.wp.cur&&(kd==='chop'||kd==='pick'||kd==='mine')){const nd=G.byId.get(e.tid);if(nd){const dd=Math.hypot(nd.x-e.x,nd.y-e.y)/S,gap=kd==='chop'?1.35:kd==='pick'?1.9:nd.r/S*.9+1;sh=Math.max(kd==='pick'?-1.3:-.3,Math.min(1.1,dd-gap))}}
+      let sh=0;if(wp&&rig.wp.cur&&(kd==='chop'||kd==='pick'||kd==='mine')){const nd=G.byId.get(e.tid);if(nd){const dd=Math.hypot(nd.x-e.x,nd.y-e.y)/S,fk=FIGK.hum,gap=kd==='chop'?.35+fk:kd==='pick'?.5+1.4*fk:nd.r/S*.9+fk;sh=Math.max(kd==='pick'?-1.3:-.3,Math.min(1.5,dd-gap))}}
       o.sh=(o.sh||0)+(sh-(o.sh||0))*Math.min(1,dt*3)}
     else if(rig.horse){rig.legs.forEach((l,i)=>l.rotation.z=(i%2?s:-s)*.7);const rd=rig.rider;rd.arms[1].rotation.z=.2+sw*.6}
     else if(rig.wheels){if(rig.load){rig.load.visible=(e.carry||0)>0;if(rig.loadMat&&rig.lc!==e.ctype){rig.lc=e.ctype;rig.loadMat.color.set({stone:0x8a8278,iron:0x8a4e3a,gold:0xe8c048}[e.ctype]||0x8a8278);if(rig.loadMat.metalness!==undefined)rig.loadMat.metalness=e.ctype==='gold'?.7:e.ctype==='iron'?.3:0}}if(rig.pusher&&moving){const p=rig.pusher,s=Math.sin(G.t*9);(p.legs||[]).forEach((l,i)=>l.rotation.z=(i?s:-s)*.5)}if(moving)rig.wheels.forEach(w=>w.rotation[w.userData.axis||'y']+=dt*3.2*(d.spd/40));if(rig.log)rig.log.position.x=sw*.9;if(rig.arm)rig.arm.rotation.z=-sw*1.8;if(rig.barrel)rig.barrel.position.x=.1-sw*.35}
@@ -561,7 +577,9 @@ function r3Unit(o,e,h,dt,t){
   if(wake){o.wk=(o.wk||0)-dt;if(o.wk<=0){o.wk=.13;const q=r3.smoke.pool.find(p=>!p.on);if(q){const R=e.r/S;q.on=true;q.age=0;q.life=1.5+R*.25;q.vx=0;q.vy=0;q.vz=0;q.s0=R*.5;q.s1=R*2.2;q.a0=.5;q.m.color.setHex(0xf2f9ff);q.sp.position.set(e.x/S-Math.cos(e.fa)*R*.95,-.33,e.y/S-Math.sin(e.fa)*R*.95);q.sp.visible=true}}}
   /* Rückstoss beim Treffer: Figur weicht kurz nach hinten (nur Darstellung), schnell hin, weich zurück */
   const rc=rig.gltf&&o.fl>0&&!rig.ship&&!d.siege?Math.sin(Math.min(1,o.fl/.3)*Math.PI)*(rig.horse?.16:.26):0;
-  obj.position.set(e.x/S+(o.sh?Math.cos(e.fa)*o.sh:0)-Math.cos(e.fa)*rc,y,e.y/S+(o.sh?Math.sin(e.fa)*o.sh:0)-Math.sin(e.fa)*rc);obj.rotation.y=o.yaw;
+  /* Geschütze und Panzer: Rückstoß beim Schuss (schnell zurück, langsam vor), Rohr wippt hoch */
+  let rk=0;if(d.siege&&d.ranged&&rig.gltf&&(e.lvl||0)>=4){const a=G.t-(e.swing||-9),T=/tank|mark1|renault|carro/.test(e.type)?.16:.34;if(a<1.6)rk=T*(a<.07?a/.07:Math.exp(-(a-.07)*3.2));if(rk||o.rk){rig.g.rotation.z=rk*.16;o.rk=rk}}
+  obj.position.set(e.x/S+(o.sh?Math.cos(e.fa)*o.sh:0)-Math.cos(e.fa)*(rc+rk),y,e.y/S+(o.sh?Math.sin(e.fa)*o.sh:0)-Math.sin(e.fa)*(rc+rk));obj.rotation.y=o.yaw;
 }
 function r3Animal(o,e,h,dt,t){const S=R3.S,rig=o.rig,moving=G.t-(e.mvT||-9)<.2;let dy=-e.fa-o.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));o.yaw+=dy*Math.min(1,dt*10);if(moving)o.ph+=dt*(6+UNITS_A(e).spd*.05);const s=Math.sin(o.ph);
   if(rig.gltf){EKMODELS.animate(rig,e.state==='graze'?'work':(e.swing&&G.t-e.swing<.8)?'attack':moving?'walk':'idle',dt,moving?1.4:1);if(!rig.mixer)rig.g.rotation.z=moving?Math.sin(o.ph)*.06:0}
@@ -575,7 +593,7 @@ function r3TeamMarks(arr,mode){
   if(!R3.tm){R3.tm=[0,1].map(i=>{const g=i?new THREE.RingGeometry(.84,1,4,1,Math.PI/4).rotateX(-Math.PI/2):new THREE.RingGeometry(.9,1,40).rotateX(-Math.PI/2);const m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),TM_MAX);m.renderOrder=3;m.frustumCulled=false;m.count=0;m.setColorAt(0,_tmC.set('#fff'));r3.scene.add(m);return m})}
   const S=R3.S,n=[0,0];
   for(const e of arr){const i=e.team===0?0:1,m=R3.tm[i];if(n[i]>=TM_MAX)continue;
-    const rr=(e.r+(e.kind==='bld'?3:2))/S*(i?1.12:1);_tmP.set(e.x/S,hAt(e.x,e.y)+.12,e.y/S);_tmS.set(rr,1,rr);_tmM.compose(_tmP,_tmQ,_tmS);m.setMatrixAt(n[i],_tmM);
+    const rr=(e.r*(e.kind==='unit'?.85:1)+(e.kind==='bld'?3:e.kind==='unit'?0:2))/S*(i?1.12:1);_tmP.set(e.x/S,hAt(e.x,e.y)+.12,e.y/S);_tmS.set(rr,1,rr);_tmM.compose(_tmP,_tmQ,_tmS);m.setMatrixAt(n[i],_tmM);
     _tmC.set(shadeHex(TC[e.team]||'#ffffff',.18));m.setColorAt(n[i],_tmC);n[i]++}
   for(const i of[0,1]){const m=R3.tm[i];m.count=mode==='off'?0:n[i];m.material.opacity=mode==='strong'?.95:.6;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}}
 /* ---------- Auswahlringe am Boden ---------- */
@@ -613,7 +631,7 @@ function r3Frame(list,rings,dt){r3Dyn(dt);
     u.uT.value=t;u.uI.value=k*1.5;u.uIce.value=R3.ice||0;u.uSun.value=smooth3(-.05,.25,el);u.uL.value.set(R3.sd[0]/sdl,R3.sd[1]/sdl,R3.sd[2]/sdl);u.uSunC.value.copy(r3.sun.color).lerp(TC1.setRGB(1,1,1),.35);
     /* Helligkeit des Wassers folgt dem Licht (Tageszeit, Jahreszeit); der Shader ist unbeleuchtet */u.uLit.value=Math.max(.15,Math.min(1.15,(r3.sun.intensity*Math.max(0,el)+r3.hemi.intensity*.9)/2.9));
     u.uSky.value.copy(SKY.hor).multiplyScalar(ENVK.v)}
-  FLORA.tick(t);TER.frame(dt);SURF.frame();
+  FLORA.tick(t);BIRD.tick(dt);TER.frame(dt);SURF.frame();
   {const V=R3.view,N=R3.nodeV,ck=Math.round(cam.yaw*12)+','+Math.round(cam.pitch*12);if(ck!==R3.camK){R3.camK=ck;R3.nodeT=0}if(Math.abs(Math.log(cam.z/(R3.nodeZ||cam.z)))>.02)R3.nodeT=0;if(V&&N&&(Math.abs((V.x0+V.x1)/2-N.x)>70||Math.abs((V.y0+V.y1)/2-N.y)>70||Math.abs((V.x1-V.x0)-N.w)>150))R3.nodeT=0}
   r3Lod();R3.nodeT-=dt;R3.gsT=(R3.gsT||0)-dt;if(R3.nodeT<=0){R3.nodeT=R3.apBusy?.06:.4;r3Nodes();if(R3.gsT<=0){R3.gsT=.4;r3GrassShade()}else r3GrassView()}else r3GrassView();if(FALL.length)r3Fall(G.paused?0:dt*Math.min(3,G.speed||1));if(SHK.size)r3Shake(dt)
   if(typeof WPOSE!=='undefined')WPOSE.n=0;R3.fn=(R3.fn||0)+1;r3Sync(list,dt,t);if(EGO.on)EGO.hide();r3Smoke(Math.min(dt,.1),t);r3Fire(Math.min(dt,.1),t);r3Lamps(Math.min(dt,.1),t);r3Proj();r3Weather(Math.min(dt,.1),t);r3RainFx(Math.min(dt,.1),t);
@@ -647,9 +665,9 @@ function r3Post(dt){const key=r3PostKey();if(!key){if(R3.post)r3PostDrop();retur
   P.comp.render(dt);return true}
 /* Höhe einer Figur/eines Gebäudes über dem Boden in Spielpixeln (für Lebensbalken, Marker) */
 function entH(e){
-  if(e.kind==='unit'){const t=e.type,d=UNITS[t];return d.air?60:d.naval?(t==='galleon'?55:40):t==='knight'?46:d.siege?(t==='ram'?30:34):e.r/7*25}
+  if(e.kind==='unit'){const t=e.type,d=UNITS[t];return d.air?60:d.naval?(t==='galleon'?55:40):d.cls==='cav'?34:d.siege?(t==='ram'?26:30):19}
   if(e.kind==='bld'){const o=R3.reg.get(entKey(e,false));return o&&o.obj.userData.h?o.obj.userData.h*R3.S:e.r*2.4}
-  if(e.kind==='animal')return ANIMALS[e.type].h||26;
+  if(e.kind==='animal')return(ANIMALS[e.type].h||26)*(ANIMALS[e.type].ext?FIGK.big:FIGK.small);
   return e.r*({tree:3.6,bush:1.5,stone:1.1,iron:1.1,gold:1.1}[e.type]||1)}
 
 /* Skelette ausgestorbener Tiere (Mammut, Säbelzahntiger): liegen dauerhaft am Boden, sobald das Tier umgefallen ist */
@@ -750,30 +768,42 @@ function r3ProjInit(){
   const balls=new THREE.InstancedMesh(new THREE.SphereGeometry(.26,10,8),new THREE.MeshStandardMaterial({color:0x2b2b30,roughness:.7,metalness:.3}),120);balls.count=0;balls.frustumCulled=false;balls.castShadow=false;
   const trac=new THREE.InstancedMesh(new THREE.BoxGeometry(.05,.05,1.2),new THREE.MeshBasicMaterial({color:0xfff2b0,fog:false}),150);trac.count=0;trac.frustumCulled=false;
   r3.scene.add(arrows,balls,trac);r3.proj={arrows,balls,trac,o:new THREE.Object3D(),v:new THREE.Vector3()}}
+let PROJN=0;const projId=p=>p.n||(p.n=++PROJN),PULVER=/^(cannon|howitzer|tank|galleon|ironclad|bertha|bomber|skoda|mark1|renault|carro)$/;
+/* Mündungsfeuer und Rauch an der Waffe, Einschlag grosser Geschosse: Erdfontäne, Wassersäule oder Splitter */
+function r3Muzzle(p,su){const pw=su&&PULVER.test(su.type),R=Math.random,c=Math.cos(p.a||su.fa||0),s=Math.sin(p.a||su.fa||0),d=(su.r||6)*(pw?1.5:1.1)+(pw?6:7),x=su.x+c*d,y=su.y+s*d,z=pw?13:12.5,k=pw?3:1;
+  for(let i=0;i<2+k*2;i++)addPart('spark',x,y,z,c*(40+R()*60)*k*.6+(R()-.5)*22,s*(40+R()*60)*k*.6+(R()-.5)*22,(R()-.3)*16,.09+R()*.09,pw?2.2:1.1,'255,214,140');
+  for(let i=0;i<k*2;i++)addPart('dust',x+c*i*2,y+s*i*2,z,c*(12+R()*22)*k*.5+(R()-.5)*8,s*(12+R()*22)*k*.5+(R()-.5)*8,5+R()*5,.8+R()*.6*k,pw?7:3,'214,210,204')}
+function r3Impact3(q){const R=Math.random,x=q.x,y=q.y,w=terrAt(x,y)<2;
+  if(w){for(let i=0;i<12;i++){const a=R()*6.283,v=4+R()*16;addPart('dust',x,y,1,Math.cos(a)*v,Math.sin(a)*v,45+R()*45,.9+R()*.4,3.5+R()*3,'228,240,246')}sfx('splash',{kind:'unit',team:0,x,y});return}
+  const n=q.pw?1:.6;if(q.pw)for(let i=0;i<9;i++){const a=R()*6.283,v=18+R()*50;addPart('spark',x,y,5,Math.cos(a)*v,Math.sin(a)*v,20+R()*60,.25+R()*.3,1.8,'255,196,96')}
+  for(let i=0;i<14*n;i++){const a=R()*6.283,v=14+R()*40;addPart('chip',x,y,3,Math.cos(a)*v,Math.sin(a)*v,50+R()*75,1,2,R()<.5?'92,74,52':'120,104,80');PARTS[PARTS.length-1].big=1.4+R()*2}
+  for(let i=0;i<13*n;i++){const a=R()*6.283,v=6+R()*22;addPart('dust',x,y,3+R()*6,Math.cos(a)*v,Math.sin(a)*v,18+R()*26,1.3+R()*.9,10+R()*7,q.pw?'104,92,78':'150,132,106')}
+  TER.crater(x+(R()-.5)*14,y+(R()-.5)*14,(q.pw?11+R()*7:7+R()*2),q.pw);
+  if(OPT.shake!==false)RUIN.beben=Math.min(1,RUIN.beben+Math.max(0,1-Math.hypot(x-cam.x,y-cam.y)/420)*(q.pw?.16:.07))}
 function r3Proj(){
   if(!R3.ok){R3.proj3=false;return}const P=r3.proj||(r3ProjInit(),r3.proj),Sc=R3.S,on=!!(G&&G.proj)&&!R3.saverOn;R3.proj3=on;
   let na=0,nb=0,nt=0;const o=P.o;
+  const run=on&&!G.paused&&!G.netPause,PL=R3.prL||(R3.prL=new Map());if(R3.prG!==G){PL.clear();R3.prG=G}R3.prN=(R3.prN||0)+1;
   if(on)for(const p of G.proj){if(p.dead)continue;const egT=EGO.on&&EGO.e&&p.free&&p.src===EGO.e.id;if(egT)continue;/* Ego-Freischuss zeichnet render.js weiter als Spur */
     let tx,ty;if(p.free){tx=p.tx;ty=p.ty}else{const t=G.byId.get(p.tid);if(!t)continue;tx=t.x;ty=t.y}
-    if(p._s==null){p._s=[p.x,p.y];p._d0=Math.max(1,Math.hypot(tx-p.x,ty-p.y));const sb=G.byId.get(p.src);p._h0=sb?(sb.kind==='bld'?entH(sb)*.8/Sc:1.6):1.6;if(p.gun)p._h0=1.3}
+    if(p._s==null){p._s=[p.x,p.y];p._d0=Math.max(1,Math.hypot(tx-p.x,ty-p.y));const sb=G.byId.get(p.src);p._h0=sb?(sb.kind==='bld'?entH(sb)*.8/Sc:1.6):1.6;if(p.gun)p._h0=1.3;if(sb&&run&&sb.kind==='unit'&&(p.gun||PULVER.test(sb.type))&&shown(sb))r3Muzzle(p,sb);p._pw=!!(sb&&PULVER.test(sb.type))}
+    if(p.big){const n=projId(p),q=PL.get(n)||{};q.x=tx;q.y=ty;q.pw=p._pw;q.f=R3.prN;q.d=Math.hypot(tx-p.x,ty-p.y);PL.set(n,q)}
     const rem=Math.hypot(tx-p.x,ty-p.y),f=Math.max(0,Math.min(1,1-rem/p._d0)),big=!!p.big,gun=!!p.gun;
     const arc=gun?0:Math.min(big?9:6,p._d0/Sc*(big?.45:.22)),h0=hAt(p._s[0],p._s[1])+p._h0,h1=hAt(tx,ty)+(p.free?.3:1.1),y=h0+(h1-h0)*f+arc*4*f*(1-f),dy=(h1-h0)/p._d0*Sc+arc*4*(1-2*f)/p._d0*Sc/* Steigung je Welteinheit */;
     o.position.set(p.x/Sc,y,p.y/Sc);P.v.set(Math.cos(p.a),dy,Math.sin(p.a)).normalize();o.lookAt(o.position.x+P.v.x,o.position.y+P.v.y,o.position.z+P.v.z);
-    if(big){o.scale.setScalar(1.3);o.updateMatrix();if(nb<120)P.balls.setMatrixAt(nb++,o.matrix)}
+    if(big){o.scale.setScalar(p._pw?.5:.85);o.updateMatrix();if(nb<120)P.balls.setMatrixAt(nb++,o.matrix)}
     else if(gun){o.scale.setScalar(1);o.updateMatrix();if(nt<150)P.trac.setMatrixAt(nt++,o.matrix)}
     else{o.scale.setScalar(1);o.updateMatrix();if(na<300)P.arrows.setMatrixAt(na++,o.matrix)}}
+  for(const[n,q]of PL)if(q.f!==R3.prN){PL.delete(n);if(run&&q.d<90&&fogVis[fogIdx(q.x,q.y)]===1)r3Impact3(q)}
   if(P.arrows.count||na){P.arrows.count=na;P.arrows.instanceMatrix.needsUpdate=true}if(P.balls.count||nb){P.balls.count=nb;P.balls.instanceMatrix.needsUpdate=true}if(P.trac.count||nt){P.trac.count=nt;P.trac.instanceMatrix.needsUpdate=true}}
 
 /* Einschlag (Lebensverlust einer sichtbaren Einheit/eines Tiers/Gebäudes): kurze helle Funken bzw. Splitter aus dem Flammen-Pool (fliegen weg und fallen) und ein kleiner Staubhauch aus dem Rauch-Pool.
    Einheiten: weisslich-gelbe Funken auf Brusthöhe; Gebäude: graue Steinsplitter und brauner Staub an der Wand zur Angreiferseite (unbekannt → zufällig). Nur Darstellung, nur bei Grafik ≥ Mittel. */
 function r3Hit(e,o,h){
-  if(!R3.ok||R3.saverOn||!GQ[gfxQ].smoke||(G.paused||G.netPause))return;const F=r3.fire||(r3FireInit(),r3.fire),Sc=R3.S,bld=e.kind==='bld';
-  if(!r3.smoke)r3SmokeInit();const R=e.r/Sc,top=bld?((o.obj.userData.h)||R*2):(o.obj.userData.h||2),n=bld?5:4,a0=Math.random()*6.283;
-  const px=e.x/Sc+(bld?Math.cos(a0)*R*.8:0),pz=e.y/Sc+(bld?Math.sin(a0)*R*.8:0),py=h+(bld?top*(.2+Math.random()*.5):1.1);
-  for(let i=0;i<n;i++){const q=F.pool.find(p=>!p.on);if(!q)break;const a=Math.random()*6.283,v=1.5+Math.random()*2.5;
-    q.on=true;q.hit=1;q.age=0;q.life=.28+Math.random()*.22;q.vx=Math.cos(a)*v;q.vz=Math.sin(a)*v;q.vy=1.5+Math.random()*2.5;q.s=bld?.22+Math.random()*.12:.18+Math.random()*.1;q.ph=0;q.m.rotation=0;
-    q.m.color.setHex(bld?0xbdb6a8:0xfff2c0);q.m.opacity=.95;q.sp.scale.set(q.s,q.s,1);q.sp.position.set(px,py,pz);q.sp.visible=true}
-  const s=r3.smoke.pool.find(p=>!p.on);if(s){s.on=true;s.age=0;s.life=bld?1.3:.8;s.vx=.2;s.vy=bld?.9:.6;s.vz=0;s.s0=bld?R*.5:.35;s.s1=bld?R*1.4+.8:1.1;s.a0=bld?.5:.3;s.m.color.setHex(bld?0x9a8468:0xb8ad98);s.sp.position.set(px,py-.2,pz);s.sp.visible=true}}
+  if(!R3.ok||R3.saverOn||(G.paused||G.netPause))return;const R=Math.random,bld=e.kind==='bld',a0=R()*6.283,ep=e.lvl||0;
+  if(bld){const top=((o.obj.userData.h)||e.r/R3.S*2)*R3.S,x=e.x+Math.cos(a0)*e.r*.8,y=e.y+Math.sin(a0)*e.r*.8,z=top*(.15+R()*.5),c=ep>=3?'158,150,138':'132,98,62';
+    for(let i=0;i<4;i++)addPart('chip',x,y,z,Math.cos(a0)*(15+R()*35)+(R()-.5)*24,Math.sin(a0)*(15+R()*35)+(R()-.5)*24,20+R()*40,.8,2,c);for(let i=0;i<2;i++)addPart('dust',x,y,z,Math.cos(a0)*8,Math.sin(a0)*8,5,1.1,5,'160,142,116')}
+  else{const z=(o.obj.userData.h||2)*R3.S*.55;for(let i=0;i<4;i++){const a=R()*6.283;addPart('spark',e.x,e.y,z,Math.cos(a)*(14+R()*26),Math.sin(a)*(14+R()*26),14+R()*34,.22+R()*.18,1,'255,214,130')}addPart('dust',e.x,e.y,z*.7,(R()-.5)*8,(R()-.5)*8,3,.6,2,'176,160,136')}}
 
 /* Leuchten (Bloom): verkleinerte Kopie des Bildes liegt weichgezeichnet und aufgehellt per „Bildschirm“-Überblendung über der Welt – helle Stellen (Sonnenlicht auf Wasser, Fenster, Feuer) strahlen sanft nach.
    Billiger Ersatz für eine echte Nachbearbeitung; abschaltbar im Menü (Grafik). */

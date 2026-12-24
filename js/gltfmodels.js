@@ -25,6 +25,29 @@ const EKMODELS=(()=>{
   const bldVar=(en,id)=>en&&en.variants&&en.variants.length?Object.assign({},en,en.variants[(id|0)%en.variants.length]):en;
   function has(kind,type,ep){return !!entryFor(kind,type,ep)}
   /* Material mit „Team“ im Namen → Spielerfarbe (je Team ein eigenes Material); alle anderen: schwache Himmelsspiegelung wie im Rest des Spiels */
+  /* Kantige Low-Poly-Körper abrunden (manifest.rund: Liste von Dateien): glatte Normalen über alle Teilnetze hinweg, jedes Dreieck wird geviertelt und die neuen
+     Punkte werden zur Rundung hin verschoben (Phong-Tessellation). Skelett-Gewichte werden gemittelt, Animationen bleiben unverändert. Einmal je Datei beim Laden. */
+  function rund(gl){
+    const M=[];gl.scene.updateMatrixWorld(true);gl.scene.traverse(o=>{if(o.isMesh&&o.geometry.attributes.position&&!M.some(m=>m.geometry===o.geometry))M.push(o)});if(!M.length)return;
+    const q=1e3/(new THREE.Box3().setFromObject(gl.scene).getSize(new THREE.Vector3()).length()||1),loc=[],NS=new Map(),a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+    const inv=M[0].matrixWorld.clone().invert();
+    const get=(at,i)=>{const r=[];for(let k=0;k<at.itemSize;k++)r.push(at.getComponent(i,k));return r};
+    for(const m of M){const g=m.geometry,P=g.attributes.position,X=new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld),n=P.count,ix=g.index?[...g.index.array]:[...Array(n).keys()],key=[],V=[];
+      const sc=new THREE.Vector3().setFromMatrixScale(M[0].matrixWorld).x;
+      for(let i=0;i<n;i++){const v=new THREE.Vector3().fromBufferAttribute(P,i);V.push(v);a.copy(v).applyMatrix4(X).multiplyScalar(sc*q);key.push(Math.round(a.x)+','+Math.round(a.y)+','+Math.round(a.z))}
+      for(let t=0;t<ix.length;t+=3){a.copy(V[ix[t]]).applyMatrix4(X);b.copy(V[ix[t+1]]).applyMatrix4(X).sub(a);c.copy(V[ix[t+2]]).applyMatrix4(X).sub(a);const N=b.clone().cross(c);for(let k=0;k<3;k++){const kk=key[ix[t+k]];(NS.get(kk)||NS.set(kk,new THREE.Vector3()).get(kk)).add(N)}}
+      loc.push({m,g,ix,key,V,Xi:new THREE.Matrix3().getNormalMatrix(X.clone().invert())})}
+    for(const L of loc){const{g,ix,key,V}=L,A=g.attributes,ng=new THREE.BufferGeometry(),out={},names=Object.keys(A).filter(n=>n!=='normal');for(const n of[...names,'normal'])out[n]=[];
+      const N=key.map(k=>NS.get(k).clone().applyMatrix3(L.Xi).normalize()),map=new Map(),idx=[];let cnt=0;
+      const put=(id,f)=>{let r=map.get(id);if(r===undefined){r=cnt++;map.set(id,r);f()}return r};
+      const vert=i=>put('v'+i,()=>{for(const n of names)out[n].push(...get(A[n],i));out.normal.push(N[i].x,N[i].y,N[i].z)});
+      const edge=(i,j)=>put(i<j?i+'_'+j:j+'_'+i,()=>{const mid=V[i].clone().add(V[j]).multiplyScalar(.5),pi=mid.clone().addScaledVector(N[i],-a.copy(mid).sub(V[i]).dot(N[i])),pj=mid.clone().addScaledVector(N[j],-a.copy(mid).sub(V[j]).dot(N[j])),p=mid.lerp(pi.add(pj).multiplyScalar(.5),N[i].dot(N[j])>.1?.6:0),nn=N[i].clone().add(N[j]).normalize();
+        for(const n of names){if(n==='position')out[n].push(p.x,p.y,p.z);else if(n==='skinIndex')continue;else if(n==='skinWeight'){const w=new Map();for(const v of[i,j])for(let k=0;k<4;k++){const x=A.skinWeight.getComponent(v,k);if(x>0){const h=A.skinIndex.getComponent(v,k);w.set(h,(w.get(h)||0)+x)}}
+            const s=[...w].sort((x,y)=>y[1]-x[1]).slice(0,4),t=s.reduce((x,y)=>x+y[1],0)||1;for(let k=0;k<4;k++){out.skinIndex.push(s[k]?s[k][0]:0);out.skinWeight.push(s[k]?s[k][1]/t:0)}}
+          else{const x=get(A[n],i),y=get(A[n],j);for(let k=0;k<x.length;k++)out[n].push((x[k]+y[k])/2)}}
+        out.normal.push(nn.x,nn.y,nn.z)});
+      for(let t=0;t<ix.length;t+=3){const[i,j,k]=[ix[t],ix[t+1],ix[t+2]],x=vert(i),y=vert(j),z=vert(k),e=edge(i,j),f=edge(j,k),h=edge(k,i);idx.push(x,e,h,e,y,f,h,f,z,e,f,h)}
+      for(const n in out)ng.setAttribute(n,n==='skinIndex'?new THREE.Uint16BufferAttribute(out[n],4):new THREE.Float32BufferAttribute(out[n],n==='normal'?3:A[n].itemSize));ng.setIndex(idx);L.m.geometry=ng;const mm=[].concat(L.m.material);for(const x of mm)x.flatShading=false}}
   function prepare(root,team){
     root.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;
       const fix=m=>{if(!m)return m;if(/team|farbe/i.test(m.name||'')){const k=m.uuid+':'+team;let c=teamMats.get(k);if(!c){c=m.clone();c.color.set(TC[team]);c.name=m.name;teamMats.set(k,c)}return c}
@@ -85,7 +108,7 @@ const EKMODELS=(()=>{
         act.stop();const tracks=[];for(const b of order)if(map.has(b))tracks.push(new THREE.QuaternionKeyframeTrack(b.name+'.quaternion',times,qs.get(b)));
         for(const b of order)if(map.has(b))tracks.push(new THREE.VectorKeyframeTrack(b.name+'.position',times,ps.get(b)));out.set(name,new THREE.AnimationClip('UAL:'+name,clip.duration,tracks))}}
     catch(err){console.warn('UAL-Übertragung',err)}return out}
-  function pickClip(clips,names,re){for(const n of names||[]){if(n&&n.startsWith('UAL:')&&curGl){const c=ualFor(curGl).get(n.slice(4));if(c)return c;continue}const c=clips.find(c=>c.name===n||c.name.split('|').pop()===n);if(c)return c}return clips.find(c=>re.test(c.name))}
+  function pickClip(clips,names,re){for(const n of names||[]){if(n&&n.startsWith('UAL:')&&curGl){const own=clips.find(c=>c.name===n);if(own)return own;const c=ualFor(curGl).get(n.slice(4));if(c)return c;continue}const c=clips.find(c=>c.name===n||c.name.split('|').pop()===n);if(c)return c}return clips.find(c=>re.test(c.name))}
   /* Umbauen eines Modells ohne neue Datei: Material einfärben (tint), Teile verstecken (hide), Waffen/Werkzeuge in die Hände (hand/off), Fell-Hüftrock (pelt).
      So wird aus der nackten Basisfigur ein Steinzeit-Jäger, aus der Mittelalterfigur ein Speerträger usw. Siehe MODELLE.md. */
   function findBone(root,re){let f=null;root.traverse(o=>{if(!f&&o.isBone&&re.test(o.name))f=o});return f}
@@ -102,7 +125,10 @@ const EKMODELS=(()=>{
     root.traverse(o=>{if(!o.isMesh)return;const f2=m=>{if(!m.map)return m;const n=m.clone();n.map=t;n.needsUpdate=true;return n};o.material=Array.isArray(o.material)?o.material.map(f2):f2(o.material)})}
   /* Materialfarbe nach Materialname setzen (bei Texturen = abdunkeln/tönen), je Material+Farbe nur einmal geklont: {"People_texture_map":"#d0c8c0"} */
   const tintCache=new Map(),natCache=new Map();
-  function tintMats(root,map){root.traverse(o=>{if(!o.isMesh)return;const f=m=>{const c=m&&map[m.name];if(!c)return m;const k=m.uuid+c;let n=tintCache.get(k);if(!n){n=m.clone();n.color.set(c);n.name=m.name;tintCache.set(k,n)}return n};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)})}
+  /* Fahnentuch bekam sonst Dachziegel (Material „Celing“): umbenennen, dann ist es Leinen */
+  const stoffM=(o,n)=>{if(n)o.traverse(x=>{if(x.isMesh&&x.material.name===n){x.material=x.material.clone();x.material.name='Main'}})};
+  const teamHell=n=>n.color.lerp(new THREE.Color(1,1,1),.14).multiplyScalar(3.4);
+  function tintMats(root,map,team){root.traverse(o=>{if(!o.isMesh)return;const f=m=>{let c=m&&map[m.name];if(!c)return m;const hell=c==='team+'/* Teamfarbe auf dunkler Foto-Textur (Segel): heller */;if(c==='team'||hell)c=typeof TC!=='undefined'&&TC[team||0]||'#3f6fb5';const k=m.uuid+c+(hell?'+':'');let n=tintCache.get(k);if(!n){n=m.clone();n.color.set(c);if(hell)teamHell(n);n.name=m.name;tintCache.set(k,n)}return n};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)})}
   function dress(root,wrap,en,k,team,u){
     const id=(u&&u.id)||0;
     const hide=(en.hide||[]).concat(en.hand||en.left?['^Sword']:[]);/* eigene Waffe → eingebautes Schwert (Sword, Sword_1 …) weg */
@@ -110,7 +136,7 @@ const EKMODELS=(()=>{
       if(hide.some(h=>new RegExp(h,'i').test(o.name))){o.visible=false;return}
       if(en.tint||en.skins||en.hairs){const sk=en.skins?en.skins[id%en.skins.length]:null,hr=en.hairs?en.hairs[(id>>1)%en.hairs.length]:null;
         /* Haut je Figur verschieden (Material Skin oder Farbe 'skin' = barfuss/nackte Beine), Haare/Augenbrauen aus 'hairs' */
-        const f=m=>{let c=en.tint&&en.tint[m.name];if(sk&&(c==='skin'||(/^(M_Main|M_Joints|Skin)$/.test(m.name))))c=sk;if(hr&&/^(Hair|Eyebrows|Moustache)$/.test(m.name))c=hr;if(c==='team')c=TC[team];if(!c)return m;const n=m.clone();n.color.set(c);n.name=m.name;return n};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)}})}
+        const f=m=>{let c=en.tint&&en.tint[m.name];if(sk&&(c==='skin'||(/^(M_Main|M_Joints|Skin)$/.test(m.name))))c=sk;if(hr&&/^(Hair|Eyebrows|Moustache)$/.test(m.name))c=hr;const hell=c==='team+';if(c==='team'||hell)c=TC[team];if(!c)return m;const n=m.clone();n.color.set(c);if(hell)teamHell(n);n.name=m.name;return n};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)}})}
     if(en.tintAll){root.traverse(o=>{if(!o.isMesh)return;const f=m=>{const n=m.clone();n.vertexColors=false;n.map=null;n.color.set(en.tintAll);n.needsUpdate=true;return n};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)})}
     if(en.extras)for(const x of en.extras)attach(root,root,x,k,team);
     let hh=null;if(en.hand)hh=attach(root,findBone(root,/hand\.?r|wrist\.?r/i),en.hand,k,team);wrap.userData.handHolder=hh;
@@ -225,13 +251,13 @@ const EKMODELS=(()=>{
     const fx=a.x-b.x,fz=a.z-b.z;if(Math.hypot(fx,fz)<1e-5)return null;
     return Math.round(Math.atan2(fz,fx)/(Math.PI/2))*(Math.PI/2)}catch(_){return null}}
   /* Gleiche Bilder (z. B. die Farbtabelle, die jede Waffe des Pakets mitbringt) zu EINER Textur zusammenlegen: weniger Grafikspeicher, und Teile mit gleicher Textur
-     lassen sich zu einem Zeichenaufruf zusammenfassen (mergeSkin). Verglichen wird der Bildinhalt (nur kleine Bilder bis 512 px) samt Textur-Einstellungen. */
+     lassen sich zu einem Zeichenaufruf zusammenfassen (mergeSkin). Verglichen wird der Bildinhalt (bis 1024 px) samt Textur-Einstellungen. */
   const texPool=new Map();
   function dedupTex(gl){
     const seen=new Set();
     gl.scene.traverse(o=>{if(!o.isMesh)return;for(const m of[].concat(o.material)){if(!m||!m.map||seen.has(m))continue;seen.add(m);const t=m.map,im=t.image;
-      if(!im||!(im.width>0&&im.width<=512&&im.height>0&&im.height<=512))continue;
-      try{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let h=2166136261>>>0;for(let i=0;i<d.length;i++){h^=d[i];h=Math.imul(h,16777619)>>>0}
+      if(!im||!(im.width>0&&im.width<=1024&&im.height>0&&im.height<=1024))continue;
+      try{const c=document.createElement('canvas');const gr=im.width>512||im.height>512;/* grosse Bilder (Fassaden) verkleinert vergleichen, spart Zeit */c.width=gr?96:im.width;c.height=gr?96:im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height).data;let h=2166136261>>>0;for(let i=0;i<d.length;i++){h^=d[i];h=Math.imul(h,16777619)>>>0}
         const k=h+'|'+im.width+'x'+im.height+'|'+t.flipY+t.colorSpace+t.wrapS+t.wrapT+t.magFilter+t.minFilter+'|'+t.offset.x+','+t.offset.y+','+t.repeat.x+','+t.repeat.y+','+t.rotation,p=texPool.get(k);
         if(p&&p!==t){m.map=p;t.dispose()}else if(!p)texPool.set(k,t)}catch(_){}}})}
   /* Leistung: alle sichtbaren Teile einer Figur zu möglichst wenigen Zeichenaufrufen zusammenfassen.
@@ -244,31 +270,18 @@ const EKMODELS=(()=>{
   const m4key=M=>{let s='';for(let i=0;i<16;i++)s+=M.elements[i].toFixed(4)+',';return s};
   /* Grobe Fassung: Eckpunkte in einem Raster zusammenlegen, je Zelle bleibt EIN vorhandener Eckpunkt (der nahe am Schwerpunkt) mit seinen eigenen Haut-Gewichten.
      Es entstehen keine neuen Eckpunkte: die grobe Fassung teilt alle Daten mit der feinen und hat nur einen kürzeren Index. Rückgabe null, wenn sich das nicht lohnt. */
-  const LOD_MIN=2600,LOD_TARGET=.36;
-  function lodTris(g,minT,target){
+  const LOD_MIN=2600,LOD_TARGET=.36;let simOk=false;if(typeof MeshoptSimplifier!=='undefined'&&MeshoptSimplifier.supported)MeshoptSimplifier.ready.then(()=>{simOk=true}).catch(()=>{});
+  function lodTris(g,minT,target,err){
     const P=g.attributes.position,I=g.index,n=P.count,nt=(I?I.count:n)/3;if(nt<(minT||LOD_MIN))return null;target=target||LOD_TARGET;
-    g.computeBoundingBox();const b=g.boundingBox,mx=Math.max(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z)||1;
-    const X=new Float32Array(n),Y=new Float32Array(n),Z=new Float32Array(n);for(let i=0;i<n;i++){X[i]=P.getX(i);Y[i]=P.getY(i);Z[i]=P.getZ(i)}
-    const tri=new Uint32Array(nt*3);if(I){for(let i=0;i<nt*3;i++)tri[i]=I.getX(i)}else for(let i=0;i<nt*3;i++)tri[i]=i;
-    let out=null,cl=null;
-    for(let div=48;div>=14;div-=4){
-      const cs=mx/div,key=new Map(),cid=new Int32Array(n),sx=[],sy=[],sz=[],cn=[];let nc=0;
-      for(let i=0;i<n;i++){const k=Math.floor((X[i]-b.min.x)/cs)+Math.floor((Y[i]-b.min.y)/cs)*1024+Math.floor((Z[i]-b.min.z)/cs)*1048576;let c=key.get(k);if(c===undefined){c=nc++;key.set(k,c);sx.push(0);sy.push(0);sz.push(0);cn.push(0)}cid[i]=c;sx[c]+=X[i];sy[c]+=Y[i];sz[c]+=Z[i];cn[c]++}
-      const rep=new Int32Array(nc).fill(-1),bd=new Float32Array(nc).fill(1e9);
-      for(let i=0;i<n;i++){const c=cid[i],d=(X[i]-sx[c]/cn[c])**2+(Y[i]-sy[c]/cn[c])**2+(Z[i]-sz[c]/cn[c])**2;if(d<bd[c]){bd[c]=d;rep[c]=i}}
-      const idx=[];for(let t=0;t<nt;t++){const a=rep[cid[tri[t*3]]],bb=rep[cid[tri[t*3+1]]],c=rep[cid[tri[t*3+2]]];if(a===bb||bb===c||a===c)continue;idx.push(a,bb,c)}
-      out=idx;cl={cid,rep,nc};if(idx.length/3<=nt*target)break}
-    if(!out||!out.length)return null;
+    /* Kanten-Zusammenfassung (meshoptimizer): behält die Eckpunkte samt Skin-Gewichten, Farben und Stoffen, nur der Index wird kürzer. Vorher ein Raster-Verfahren, das Löcher in Kleidung und Gesichter riss. */
+    if(typeof MeshoptSimplifier==='undefined'||!MeshoptSimplifier.supported||!simOk)return null;
+    const pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=P.getX(i);pos[i*3+1]=P.getY(i);pos[i*3+2]=P.getZ(i)}
+    let idx=new Uint32Array(nt*3);for(let i=0;i<nt*3;i++)idx[i]=I?I.getX(i):i;
+    const N=g.attributes.normal,nr=new Float32Array(n*3);if(N)for(let i=0;i<n;i++){nr[i*3]=N.getX(i);nr[i*3+1]=N.getY(i);nr[i*3+2]=N.getZ(i)}
+    let out;try{out=MeshoptSimplifier.simplifyWithAttributes(idx,pos,3,nr,3,[.25,.25,.25],null,Math.floor(nt*target)*3,err||.03,err?['Permissive','Prune']:[])[0]}catch(_){return null}
+    if(!out.length||out.length>nt*3*.8)return null;
     const lo=new THREE.BufferGeometry();for(const k in g.attributes)lo.setAttribute(k,g.attributes[k]);
-    /* Farbe und Normale des behaltenen Eckpunkts = Mittel seiner Zelle (sonst springt die Farbe von Zelle zu Zelle: Haut/Haar/Kleidung); eigene Puffer nur für diese zwei Werte */
-    const mode=window.__lodMode===undefined?2:window.__lodMode;
-    if(mode>=1&&cl&&g.attributes.color&&g.attributes.normal){const C=g.attributes.color,N=g.attributes.normal,nc=cl.nc,sc=new Float32Array(nc*3),sn=new Float32Array(nc*3),cc=new Int32Array(nc);
-      for(let i=0;i<n;i++){const c=cl.cid[i];sc[c*3]+=C.getX(i);sc[c*3+1]+=C.getY(i);sc[c*3+2]+=C.getZ(i);sn[c*3]+=N.getX(i);sn[c*3+1]+=N.getY(i);sn[c*3+2]+=N.getZ(i);cc[c]++}
-      const col2=new Float32Array(C.array.length),nor2=new Float32Array(N.array.length);col2.set(C.array);nor2.set(N.array);
-      for(let c=0;c<nc;c++){const r=cl.rep[c];col2[r*3]=sc[c*3]/cc[c];col2[r*3+1]=sc[c*3+1]/cc[c];col2[r*3+2]=sc[c*3+2]/cc[c];
-        if(mode>=2){const l=Math.hypot(sn[c*3],sn[c*3+1],sn[c*3+2])||1;nor2[r*3]=sn[c*3]/l;nor2[r*3+1]=sn[c*3+1]/l;nor2[r*3+2]=sn[c*3+2]/l}}
-      lo.setAttribute('color',new THREE.BufferAttribute(col2,3));if(mode>=2)lo.setAttribute('normal',new THREE.BufferAttribute(nor2,3))}
-    lo.setIndex(new THREE.BufferAttribute(n>65535?new Uint32Array(out):new Uint16Array(out),1));return lo}
+    lo.setIndex(new THREE.BufferAttribute(n>65535?out:new Uint16Array(out),1));return lo}
   function mergeSkin(root,keep,ctx,ep){const SF=typeof SURF!=='undefined'&&!window.__noSurf;ctx=ctx||'human';
     root.updateMatrixWorld(true);
     const eq=(a,b)=>a.elements.every((x,i)=>Math.abs(x-b.elements[i])<1e-5),gk=m=>(SF?'S'+ctx:(m.metalness||0).toFixed(1)+(m.roughness||1).toFixed(1))+m.side+(m.emissive&&m.emissive.getHex()?m.emissive.getHex():'')+(m.map?m.map.uuid:'');
@@ -360,7 +373,7 @@ const EKMODELS=(()=>{
           const nt=(g.index?g.index.count:n)/3;for(let t=0;t<nt;t++){const a=g.index?g.index.getX(t*3):t*3,b=g.index?g.index.getX(t*3+1):t*3+1,d=g.index?g.index.getX(t*3+2):t*3+2;idx[oi++]=a+o0;idx[oi++]=(flip?d:b)+o0;idx[oi++]=(flip?b:d)+o0}
           o0+=n});
         const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));if(uv)g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(new THREE.BufferAttribute(idx,1));
-        let m=msMat.get(k);if(!m){m=L[0].material.clone();m.vertexColors=true;m.color.setRGB(1,1,1);m.needsUpdate=true;if(SF){m.envMapIntensity=1;SURF.patch(m)}msMat.set(k,m)}
+        let m=msMat.get(k);if(!m){m=L[0].material.clone();m.vertexColors=true;m.color.setRGB(1,1,1);m.needsUpdate=true;if(ctx==='bld'&&m.side===THREE.FrontSide){m.side=THREE.DoubleSide;m.shadowSide=THREE.BackSide}/* Dächer haben in den Modellen keine Unterseite: aus der Ego-Ansicht sah man hindurch */if(SF){m.envMapIntensity=1;SURF.patch(m)}msMat.set(k,m)}
         if(SF)try{SURF.attr(g,parts,ctx,ep,0)}catch(err){console.warn('SURF',err)}
         ent={g,m};if(ck){statCache.set(ck,ent);if(statCache.size>STAT_MAX){const old=statCache.keys().next().value,oe=statCache.get(old);statCache.delete(old);oe.g.dispose()}}else g.userData.own=true}
       const f=L[0],mesh=new THREE.Mesh(ent.g,ent.m);mesh.name='merged';mesh.castShadow=f.castShadow;mesh.receiveShadow=f.receiveShadow;into.add(mesh);
@@ -378,18 +391,21 @@ const EKMODELS=(()=>{
       let b=box(wrap),sz=b.getSize(new THREE.Vector3());const ref=refSize(kind,u.type,()=>origMake(u).g);
       const k=(en.human?(2.4/1.84):en.len?en.len/(Math.max(sz.x,sz.z)||1):en.height?en.height/(sz.y||1):(en.fit==='length'||(kind==='animal'&&!en.fit))?ref.m/(Math.max(sz.x,sz.y,sz.z)||1):ref.h/(sz.y||1))*(en.scale||1);
       root.scale.multiplyScalar(k);b=box(wrap);const c=b.getCenter(new THREE.Vector3());root.position.set(-c.x,-b.min.y+(en.lift||0),-c.z);
-      cmapOf(root,en.cmap);dress(root,wrap,en,k,u.team,u);if(en.pal)palette(root,en.pal,u.team);/* Farbtabelle umfärben (Teamfarbe auf Dach/Plane) */if(!window.__noMerge)try{mergeSkin(root,en.work&&wrap.userData.handHolder?[wrap.userData.handHolder]:null,en.human?'human':kind==='animal'||/horse|wolf|bull|donkey/i.test(en.file)?'animal':'veh',u.lvl||0)}catch(err){console.warn('mergeSkin',err)}
-      if(!window.__noMerge&&!(gl.animations&&gl.animations.length))try{mergeStatic([root],wrap,{cache:true,ctx:UNITS[u.type]&&!UNITS[u.type].naval&&(u.lvl||0)>=5?'veh':'unit',ep:u.lvl||0})}catch(err){console.warn('mergeStatic',err)}/* Schiffe, Fahrzeuge: viele kleine Meshes → wenige */
+      cmapOf(root,en.cmap);dress(root,wrap,en,k,u.team,u);if(en.pal)palette(root,en.pal,u.team);/* Farbtabelle umfärben (Teamfarbe auf Dach/Plane) */if(!window.__noMerge)try{mergeSkin(root,en.work&&wrap.userData.handHolder?[wrap.userData.handHolder]:null,en.human?'human':kind==='animal'||/horse|wolf|bull|donkey/i.test(en.file)?'animal':UNITS[u.type]&&UNITS[u.type].naval?'schiff':'veh',u.lvl||0)}catch(err){console.warn('mergeSkin',err)}
+      if(kind!=='animal'&&!en.human&&UNITS[u.type]&&UNITS[u.type].siege&&typeof SURF!=='undefined'&&!window.__noSurf)root.traverse(o=>{if(o.isMesh&&!Array.isArray(o.material)&&!o.material.map)SURF.solo(o,'veh',u.lvl||0,2.2)});/* einzelne Teile (Turm, Rohr), die nicht verschmolzen wurden */
+      if(!window.__noMerge&&!en.human&&!(gl.animations&&gl.animations.length))try{mergeStatic([root],wrap,{cache:true,ctx:UNITS[u.type]&&UNITS[u.type].air?'luft':UNITS[u.type]&&(u.lvl||0)>=5?(UNITS[u.type].naval?'schiff':'veh'):'unit',ep:u.lvl||0})}catch(err){console.warn('mergeStatic',err)}/* Schiffe, Fahrzeuge: viele kleine Meshes → wenige */
       /* Fahne in Teamfarbe für Fahrzeuge/Schiffe ohne farbbares Material: flag:{x,y,z,h} – x = Anteil der Länge ab Mitte (+ = Bug), y = Anteil der Höhe (Mastfuss), z = Anteil der Breite, h = Mastlänge (Welteinheiten) */
       if(en.flag){const F=en.flag,fb=box(wrap),fs=fb.getSize(new THREE.Vector3()),ph=F.h||1.4,fx=(fb.min.x+fb.max.x)/2+(F.x||0)*fs.x,fz=(fb.min.z+fb.max.z)/2+(F.z||0)*fs.z,fy=fb.min.y+(F.y===undefined?1:F.y)*fs.y;
         const pole=new THREE.Mesh(new THREE.CylinderGeometry(.03,.04,ph,5),m3Plain(0x4a3a2a,.8));pole.position.set(fx,fy+ph/2,fz);pole.castShadow=true;
-        const cl=new THREE.Mesh(new THREE.BoxGeometry(ph*.5,ph*.3,.03),m3Team(u.team));cl.position.set(fx-ph*.25,fy+ph*.82,fz);cl.castShadow=true;/* Tuch weht nach hinten */wrap.add(pole);wrap.add(cl)}
+        const cl=FLAG.mesh(ph*.6,ph*.36,u.team);cl.rotation.y=Math.PI;cl.position.set(fx,fy+ph*.8,fz);/* Tuch weht nach hinten */wrap.add(pole);wrap.add(cl)}
       const rig={g:wrap,gltf:true,boat:kind!=="animal"&&!!(typeof UNITS!=="undefined"&&UNITS[u.type]&&UNITS[u.type].naval)/* Schiff: Kielwasser in r3Unit */,bend:en.human?findBone(root,/^(Abdomen|Spine|Spine1|spine|DEF-spine\.?001)$/i):null,bendA:0,human:!!(en.human||(en.rider&&!en.rider.free)),legs:[],arms:[],tools:{},acts:{},cur:null,gl};
       if(en.human&&typeof WPOSE!=='undefined'&&!window.__noWpose){try{rig.wp=WPOSE.setup(rig,root,wrap,k,u);if(rig.wp)WPOSE.props(rig,root,wrap,k)}catch(err){console.warn('WPOSE',err);rig.wp=null}}
-      if(gl.animations&&gl.animations.length){rig.mixer=new THREE.AnimationMixer(root);const A=en.anim||{},cl=gl.animations;
+      const cg=(vr&&vr.clips)||en.clips,cl=cg&&files.has(cg)?files.get(cg).animations:gl.animations;/* Bewegungen aus eigener Datei (menschen/bewegung_*.glb, gleiches Skelett) */
+      if(cl&&cl.length){rig.cl=cl;rig.mixer=new THREE.AnimationMixer(root);const A=en.anim||{};
         const map={idle:pickClip(cl,[A.idle],/idle|stand|rest/i),walk:pickClip(cl,[A.walk],/walk|run|move/i),attack:pickClip(cl,[A.attack],/attack|hit|strike|shoot|fire/i),work:pickClip(cl,[A.work],/work|gather|chop|mine|build|dig/i)};
         for(const n in map)if(map[n])rig.acts[n]=rig.mixer.clipAction(map[n]);
-        if(en.human&&manifest.ual){const dc=pickClip([],['UAL:Death01'],/^$/);if(dc)rig.acts.die=rig.mixer.clipAction(dc)}
+        if(en.human&&manifest.ual){const dc=pickClip(cl,(u.id||0)%2?['Tod','UAL:Death01']:['UAL:Death01'],/^$/),jc=pickClip(cl,[/Shield/.test(A.attack||'')?'Jubel_Shield':'Jubel'],/^$/);if(jc)rig.acts.jubel=rig.mixer.clipAction(jc);if(dc)rig.acts.die=rig.mixer.clipAction(dc)}
+        if(!rig.acts.die&&!en.human){const dc=cl.find(c=>/(^|[|_])death/i.test(c.name));if(dc)rig.acts.die=rig.mixer.clipAction(dc)}/* Tiere und Pferde bringen eine eigene Sterbe-Bewegung mit */
         /* Treffer-Reaktion (einmalig, UAL) und Kampf-Bereitschaft (ready = Stand im Kampf, run = Laufen im Kampf/Angriffsmarsch) */
         if(en.human){const hc=[];for(const n of A.hit?[].concat(A.hit):['UAL:Hit_Chest','UAL:Hit_Head']){const c=pickClip(cl,[n],/^$/);if(c)hc.push(rig.mixer.clipAction(c))}if(hc.length){hc.forEach(a=>{a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true});rig.hits=hc}}
         if(A.ready){const c=pickClip(cl,[A.ready],/^$/);if(c)rig.acts.ready=rig.mixer.clipAction(c)}if(A.run){const c=pickClip(cl,[A.run],/^$/);if(c)rig.acts.run=rig.mixer.clipAction(c)}
@@ -398,7 +414,7 @@ const EKMODELS=(()=>{
             const h=w.net?netRig(rig,root,wrap,w.net,u.id||0,cl):w.tool&&rig.wp&&WPOSE.hasTool(kd)?WPOSE.tool(rig,root,wrap,w.tool,kd,k,u.team):w.tool&&hb?attach(root,hb,w.tool,k):null;if(h){h.visible=false;rig.wtools[kd]=h}}}
         if(en.human&&!rig.acts.run){const c=pickClip(cl,['Run','Jog_Fwd_Loop'],/^$/);if(c)rig.acts.jog=rig.mixer.clipAction(c)}
         /* Schrittweite je Lauf-Clip messen (Fuss vor/zurück), daraus die natürliche Geschwindigkeit → Clip-Tempo passt zur echten Bewegung (kein Fussgleiten) */
-        if(en.human){rig.nat={};rig.natKey=(en.file||'')+'|'+k.toFixed(4);rig.natRoot=root;for(const n of['walk','run','jog'])natOf(rig,wrap,n)}
+        if(en.human){rig.nat={};rig.natKey=(cg||en.file||'')+'|'+k.toFixed(4);rig.natRoot=root;for(const n of['walk','run','jog'])natOf(rig,wrap,n)}
         const first=rig.acts.idle||rig.acts.walk;if(first&&!rig.cur){first.play();rig.cur=first===rig.acts.idle?'idle':'walk'}}
       /* Ladung (Lore): je Rohstoff ein echtes Modell auf der Ladefläche, unsichtbar bis beladen (load:{stone:{file,tint,h,y,x,n}}) */
       if(en.load){rig.loads={};const hb=box(wrap),H=hb.max.y-hb.min.y,L=hb.max.x-hb.min.x;for(const rt in en.load){const l=en.load[rt],lg=files.get(l.file);if(!lg)continue;const grp=new THREE.Group();
@@ -408,22 +424,28 @@ const EKMODELS=(()=>{
         grp.position.set(0,hb.min.y+(l.y||.5)*H,0);grp.visible=false;wrap.add(grp);rig.loads[rt]=grp}}
       /* Reiter: Pferd + Figur einer anderen Truppenlinie (rider.as) im selben Zeitalter, sitzt auf dem Rücken */
       if(en.rider){let rr=null;for(const as of[].concat(en.rider.as)){if(entryFor('unit',as,u.lvl||0)){rr=makeUnit(Object.assign({},u,{type:as}),origMake,'unit');break}}if(rr){
-        /* sitzen: Oberschenkel nach vorn und leicht gespreizt (wird nach jeder Animation aufgesetzt); push = Figur geht hinter dem Karren und schiebt */if(en.rider.push){rr.pusher=1;rr.pushA=en.rider.arm;rr.pushAx=en.rider.armAx;rr.pushM=en.rider.armMirror}if(en.rider.push&&en.rider.clip&&rr.mixer){const pc=pickClip([],[en.rider.clip],/^$/);if(pc){rr.acts.walk=rr.mixer.clipAction(pc);rr.pushClip=1;if(rr.nat){delete rr.nat.walk;natOf(rr,rr.g,'walk')}}}if(en.rider.push&&!rr.pushClip)rr.push=['L','R'].map(s=>findBone(rr.g,new RegExp('^(UpperArm|Upperarm|upper_arm|DEF-upper_arm)\\.?'+s+'$','i'))).filter(Boolean);else rr.sit=['L','R'].map(s=>findBone(rr.g,new RegExp('^(UpperLeg|thigh|DEF-thigh)\\.?'+s+'$','i'))).filter(Boolean);if(!en.rider.push)rr.shin=['L','R'].map(s=>findBone(rr.g,new RegExp('^(LowerLeg|shin|DEF-shin)\\.?'+s+'$','i'))).filter(Boolean);/* Schieber geht: Schienbeine nicht anbeugen (das drehte die Füsse nach innen) */if(en.rider.sit){rr.sa=en.rider.sit[0];rr.sb=en.rider.sit[1]}/* Sitzhaltung je Fahrzeug: Oberschenkel/Schienbein in rad (Standard 1,35/1,3; Knie hoch = beide grösser) */if(en.rider.scale)rr.g.scale.multiplyScalar(en.rider.scale);if(en.rider.net&&rr.net){rr.net.s=Object.assign({},rr.net.s,en.rider.net);rr.net.side=(u.id||0)%2?1:-1}/* Netz-Haltung im Boot: turn = Drehung zur Bordwand, pitch flacher */const hb=box(wrap);if(en.rider.push)rr.g.position.set(hb.min.x-(en.rider.x||.3),hb.min.y,0);else rr.g.position.set(en.rider.x||0,(hb.max.y-hb.min.y)*(en.rider.seat||.55)-1.05+(en.rider.dy||0),0);wrap.add(rr.g);rig.rider=rr}}
+        /* sitzen: Oberschenkel nach vorn und leicht gespreizt (wird nach jeder Animation aufgesetzt); push = Figur geht hinter dem Karren und schiebt */if(en.rider.push){rr.pusher=1;rr.pushA=en.rider.arm;rr.pushAx=en.rider.armAx;rr.pushM=en.rider.armMirror}if(en.rider.push&&en.rider.clip&&rr.mixer){const pc=pickClip(rr.cl||[],[en.rider.clip],/^$/),pi=(rr.cl||[]).find(c=>c.name==='Idle_Schub');if(pi){rr.mixer.stopAllAction();rr.cur=null;rr.acts.idle=rr.mixer.clipAction(pi)}if(pc){rr.acts.walk=rr.mixer.clipAction(pc);rr.pushClip=1;if(rr.nat){delete rr.nat.walk;natOf(rr,rr.g,'walk')}}}if(en.rider.push&&!rr.pushClip)rr.push=['L','R'].map(s=>findBone(rr.g,new RegExp('^(UpperArm|Upperarm|upper_arm|DEF-upper_arm)\\.?'+s+'$','i'))).filter(Boolean);else if(!en.rider.push)rr.sit=['L','R'].map(s=>findBone(rr.g,new RegExp('^(UpperLeg|thigh|DEF-thigh)\\.?'+s+'$','i'))).filter(Boolean);if(!en.rider.push)rr.shin=['L','R'].map(s=>findBone(rr.g,new RegExp('^(LowerLeg|shin|DEF-shin)\\.?'+s+'$','i'))).filter(Boolean);/* Schieber geht: Schienbeine nicht anbeugen (das drehte die Füsse nach innen) */if(en.rider.sit){rr.sa=en.rider.sit[0];rr.sb=en.rider.sit[1]}/* Sitzhaltung je Fahrzeug: Oberschenkel/Schienbein in rad (Standard 1,35/1,3; Knie hoch = beide grösser) */if(en.rider.scale)rr.g.scale.multiplyScalar(en.rider.scale);if(en.rider.net&&rr.net){rr.net.s=Object.assign({},rr.net.s,en.rider.net);rr.net.side=(u.id||0)%2?1:-1}/* Netz-Haltung im Boot: turn = Drehung zur Bordwand, pitch flacher */const hb=box(wrap);if(en.rider.push)rr.g.position.set(hb.min.x-(en.rider.x||.3),hb.min.y,0);else rr.g.position.set(en.rider.x||0,(hb.max.y-hb.min.y)*(en.rider.seat||.55)-1.05+(en.rider.dy||0),0);
+        /* Figuren aus models/menschen: Beinhaltung kommt aus der Bewegungsdatei (Reitsitz/Bootsitz), Sitzhöhe wird auf Rücken/Bank/Deck gemessen (sitz: 'Reitsitz' | 'Bootsitz' | 'steht') */
+        if(!en.rider.push&&en.rider.sitz&&rr.cl){const sc=rr.cl.find(c=>c.name===en.rider.sitz),st=en.rider.sitz==='steht';if(sc||st){rr.sitQ=[];if(sc)for(const t of sc.tracks){const m=/^((?:Upper|Lower)Leg|Foot|PT)\.?([LR])\.quaternion$/.exec(t.name);if(!m)continue;const b=findBone(rr.g,new RegExp('^'+m[1]+'\\.?'+m[2]+'$'));if(b)rr.sitQ.push([b,new THREE.Quaternion().fromArray(new THREE.QuaternionKeyframeTrack('a',t.times,t.values).createInterpolant().evaluate(0))])}
+          wrap.updateMatrixWorld(true);const rc=new THREE.Raycaster(new THREE.Vector3(en.rider.x||0,hb.max.y+1,en.rider.z||0),new THREE.Vector3(0,-1,0)),ho=[];wrap.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingSphere();o.computeBoundingBox()}});for(const h of rc.intersectObject(wrap,true))ho.push(h.point.y);
+          const y=en.rider.lage!=null?ho.find(v=>v<en.rider.lage):ho[0],hip=findBone(rr.g,/^Hips$/i);if(y!=null){rr.g.updateMatrixWorld(true);const hp=hip.getWorldPosition(new THREE.Vector3()).y-rr.g.position.y;rr.g.position.y=st?y:y+.13*(en.rider.scale||1)-hp+(en.rider.tief||0);rr.g.position.z=en.rider.z||0}}}
+        wrap.add(rr.g);rig.rider=rr}}
       return rig}catch(err){console.warn('glTF-Einheit',u.type,err);return null}}
   function makeBld(type,R_,ep,team,origMake,sp,id){
     const en=bldVar(entryFor('bld',type,ep,sp),id);if(!en||!files.has(en.file))return null;const gl=files.get(en.file);
     try{
-      const root=EKGLTF.SkeletonUtils.clone(gl.scene),wrap=new THREE.Group();wrap.add(root);prepare(root,team);cmapOf(root,en.cmap);if(en.tint)tintMats(root,en.tint);if(en.pal)palette(root,en.pal,team);root.rotation.y=(en.yaw||0)*Math.PI/180;
+      const root=EKGLTF.SkeletonUtils.clone(gl.scene),wrap=new THREE.Group();wrap.add(root);prepare(root,team);cmapOf(root,en.cmap);if(en.tint)tintMats(root,en.tint,team);if(en.pal)palette(root,en.pal,team);root.rotation.y=(en.yaw||0)*Math.PI/180;
       let b=box(wrap),sz=b.getSize(new THREE.Vector3());
       const k=(en.footprint?en.footprint/(Math.max(sz.x,sz.z)||1):(R_*2.5*(en.fit||1))/(Math.max(sz.x,sz.z)||1))*(en.scale||1);
-      root.scale.multiplyScalar(k);b=box(wrap);const c=b.getCenter(new THREE.Vector3());root.position.set(-c.x,-b.min.y,-c.z);
+      root.scale.multiplyScalar(k);if(en.sy)root.scale.y*=en.sy/* höher strecken (flache Modelle wirken sonst neben Menschen winzig) */;b=box(wrap);const c=b.getCenter(new THREE.Vector3());root.position.set(-c.x,-b.min.y,-c.z);
       wrap.userData.h=b.max.y-b.min.y;wrap.userData.flags=[];wrap.userData.gltf=true;wrap.userData.spec=en.spec||''/* eigenes Ausbau-Modell: Code-Zusätze (specModel) entfallen */;
       /* Fahne in Spielerfarbe: flag:{x,z,y,h} – x/z in Gebäude-Radien, y = Anteil der Modellhöhe (1 = ganz oben), h = Mastlänge in Radien */
       if(en.flag){const F=en.flag,H=wrap.userData.h,ph=(F.h||.9)*R_,pole=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,ph,5),m3Plain(0x4a3a2a,.8));
         pole.position.set((F.x||0)*R_,(F.y===undefined?1:F.y)*H+ph/2-.05,(F.z||0)*R_);wrap.add(pole);const fp=new THREE.Group();fp.position.set(pole.position.x,pole.position.y+ph*.32,pole.position.z);fp.userData.flag=true;
-        const cl=new THREE.Mesh(new THREE.BoxGeometry(ph*.5,ph*.32,.03),m3Team(team));cl.position.x=ph*.25/* Tuch zeigt zur Kamera */;pole.castShadow=cl.castShadow=true;fp.add(cl);wrap.add(fp);wrap.userData.flags.push(fp)}
+        const cl=FLAG.mesh(ph*.6,ph*.38,team);pole.castShadow=true;fp.add(cl);wrap.add(fp);wrap.userData.flags.push(fp)}
       /* Beiwerk neben dem Gebäude (z. B. Pranger, Galgen): props:[{file,h,x,z,ry,y}] – x/z in Gebäude-Radien, h = Höhe in Welteinheiten */
-      for(const pr of en.props||[]){const g2=files.get(pr.file);if(!g2)continue;const o=EKGLTF.SkeletonUtils.clone(g2.scene);prepare(o,team);if(pr.cmap)cmapOf(o,pr.cmap===true?en.cmap:pr.cmap);if(pr.tint)tintMats(o,pr.tint);o.rotation.y=(pr.ry||0)*Math.PI/180;
+      /* Ausbau (Handelshof, Drillplatz ...): echtes Beiwerk aus dem Manifest-Abschnitt spec statt Code-Formen */const spP=sp&&!en.spec&&manifest.spec&&manifest.spec[type]&&manifest.spec[type][sp];if(spP&&spP.some(q=>files.has(q.file)))wrap.userData.spec=sp;
+      for(const pr of(en.props||[]).concat(spP||[])){if(pr.from&&(ep||0)<pr.from)continue;const g2=files.get(pr.file);if(!g2)continue;const o=EKGLTF.SkeletonUtils.clone(g2.scene);prepare(o,team);if(pr.cmap)cmapOf(o,pr.cmap===true?en.cmap:pr.cmap);if(pr.tint)tintMats(o,pr.tint,team);stoffM(o,pr.stoff);o.rotation.y=(pr.ry||0)*Math.PI/180;
         const s2=box(o).getSize(new THREE.Vector3());o.scale.setScalar(pr.w?pr.w/(Math.max(s2.x,s2.z)||1):(pr.h||1.5)/(s2.y||1));/* w = Breite statt Höhe (flache Teile wie Strassenplatten) */const b3=box(o),c3=b3.getCenter(new THREE.Vector3());o.position.set((pr.x||0)*R_-c3.x,-b3.min.y+(pr.y||0)*wrap.userData.h,(pr.z||0)*R_-c3.z);wrap.add(o);(wrap.userData.props||(wrap.userData.props=[])).push(o)
         /* Figuren als Beiwerk (König, Bürger): anim = Clip, der dauernd läuft (z. B. Idle = Atmen), versetzt gestartet; der Renderer ruft userData.mix je Bild auf */
         const ac=pr.anim&&pickClip(g2.animations||[],[pr.anim],/idle/i);if(ac){const mx=new THREE.AnimationMixer(o);mx.clipAction(ac).play();mx.update((pr.x||0)*7%ac.duration+ac.duration);(wrap.userData.mix||(wrap.userData.mix=[])).push(mx)}} /* y = Höhe in Gebäudehöhen (z. B. Ballon über dem Turm) */
@@ -490,27 +512,27 @@ const EKMODELS=(()=>{
     g.userData.mix=mix;return g}
   /* Animationen pro Bild: passenden Clip wählen, weich überblenden */
   function natOf(rig,wrap,n){const a=rig.acts[n],ft=findBone(rig.natRoot,/^foot\.?l$|^FootL$/i);if(!a||!ft)return;const ck=rig.natKey+'|'+a.getClip().name;let v=natCache.get(ck);
-    if(v===undefined){const D=a.getClip().duration;rig.mixer.stopAllAction();a.reset().play();let mn=1e9,mx=-1e9;const p=new THREE.Vector3();for(let i=0;i<=24;i++){rig.mixer.setTime(D*i/24);wrap.updateMatrixWorld(true);ft.getWorldPosition(p);mn=Math.min(mn,p.x);mx=Math.max(mx,p.x)}a.stop();v=D>0?(mx-mn)*2/D:0;natCache.set(ck,v);rig.mixer.stopAllAction();rig.mixer.setTime(0);const f=rig.acts.idle;if(f){f.reset().play();rig.cur='idle'}}if(v>.2)rig.nat[n]=v}
+    if(v===undefined){const D=a.getClip().duration;rig.mixer.stopAllAction();a.reset().play();const p=new THREE.Vector3(),X=[],Y=[],N=40;for(let i=0;i<=N;i++){rig.mixer.setTime(D*i/N*.9999);wrap.updateMatrixWorld(true);ft.getWorldPosition(p);X.push(p.x);Y.push(p.y)}a.stop();/* Tempo des Fusses, während er am Boden steht (beim Rennen gibt es Flugphasen, die ganze Schrittweite wäre zu langsam gerechnet) */const y0=Math.min(...Y),y1=Math.max(...Y);let s=0,c=0;for(let i=1;i<=N;i++){const d=X[i-1]-X[i];if(d>0&&Math.max(Y[i],Y[i-1])<y0+(y1-y0)*.12){s+=d;c++}}v=c&&D>0?s/c*N/D:0;natCache.set(ck,v);rig.mixer.stopAllAction();rig.mixer.setTime(0);const f=rig.acts.idle;if(f){f.reset().play();rig.cur='idle'}}if(v>.2)rig.nat[n]=v}
   /* Zeitpunkt des Treffers im Angriffs-Clip (Sekunden ab Clip-Anfang, gemessen am schnellsten Handweg nach vorn) */
-  const ATK_IMPACT={Sword_Slash:.37,Punch_Right:.3,Gun_Shoot:.16};
+  const ATK_IMPACT={Sword_Slash:.37,Hieb:.35,Hieb_Shield:.35,Stoss:.36,Stoss_Shield:.36,Punch_Right:.3,Gun_Shoot:.16,Bow_Shoot:.5};
   function atkImpact(name,D){const n=String(name).replace(/^.*[|:]/,'');return ATK_IMPACT[n]!==undefined?ATK_IMPACT[n]:D*.4}
   function animate(rig,want,dt,speedScale,kind,opt){
-    if(rig.rider){const r=rig.rider,pose=k=>{if(r.push)r.push.forEach((b,i)=>{b.rotation[r.pushAx||'x']+=(r.pushA||1.1)*(r.pushM&&i?-1:1)*k});if(r.sit)r.sit.forEach((b,i)=>{b.rotation.x-=(r.sa||1.35)*k;b.rotation.z+=(i?-.35:.35)*k});if(r.shin)r.shin.forEach(b=>{b.rotation.x+=(r.sb||1.3)*k})};if(r.posed)pose(-1);
+    if(rig.rider){const r=rig.rider,pose=k=>{if(r.push)r.push.forEach((b,i)=>{b.rotation[r.pushAx||'x']+=(r.pushA||1.1)*(r.pushM&&i?-1:1)*k});if(r.sit&&!r.sitQ)r.sit.forEach((b,i)=>{b.rotation.x-=(r.sa||1.35)*k;b.rotation.z+=(i?-.35:.35)*k});if(r.shin&&!r.sitQ)r.shin.forEach(b=>{b.rotation.x+=(r.sb||1.3)*k})};if(r.posed)pose(-1);
       /* Fischerboot: der Ruderer dreht sich zur Bordwand (net.turn, Seite je Boot) und hält das Netz ins Wasser */const rf=r.net&&want==='work'&&kind==='fish';
       if(r.net){const tn=rf?(r.net.s.turn||0)*Math.PI/180*(r.net.side||1):0,sp=typeof G!=='undefined'&&(G.paused||G.netPause)?0:1;r.g.rotation.y+=(tn-r.g.rotation.y)*Math.min(1,dt*sp*3)}
-      animate(r,r.pusher?(want==='walk'?'walk':'idle'):rf?'work':want==='walk'||want==='work'?'idle':want,dt,1,rf?'fish':'',r.pusher&&opt?{v:opt.v,push:1}:null);pose(1);r.posed=1}
+      animate(r,r.pusher?(want==='walk'?'walk':'idle'):rf?'work':want==='walk'||want==='work'?'idle':want,dt,1,rf?'fish':'',r.pusher&&opt?{v:opt.v,push:1}:null);pose(1);if(r.sitQ)for(const[b,q]of r.sitQ)b.quaternion.copy(q);r.posed=1}
     if(!rig.mixer)return;if(typeof G!=='undefined')dt*=G.paused||G.netPause?0:Math.min(G.speed||1,5)/* Bewegungen laufen mit dem Spieltempo (bis 5×), sonst gleiten die Füsse über den Boden */;if(rig.wp&&rig.wp.saved)WPOSE.restore(rig.wp);
     if(rig.wtools){for(const kd in rig.wtools)rig.wtools[kd].visible=(want==='work'&&kind===kd);if(rig.hand)rig.hand.visible=!(want==='work'&&rig.wtools[kind])}
     const wkey=want==='work'&&kind&&rig.acts['w:'+kind]?'w:'+kind:null;
     if(want==='idle'&&!rig.acts.idle&&rig.cur){rig.acts[rig.cur].fadeOut(.2);rig.cur=null}if(want==='idle'&&!rig.acts.idle){rig.mixer.update(dt*(speedScale||1));return}
-    const fight=opt&&opt.fight,chain={attack:['attack','idle'],work:['work','idle'],walk:fight?['run','jog','walk','idle']:(opt&&opt.v&&rig.nat&&rig.nat.walk&&rig.acts.jog&&!opt.push&&opt.v>rig.nat.walk*1.7?['jog','walk','idle']:['walk','idle']),idle:fight?['ready','idle']:['idle']};let w=wkey||(chain[want]||['idle']).find(n=>rig.acts[n])||null;
+    const fight=opt&&opt.fight,chain={jubel:['jubel','idle'],attack:['attack','idle'],work:['work','idle'],walk:fight?['run','jog','walk','idle']:(opt&&opt.v&&rig.nat&&rig.nat.walk&&rig.acts.jog&&!opt.push&&opt.v>rig.nat.walk*1.7?['jog','walk','idle']:['walk','idle']),idle:fight?['ready','idle']:['idle']};let w=wkey||(chain[want]||['idle']).find(n=>rig.acts[n])||null;
     /* Treffer: kurz Hit_Chest/Hit_Head überblenden (nicht neu starten, solange es läuft; danach 1,5 s Pause), dann zurück zum gewünschten Clip */
     if(rig.hitCd>0)rig.hitCd-=dt;if(rig.hitT>0){rig.hitT-=dt;if(rig.hitT>0)w='hit'}
     else if(opt&&opt.hit&&rig.hits&&!(rig.hitCd>0)){const a=rig.hits[(rig.hitN=(rig.hitN||0)+1)%rig.hits.length];rig.acts.hit=a;a.timeScale=1.3;rig.hitT=Math.min(.7,a.getClip().duration/1.3*.85);rig.hitCd=rig.hitT+1.5;const p=rig.cur&&rig.acts[rig.cur];a.reset().fadeIn(.08).play();if(p&&p!==a)p.fadeOut(.08);rig.cur='hit';w='hit'}
     /* gleicher Clip unter zwei Namen (z. B. Fischen = Idle) ist dieselbe Aktion: nicht ein- und zugleich ausblenden (sonst Gewicht 0 = Grundhaltung) */
     if(w&&rig.cur!==w){const a=rig.acts[w],p=rig.cur&&rig.acts[rig.cur];if(a!==p){const hd=rig.hold&&rig.hold[w],ph=rig.hold&&rig.hold[rig.cur];
       /* Knien (Beeren): hinknien ab hd.from, danach halten; beim Aufstehen den Rest des Clips (Aufrichten) überblenden */
-      a.reset().fadeIn(hd?hd.fade:.2).play();if(hd){a.time=hd.from;a.timeScale=hd.rate}else if(w==='idle'||w==='walk'||w==='ready'||w==='jog'||w==='run'){const D=a.getClip().duration;if(rig.off===undefined)rig.off=Math.random();if(D>0)a.time=(rig.off*D)%D}/* Gleichtakt vermeiden: jede Figur startet Idle/Gehen an einer anderen Stelle des Clips */
+      a.reset().fadeIn(hd?hd.fade:.2).play();if(hd){a.time=hd.from;a.timeScale=hd.rate}else if(w==='idle'||w==='walk'||w==='ready'||w==='jog'||w==='run'){const D=a.getClip().duration;if(rig.off===undefined)rig.off=Math.random();if(D>0)a.time=(rig.off*D)%D;if(opt&&opt.takt&&w!=='idle'&&D>0&&typeof G!=='undefined'){/* Gleichschritt: Soldaten derselben Truppe gehen nach einer gemeinsamen Uhr (kleine Streuung, damit es lebendig bleibt) */const nt=rig.nat&&rig.nat[w],k=opt.v&&nt?Math.max(.6,Math.min(1.9,opt.v/nt)):1;rig.tsc=k;a.time=((G.t*k+(rig.off-.5)*.07*D)%D+D)%D}}/* Gleichtakt vermeiden: jede Figur startet Idle/Gehen an einer anderen Stelle des Clips */
       if(p){if(ph){p.timeScale=ph.outRate;p.time=ph.out;p.fadeOut(ph.outFade)}else p.fadeOut(.2)}}rig.cur=w}
     {const hd=rig.hold&&rig.hold[rig.cur],a=hd&&rig.acts[rig.cur];if(a&&a.timeScale>0&&a.time>=hd.at&&a.time<hd.out-.2){a.time=hd.at;a.timeScale=0}}
     if(rig.bend&&rig.bendP){rig.bend.rotation.x-=rig.bendP;rig.bendP=0}if(rig.net&&rig.net.on){rig.net.sv.forEach(([b,q])=>b.quaternion.copy(q));rig.net.on=0}
@@ -533,7 +555,7 @@ const EKMODELS=(()=>{
     /* Kenney-Bausätze verweisen auf Textures/colormap.png: stattdessen die Farbtabelle aus dem Manifest (cmap) nehmen */
     const mgr=new THREE.LoadingManager();if(manifest.cmap)mgr.setURLModifier(u=>/colormap\.png$/.test(u)?'models/'+manifest.cmap:u);
     loader=new EKGLTF.GLTFLoader(mgr);try{loader.setMeshoptDecoder(EKGLTF.MeshoptDecoder)}catch(_){}
-    const want=new Set();for(const L of Object.values(manifest.sites||{}))for(const x of L)want.add(x.file);if(manifest.ual)want.add(manifest.ual);for(const x of Object.values(manifest.icons||{}))if(x&&x.file)want.add(x.file);for(const x of Object.values(manifest.wprops||{}))if(x&&x.file)want.add(x.file);for(const sn of Object.keys(manifest.sea||{}))for(const f of(manifest.sea[sn].files||[]))want.add(f);for(const sn of Object.keys(manifest.sea||{}))for(const x of manifest.sea[sn].extra||[])want.add(x.file);for(const s of['units','buildings','animals','nodes'])for(const en of Object.values(manifest[s]||{}))for(const x of Array.isArray(en)?en:[en])if(x&&x.file&&!x.off&&!x.when){want.add(x.file);for(const f of x.vary||[])want.add(typeof f==='string'?f:f.file);for(const v of x.variants||[]){if(v.file)want.add(v.file);for(const pr of v.props||[])if(pr&&pr.file)want.add(pr.file)}if(x.hand&&x.hand.file)want.add(x.hand.file);if(x.left&&x.left.file)want.add(x.left.file);if(x.work)for(const w of Object.values(x.work)){if(w.tool&&w.tool.file)want.add(w.tool.file);if(w.net&&w.net.file)want.add(w.net.file)}if(x.extra&&x.extra.file)want.add(x.extra.file);for(const l of Object.values(x.load||{}))if(l&&l.file)want.add(l.file);for(const pr of(x.props||[]).concat(x.extras||[],x.wear||[]))if(pr&&pr.file)want.add(pr.file)}
+    const want=new Set();for(const L of Object.values(manifest.sites||{}))for(const x of L)want.add(x.file);if(manifest.ual)want.add(manifest.ual);for(const x of Object.values(manifest.icons||{}))if(x&&x.file)want.add(x.file);for(const x of Object.values(manifest.wprops||{}))if(x&&x.file)want.add(x.file);for(const sn of Object.keys(manifest.sea||{}))for(const f of(manifest.sea[sn].files||[]))want.add(f);for(const sn of Object.keys(manifest.sea||{}))for(const x of manifest.sea[sn].extra||[])want.add(x.file);for(const s of['units','buildings','animals','nodes'])for(const en of Object.values(manifest[s]||{}))for(const x of Array.isArray(en)?en:[en])if(x&&x.file&&!x.off&&!x.when){want.add(x.file);if(x.clips)want.add(x.clips);for(const f of x.vary||[]){want.add(typeof f==='string'?f:f.file);if(f.clips)want.add(f.clips)}for(const v of x.variants||[]){if(v.file)want.add(v.file);for(const pr of v.props||[])if(pr&&pr.file)want.add(pr.file)}if(x.hand&&x.hand.file)want.add(x.hand.file);if(x.left&&x.left.file)want.add(x.left.file);if(x.work)for(const w of Object.values(x.work)){if(w.tool&&w.tool.file)want.add(w.tool.file);if(w.net&&w.net.file)want.add(w.net.file)}if(x.extra&&x.extra.file)want.add(x.extra.file);for(const l of Object.values(x.load||{}))if(l&&l.file)want.add(l.file);for(const pr of(x.props||[]).concat(x.extras||[],x.wear||[]))if(pr&&pr.file)want.add(pr.file)}
     const cm=new Set();for(const s of['units','buildings','animals','nodes'])for(const en of Object.values(manifest[s]||{}))for(const x of Array.isArray(en)?en:[en])if(x){if(x.cmap)cm.add(x.cmap);for(const pr of x.props||[])if(pr&&typeof pr.cmap==='string')cm.add(pr.cmap)}
     await Promise.all([...cm].map(cmapLoad));
     /* Gestaffeltes Laden (Paket D5): Dateien, die erst ab Zeitalter 2 gebraucht werden (frühestes Zeitalter aller Einträge, die sie nutzen), laden erst nach dem Menü im Hintergrund,
@@ -545,16 +567,17 @@ const EKMODELS=(()=>{
     for(const sec of Object.keys(manifest)){if(sec[0]==='_'||sec==='cmap')continue;
       if(sec==='units'||sec==='buildings'){for(const[k,en]of Object.entries(manifest[sec]))for(const x of Array.isArray(en)?en:[en])if(x&&!x.off&&!x.when)walkF(x,x.epochs&&x.epochs.length?Math.min(...x.epochs):epOf(sec,k))}
       else if(sec==='nodes'||sec==='animals'){for(const en of Object.values(manifest[sec]))for(const x of Array.isArray(en)?en:[en])if(x&&!x.off&&!x.when)walkF(x,0)}
+      else if(sec==='spec')walkF(manifest[sec],1);
       else walkF(manifest[sec],0)}
     const lateF=[...want].filter(f=>(minEp.has(f)?minEp.get(f):0)>=2);const late=new Set(window.__eagerModels?[]:lateF);
-    const getF=async f=>{try{files.set(f,await loader.loadAsync('models/'+f))}catch(err){failed.push(f);console.warn('Modell nicht geladen:',f,err&&err.message)}};
+    const getF=async f=>{try{{const g=await loader.loadAsync('models/'+f);if(f.startsWith('menschen/'))(g.userData||(g.userData={})).mensch=1;if(manifest.rund&&manifest.rund.includes(f))try{const t0=performance.now();rund(g);(window.__rt=window.__rt||{})[f]=performance.now()-t0}catch(err){console.warn('rund',f,err)}files.set(f,g)}}catch(err){failed.push(f);console.warn('Modell nicht geladen:',f,err&&err.message)}};
     await Promise.all([...want].filter(f=>!late.has(f)).map(getF));
     try{for(const gl of files.values())dedupTex(gl)}catch(err){console.warn('dedupTex',err)}
     pCache.clear();R.ready=true;R.ver++;/* Einheiten/Gebäude/Tiere: Signaturen ändern sich über tag() von selbst; Bäume/Felsen: Instanzen neu aufbauen */try{if(typeof r3!=='undefined'&&r3.scene&&typeof G!=='undefined'&&G&&G.ents&&G.ents.length)r3NodesInit()}catch(_){}
     try{if(typeof ICON3!=='undefined'){ICON3.clear();document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=ART.icon(el.dataset.ic)})}}catch(_){}
     /* Rest im Hintergrund: erst wenn das Spielzimmer fertig ist (oder nach 25 s), dann Zeitalter für Zeitalter */
     R.lateN=late.size;R.loadAll=()=>{if(R.allP)return R.allP;R.allP=(async()=>{const by=new Map();for(const f of late){if(files.has(f))continue;const e=minEp.get(f);(by.get(e)||by.set(e,[]).get(e)).push(f)}
-      for(const e of [...by.keys()].sort((a,b)=>a-b)){await Promise.all(by.get(e).map(getF));pCache.clear();R.ver++;try{if(typeof ICON3!=='undefined'){ICON3.clear();document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=ART.icon(el.dataset.ic)})}}catch(_){}}
+      for(const e of [...by.keys()].sort((a,b)=>a-b)){await Promise.all(by.get(e).map(getF));for(const f of by.get(e)){const g=files.get(f);if(g)try{dedupTex(g)}catch(_){}}/* auch nachgeladene Modelle teilen gleiche Bilder */pCache.clear();R.ver++;try{if(typeof ICON3!=='undefined'){ICON3.clear();document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=ART.icon(el.dataset.ic)})}}catch(_){}}
       R.full=true})();return R.allP};
     if(!late.size)R.full=true;else{const t0=performance.now(),go=()=>{if((typeof ROOM!=='undefined'&&ROOM.ready)||performance.now()-t0>25000)R.loadAll();else setTimeout(go,500)};setTimeout(go,500)}}
   /* Nachladen nach Bedarf: Natur-Modelle mit "when" im Manifest (z. B. "autumn", "winter", "pal:desert" oder eine Liste davon) werden erst geladen, wenn die Karte
@@ -582,10 +605,10 @@ const EKMODELS=(()=>{
   function register(kind,type,entry,gltf){if(!manifest)manifest={units:{},buildings:{}};const s=secOf(kind);(manifest[s]||(manifest[s]={}))[type]=entry;files.set(entry.file,gltf);R.ver++}
   /* Fundort (legenden.js): Teile aus manifest.sites – {file,x,z,h oder w,ry,rx,rz,y,tint,loot}; loot = verschwindet nach dem Einsammeln */
   function makeSite(k,gh){const L=manifest&&manifest.sites&&manifest.sites[k];if(!L)return null;const g=new THREE.Group(),keep=[],lo=[];
-    for(const p of L){const gl=files.get(p.file);if(!gl)continue;const o=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(o,0);if(p.tint)tintMats(o,p.tint);o.rotation.set((p.rx||0)*Math.PI/180,(p.ry||0)*Math.PI/180,(p.rz||0)*Math.PI/180);const b=box(o),s=b.getSize(new THREE.Vector3()),q=p.h?p.h/s.y:(p.w||1)/Math.max(s.x,s.z);o.scale.multiplyScalar(q);const b2=box(o);o.position.x+=(p.x||0)-(b2.min.x+b2.max.x)/2;o.position.z+=(p.z||0)-(b2.min.z+b2.max.z)/2;o.position.y+=(p.y||0)-b2.min.y+(gh?gh(p.x||0,p.z||0):0);
+    for(const p of L){const gl=files.get(p.file);if(!gl)continue;const o=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(o,0);if(p.tint)tintMats(o,p.tint);stoffM(o,p.stoff);o.rotation.set((p.rx||0)*Math.PI/180,(p.ry||0)*Math.PI/180,(p.rz||0)*Math.PI/180);const b=box(o),s=b.getSize(new THREE.Vector3()),q=p.h?p.h/s.y:(p.w||1)/Math.max(s.x,s.z);o.scale.multiplyScalar(q);const b2=box(o);o.position.x+=(p.x||0)-(b2.min.x+b2.max.x)/2;o.position.z+=(p.z||0)-(b2.min.z+b2.max.z)/2;o.position.y+=(p.y||0)-b2.min.y+(gh?gh(p.x||0,p.z||0):0);
       const w=new THREE.Group();w.add(o);(p.loot?lo:keep).push(w)}
     if(!keep.length&&!lo.length)return null;const add=L=>{const h=new THREE.Group();L.forEach(o=>h.add(o));g.add(h);try{mergeStatic(L,h,{cache:false,all:true,ep:1})}catch(err){console.warn('makeSite',err)}return h};add(keep);if(lo.length)g.userData.loot=add(lo);return g}
-  return Object.assign(R,{makeSite,mergeStatic,init,cmapLoad,loadWhen,tag,has,held,heldTool,makeUnit,makeBld,makeSea,iconModel,nodeParts,nodeN,nodeMeta,nodeL:nodeList,animate,register,files,ualFor,failed,refSize,dbg:()=>({refCache}),util:{findBone,ik2,turnW,aimBone,box,prepare,pickClip,V,Q,man:()=>manifest}})
+  return Object.assign(R,{makeSite,lodTris,mergeStatic,init,cmapLoad,loadWhen,tag,has,held,heldTool,makeUnit,makeBld,makeSea,iconModel,nodeParts,nodeN,nodeMeta,nodeL:nodeList,animate,register,files,ualFor,failed,refSize,dbg:()=>({refCache}),util:{findBone,ik2,turnW,aimBone,box,prepare,pickClip,V,Q,man:()=>manifest}})
 })();
 /* Modelle in die Bau-Funktionen einhängen (Rückfall auf die Code-Modelle, wenn nichts passt) */
 (()=>{const origU=buildUnit,origB=buildBld;window.origBuildUnit=origU;
