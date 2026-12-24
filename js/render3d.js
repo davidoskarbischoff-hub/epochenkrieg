@@ -574,7 +574,9 @@ function r3Unit(o,e,h,dt,t){
   if(wake){o.wk=(o.wk||0)-dt;if(o.wk<=0){o.wk=.13;const q=r3.smoke.pool.find(p=>!p.on);if(q){const R=e.r/S;q.on=true;q.age=0;q.life=1.5+R*.25;q.vx=0;q.vy=0;q.vz=0;q.s0=R*.5;q.s1=R*2.2;q.a0=.5;q.m.color.setHex(0xf2f9ff);q.sp.position.set(e.x/S-Math.cos(e.fa)*R*.95,-.33,e.y/S-Math.sin(e.fa)*R*.95);q.sp.visible=true}}}
   /* Rückstoss beim Treffer: Figur weicht kurz nach hinten (nur Darstellung), schnell hin, weich zurück */
   const rc=rig.gltf&&o.fl>0&&!rig.ship&&!d.siege?Math.sin(Math.min(1,o.fl/.3)*Math.PI)*(rig.horse?.16:.26):0;
-  obj.position.set(e.x/S+(o.sh?Math.cos(e.fa)*o.sh:0)-Math.cos(e.fa)*rc,y,e.y/S+(o.sh?Math.sin(e.fa)*o.sh:0)-Math.sin(e.fa)*rc);obj.rotation.y=o.yaw;
+  /* Geschütze und Panzer: Rückstoß beim Schuss (schnell zurück, langsam vor), Rohr wippt hoch */
+  let rk=0;if(d.siege&&d.ranged&&rig.gltf&&(e.lvl||0)>=4){const a=G.t-(e.swing||-9),T=/tank|mark1|renault|carro/.test(e.type)?.16:.34;if(a<1.6)rk=T*(a<.07?a/.07:Math.exp(-(a-.07)*3.2));if(rk||o.rk){rig.g.rotation.z=rk*.16;o.rk=rk}}
+  obj.position.set(e.x/S+(o.sh?Math.cos(e.fa)*o.sh:0)-Math.cos(e.fa)*(rc+rk),y,e.y/S+(o.sh?Math.sin(e.fa)*o.sh:0)-Math.sin(e.fa)*(rc+rk));obj.rotation.y=o.yaw;
 }
 function r3Animal(o,e,h,dt,t){const S=R3.S,rig=o.rig,moving=G.t-(e.mvT||-9)<.2;let dy=-e.fa-o.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));o.yaw+=dy*Math.min(1,dt*10);if(moving)o.ph+=dt*(6+UNITS_A(e).spd*.05);const s=Math.sin(o.ph);
   if(rig.gltf){EKMODELS.animate(rig,e.state==='graze'?'work':(e.swing&&G.t-e.swing<.8)?'attack':moving?'walk':'idle',dt,moving?1.4:1);if(!rig.mixer)rig.g.rotation.z=moving?Math.sin(o.ph)*.06:0}
@@ -763,7 +765,7 @@ function r3ProjInit(){
   const balls=new THREE.InstancedMesh(new THREE.SphereGeometry(.26,10,8),new THREE.MeshStandardMaterial({color:0x2b2b30,roughness:.7,metalness:.3}),120);balls.count=0;balls.frustumCulled=false;balls.castShadow=false;
   const trac=new THREE.InstancedMesh(new THREE.BoxGeometry(.05,.05,1.2),new THREE.MeshBasicMaterial({color:0xfff2b0,fog:false}),150);trac.count=0;trac.frustumCulled=false;
   r3.scene.add(arrows,balls,trac);r3.proj={arrows,balls,trac,o:new THREE.Object3D(),v:new THREE.Vector3()}}
-let PROJN=0;const projId=p=>p.n||(p.n=++PROJN),PULVER=/^(cannon|howitzer|tank|galleon|ironclad|bertha|bomber)$/;
+let PROJN=0;const projId=p=>p.n||(p.n=++PROJN),PULVER=/^(cannon|howitzer|tank|galleon|ironclad|bertha|bomber|skoda|mark1|renault|carro)$/;
 /* Mündungsfeuer und Rauch an der Waffe, Einschlag grosser Geschosse: Erdfontäne, Wassersäule oder Splitter */
 function r3Muzzle(p,su){const pw=su&&PULVER.test(su.type),R=Math.random,c=Math.cos(p.a||su.fa||0),s=Math.sin(p.a||su.fa||0),d=(su.r||6)*(pw?1.5:1.1)+(pw?6:7),x=su.x+c*d,y=su.y+s*d,z=pw?13:12.5,k=pw?3:1;
   for(let i=0;i<2+k*2;i++)addPart('spark',x,y,z,c*(40+R()*60)*k*.6+(R()-.5)*22,s*(40+R()*60)*k*.6+(R()-.5)*22,(R()-.3)*16,.09+R()*.09,pw?2.2:1.1,'255,214,140');

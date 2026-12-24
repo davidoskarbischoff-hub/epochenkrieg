@@ -2327,7 +2327,14 @@
     "walk": "Tank_Forward"
    },
    "scale": 0.76,
-   "yaw": 180
+   "yaw": 180,
+   "tint": {
+    "Main": "#77704e",
+    "Main_Light": "#8f8762",
+    "Main_Dark": "#5a563d",
+    "Main_Details": "#6a6446",
+    "Wheels": "#35322a"
+   }
   },
   "mark1": {
    "file": "neu/Tank-uYHpj7lz1J.glb",
@@ -2336,10 +2343,10 @@
     "walk": "Tank_Forward"
    },
    "tint": {
-    "Main": "#6d6a4c",
+    "Main": "#7a7355",
     "Main_Light": "#8a8560",
     "Main_Dark": "#4f4d38",
-    "Main_Details": "#3c3a2c",
+    "Main_Details": "#3a382d",
     "Wheels": "#2e2c26"
    }
   },
@@ -2606,8 +2613,8 @@
    "fit": "length",
    "yaw": 180,
    "tint": {
-    "13___Default": "#d2c9b2",
-    "08___Default": "team",
+    "13___Default": "team",
+    "08___Default": "#6f7350",
     "07___Default": "#3a3632"
    }
   },
@@ -4187,30 +4194,88 @@
     ]
    }
   ],
-  "farm": {
-   "file": "neu/Farm-91wMLb9kKo.glb",
-   "epochs": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "fit": 1
-  },
-  "mine": {
-   "file": "neu/Mine.glb",
-   "epochs": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "fit": 1.6
-  },
+  "farm": [
+   {
+    "file": "poly/feld.glb",
+    "epochs": [
+     1,
+     2
+    ],
+    "fit": 1,
+    "props": [
+     {
+      "file": "poly/scheune0.glb",
+      "w": 3.7,
+      "x": -0.75,
+      "z": -0.75,
+      "ry": 0
+     }
+    ]
+   },
+   {
+    "file": "poly/feld.glb",
+    "epochs": [
+     3,
+     4
+    ],
+    "fit": 1,
+    "props": [
+     {
+      "file": "poly/scheune1.glb",
+      "w": 3.7,
+      "x": -0.75,
+      "z": -0.75,
+      "ry": 0
+     }
+    ]
+   },
+   {
+    "file": "poly/feld.glb",
+    "epochs": [
+     5,
+     6
+    ],
+    "fit": 1,
+    "props": [
+     {
+      "file": "poly/scheune2.glb",
+      "w": 3.7,
+      "x": -0.75,
+      "z": -0.75,
+      "ry": 0
+     }
+    ]
+   }
+  ],
+  "mine": [
+   {
+    "file": "neu/Mine.glb",
+    "epochs": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "fit": 1.6
+   },
+   {
+    "file": "neu/Mine.glb",
+    "epochs": [
+     5,
+     6
+    ],
+    "fit": 1.6,
+    "props": [
+     {
+      "file": "poly/foerderturm.glb",
+      "h": 8.6,
+      "x": 1.2,
+      "z": -0.45,
+      "ry": 138
+     }
+    ]
+   }
+  ],
   "market": [
    {
     "epochs": [
@@ -4972,7 +5037,7 @@
   "wheat": {
    "file": "nature/Wheat.glb",
    "k": 0.011,
-   "for": "neu/Farm-91wMLb9kKo.glb",
+   "for": "feld",
    "y": 0.015,
    "step": 0.06,
    "rows": [

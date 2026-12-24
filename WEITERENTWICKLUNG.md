@@ -15,8 +15,8 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 10 Fahrzeuge der Weltkriegszeit: Renault FT und Carro Veloce waren so klein wie ein Mensch, alle Panzer jetzt in echten Verhältnissen; Haubitze, Škoda-Mörser und Dicke Bertha haben eigene Modelle (vorher dreimal derselbe Panzer), Jäger als getarnter Doppeldecker
 
 ## Nächste Runde (offen)
-- [ ] 11 Allgemeine Panzer, Zero und US-Jäger mit lackiertem Stahl aus Fotos statt einfarbiger Flächen
-- [ ] 12 Bauernhof je Zeitalter (Scheune im Stil der neuen Häuser), Mine ab der Industriezeit mit Förderturm
-- [ ] 13 Rückstoß an Geschützen und Panzern beim Schuss
-- [ ] 14 Schwer: Berater-Auto verliert schon nach 14 bis 22 Minuten, KI-Anfang etwas entschärfen
+- [x] 11 Panzer und Geschütze mit Tarnanstrich, Ölspuren, Staub und Kratzern (Shader, `ID.tarn`), US-Jäger olivgrün mit Teamfarbe am Rumpf
+- [x] 12 Bauernhof mit Scheune je Zeitalter (Holz und Stroh, Naturstein und Ziegel, Backstein und Schiefer), Mine ab der Industriezeit mit Förderturm und Maschinenhaus
+- [x] 13 Rückstoß an Geschützen und Panzern beim Schuss, Pulverdampf auch bei Škoda, Mark I, Renault und Carro
+- [x] 14 Schwer: erster Angriff später (560 s), etwas langsamerer Aufstieg. Berater-Auto hält jetzt 21 bis 25 Minuten durch (Flusstal weiter nur 13). Eine Bremse für das frühe KI-Heer brachte nichts und ist wieder draußen
 - [ ] 15 Füße am Hang
