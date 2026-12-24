@@ -3,11 +3,14 @@ import torch,json,os,sys,re,time,difflib,hashlib,numpy as np,soundfile as sf,lib
 torch.set_num_threads(int(os.environ.get('TH','3')));from qwen_tts import Qwen3TTSModel;from faster_whisper import WhisperModel
 m=Qwen3TTSModel.from_pretrained('m/Base',device_map='cpu',dtype=torch.bfloat16);W=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=3)
 L=json.load(open('auftrag.json'));os.makedirs('out/de',exist_ok=True);os.makedirs('out/en',exist_ok=True);rep=json.load(open('rep.json')) if os.path.exists('rep.json') else {}
+from num2words import num2words
+# Ziffern der Spracherkennung ausschreiben, sonst zählt „40.000“ als Fehler
+def zahl(s,l):return re.sub(r'\d+(?:[.,]\d{3})*',lambda q:' '+num2words(int(re.sub('[.,]','',q[0])),lang=l)+' ',s)
 n=lambda s:re.sub(r'[^a-zäöüß0-9 ]','',s.lower().replace('’','').replace("'",'').replace('…',' ').replace('-',' ')).split()
 def sag(t): # Schreibweise → Aussprache: GROSS wird normal (sonst buchstabiert), Anführungszeichen weg
     t=re.sub(r'\b[A-ZÄÖÜ]{3,}\b',lambda q:q[0].capitalize() if len(q[0])>1 else q[0],t);return t.replace('„','').replace('“','').replace('”','').replace('…',' … ').replace('  ',' ').strip()
 def wert(x,sr,t,l):
-    y=librosa.resample(x.astype(np.float32),orig_sr=sr,target_sr=16000);s,_=W.transcribe(y,language=l,beam_size=2);h=' '.join(q.text for q in s);a,b=''.join(n(t)),''.join(n(h));r=difflib.SequenceMatcher(None,a,b).ratio();cps=len(t)/(len(y)/16000);return r-(.25 if cps<6 and len(t)>25 else 0)-(.2 if cps>26 else 0),h,cps
+    y=librosa.resample(x.astype(np.float32),orig_sr=sr,target_sr=16000);s,_=W.transcribe(y,language=l,beam_size=2);h=' '.join(q.text for q in s);a,b=''.join(n(zahl(t,l))),''.join(n(zahl(h,l)));r=difflib.SequenceMatcher(None,a,b).ratio();cps=len(t)/(len(y)/16000);return r-(.25 if cps<6 and len(t)>25 else 0)-(.2 if cps>26 else 0),h,cps
 PR={};torch.manual_seed(5)
 J=[(q['id'],l,q['w'],sag(q[l])) for q in L for l in('de','en') if rep.get(q['id']+l,{}).get('r',0)<.8 or not os.path.exists(f"out/{l}/{q['id']}.wav")]
 J.sort(key=lambda j:(j[1],j[2],len(j[3])));print('offen',len(J),flush=True);G=[]
