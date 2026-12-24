@@ -66,6 +66,16 @@ const EKMODELS=(()=>{
       for(let i=0;i<p.length;i+=4){let bd=24,to=null;for(const[a,b]of L){const dd=Math.abs(p[i]-a[0])+Math.abs(p[i+1]-a[1])+Math.abs(p[i+2]-a[2]);if(dd<bd){bd=dd;to=b}}if(to){p[i]=to[0];p[i+1]=to[1];p[i+2]=to[2]}}
       x.putImageData(d,0,0);const t=new THREE.CanvasTexture(cv),s=m.map;t.flipY=s.flipY;t.colorSpace=s.colorSpace;t.wrapS=s.wrapS;t.wrapT=s.wrapT;t.magFilter=s.magFilter;t.minFilter=s.minFilter;
       c=m.clone();c.map=t;palMats.set(k,c);return c};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)})}
+  /* Fell mit Zeichnung (tools/figuren/tier.py): die Eckpunktfarben der Datei sind Masken – R dunkle Stellen (Beine, Maul), G helle Stellen, B Schatten, A Abzeichen (Blesse, Socken).
+     fell:{g:Grundfarbe,d:dunkel,h:hell,m:Mähne,w:1 = mit Abzeichen,apfel:1} (Einheit, Tier oder vary-Eintrag) macht daraus Farben; Sattel, Riemen und Tuch nehmen nur den Schatten. */
+  const fellG=new Map();
+  function fell(root,F){F=F||{};const C=(s,k)=>new THREE.Color(s).multiplyScalar(k),g=C(F.g||'#6a3f22',1.45),d=C(F.d||'#1c1512',1.45),h=C(F.h||F.g||'#8a5c38',1.45),m=C(F.m||F.d||'#17110e',1.9),w=C('#e6e0d4',1.35),pk=JSON.stringify(F);
+    root.traverse(o=>{const G=o.isMesh&&o.geometry,A=G&&G.attributes.color;if(!A||A.itemSize!==4)return;const art=(/^skin_(fell|haar)/.exec(o.material.name||'')||[])[1],k=G.uuid+(art?pk:'');let n=fellG.get(k);
+      if(!n){n=new THREE.BufferGeometry();for(const a in G.attributes)if(a!=='color')n.setAttribute(a,G.attributes[a]);n.setIndex(G.index);const c=new Float32Array(A.count*3),q=new THREE.Color();
+        for(let i=0;i<A.count;i++){const s=A.getZ(i);if(art==='haar')q.copy(m);else if(art){q.copy(g).lerp(h,A.getY(i)*.85).lerp(d,A.getX(i));if(F.w)q.lerp(w,A.getW(i))}else q.setRGB(1,1,1);c[i*3]=q.r*s;c[i*3+1]=q.g*s;c[i*3+2]=q.b*s}
+        n.setAttribute('color',new THREE.BufferAttribute(c,3));if(F.apfel&&art==='fell'){const U=G.attributes.uv,v=new Float32Array(U.count*2);for(let i=0;i<U.count;i++){v[i*2]=U.getX(i);v[i*2+1]=U.getY(i)+F.apfel}n.setAttribute('uv',new THREE.BufferAttribute(v,2))}
+        fellG.set(k,n)}
+      o.geometry=n})}
   const box=o=>{o.updateMatrixWorld(true);return new THREE.Box3().setFromObject(o)};
   /* Größe des bisherigen Code-Modells als Maßstab: so passt ein neues Modell automatisch zur Spielgröße */
   function refSize(kind,type,make){const k=kind+type;if(refCache[k])return refCache[k];try{const b=box(make()),s=b.getSize(new THREE.Vector3());return refCache[k]={h:s.y||1,m:Math.max(s.x,s.y,s.z)||1,w:Math.max(s.x,s.z)||1}}catch(_){return refCache[k]={h:2.3,m:3,w:3}}}
@@ -398,14 +408,14 @@ const EKMODELS=(()=>{
     /* Abwechslung: vary:[Dateien] – jede Figur bekommt nach ihrer Nummer (u.id) eine davon (z. B. verschiedene Bauern), sonst file */
     const fv=(en.vary||[]).map(v=>typeof v==='string'?{file:v}:v).filter(v=>files.has(v.file)),vr=fv.length?fv[(u.id||0)%fv.length]:null,gl=files.get(vr?vr.file:en.file);curGl=gl;
     /* vary-Eintrag als Objekt {file,tint,skin,hair}: eigene Kleidungsfarben/Haut/Haar (wenige feste Typen je Zeitalter, damit mergeCache klein bleibt) */
-    if(vr&&(vr.tint||vr.skin||vr.hair))en=Object.assign({},en,{tint:Object.assign({},en.tint,vr.tint),skins:vr.skin?[vr.skin]:en.skins,hairs:vr.hair?[vr.hair]:en.hairs});
+    if(vr&&(vr.tint||vr.skin||vr.hair||vr.fell))en=Object.assign({},en,{tint:Object.assign({},en.tint,vr.tint),skins:vr.skin?[vr.skin]:en.skins,hairs:vr.hair?[vr.hair]:en.hairs,fell:vr.fell||en.fell});
     try{
       const root=EKGLTF.SkeletonUtils.clone(gl.scene),wrap=new THREE.Group();wrap.add(root);prepare(root,u.team);
       {const fa=en.human?faceAngle(root):kind==='animal'?animalFace(root):null;root.rotation.y=(fa||0)+(en.yaw||0)*Math.PI/180}
       let b=box(wrap),sz=b.getSize(new THREE.Vector3());const ref=refSize(kind,u.type,()=>origMake(u).g);
       const k=(en.human?(2.4/1.84):en.len?en.len/(Math.max(sz.x,sz.z)||1):en.height?en.height/(sz.y||1):(en.fit==='length'||(kind==='animal'&&!en.fit))?ref.m/(Math.max(sz.x,sz.y,sz.z)||1):ref.h/(sz.y||1))*(en.scale||1);
       root.scale.multiplyScalar(k);b=box(wrap);const c=b.getCenter(new THREE.Vector3());root.position.set(-c.x,-b.min.y+(en.lift||0),-c.z);
-      cmapOf(root,en.cmap);dress(root,wrap,en,k,u.team,u);if(en.pal)palette(root,en.pal,u.team);/* Farbtabelle umfärben (Teamfarbe auf Dach/Plane) */if(!window.__noMerge)try{mergeSkin(root,en.work&&wrap.userData.handHolder?[wrap.userData.handHolder]:null,en.human?'human':kind==='animal'||/horse|wolf|bull|donkey/i.test(en.file)?'animal':UNITS[u.type]&&UNITS[u.type].naval?'schiff':'veh',u.lvl||0)}catch(err){console.warn('mergeSkin',err)}
+      cmapOf(root,en.cmap);if(en.fell){fell(root,en.fell);wappen(root,u.team)}dress(root,wrap,en,k,u.team,u);if(en.pal)palette(root,en.pal,u.team);/* Farbtabelle umfärben (Teamfarbe auf Dach/Plane) */if(!window.__noMerge)try{mergeSkin(root,en.work&&wrap.userData.handHolder?[wrap.userData.handHolder]:null,en.human?'human':kind==='animal'||en.fell||/horse|wolf|bull|donkey/i.test(en.file)?'animal':UNITS[u.type]&&UNITS[u.type].naval?'schiff':'veh',u.lvl||0)}catch(err){console.warn('mergeSkin',err)}
       if(kind!=='animal'&&!en.human&&UNITS[u.type]&&UNITS[u.type].siege&&typeof SURF!=='undefined'&&!window.__noSurf)root.traverse(o=>{if(o.isMesh&&!Array.isArray(o.material)&&!o.material.map)SURF.solo(o,'veh',u.lvl||0,2.2)});/* einzelne Teile (Turm, Rohr), die nicht verschmolzen wurden */
       if(!window.__noMerge&&!en.human&&!(gl.animations&&gl.animations.length))try{mergeStatic([root],wrap,{cache:true,ctx:UNITS[u.type]&&UNITS[u.type].air?'luft':UNITS[u.type]&&(u.lvl||0)>=5?(UNITS[u.type].naval?'schiff':'veh'):'unit',ep:u.lvl||0})}catch(err){console.warn('mergeStatic',err)}/* Schiffe, Fahrzeuge: viele kleine Meshes → wenige */
       /* Fahne in Teamfarbe für Fahrzeuge/Schiffe ohne farbbares Material: flag:{x,y,z,h} – x = Anteil der Länge ab Mitte (+ = Bug), y = Anteil der Höhe (Mastfuss), z = Anteil der Breite, h = Mastlänge (Welteinheiten) */
@@ -429,6 +439,7 @@ const EKMODELS=(()=>{
         if(en.human&&!rig.acts.run){const c=pickClip(cl,['Run','Jog_Fwd_Loop'],/^$/);if(c)rig.acts.jog=rig.mixer.clipAction(c)}
         /* Schrittweite je Lauf-Clip messen (Fuss vor/zurück), daraus die natürliche Geschwindigkeit → Clip-Tempo passt zur echten Bewegung (kein Fussgleiten) */
         if(en.human){rig.nat={};rig.natKey=(cg||en.file||'')+'|'+k.toFixed(4);rig.natRoot=root;for(const n of['walk','run','jog'])natOf(rig,wrap,n)}
+        /* Pferde (fell + Galopp): Gangart und Takt richten sich nach dem Tempo */else if(en.fell&&rig.acts.run){rig.huf=1;rig.nat={};rig.natKey=(cg||en.file||'')+'|'+k.toFixed(4);rig.natRoot=root;natOf(rig,wrap,'walk');natOf(rig,wrap,'run')}
         const first=rig.acts.idle||rig.acts.walk;if(first&&!rig.cur){first.play();rig.cur=first===rig.acts.idle?'idle':'walk'}}
       /* Ladung (Lore): je Rohstoff ein echtes Modell auf der Ladefläche, unsichtbar bis beladen (load:{stone:{file,tint,h,y,x,n}}) */
       if(en.load){rig.loads={};const hb=box(wrap),H=hb.max.y-hb.min.y,L=hb.max.x-hb.min.x;for(const rt in en.load){const l=en.load[rt],lg=files.get(l.file);if(!lg)continue;const grp=new THREE.Group();
@@ -443,7 +454,8 @@ const EKMODELS=(()=>{
         if(!en.rider.push&&en.rider.sitz&&rr.cl){const sc=rr.cl.find(c=>c.name===en.rider.sitz),st=en.rider.sitz==='steht';if(sc||st){rr.sitQ=[];if(sc)for(const t of sc.tracks){const m=/^((?:Upper|Lower)Leg|Foot|PT)\.?([LR])\.quaternion$/.exec(t.name);if(!m)continue;const b=findBone(rr.g,new RegExp('^'+m[1]+'\\.?'+m[2]+'$'));if(b)rr.sitQ.push([b,new THREE.Quaternion().fromArray(new THREE.QuaternionKeyframeTrack('a',t.times,t.values).createInterpolant().evaluate(0))])}
           wrap.updateMatrixWorld(true);const rc=new THREE.Raycaster(new THREE.Vector3(en.rider.x||0,hb.max.y+1,en.rider.z||0),new THREE.Vector3(0,-1,0)),ho=[];wrap.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingSphere();o.computeBoundingBox()}});for(const h of rc.intersectObject(wrap,true))ho.push(h.point.y);
           const y=en.rider.lage!=null?ho.find(v=>v<en.rider.lage):ho[0],hip=findBone(rr.g,/^Hips$/i);if(y!=null){rr.g.updateMatrixWorld(true);const hp=hip.getWorldPosition(new THREE.Vector3()).y-rr.g.position.y;rr.g.position.y=st?y:y+.13*(en.rider.scale||1)-hp+(en.rider.tief||0);rr.g.position.z=en.rider.z||0}}}
-        wrap.add(rr.g);rig.rider=rr}}
+        wrap.add(rr.g);rig.rider=rr;
+        /* Reiter geht mit dem Pferderücken mit (Galopp hebt, senkt und kippt ihn) */if(rig.huf){const b=findBone(root,/^Torso2$/);if(b){wrap.updateMatrixWorld(true);rig.rueck={b,i:wrap.matrixWorld.clone().invert().multiply(b.matrixWorld).invert(),p:rr.g.position.clone(),w:wrap}}}}}
       return rig}catch(err){console.warn('glTF-Einheit',u.type,err);return null}}
   function makeBld(type,R_,ep,team,origMake,sp,id){
     const en=bldVar(entryFor('bld',type,ep,sp),id);if(!en||!files.has(en.file))return null;const gl=files.get(en.file);
@@ -519,11 +531,12 @@ const EKMODELS=(()=>{
     
     g.userData.mix=mix;return g}
   /* Animationen pro Bild: passenden Clip wählen, weich überblenden */
-  function natOf(rig,wrap,n){const a=rig.acts[n],ft=findBone(rig.natRoot,/^foot\.?l$|^FootL$/i);if(!a||!ft)return;const ck=rig.natKey+'|'+a.getClip().name;let v=natCache.get(ck);
+  function natOf(rig,wrap,n){const a=rig.acts[n],ft=findBone(rig.natRoot,rig.huf?/^FF\.?L$/:/^foot\.?l$|^FootL$/i);if(!a||!ft)return;const ck=rig.natKey+'|'+a.getClip().name;let v=natCache.get(ck);
     if(v===undefined){const D=a.getClip().duration;rig.mixer.stopAllAction();a.reset().play();const p=new THREE.Vector3(),X=[],Y=[],N=40;for(let i=0;i<=N;i++){rig.mixer.setTime(D*i/N*.9999);wrap.updateMatrixWorld(true);ft.getWorldPosition(p);X.push(p.x);Y.push(p.y)}a.stop();/* Tempo des Fusses, während er am Boden steht (beim Rennen gibt es Flugphasen, die ganze Schrittweite wäre zu langsam gerechnet) */const y0=Math.min(...Y),y1=Math.max(...Y);let s=0,c=0;for(let i=1;i<=N;i++){const d=X[i-1]-X[i];if(d>0&&Math.max(Y[i],Y[i-1])<y0+(y1-y0)*.12){s+=d;c++}}v=c&&D>0?s/c*N/D:0;natCache.set(ck,v);rig.mixer.stopAllAction();rig.mixer.setTime(0);const f=rig.acts.idle;if(f){f.reset().play();rig.cur='idle'}}if(v>.2)rig.nat[n]=v}
   /* Zeitpunkt des Treffers im Angriffs-Clip (Sekunden ab Clip-Anfang, gemessen am schnellsten Handweg nach vorn) */
   const ATK_IMPACT={Sword_Slash:.37,Hieb:.35,Hieb_Shield:.35,Stoss:.36,Stoss_Shield:.36,Punch_Right:.3,Gun_Shoot:.16,Bow_Shoot:.5};
   function atkImpact(name,D){const n=String(name).replace(/^.*[|:]/,'');return ATK_IMPACT[n]!==undefined?ATK_IMPACT[n]:D*.4}
+  const rkM=new THREE.Matrix4(),rkQ=new THREE.Quaternion();
   function animate(rig,want,dt,speedScale,kind,opt){
     if(rig.rider){const r=rig.rider,pose=k=>{if(r.push)r.push.forEach((b,i)=>{b.rotation[r.pushAx||'x']+=(r.pushA||1.1)*(r.pushM&&i?-1:1)*k});if(r.sit&&!r.sitQ)r.sit.forEach((b,i)=>{b.rotation.x-=(r.sa||1.35)*k;b.rotation.z+=(i?-.35:.35)*k});if(r.shin&&!r.sitQ)r.shin.forEach(b=>{b.rotation.x+=(r.sb||1.3)*k})};if(r.posed)pose(-1);
       /* Fischerboot: der Ruderer dreht sich zur Bordwand (net.turn, Seite je Boot) und hält das Netz ins Wasser */const rf=r.net&&want==='work'&&kind==='fish';
@@ -533,7 +546,7 @@ const EKMODELS=(()=>{
     if(rig.wtools){for(const kd in rig.wtools)rig.wtools[kd].visible=(want==='work'&&kind===kd);if(rig.hand)rig.hand.visible=!(want==='work'&&rig.wtools[kind])}
     const wkey=want==='work'&&kind&&rig.acts['w:'+kind]?'w:'+kind:null;
     if(want==='idle'&&!rig.acts.idle&&rig.cur){rig.acts[rig.cur].fadeOut(.2);rig.cur=null}if(want==='idle'&&!rig.acts.idle){rig.mixer.update(dt*(speedScale||1));return}
-    const fight=opt&&opt.fight,chain={jubel:['jubel','idle'],attack:['attack','idle'],work:['work','idle'],walk:fight?['run','jog','walk','idle']:(opt&&opt.v&&rig.nat&&rig.nat.walk&&rig.acts.jog&&!opt.push&&opt.v>rig.nat.walk*1.7?['jog','walk','idle']:['walk','idle']),idle:fight?['ready','idle']:['idle']};let w=wkey||(chain[want]||['idle']).find(n=>rig.acts[n])||null;
+    const fight=opt&&opt.fight,chain={jubel:['jubel','idle'],attack:['attack','idle'],work:['work','idle'],walk:rig.huf?(opt&&opt.v>(rig.nat.walk||9)*1.5?['run','walk','idle']:['walk','idle']):fight?['run','jog','walk','idle']:(opt&&opt.v&&rig.nat&&rig.nat.walk&&rig.acts.jog&&!opt.push&&opt.v>rig.nat.walk*1.7?['jog','walk','idle']:['walk','idle']),idle:fight?['ready','idle']:['idle']};let w=wkey||(chain[want]||['idle']).find(n=>rig.acts[n])||null;
     /* Treffer: kurz Hit_Chest/Hit_Head überblenden (nicht neu starten, solange es läuft; danach 1,5 s Pause), dann zurück zum gewünschten Clip */
     if(rig.hitCd>0)rig.hitCd-=dt;if(rig.hitT>0){rig.hitT-=dt;if(rig.hitT>0)w='hit'}
     else if(opt&&opt.hit&&rig.hits&&!(rig.hitCd>0)){const a=rig.hits[(rig.hitN=(rig.hitN||0)+1)%rig.hits.length];rig.acts.hit=a;a.timeScale=1.3;rig.hitT=Math.min(.7,a.getClip().duration/1.3*.85);rig.hitCd=rig.hitT+1.5;const p=rig.cur&&rig.acts[rig.cur];a.reset().fadeIn(.08).play();if(p&&p!==a)p.fadeOut(.08);rig.cur='hit';w='hit'}
@@ -545,13 +558,14 @@ const EKMODELS=(()=>{
     {const hd=rig.hold&&rig.hold[rig.cur],a=hd&&rig.acts[rig.cur];if(a&&a.timeScale>0&&a.time>=hd.at&&a.time<hd.out-.2){a.time=hd.at;a.timeScale=0}}
     if(rig.bend&&rig.bendP){rig.bend.rotation.x-=rig.bendP;rig.bendP=0}if(rig.net&&rig.net.on){rig.net.sv.forEach(([b,q])=>b.quaternion.copy(q));rig.net.on=0}
     /* Lauf-Tempo an die echte Geschwindigkeit koppeln (opt.v = Welteinheiten je Spielsekunde), weich nachgeführt */
-    let ss=speedScale||1;if(opt&&opt.v&&rig.nat&&rig.nat[w]){const tsc=Math.max(.6,Math.min(1.9,opt.v/rig.nat[w]));rig.tsc=rig.tsc?rig.tsc+(tsc-rig.tsc)*Math.min(1,dt*6):tsc;ss=rig.tsc}
+    let ss=speedScale||1;if(opt&&opt.v&&rig.nat&&rig.nat[w]){const tsc=Math.max(.6,Math.min(rig.huf&&w==='run'?1.4:1.9,opt.v/rig.nat[w]));rig.tsc=rig.tsc?rig.tsc+(tsc-rig.tsc)*Math.min(1,dt*6):tsc;ss=rig.tsc}
     /* Schlag im Takt: Clip so einstellen, dass der Treffer-Moment (ATK_IMPACT) mit dem Schaden zusammenfällt – Ausholen vor dem Schlag, Nachschwung danach, dazwischen Bereitschaft */
     const aa=w==='attack'&&opt&&opt.atk&&rig.acts.attack;if(aa){const A=rig.acts.attack,D=A.getClip().duration,imp=Math.min(D*.9,atkImpact(A.getClip().name,D)),a=opt.atk;
       let tt=0;if(a.s>=0&&a.s<D-imp)tt=imp+a.s;else if(a.cd<imp)tt=imp-a.cd;else tt=Math.min(.05,D);
       A.paused=false;A.timeScale=0;A.time=Math.max(0,Math.min(D-.001,tt));rig.atkSync=1}
     else if(rig.atkSync){rig.atkSync=0;const A=rig.acts.attack;if(A)A.timeScale=1}
     rig.mixer.update(dt*ss);
+    if(rig.rueck){const R=rig.rueck,g=rig.rider.g;R.b.updateWorldMatrix(true,false);rkM.copy(R.w.matrixWorld).invert().multiply(R.b.matrixWorld).multiply(R.i);g.position.copy(R.p).applyMatrix4(rkM);g.quaternion.setFromRotationMatrix(rkM).slerp(rkQ,.35)}
     if(rig.wp&&opt)WPOSE.run(rig,want,kind,dt,opt);
     /* Beeren pflücken / Fischen: Oberkörper nach vorn beugen (nach der Animation aufgesetzt), beim Fischen danach Netz-Pose */
     const fish=rig.net&&want==='work'&&kind==='fish';

@@ -1,0 +1,10 @@
+// Tiere aus tier.py verkleinern (meshopt), Bilder bleiben eigene Dateien unter tex/: node tierklein.mjs ein.glb aus.glb   (npm: @gltf-transform/core extensions functions, meshoptimizer)
+import fs from 'node:fs';import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS,EXTMeshoptCompression} from '@gltf-transform/extensions';import {resample,reorder,quantize,prune} from '@gltf-transform/functions';import {MeshoptEncoder} from 'meshoptimizer';
+const lies=b=>{const n=b.readUInt32LE(12);return[JSON.parse(b.subarray(20,20+n).toString()),b.subarray(20+n)]},pack=(j,rest)=>{let s=Buffer.from(JSON.stringify(j));s=Buffer.concat([s,Buffer.alloc((4-s.length%4)%4,32)]);const h=Buffer.alloc(20);h.write('glTF');h.writeUInt32LE(2,4);h.writeUInt32LE(20+s.length+rest.length,8);h.writeUInt32LE(s.length,12);h.write('JSON',16);return Buffer.concat([h,s,rest])};
+const[,,ein,aus]=process.argv,roh=fs.readFileSync(ein),[J,rest]=lies(roh),B={};for(const k of['images','textures','samplers']){B[k]=J[k];delete J[k]}
+const mat=J.materials;J.materials=mat.map(m=>({name:m.name,doubleSided:m.doubleSided}));J.extensionsUsed=J.extensionsRequired=[];
+await MeshoptEncoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder}),d=await io.readBinary(new Uint8Array(pack(J,rest)));
+await d.transform(resample({tolerance:2e-4}),prune({keepAttributes:true,keepLeaves:true}),reorder({encoder:MeshoptEncoder}),quantize({quantizeNormal:10,quantizeTexcoord:14,quantizeWeight:8,pattern:/^(NORMAL|WEIGHTS_0)$/}));
+d.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE});
+const[K,r2]=lies(Buffer.from(await io.writeBinary(d)));Object.assign(K,B);K.materials=K.materials.map(m=>mat.find(q=>q.name===m.name));for(const k of['extensionsUsed','extensionsRequired'])K[k]=[...new Set([...(K[k]||[]),'EXT_texture_webp'])];
+fs.writeFileSync(aus,pack(K,r2));console.log(aus.split('/').pop(),roh.length>>10,'->',fs.statSync(aus).size>>10,'KB',K.animations.length,'Bewegungen')

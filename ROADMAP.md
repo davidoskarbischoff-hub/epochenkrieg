@@ -7,6 +7,7 @@
 - [x] Rohstoff-Symbole aus echten Gegenständen, neue Minikarte im Goldrahmen
 - [x] Strohdächer in Lagen, drei Hüttenarten in der Steinzeit
 - [x] Neue Waffen, Schilde und Geräte in allen Zeitaltern (Löffel und Gabel als Wappen, Suppenkelle für Heiler), neue Truppenbilder im Befehlspult
+- [x] Neue Reiterei: Pferde aus echten Scans, Ritter mit Rossdecke und Wappen, Galopp, Ego-Ansicht vom Pferderücken
 - [x] Fester Stand am Hang für Menschen, Tiere und Fahrzeuge, feines Gras und scharfer Boden aus der Nähe
 - [ ] Sprecher für Kampagne und Chronist (Deutsch und Englisch)
 

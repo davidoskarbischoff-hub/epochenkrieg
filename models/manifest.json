@@ -2593,278 +2593,397 @@
     "#9a5942": "team"
    }
   },
-  "knight": {
-   "file": "neu/White Horse.glb",
-   "height": 2.45,
-   "anim": {
-    "idle": "Idle_2",
-    "walk": "Walk",
-    "attack": "Attack_Kick"
-   },
-   "rider": {
-    "as": [
-     "rider_m"
+  "knight": [
+   {
+    "file": "poly/pferd_ritter.glb",
+    "height": 2.9,
+    "yaw": 90,
+    "anim": {
+     "idle": "Idle_2",
+     "walk": "Walk",
+     "run": "Gallop",
+     "attack": "Attack_Kick"
+    },
+    "rider": {
+     "as": [
+      "rider_m"
+     ],
+     "sitz": "Reitsitz",
+     "x": -0.03
+    },
+    "fell": {
+     "g": "#5f3a22",
+     "d": "#1a1412",
+     "h": "#7d5638",
+     "m": "#15100e"
+    },
+    "vary": [
+     {
+      "file": "poly/pferd_ritter.glb",
+      "fell": {
+       "g": "#5f3a22",
+       "d": "#1a1412",
+       "h": "#7d5638",
+       "m": "#15100e"
+      }
+     },
+     {
+      "file": "poly/pferd_ritter.glb",
+      "fell": {
+       "g": "#38241a",
+       "d": "#120d0b",
+       "h": "#573c2a",
+       "m": "#0f0c0b"
+      }
+     },
+     {
+      "file": "poly/pferd_ritter.glb",
+      "fell": {
+       "g": "#74452a",
+       "d": "#603a24",
+       "h": "#946040",
+       "m": "#85573a",
+       "w": 1
+      }
+     },
+     {
+      "file": "poly/pferd_ritter.glb",
+      "fell": {
+       "g": "#94938f",
+       "d": "#47474a",
+       "h": "#c2c0ba",
+       "m": "#c6c3bd",
+       "apfel": 0.28571
+      }
+     },
+     {
+      "file": "poly/pferd_ritter.glb",
+      "fell": {
+       "g": "#1f1a18",
+       "d": "#110f0e",
+       "h": "#2f2825",
+       "m": "#0e0c0b",
+       "w": 1
+      }
+     },
+     {
+      "file": "poly/pferd_ritter.glb",
+      "fell": {
+       "g": "#987a50",
+       "d": "#2a2018",
+       "h": "#b8996c",
+       "m": "#1d1713"
+      }
+     }
     ],
-    "seat": 0.72,
-    "sitz": "Reitsitz"
+    "epochs": [
+     3
+    ]
    },
-   "yaw": 90,
-   "vary": [
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#6b4a30",
-      "Hair": "#1d1712",
-      "Main_Light": "#5c3f2a",
-      "Muzzle": "#3a2a20",
-      "Hooves": "#3a322a"
-     }
+   {
+    "file": "poly/pferd_sattel.glb",
+    "height": 2.9,
+    "yaw": 90,
+    "anim": {
+     "idle": "Idle_2",
+     "walk": "Walk",
+     "run": "Gallop",
+     "attack": "Attack_Kick"
     },
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#4a3325",
-      "Hair": "#17120e",
-      "Main_Light": "#3e2a1f",
-      "Muzzle": "#2a1e18",
-      "Hooves": "#3a322a"
-     }
+    "rider": {
+     "as": [
+      "rider_m"
+     ],
+     "sitz": "Reitsitz",
+     "x": -0.03
     },
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8a5a34",
-      "Hair": "#6e4526",
-      "Main_Light": "#7a4f2e",
-      "Muzzle": "#4a3022",
-      "Hooves": "#3a322a"
-     }
+    "fell": {
+     "g": "#5f3a22",
+     "d": "#1a1412",
+     "h": "#7d5638",
+     "m": "#15100e"
     },
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8d8a84",
-      "Hair": "#4d4a46",
-      "Main_Light": "#7d7a75",
-      "Muzzle": "#4a4542",
-      "Hooves": "#3a322a"
+    "vary": [
+     {
+      "file": "poly/pferd_sattel.glb",
+      "fell": {
+       "g": "#5f3a22",
+       "d": "#1a1412",
+       "h": "#7d5638",
+       "m": "#15100e"
+      }
+     },
+     {
+      "file": "poly/pferd_sattel.glb",
+      "fell": {
+       "g": "#38241a",
+       "d": "#120d0b",
+       "h": "#573c2a",
+       "m": "#0f0c0b"
+      }
+     },
+     {
+      "file": "poly/pferd_sattel.glb",
+      "fell": {
+       "g": "#74452a",
+       "d": "#603a24",
+       "h": "#946040",
+       "m": "#85573a",
+       "w": 1
+      }
+     },
+     {
+      "file": "poly/pferd_sattel.glb",
+      "fell": {
+       "g": "#94938f",
+       "d": "#47474a",
+       "h": "#c2c0ba",
+       "m": "#c6c3bd",
+       "apfel": 0.28571
+      }
+     },
+     {
+      "file": "poly/pferd_sattel.glb",
+      "fell": {
+       "g": "#1f1a18",
+       "d": "#110f0e",
+       "h": "#2f2825",
+       "m": "#0e0c0b",
+       "w": 1
+      }
+     },
+     {
+      "file": "poly/pferd_sattel.glb",
+      "fell": {
+       "g": "#987a50",
+       "d": "#2a2018",
+       "h": "#b8996c",
+       "m": "#1d1713"
+      }
      }
-    },
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#2f2824",
-      "Hair": "#141110",
-      "Main_Light": "#28211e",
-      "Muzzle": "#1e1917",
-      "Hooves": "#3a322a"
-     }
-    }
-   ]
-  },
+    ],
+    "epochs": [
+     4,
+     5,
+     6
+    ]
+   }
+  ],
   "kurass": {
-   "file": "neu/White Horse.glb",
+   "file": "poly/pferd_sattel.glb",
    "height": 2.9,
+   "yaw": 90,
    "anim": {
     "idle": "Idle_2",
     "walk": "Walk",
+    "run": "Gallop",
     "attack": "Attack_Kick"
    },
    "rider": {
     "as": [
      "rider_m"
     ],
-    "seat": 0.72,
-    "sitz": "Reitsitz"
+    "sitz": "Reitsitz",
+    "x": -0.03
    },
-   "yaw": 90,
+   "fell": {
+    "g": "#5f3a22",
+    "d": "#1a1412",
+    "h": "#7d5638",
+    "m": "#15100e"
+   },
    "vary": [
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#6b4a30",
-      "Hair": "#1d1712",
-      "Main_Light": "#5c3f2a",
-      "Muzzle": "#3a2a20",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#5f3a22",
+      "d": "#1a1412",
+      "h": "#7d5638",
+      "m": "#15100e"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#4a3325",
-      "Hair": "#17120e",
-      "Main_Light": "#3e2a1f",
-      "Muzzle": "#2a1e18",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#38241a",
+      "d": "#120d0b",
+      "h": "#573c2a",
+      "m": "#0f0c0b"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8a5a34",
-      "Hair": "#6e4526",
-      "Main_Light": "#7a4f2e",
-      "Muzzle": "#4a3022",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#74452a",
+      "d": "#603a24",
+      "h": "#946040",
+      "m": "#85573a",
+      "w": 1
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8d8a84",
-      "Hair": "#4d4a46",
-      "Main_Light": "#7d7a75",
-      "Muzzle": "#4a4542",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#94938f",
+      "d": "#47474a",
+      "h": "#c2c0ba",
+      "m": "#c6c3bd",
+      "apfel": 0.28571
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#2f2824",
-      "Hair": "#141110",
-      "Main_Light": "#28211e",
-      "Muzzle": "#1e1917",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#1f1a18",
+      "d": "#110f0e",
+      "h": "#2f2825",
+      "m": "#0e0c0b",
+      "w": 1
+     }
+    },
+    {
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#987a50",
+      "d": "#2a2018",
+      "h": "#b8996c",
+      "m": "#1d1713"
      }
     }
    ]
   },
   "kosak": {
-   "file": "neu/White Horse.glb",
+   "file": "poly/pferd_sattel.glb",
    "height": 2.9,
+   "yaw": 90,
    "anim": {
     "idle": "Idle_2",
     "walk": "Walk",
+    "run": "Gallop",
     "attack": "Attack_Kick"
    },
    "rider": {
     "as": [
      "rider_m"
     ],
-    "seat": 0.72,
-    "sitz": "Reitsitz"
+    "sitz": "Reitsitz",
+    "x": -0.03
    },
-   "yaw": 90,
+   "fell": {
+    "g": "#5f3a22",
+    "d": "#1a1412",
+    "h": "#7d5638",
+    "m": "#15100e"
+   },
    "vary": [
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#6b4a30",
-      "Hair": "#1d1712",
-      "Main_Light": "#5c3f2a",
-      "Muzzle": "#3a2a20",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#5f3a22",
+      "d": "#1a1412",
+      "h": "#7d5638",
+      "m": "#15100e"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#4a3325",
-      "Hair": "#17120e",
-      "Main_Light": "#3e2a1f",
-      "Muzzle": "#2a1e18",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#38241a",
+      "d": "#120d0b",
+      "h": "#573c2a",
+      "m": "#0f0c0b"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8a5a34",
-      "Hair": "#6e4526",
-      "Main_Light": "#7a4f2e",
-      "Muzzle": "#4a3022",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#74452a",
+      "d": "#603a24",
+      "h": "#946040",
+      "m": "#85573a",
+      "w": 1
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8d8a84",
-      "Hair": "#4d4a46",
-      "Main_Light": "#7d7a75",
-      "Muzzle": "#4a4542",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#94938f",
+      "d": "#47474a",
+      "h": "#c2c0ba",
+      "m": "#c6c3bd",
+      "apfel": 0.28571
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#2f2824",
-      "Hair": "#141110",
-      "Main_Light": "#28211e",
-      "Muzzle": "#1e1917",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#1f1a18",
+      "d": "#110f0e",
+      "h": "#2f2825",
+      "m": "#0e0c0b",
+      "w": 1
+     }
+    },
+    {
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#987a50",
+      "d": "#2a2018",
+      "h": "#b8996c",
+      "m": "#1d1713"
      }
     }
    ]
   },
   "kamel": {
-   "file": "neu/White Horse.glb",
+   "file": "poly/pferd_sattel.glb",
    "height": 2.9,
+   "yaw": 90,
    "anim": {
     "idle": "Idle_2",
     "walk": "Walk",
+    "run": "Gallop",
     "attack": "Attack_Kick"
    },
    "rider": {
     "as": [
      "rider_m"
     ],
-    "seat": 0.72,
-    "sitz": "Reitsitz"
+    "sitz": "Reitsitz",
+    "x": -0.03
    },
-   "yaw": 90,
+   "fell": {
+    "g": "#987a50",
+    "d": "#2a2018",
+    "h": "#b8996c",
+    "m": "#1d1713"
+   },
    "vary": [
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#6b4a30",
-      "Hair": "#1d1712",
-      "Main_Light": "#5c3f2a",
-      "Muzzle": "#3a2a20",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#987a50",
+      "d": "#2a2018",
+      "h": "#b8996c",
+      "m": "#1d1713"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#4a3325",
-      "Hair": "#17120e",
-      "Main_Light": "#3e2a1f",
-      "Muzzle": "#2a1e18",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#8a6a44",
+      "d": "#2a2018",
+      "h": "#a98a5e",
+      "m": "#1d1713"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8a5a34",
-      "Hair": "#6e4526",
-      "Main_Light": "#7a4f2e",
-      "Muzzle": "#4a3022",
-      "Hooves": "#3a322a"
-     }
-    },
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8d8a84",
-      "Hair": "#4d4a46",
-      "Main_Light": "#7d7a75",
-      "Muzzle": "#4a4542",
-      "Hooves": "#3a322a"
-     }
-    },
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#2f2824",
-      "Hair": "#141110",
-      "Main_Light": "#28211e",
-      "Muzzle": "#1e1917",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#a68c66",
+      "d": "#2a2018",
+      "h": "#c4ad86",
+      "m": "#1d1713"
      }
     }
    ]
@@ -3185,70 +3304,84 @@
    }
   ],
   "hbow": {
-   "file": "neu/White Horse.glb",
-   "height": 2.45,
+   "file": "poly/pferd_sattel.glb",
+   "height": 2.9,
+   "yaw": 90,
    "anim": {
     "idle": "Idle_2",
     "walk": "Walk",
+    "run": "Gallop",
     "attack": "Attack_Kick"
    },
    "rider": {
     "as": [
      "rider_r"
     ],
-    "seat": 0.72,
-    "sitz": "Reitsitz"
+    "sitz": "Reitsitz",
+    "x": -0.03
    },
-   "yaw": 90,
+   "fell": {
+    "g": "#5f3a22",
+    "d": "#1a1412",
+    "h": "#7d5638",
+    "m": "#15100e"
+   },
    "vary": [
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#6b4a30",
-      "Hair": "#1d1712",
-      "Main_Light": "#5c3f2a",
-      "Muzzle": "#3a2a20",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#5f3a22",
+      "d": "#1a1412",
+      "h": "#7d5638",
+      "m": "#15100e"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#4a3325",
-      "Hair": "#17120e",
-      "Main_Light": "#3e2a1f",
-      "Muzzle": "#2a1e18",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#38241a",
+      "d": "#120d0b",
+      "h": "#573c2a",
+      "m": "#0f0c0b"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8a5a34",
-      "Hair": "#6e4526",
-      "Main_Light": "#7a4f2e",
-      "Muzzle": "#4a3022",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#74452a",
+      "d": "#603a24",
+      "h": "#946040",
+      "m": "#85573a",
+      "w": 1
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8d8a84",
-      "Hair": "#4d4a46",
-      "Main_Light": "#7d7a75",
-      "Muzzle": "#4a4542",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#94938f",
+      "d": "#47474a",
+      "h": "#c2c0ba",
+      "m": "#c6c3bd",
+      "apfel": 0.28571
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#2f2824",
-      "Hair": "#141110",
-      "Main_Light": "#28211e",
-      "Muzzle": "#1e1917",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#1f1a18",
+      "d": "#110f0e",
+      "h": "#2f2825",
+      "m": "#0e0c0b",
+      "w": 1
+     }
+    },
+    {
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#987a50",
+      "d": "#2a2018",
+      "h": "#b8996c",
+      "m": "#1d1713"
      }
     }
    ]
@@ -5952,7 +6085,6 @@
   "neu/Bizon.glb",
   "neu/Lizard.glb",
   "neu/Stag.glb",
-  "neu/White Horse.glb",
   "neu/Wolf.glb",
   "neu/fische/Whale.glb",
   "neu/fische/Dolphin.glb"

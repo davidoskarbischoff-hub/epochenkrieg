@@ -27,7 +27,7 @@ EGO.stop=(pos)=>{
   if(!EGO.on)return;EGO.on=false;document.body.classList.remove('ego');const s=EGO.saved;
   if(EGO.speedBack){if(!G.mp)G.speed=EGO.speedBack;EGO.speedBack=0}
   if(s){Object.assign(cam,{x:s.x,y:s.y,z:s.z,yaw:s.yaw,pitch:s.pitch,tyaw:s.tyaw,tpitch:s.tpitch})}
-  if(EGO.mv&&EGO.e&&!EGO.e.dead)EGO.go(0,0);const o=EGO.e&&R3.reg.get(entKey(EGO.e));if(o)o.obj.visible=true;EGO.clT=0;try{EGO.chunkLod()}catch(_){}EGO.e=null;EGO.tgt=null;EGO.ctl=false;EGO.mv=null;if(typeof ROOM!=='undefined'&&ROOM.apply)ROOM.apply();
+  if(EGO.mv&&EGO.e&&!EGO.e.dead)EGO.go(0,0);const o=EGO.e&&R3.reg.get(entKey(EGO.e));if(o)o.obj.visible=true;if(EGO.rg){EGO.rg.visible=true;EGO.rg=null}EGO.clT=0;try{EGO.chunkLod()}catch(_){}EGO.e=null;EGO.tgt=null;EGO.ctl=false;EGO.mv=null;if(typeof ROOM!=='undefined'&&ROOM.apply)ROOM.apply();
   try{if(document.pointerLockElement)document.exitPointerLock()}catch(_){}
   if(R3.ok){r3.camera.fov=R3.FOV;r3.camera.updateProjectionMatrix();r3.camera.near=.8}
   R3.nodeT=0;EGO.ui();panelSig='';if(pos)centerOn(pos.x,pos.y)};
@@ -127,7 +127,7 @@ function egoCam(){
   const ud=e.kind==='unit'&&UNITS[e.type]||{},spn=Math.hypot(e.x-EGO.lx,e.y-EGO.ly)/dtm;EGO.lx=e.x;EGO.ly=e.y;EGO.sp+=(Math.min(spn,140)-EGO.sp)*Math.min(1,dtm*6);
   EGO.bobA+=((OPT.egoBob&&EGO.ctl&&!ud.air&&!ud.naval&&EGO.sp>8?1:0)-EGO.bobA)*Math.min(1,dtm*8);EGO.bobP+=dtm*EGO.sp*.1;EGO.kick=Math.max(0,EGO.kick-dtm*4.5);
   EGO.steps(e,o,ud);
-  const bob=Math.sin(EGO.bobP*2)*.045*EGO.bobA/Math.sqrt(EGO.zoom),roll=Math.cos(EGO.bobP)*.012*EGO.bobA,kk=EGO.kick*EGO.kick*.07*EGO.kickK;
+  const rk=o.rig&&o.rig.rueck,bob=rk?(OPT.egoBob?(o.rig.rider.g.position.y-rk.p.y)*o.rig.g.scale.x*.8:0):Math.sin(EGO.bobP*2)*.045*EGO.bobA/Math.sqrt(EGO.zoom),roll=Math.cos(EGO.bobP)*.012*EGO.bobA,kk=EGO.kick*EGO.kick*.07*EGO.kickK;
   const ex=p.x,ez=p.z,ey=Math.max(p.y,gy)+EGO.eye+bob,cp=Math.cos(EGO.pitch),sy=Math.sin(EGO.yaw),cy=Math.cos(EGO.yaw);
   camera.aspect=VW/VH;camera.fov=R3.FOV*1.5/EGO.zoom;camera.near=.15;camera.updateProjectionMatrix();
   /* Schulterblick (Mausrad heraus): Kamera hinter und rechts neben der Figur, weicht Gelände und Gebäuden aus */
@@ -227,7 +227,8 @@ EGO.vmRetry=0;
 /* zweiter Zeichendurchgang: nur die Waffe, Tiefe vorher gelöscht */
 EGO.vmDraw=()=>{const vm=EGO.vm;if(!EGO.on||!vm||!vm.on||!r3.rd)return;const rd=r3.rd,ac=rd.autoClear;rd.autoClear=false;rd.clearDepth();rd.render(vm.scene,vm.cam);rd.autoClear=ac};
 /* eigene Figur/Gebäude ausblenden (nach r3Sync, vor dem Zeichnen) */
-EGO.hide=()=>{const o=EGO.e&&R3.reg.get(entKey(EGO.e));if(o)o.obj.visible=EGO.tp>0&&(EGO.dd===undefined||EGO.dd>.9)};
+/* eigene Figur ausblenden; wer reitet, sieht Hals und Ohren seines Pferdes */
+EGO.hide=()=>{const o=EGO.e&&R3.reg.get(entKey(EGO.e)),v=EGO.tp>0&&(EGO.dd===undefined||EGO.dd>.9),r=o&&o.rig&&o.rig.huf&&o.rig.rider?o.rig.rider.g:null;if(EGO.rg&&EGO.rg!==r)EGO.rg.visible=true;EGO.rg=r;if(r){o.obj.visible=true;r.visible=v}else if(o)o.obj.visible=v};
 /* Mausrad: hinein = Schulterblick näher, dann Augen, dann Fernrohr; heraus = umgekehrt (Gebäude: nur Fernrohr) */
 EGO.wheel=k=>{const max=Math.max(5,2+EGO.len*1.6),min=Math.max(1.6,EGO.len*.7);
   if(EGO.zoom>1||(k>0&&EGO.tpG===0)||(EGO.e&&EGO.e.kind==='bld')){EGO.zoom=Math.max(1,Math.min(6,EGO.zoom*Math.exp(k)));if(EGO.zoom<1.02)EGO.zoom=1;return}
