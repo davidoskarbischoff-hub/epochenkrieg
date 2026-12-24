@@ -1,8 +1,12 @@
 /* ===== Spielanzeige „Kommandopult“ (24.12.) – liegt über ui2.css (nur body.ui2). Befehlspult unten neben der Minikarte, Rohstoffleiste oben, Zeitalter-Wappen in der Mitte.
-   Rahmen = ein SVG (--fr9) als border-image: abgeschrägte Ecken, doppelte Goldlinie, Füllung. Unter 901 px Breite bleibt die Anordnung aus ui2.css, nur in den neuen Farben. */
+   Rahmen = ein SVG (--fr9) als border-image: abgeschrägte Ecken, doppelte Goldlinie, Füllung. Unter 641 px Breite (Handy hochkant) bleibt die Schublade aus ui2.css, nur in den neuen Farben. */
 body.ui2{--gold:#dcb76c;--goldd:#8c6a34;--line:rgba(224,188,118,.34);--ink:#f4ecda;--ink2:#bfb397;--rim:rgba(224,188,118,.42);--rim2:rgba(224,188,118,.2);
   --glass:linear-gradient(180deg,rgba(32,36,48,.94),rgba(13,15,22,.95));--glassS:0 8px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,230,170,.16);--glow:0 0 0 1px #f3d692,0 0 18px rgba(255,186,84,.35);
   --fr9:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f6dca0'/%3E%3Cstop offset='.5' stop-color='%23c0934a'/%3E%3Cstop offset='1' stop-color='%23805a28'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 1.2H59L70.8 13V59L59 70.8H13L1.2 59V13Z' fill='%23101319' fill-opacity='.93' stroke='url(%23g)' stroke-width='1.8'/%3E%3Cpath d='M15 5.500H57L66.5 15V57L57 66.500H15L5.5 57V15Z' fill='none' stroke='%23d8b062' stroke-opacity='.34' stroke-width='1'/%3E%3Cpath d='M3.5 20V14L14 3.500H20M52 3.500H58L68.5 14V20M68.5 52V58L58 68.500H52M20 68.500H14L3.5 58V52' fill='none' stroke='%23f3d692' stroke-width='1.4'/%3E%3C/svg%3E")}
+
+@media (max-width:1040px){body.ui2{--u:.86}}
+@media (max-width:900px){body.ui2{--u:.76}}
+@media (min-width:641px) and (max-height:480px){body.ui2{--u:.72}}
 
 /* ---------- oben ---------- */
 body.ui2 #app #top{padding:0 calc(var(--btnsW) + 22px) 0 calc(10px*var(--u));height:calc(46px*var(--u));min-height:0;align-items:center;align-content:center;gap:0;flex-wrap:nowrap;background:linear-gradient(180deg,rgba(7,9,14,.9),rgba(7,9,14,.62) 62%,rgba(7,9,14,0));overflow:visible}
@@ -16,20 +20,30 @@ body.ui2 #app #top .tl .tbtn{border-radius:4px;color:#e2d3ab}
 body.ui2 #app #top .tl .tbtn:hover{background:linear-gradient(180deg,rgba(226,178,92,.34),rgba(226,178,92,.08));color:#fff6dc}
 body.ui2 #app #top #epoch{height:calc(36px*var(--u));padding:0 calc(16px*var(--u));background:none;border:0;border-radius:0;box-shadow:none;font:700 calc(16px*var(--u))/1 var(--f-display);letter-spacing:.06em;color:#fbeabf}
 @media (min-width:1180px){
-  body.ui2 #app #top #epoch{position:absolute;left:50%;top:0;transform:translateX(-50%);height:calc(50px*var(--u));min-width:calc(236px*var(--u));padding:0 calc(34px*var(--u)) calc(7px*var(--u));justify-content:center;flex-wrap:wrap;align-content:center;gap:0 calc(9px*var(--u));
+  body.ui2 #app #top #epoch{position:absolute;left:50%;top:0;transform:translateX(-50%);height:calc(50px*var(--u));width:calc(268px*var(--u));padding:0 calc(20px*var(--u)) calc(7px*var(--u));justify-content:center;flex-wrap:wrap;align-content:center;gap:0 calc(9px*var(--u));
     background:linear-gradient(180deg,#2a2f40,#12151e);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 78%,50% 100%,22px 78%);text-transform:uppercase;font-size:calc(15px*var(--u))}
   body.ui2 #app #top #epoch:has(.prog){font-size:calc(13px*var(--u))}
   body.ui2 #app #top #epoch .prog{flex:0 0 100%;text-align:center;font:700 calc(11.5px*var(--u))/1 var(--f-ui);letter-spacing:.02em;text-transform:none;margin-top:3px}
   body.ui2 #app #top #epoch::before{display:block!important;content:"I";font:700 calc(13px*var(--u))/1 var(--f-display);color:var(--fr);letter-spacing:.04em;position:static;transform:none;width:auto;height:auto;background:none;border:0;padding-right:calc(9px*var(--u));border-right:1px solid var(--line)}
-  body.ui2 #app #top::after{display:block!important;content:""!important;position:absolute!important;left:50%;top:0;width:calc(246px*var(--u));height:calc(56px*var(--u));transform:translateX(-50%);z-index:-1;background:linear-gradient(180deg,#8c6a34,#f0cf88 70%,#b98a43);clip-path:polygon(0 0,100% 0,calc(100% - 24px) 77%,50% 100%,24px 77%);filter:none;border:0;margin:0;padding:0;pointer-events:none}
+  body.ui2 #app #top::after{display:block!important;content:""!important;position:absolute!important;left:50%;top:0;width:calc(278px*var(--u));height:calc(56px*var(--u));transform:translateX(-50%);z-index:-1;background:linear-gradient(180deg,#8c6a34,#f0cf88 70%,#b98a43);clip-path:polygon(0 0,100% 0,calc(100% - 24px) 77%,50% 100%,24px 77%);filter:none;border:0;margin:0;padding:0;pointer-events:none}
 }
 body[data-ep="1"].ui2 #app #top #epoch::before{content:"II"}body[data-ep="2"].ui2 #app #top #epoch::before{content:"III"}body[data-ep="3"].ui2 #app #top #epoch::before{content:"IV"}body[data-ep="4"].ui2 #app #top #epoch::before{content:"V"}body[data-ep="5"].ui2 #app #top #epoch::before{content:"VI"}body[data-ep="6"].ui2 #app #top #epoch::before{content:"VII"}
+/* schmaler: Zeitalter nur als Ziffer im Wappen links, damit alle Vorräte Platz haben */
+@media (min-width:641px) and (max-width:1179px){
+  body.ui2 #app #top #epoch{flex:none;padding:0 calc(8px*var(--u));font-size:0;letter-spacing:0;gap:calc(5px*var(--u))}
+  body.ui2 #app #top #epoch::before{display:block!important;content:"I";font:700 calc(18px*var(--u))/1 var(--f-display);color:var(--fr);position:static;transform:none;margin:0;width:auto;height:auto;background:none;border:0}
+  body.ui2 #app #top #epoch .prog{font:700 0/1 var(--f-ui)}
+  body.ui2 #app #top #epoch:has(.prog)::before{animation:hudUpg 1.2s ease-in-out infinite alternate}
+  @keyframes hudUpg{to{color:#fff;text-shadow:0 0 12px #ffc65a}}
+  body.ui2 #app #top .tr .res{padding:0 calc(9px*var(--u)) 0 calc(4px*var(--u))}
+}
+@media (max-width:640px){body.ui2 #app #top{flex-wrap:wrap;height:auto;padding:4px 6px}body.ui2 #app #top .tr .res:has(#v-pop){margin-left:0}body.ui2 #app #top .tr .res{padding:0 6px 0 2px}body.ui2 #side .act .sy{width:calc(34px*var(--u));height:calc(34px*var(--u));color:#f1d79b}}
 
 /* ---------- Minikarte ---------- */
 body.ui2 #app #mini{border-radius:3px;outline:1px solid #d8b062;outline-offset:2px;box-shadow:0 0 0 6px rgba(13,15,22,.92),0 0 0 7px rgba(216,176,98,.55),0 12px 30px rgba(0,0,0,.6)}
 
 /* ---------- Befehlspult ---------- */
-@media (min-width:901px){
+@media (min-width:641px){
   body.ui2{--miniW:calc(252px*var(--u));--miniH:calc(168px*var(--u))}
   body.ui2 #app #mini{left:calc(14px*var(--u));bottom:calc(14px*var(--u))}
   body.ui2 #app #side{left:calc(var(--miniW) + 30px*var(--u));right:auto;bottom:calc(7px*var(--u));top:auto;width:max-content;min-width:calc(560px*var(--u));max-width:calc(100% - var(--miniW) - 38px*var(--u));height:calc(var(--miniH) + 14px*var(--u));max-height:none;display:grid;grid-template-columns:calc(286px*var(--u)) minmax(0,auto);gap:0;padding:0;
@@ -60,7 +74,7 @@ body.ui2 #app #mini{border-radius:3px;outline:1px solid #d8b062;outline-offset:2
   body.ui2 #side .upg .ur .ub{border-radius:2px}
   body.ui2 #side .ustats{position:fixed;left:calc(var(--miniW) + 30px*var(--u));bottom:calc(var(--miniH) + 30px*var(--u));width:calc(300px*var(--u));padding:0;border:16px solid transparent;border-image:var(--fr9) 22 fill/18px stretch}
   /* Kacheln: Bild, Name, Taste; Kosten und Erklärung stehen im Hinweis darüber */
-  body.ui2 #app #side #acts{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-columns:calc(86px*var(--u));justify-content:start;gap:calc(6px*var(--u));margin:-7px 0;padding:0 0 0 calc(14px*var(--u));overflow:auto hidden;scrollbar-width:thin;scrollbar-color:var(--goldd) transparent}
+  body.ui2 #app #side #acts{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-columns:calc(86px*var(--u));justify-content:start;gap:calc(6px*var(--u));margin:-7px 0;padding:0 0 0 calc(14px*var(--u));overflow:auto hidden;scrollbar-width:thin;scrollbar-color:var(--goldd) transparent}
   body.ui2 #side .act,body.ui2 #side .act:not(:has(.aic)){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:0;height:100%;padding:calc(3px*var(--u)) calc(3px*var(--u)) calc(4px*var(--u));border:1px solid rgba(216,176,98,.34);border-radius:2px;background:radial-gradient(90% 80% at 50% 28%,rgba(118,134,176,.38),rgba(24,28,40,.7) 78%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),inset 0 1px 0 1px rgba(255,236,190,.12);text-align:center;overflow:hidden}
   body.ui2 #side .act:not(.poor):not(.locked){border-color:#c79a4e}
   body.ui2 #side .act:hover,body.ui2 #side .act:not(.poor):not(.locked):hover{border-color:#ffe2a0;background:radial-gradient(90% 80% at 50% 28%,rgba(244,190,96,.5),rgba(60,42,20,.75) 80%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),0 0 14px rgba(255,186,84,.4)}
@@ -97,3 +111,38 @@ body.ui2 #tip b{font:700 15px var(--f-display);color:#fbeabf;letter-spacing:.01e
 body.ui2 #menu{background:radial-gradient(ellipse at center,rgba(8,10,16,.55),rgba(4,5,8,.88))}
 body.ui2 #menu .gm-frame,body.ui2 #tree .gm-frame,body.ui2 #svdlg .sv-card{border:22px solid transparent;border-image:var(--fr9) 22 fill/22px stretch;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 24px 50px rgba(0,0,0,.7))}
 body.ui2 #menu .gm-title,body.ui2 #tree .gm-title{font-family:var(--f-display);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+
+/* ---------- Chronist (chronist.js) ---------- */
+#chr{position:absolute;z-index:28;left:14px;top:calc(var(--topH,52px) + 16px);display:flex;width:min(410px,calc(100vw - 28px));cursor:pointer;color:#f6ecd4;font-family:var(--f-ui);animation:chrIn .35s cubic-bezier(.2,.8,.2,1) both}
+#chr[hidden]{display:none}@keyframes chrIn{from{opacity:0;translate:-26px 0}}
+#chr img{flex:none;width:82px;height:82px;object-fit:cover;background:radial-gradient(circle at 50% 30%,#59678a,#141824 75%);border:2px solid #c99a50;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+#chr>div{flex:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:8px 16px 9px 14px;background:linear-gradient(90deg,rgba(18,21,30,.95),rgba(14,16,24,.84));border:1px solid #c99a50;border-left:0;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#chr b{font:700 14px/1.1 var(--f-display);color:#8fc0ff;margin-bottom:4px}#chr.foe b{color:#ff9c82}
+#chr p{margin:0;font:400 17px/1.25 var(--f-text)}
+.chr-e{display:flex;align-items:center;gap:16px;text-align:left;margin:14px 0}.chr-e img{width:92px;height:92px;object-fit:cover;border:2px solid #c99a50;background:radial-gradient(circle at 50% 30%,#59678a,#141824 75%);flex:none}
+.chr-e p{margin:0;font:italic 400 20px/1.35 var(--f-text);color:#f6ecd4}.chr-e b{display:block;font:700 14px/1.2 var(--f-display);color:#8fc0ff;margin-bottom:4px}
+
+/* ---------- Schlussbild und kleine Tafeln (Lobby, Hinweise) ---------- */
+body.ui2 #overlay:has(.ekc-end){background:radial-gradient(ellipse at 50% 38%,rgba(20,24,36,.7),rgba(4,5,9,.94))}
+body.ui2 #overlay .card{border:22px solid transparent;border-image:var(--fr9) 22 fill/22px stretch;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 26px 60px rgba(0,0,0,.75));font-family:var(--f-ui)}
+body.ui2 #overlay .card::before,body.ui2 #overlay .card::after{display:none}
+body.ui2 #overlay .card.ekc-end{width:min(780px,96vw);max-width:none;max-height:94vh;padding:6px 18px 10px;scrollbar-width:thin;scrollbar-color:#8c6a34 transparent}
+body.ui2 .ekc-end .eyebrow{color:#d9c08a;letter-spacing:.14em;font-size:14px}
+body.ui2 .ekc-end h1{font:900 clamp(46px,8vh,78px)/1 var(--f-display);letter-spacing:.05em;text-transform:uppercase;margin:4px 0 14px;background:linear-gradient(180deg,#fff3cf,#e9bc62 55%,#9d6a26);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.8))}
+body.ui2 .ekc-end .stats{gap:0;border:1px solid rgba(224,188,118,.3);border-left:0;border-right:0}
+body.ui2 .ekc-end .stats>div{background:none;border:0;border-left:1px solid rgba(224,188,118,.2);text-align:center;padding:10px}body.ui2 .ekc-end .stats>div:first-child{border-left:0}
+body.ui2 .ekc-end .stats b{font:700 28px/1.1 var(--f-ui);color:#fdf6e4}
+body.ui2 .ekc-g svg{border-radius:0;background:rgba(6,8,13,.6);border:1px solid rgba(224,188,118,.18)}
+body.ui2 #overlay .card.ekc-end .go,body.ui2 #overlay.kpe .go{border-radius:2px;background:linear-gradient(180deg,#e9c06c,#b9853a 55%,#8a5c22)!important;border:1px solid #ffe9b4!important;color:#221303!important;font:700 20px/1 var(--f-display);letter-spacing:.04em;text-shadow:0 1px 0 rgba(255,240,200,.45);box-shadow:inset 0 1px 0 rgba(255,250,225,.7),0 6px 20px rgba(0,0,0,.5)!important}
+body.ui2 #overlay .card.ekc-end .go:hover{background:linear-gradient(180deg,#ffdc92,#d39a45 55%,#a06c2a)!important}
+body:has(#overlay.kpe:not([hidden])) #app :is(#top,#mini,#side,#advisor,#hint,#toasts),body:has(#overlay:not([hidden]) .ekc-end) #app :is(#top,#mini,#side,#advisor,#hint,#toasts){opacity:0!important;pointer-events:none!important}
+
+/* ---------- Ego-Ansicht: eigenes Leben unten in der Mitte, Ziel über dem Fadenkreuz, Hinweis als ruhige Zeile ---------- */
+body.ui2 #egohud .eg-txt{top:calc(66px*var(--u));background:linear-gradient(90deg,transparent,rgba(10,12,18,.72) 14%,rgba(10,12,18,.72) 86%,transparent);border:0;border-radius:0;padding:6px 44px;font:500 calc(15px*var(--u))/1.3 var(--f-ui);color:#f0e4c6}
+body.ui2 #egohud .eg-me{bottom:calc(26px*var(--u));width:calc(300px*var(--u));padding:0;background:none;border-radius:0;font:700 calc(16px*var(--u))/1.2 var(--f-display);color:#fbeabf;text-align:center;text-shadow:0 1px 4px #000,0 0 2px #000}
+body.ui2 #egohud .eg-me .eg-bar{height:calc(11px*var(--u));margin-top:5px;border-radius:0;border:1px solid #c99a50;background:rgba(6,8,12,.8)}
+body.ui2 #egohud .eg-bar i{background:linear-gradient(180deg,#b9e58a,#5f9a36 55%,#437a25)}
+body.ui2 #egohud .eg-tg{background:none;border-radius:0;font:700 calc(16px*var(--u))/1.2 var(--f-ui);color:#fff4d8;text-shadow:0 1px 4px #000,0 0 2px #000;top:calc(50% - 92px*var(--u));min-width:calc(170px*var(--u))}
+body.ui2 #egohud .eg-tg .eg-bar{height:7px;border-radius:0;border:1px solid rgba(224,188,118,.7)}
+body.ui2 #egohud .eg-tg.foe .eg-bar i{background:linear-gradient(180deg,#ff9a7a,#c4382a)}
+body.ui2 #egohud .eg-rl{border-radius:0;height:5px;border-color:rgba(224,188,118,.6);background:rgba(6,8,12,.6)}body.ui2 #egohud .eg-rl.ready{opacity:.35}

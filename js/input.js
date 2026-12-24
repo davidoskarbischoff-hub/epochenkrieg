@@ -31,7 +31,7 @@ function uiInsets(force){const now=performance.now();if(!force&&now-UIINS.at<400
   let t=hid(tp)?0:tp.offsetHeight,b=hid(pn)?0:pn.offsetHeight;if(document.body.classList.contains('mm')){t=0;b=0}
   let r=0;
   /* Neue Oberfläche: #panel ist display:contents (Höhe 0); die Seitenleiste (rechts, bei schmalem Fenster eine Schublade unten) nimmt Platz weg */
-  if(document.body.classList.contains('ui2')){const sd=document.getElementById('side');if(sd&&!hid(sd)){const q=sd.getBoundingClientRect();if(q.width>0&&q.height>0){if(q.width>VW*.6)b=Math.max(b,VH-q.top);else r=Math.max(0,VW-q.left)}}
+  if(document.body.classList.contains('ui2')){if(VW>640&&!document.body.classList.contains('mm')){const mi=document.getElementById('mini');if(!hid(mi))b=Math.max(b,VH-mi.getBoundingClientRect().top)}/* Befehlspult unten: immer so hoch wie die Minikarte, damit die Karte beim Anwählen nicht springt */else{const sd=document.getElementById('side');if(sd&&!hid(sd)){const q=sd.getBoundingClientRect();if(q.width>0&&q.height>0){if(q.width>VW*.6)b=Math.max(b,VH-q.top);else r=Math.max(0,VW-q.left)}}}
     const bt=document.querySelector('#top .tl');if(bt){const w=Math.ceil(bt.getBoundingClientRect().width)+'px';if(UIINS.bw!==w){UIINS.bw=w;requestAnimationFrame(()=>document.body.style.setProperty('--btnsW',w))}}}
   if(VH){t=Math.min(t,VH*.3);b=Math.min(b,VH*.5)}if(VW)r=Math.min(r,VW*.4);UIINS.t=t;UIINS.b=b;UIINS.r=r;return UIINS}
 /* Mittelpunkt der freien Fläche (zwischen Leiste und Konsole) in Bildschirmpunkten */
@@ -107,7 +107,7 @@ cv.addEventListener('pointerup',e=>{
   clickSelect(p,d.shift);
 });
 function clickSelect(p,shift){
-  const e=entityAt(0,0,p);const now=performance.now();
+  const e=entityAt(0,0,p);const now=performance.now();CHR.poke(e);
   if(!e){if(!shift)sel.clear();panelSig='';return}
   if(e.team===0&&now-lastClick.t<350&&lastClick.id===e.id){
     sel.clear();G.ents.forEach(o=>{if(o.dead||o.team!==0||o.type!==e.type)return;const q=scr(o.x,o.y,0);if(q.x>=0&&q.x<=VW&&q.y>=0&&q.y<=VH)sel.add(o.id)});

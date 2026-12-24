@@ -22,7 +22,7 @@ const MPV=(()=>{
       const[sk,pf]=SZ[o.size]||SZ.L;startK=sk;playF=pf;curMap=id;MOPT.water=o.water;MOPT.mount=o.mount;MOPT.sel=o.season;const season=seasonOf(o.season,o.seed);MOPT.season=season;
       genTerrain(o.seed,id);const cfg=MAPCFG;let bases,nodes=[];
       if(full){ /* ganze Erzeugung wie im Spiel (Vorkommen, Wälder, Tiere), nur ohne Bodenbild */
-        G=scratchG();navInit();genMap(o.seed);bases=G.ents.filter(e=>e.type==='hq').sort((a,b)=>b.team-a.team).map(e=>({x:e.x,y:e.y}));
+        G=scratchG();navInit();genMap(o.seed);bases=G.ents.filter(e=>e.type==='hq').sort((a,b)=>a.team-b.team).map(e=>({x:e.x,y:e.y}));
         nodes=G.ents.filter(e=>e.kind==='node'&&!e.dead).map(e=>({t:e.type,x:e.x,y:e.y,sz:e.sz||1}))}
       else{bases=pickBases(cfg);genRelief(bases[0],bases[1],o.seed,id);applyPlayRect(playF);clearBases(bases);ensureWalk(bases);if(cfg.cliff){const rc=cfg.shape==='fjord'?560:380;carveCoast(bases[0].x,bases[0].y,rc);carveCoast(W-bases[0].x,H-bases[0].y,rc)}}
       out={id,o,season,bases,nodes,terr:TERR.slice(),hl:HL.slice(),pal:mapPal(id,season)};

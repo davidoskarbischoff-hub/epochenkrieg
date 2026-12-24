@@ -75,3 +75,23 @@ body.art #gl,body.art #c,body.art #bloom{visibility:hidden}
 @keyframes hmNav{from{opacity:0;transform:translateX(-26px)}}
 @media (max-width:760px){.hm-q{display:none}.hm-logo{flex-wrap:wrap}.st-sh{background:linear-gradient(rgba(4,5,9,.35),rgba(4,5,9,.7))}}
 @media (prefers-reduced-motion:reduce){.st-sky,.st-fg,.hm *{animation:none!important}}
+
+/* ---------- Gefecht (Kartenwahl) und Lobby im neuen Look: kantig, gold auf Nachtblau ---------- */
+.mm-sp{--gold1:#f3d692;font-family:var(--f-ui)}
+body.room #overlay.mmv:has(.mm-sp){background:linear-gradient(90deg,rgba(8,10,16,0) 40%,rgba(8,10,16,.72) 58%,rgba(8,10,16,.94) 66%)}
+body.room .mm-sp{width:min(580px,100%);padding:20px 24px 0;scrollbar-width:thin;scrollbar-color:#8c6a34 transparent}
+.mm-sp .mm-head h2{font:700 30px/1 var(--f-display);color:#fbeabf;letter-spacing:.02em}
+.mm-sp .mm-col h3,.mm-sp h3{font-family:var(--f-display);color:#f4d28a}
+.mm-sp button:not(.mm-map):not(.mm-tile),.mm-sp .mm-codebar input{border-radius:3px}
+.mm-sp .mm-back,.mm-sp .mm-pvbar button,.mm-sp .mm-codebar button,.mm-sp .mm-seg button{background:linear-gradient(180deg,rgba(44,50,68,.95),rgba(20,24,34,.96));border:1px solid rgba(224,188,118,.4);color:#f0e4c6;box-shadow:inset 0 1px 0 rgba(255,236,190,.12);text-shadow:none}
+.mm-sp :is(.mm-back,.mm-pvbar button,.mm-codebar button,.mm-seg button):hover{border-color:#ffe2a0;background:linear-gradient(180deg,#6d5326,#34260f)}
+.mm-sp .mm-seg button[aria-pressed=true]{background:linear-gradient(180deg,#c5974c,#7a5423);border-color:#ffe2a0;color:#fff8e4}
+.mm-map,.mm-tile{border-radius:3px;border-color:rgba(224,188,118,.3);background:linear-gradient(180deg,rgba(32,37,52,.94),rgba(13,16,23,.95))}
+.mm-map img,.mm-map canvas{border-radius:1px}
+.mm-map:hover,.mm-tile:hover{border-color:#ffe2a0}
+.mm-map[aria-pressed=true],.mm-tile[aria-pressed=true],.mm-map.on,.mm-tile.on{border-color:#ffd88a;background:linear-gradient(180deg,rgba(108,80,34,.85),rgba(38,28,14,.95));box-shadow:0 0 0 1px #ffd88a,0 0 18px rgba(255,186,84,.28)}
+.mm-map b,.mm-tile b{font-family:var(--f-ui);font-weight:700;color:#fbf0d4}
+.mm-go,body.room .mm-go{border-radius:0;margin:20px -24px 0;padding:14px 24px 16px;border:0;border-top:1px solid rgba(224,188,118,.5);background:linear-gradient(180deg,rgba(20,24,34,.97),rgba(9,11,17,.99));box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+#overlay .mm-sp .mm-go .go{border-radius:2px;background:linear-gradient(180deg,#e9c06c,#b9853a 55%,#8a5c22)!important;border:1px solid #ffe9b4!important;color:#221303!important;font:700 20px/1 var(--f-display);letter-spacing:.04em;text-shadow:0 1px 0 rgba(255,240,200,.45);box-shadow:inset 0 1px 0 rgba(255,250,225,.7),0 6px 20px rgba(0,0,0,.5)!important}
+#overlay .mm-sp .mm-go .go:hover:not(:disabled){background:linear-gradient(180deg,#ffdc92,#d39a45 55%,#a06c2a)!important;box-shadow:inset 0 1px 0 #fff,0 0 30px rgba(255,190,90,.5)!important}
+@media (max-width:760px){body.room .mm-sp{padding:14px 12px 0}.mm-go,body.room .mm-go{margin:14px -12px 0}}

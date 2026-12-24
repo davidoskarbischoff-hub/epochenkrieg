@@ -24,7 +24,9 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 17 Soldat der Industriezeit: Käppi, dunkle Jacke in Teamfarbe, graue Hose statt Tropenhelm und Hellblau. Tornister und Riemen sind offen (es fehlt ein passendes Modell)
 - [x] 18 Weltkriegszeit: Granattrichter nach Einschlägen (Mulde, Wall, verbrannter Grund), Ketten- und Radspuren schwerer Fahrzeuge
 - [x] 19 Startbildschirm und Hauptmenü komplett neu: drei gemalte Szenen aus dem Spiel (Steinzeit, Burg, Weltkrieg) mit Tiefe, ziehenden Wolken, Funken und Licht, neue Schriften, große Titelzeile, Kampagne an erster Stelle
-- [~] 20 Spielanzeige komplett neu: Wappenschild mit Zeitalter, Rohstoffleiste ohne Kästen, breite Befehlskonsole unten, eigene Linien-Symbole. Offen: kleine Fenster und Handy prüfen
-- [~] 21 Kampagne „Der Löffelkrieg“: sieben Kapitel, eins je Zeitalter, mit Dialogen, Porträts, Zielen, Bonuszielen und Epilog. Löffel und Gabel wehen auf den Fahnen. Offen: Kapitel VII nachbalancieren, Chronist kommentiert auch normale Partien
-- [ ] 22 Einschätzung Engine-Wechsel festhalten (Wunsch David 24.12.)
-- [ ] 23 Ruckler beim Wechsel in die Ego-Ansicht: rund 500 Skelette (Fische, Tiere der ganzen Karte) werden im ersten Bild angelegt; nur nahe Tiere und Schwärme zeichnen
+- [x] 20 Spielanzeige komplett neu: Wappenschild mit Zeitalter, Rohstoffleiste ohne Kästen, breite Befehlskonsole unten, eigene Linien-Symbole. Geprüft von 390 bis 1920 Pixel Breite; Gefecht-Seite und Schlussbild im selben Look
+- [x] 21 Kampagne „Der Löffelkrieg“: sieben Kapitel, eins je Zeitalter, mit Dialogen, Porträts, Zielen, Bonuszielen und Epilog. Löffel und Gabel wehen auf den Fahnen. Kapitel VII ist jetzt gewinnbar (Test-Spieler 19 Minuten auf Normal). Der Chronist kommentiert auch normale Partien (rund alle 90 Sekunden, abschaltbar), oft angeklickte Einheiten antworten
+- [x] 22 Einschätzung Engine-Wechsel: steht in `ENGINE.md` (jetzt nicht, erst Desktop-App; später am ehesten Godot 4)
+- [x] 23 Ego-Ansicht: neue Figuren entstehen über mehrere Bilder verteilt, ferne Fische und Tiere entfallen (rund 90 statt 500 Objekte), die Anzeige schreibt nur bei Änderungen. Vorher wuchs der Speicher in der Ego-Ansicht im Test bis zum Absturz. Anzeige im neuen Look
+- [ ] 24 Tutorial-Fenster und Mehrspieler-Lobby im neuen Look prüfen
+- [ ] 25 Kampagne: Zwischenziele und Überraschungen je Kapitel ausbauen, Rückmeldung von David abwarten

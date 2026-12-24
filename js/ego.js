@@ -53,21 +53,24 @@ EGO.reloadUi=dt=>{const hud=document.getElementById('egohud');if(!hud)return;let
   if(!EGO.on||!e||!(bd||(EGO.ctl&&ud&&ud.atk>0))){if(el)el.hidden=true;if(EGO.on)EGO.hudTick(hud,now);return}
   if(!el){el=document.createElement('div');el.className='eg-rl';el.innerHTML='<i></i>';hud.appendChild(el)}
   const cd=bd?bd.cd*(e.spec==='obs'?1.3:1):ud.cd;let f=1;if(NET.client){const rem=Math.max(EGO.nextFire>now?EGO.nextFire-now:0,(e.cd||0)*1000);f=rem>0?Math.max(0,1-rem/(cd*1000)):1}else f=e.cd>0?1-e.cd/cd:1;
-  el.hidden=false;el.firstChild.style.width=Math.round(Math.max(0,Math.min(1,f))*100)+'%';el.classList.toggle('ready',f>=1);
+  el.hidden=false;EGO.bar(el.firstChild,f);el.classList.toggle('ready',f>=1);
   if(EGO.flash>0){EGO.flash=0;hud.classList.add('shot');setTimeout(()=>hud.classList.remove('shot'),120)}
   EGO.hudTick(hud,now)};
 /* HUD: eigenes Leben, Ziel im Fadenkreuz (Name, Leben, Entfernung, in Reichweite), Hinweiszeile verblasst nach dem Einstieg */
 EGO.inRange=t=>{const e=EGO.e;if(!e||!t)return false;const d=e.kind==='unit'?UNITS[e.type]:(BLDS[e.type]||{}).shoot;if(!d)return false;
   const g=Math.hypot(t.x-e.x,t.y-e.y)-(e.kind==='unit'?e.r+(t.r||0):0);return g<=d.rng*(e.spec==='def'?1.3:e.spec==='obs'?.8:1)};
+/* nur bei Änderung schreiben, sonst malt der Browser die Anzeige in jedem Bild neu */
+EGO.put=(el,x)=>{if(el._x!==x){el._x=x;el.textContent=x}};
+EGO.bar=(el,f)=>{const w=Math.round(Math.max(0,Math.min(1,f))*100)+'%';if(el._w!==w){el._w=w;el.style.width=w}};
 EGO.hudTick=(hud,now)=>{const e=EGO.e;if(!e)return;
   if(now-EGO.aimT>110){EGO.aimT=now;EGO.tgt=(EGO.ctl||EGO.tower)?EGO.aim():null;if(EGO.hintT&&now>EGO.hintT){EGO.hintT=0;EGO.txt()}}
   const me=hud.querySelector('.eg-me'),tg=hud.querySelector('.eg-tg'),dot=hud.querySelector('.eg-dot');
-  if(e.maxHp>0&&e.hp!==undefined){me.hidden=false;me.firstChild.textContent=tr(e.kind==='bld'?(BLDS[e.type]||{}).name||e.type:(UNITS[e.type]||ANIMALS[e.type]||{}).name||e.type)+' '+Math.max(0,Math.round(e.hp))+'/'+Math.round(e.maxHp);
-    me.querySelector('i').style.width=Math.round(Math.max(0,Math.min(1,e.hp/e.maxHp))*100)+'%';if(e.hp<EGO.hp0-.4){hud.classList.add('hurt');setTimeout(()=>hud.classList.remove('hurt'),220)}EGO.hp0=e.hp}else me.hidden=true;
+  if(e.maxHp>0&&e.hp!==undefined){me.hidden=false;EGO.put(me.firstChild,tr(e.kind==='bld'?(BLDS[e.type]||{}).name||e.type:(UNITS[e.type]||ANIMALS[e.type]||{}).name||e.type)+' '+Math.max(0,Math.round(e.hp))+'/'+Math.round(e.maxHp));
+    EGO.bar(me.querySelector('i'),e.hp/e.maxHp);if(e.hp<EGO.hp0-.4){hud.classList.add('hurt');setTimeout(()=>hud.classList.remove('hurt'),220)}EGO.hp0=e.hp}else me.hidden=true;
   const t=EGO.tgt;if(t&&!t.dead&&shown(t)){const nm=t.kind==='node'?(NODES[t.type]||{}).name||t.type:t.kind==='bld'?(BLDS[t.type]||{}).name||t.type:t.kind==='unit'?(UNITS[t.type]||{}).name||t.type:(ANIMALS[t.type]||{}).name||t.type;
     const foe=t.kind!=='node'&&t.team!==0,dist=Math.round(Math.hypot(t.x-e.x,t.y-e.y)/10);tg.hidden=false;tg.classList.toggle('foe',foe);
-    tg.firstChild.textContent=tr(nm);tg.children[1].textContent=(t.kind==='node'?tr('Vorrat {0}',Math.round(t.amount||0)):t.maxHp?Math.max(0,Math.round(t.hp))+'/'+Math.round(t.maxHp):'')+' · '+tr('{0} m',dist);
-    const bar=tg.querySelector('.eg-bar');bar.hidden=!(t.maxHp>0);if(t.maxHp>0)bar.firstChild.style.width=Math.round(Math.max(0,Math.min(1,t.hp/t.maxHp))*100)+'%';
+    EGO.put(tg.firstChild,tr(nm));EGO.put(tg.children[1],(t.kind==='node'?tr('Vorrat {0}',Math.round(t.amount||0)):t.maxHp?Math.max(0,Math.round(t.hp))+'/'+Math.round(t.maxHp):'')+' · '+tr('{0} m',dist));
+    const bar=tg.querySelector('.eg-bar');bar.hidden=!(t.maxHp>0);if(t.maxHp>0)EGO.bar(bar.firstChild,t.hp/t.maxHp);
     dot.classList.toggle('in',foe&&EGO.inRange(t))}else{tg.hidden=true;dot.classList.remove('in')}};
 /* Befehl wie vom Spieler: nur diese Einheit auswählen, command() (Wegfindung, Kollision, im Mehrspieler 'cmd' mit Wächter) */
 EGO.order=(x,y,t)=>{const e=EGO.e;if(!e||!EGO.ctl||e.dead)return;if(!(sel.size===1&&sel.has(e.id))){sel.clear();sel.add(e.id)}

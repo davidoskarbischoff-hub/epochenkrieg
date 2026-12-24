@@ -399,12 +399,15 @@ function seaModel(e){const g=new THREE.Group(),dark=m3Plain(e.type==='whale'?0x3
 function entKey(e,ghost){return(ghost?'g':e.kind[0])+e.id}
 function r3Sync(list,dt,t){
   const S=R3.S,seen=new Set();
+  /* Neue Figuren auf mehrere Bilder verteilen (höchstens rund 10 ms je Bild), sonst ruckelt der Wechsel in die Ego-Ansicht oder ein Zeitalter-Wechsel. Beim ersten Bild einer Partie alles auf einmal. */
+  let mkT=0;const lim0=R3.syncG===G&&!window.__norender?10:1e9,ex=EGO.on?R3.cx:0,ey=EGO.on?R3.cy:0;R3.syncG=G;
   for(const[e,ghost]of list){
+    if(EGO.on&&e.team<0&&(e.kind==='animal'||e.sea)&&Math.hypot(e.x-ex,e.y-ey)>(e.kind==='animal'?2200:e.type==='fish'?750:1700))continue;/* aus Augenhöhe nicht zu erkennen */
     const key=entKey(e,ghost);seen.add(key);
     let sig;const ep=e.kind==='bld'?(e.lvl??G.epoch[e.team]):0;sig=e.kind==='unit'?e.type+e.team+':'+(e.lvl||0)+(e.type==='worker'?':'+wkTier(e)+(G.tech[e.team].has('baskets')?'b':'')+(G.tech[e.team].has('carts')?'c':'')+(G.tech[e.team].has('shoes')?'s':''):''):e.kind==='bld'?e.type+':'+ep+':'+e.team+(e.spec||'')+(e.pc||''):e.kind==='animal'?e.type:e.type;
     sig+=EKMODELS.tag(e)+(e.empty?'x':'')+(e.ore||'');
     let o=R3.reg.get(key);
-    if(!o||o.sig!==sig){if(o){r3.gEnt.remove(o.obj);r3Drop(o.obj)}o=r3Make(e,sig);if(R3.lodOn&&(e.kind==='unit'||e.kind==='animal'))r3UnitSh(o.obj,true);if(R3.figLod&&(e.kind==='unit'||e.kind==='animal'))r3UnitLod(o.obj,true);R3.reg.set(key,o);r3.gEnt.add(o.obj)}
+    if(!o&&mkT>lim0)continue;if(!o||o.sig!==sig&&mkT<=lim0){const t0=performance.now();if(o){r3.gEnt.remove(o.obj);r3Drop(o.obj)}o=r3Make(e,sig);if(R3.lodOn&&(e.kind==='unit'||e.kind==='animal'))r3UnitSh(o.obj,true);if(R3.figLod&&(e.kind==='unit'||e.kind==='animal'))r3UnitLod(o.obj,true);R3.reg.set(key,o);r3.gEnt.add(o.obj);mkT+=performance.now()-t0}
     const h=hAt(e.x,e.y),obj=o.obj;if(o.off){o.off=0;obj.visible=true}
     if(o.hpv===undefined)o.hpv=e.hp;else if(e.hp<o.hpv-.5&&e.kind!=='node')r3Hit(e,o,h);o.hpv=e.hp;/* Einschlag-Effekt bei Lebensverlust */
     if(e.kind==='unit')r3Unit(o,e,h,dt,t);

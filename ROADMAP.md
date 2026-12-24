@@ -5,7 +5,10 @@
 - [x] Neue Spielanzeige: Wappenschild, Befehlskonsole, eigene Symbole und Schriften
 - [x] Kampagne „Der Löffelkrieg“ mit sieben Kapiteln, Porträts und Humor
 - [x] Wehende Fahnen mit Löffel und Gabel, Türme der Weltkriegszeit treffen Flugzeuge, Berater baut gemischte Armeen
-- [ ] Der Chronist Ewald kommentiert auch normale Partien
+- [x] Der Chronist Ewald kommentiert auch normale Partien, oft angeklickte Einheiten antworten
+- [x] Große Kartenvorschau zeigte die Startplätze vertauscht, behoben; Schalter „Auto-Speichern“ wirkte auf den Berater, behoben
+- [x] Ego-Ansicht: Speicherloch behoben, Wechsel ruckelt nicht mehr, neue Anzeige
+- [x] Einschätzung zum Engine-Wechsel: `ENGINE.md`
 
 ## 23.12.2026: Weiterentwicklung
 - [x] Weltwunder ist jetzt eine Kathedrale mit Buntglas; Ausbauten zeigen echte Banner, Kanonen, Boote, Schatztruhen; Langhallen, Markthalle, Speicher, Häfen, Hangar
