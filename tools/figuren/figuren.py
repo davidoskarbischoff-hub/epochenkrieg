@@ -51,7 +51,7 @@ FIG={
  'ind_m3':lambda:mann([K('male_casualsuit03',sat=.4,gain=[.8,.7,.62],stiefel=1),K(BB,stoff='leder',gain=[.34,.36,.4],dick=.008),K('jujube_newsboy_cap',sat=0,norm=.35,tint=[1.,.9,.8])],'c',MA),
  'ind_w1':lambda:frau([w('female_elegantsuit01',sat=.6),K('mindfront_shoes_monk_strap_female',stoff='leder',gain=[.34,.36,.4]),H('rehmanpolanski_hair_bun_brown',tint=[.8,.6,.5])],'w'),
  'ind_pfl':lambda:frau([w('female_elegantsuit01',sat=0,norm=.85),K('mindfront_shoes_monk_strap_female',stoff='leder',gain=[.34,.36,.4]),K('elvs_dirty_lil_maid_bonnet'),H('bob02',tint=[.6,.4,.3])],'w'),
- 'ind_sold':lambda:mann([K('male_casualsuit05',team=True,norm=.55,stiefel=1),K(RB,dick=.008),K('drednicolson_pith_helmet')],'b'),
+ 'ind_sold':lambda:mann([K('mindfront_lusekofta',team=True,norm=.5,dick=.008),P(WP,sat=0,norm=.36,tint=[.86,.93,1.08]),K(RB,dick=.008),K('mindfront_patrol_cap',sat=0,norm=.16,tint=[.8,.9,1.2])],'b'),
  'welt_us':lambda:uni([K('jaldmic_m1951_72')],[1.,.95,.66]),
  'welt_de':lambda:uni([K('mindfront_helmet_kz45',sat=0,norm=.3)],[.82,.9,.86],'f'),
  'welt_ru':lambda:uni([K('mindfront_sherpa_hat',sat=0,norm=.35,tint=[1.,.8,.62])],[.95,.8,.6],'a'),

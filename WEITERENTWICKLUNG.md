@@ -20,3 +20,6 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 13 Rückstoß an Geschützen und Panzern beim Schuss, Pulverdampf auch bei Škoda, Mark I, Renault und Carro
 - [x] 14 Schwer: erster Angriff später (560 s), etwas langsamerer Aufstieg. Berater-Auto hält jetzt 21 bis 25 Minuten durch (Flusstal weiter nur 13). Eine Bremse für das frühe KI-Heer brachte nichts und ist wieder draußen
 - [ ] 15 Füße am Hang
+- [x] 16 Uniformen und Hemden in Teamfarbe haben Falten und Gewebe statt einer glatten, knalligen Fläche
+- [x] 17 Soldat der Industriezeit: Käppi, dunkle Jacke in Teamfarbe, graue Hose statt Tropenhelm und Hellblau. Tornister und Riemen sind offen (es fehlt ein passendes Modell)
+- [ ] 18 Weltkriegszeit: leere Kampffläche beleben (Krater nach Einschlägen, Kettenspuren)

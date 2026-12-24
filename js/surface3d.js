@@ -5,7 +5,7 @@
 const SURF=(()=>{
   const MEAN=[[0.1508, 0.1265, 0.0994], [0.12, 0.0736, 0.0439], [0.0942, 0.0848, 0.0718], [0.3095, 0.086, 0.0266], [0.2925, 0.2496, 0.1908], [0.0765, 0.0557, 0.0311], [0.1532, 0.098, 0.0816], [0.1693, 0.1023, 0.045], [0.2848, 0.4078, 0.6133], [0.0828, 0.0271, 0.0054], [0.4143, 0.2872, 0.1335], [0.1072, 0.0826, 0.061], [0.2311, 0.1443, 0.0829], [0.2762, 0.2281, 0.1512], [0.8151, 0.6512, 0.5032], [0.0899, 0.0669, 0.0485]];
   /* Nummer = Reihenfolge im Bogen images/stoffe (4×4) + 1; 17 Haut/Haar, 18 Farbe/Lack: ohne Bild */
-  const ID={wood:1,planks:2,thatch:3,tiles:4,shingle:5,stone:6,brick:7,plaster:8,linen:9,leather:10,metal:11,concrete:12,rock:13,rubble:14,fur:15,armor:16,skin:17,paint:18,eisenerz:19,golderz:20,tarn:21};
+  const ID={wood:1,planks:2,thatch:3,tiles:4,shingle:5,stone:6,brick:7,plaster:8,linen:9,leather:10,metal:11,concrete:12,rock:13,rubble:14,fur:15,armor:16,skin:17,paint:18,eisenerz:19,golderz:20,tarn:21,tuch:22};
   /*          –  wood plank thatc tiles shing stone brick plast linen leath metal concr rock rubbl fur  armor skin paint */
   const TILE=[1, 2.6, 3.2,  2.4,  3.4,  3.2,  3.6,  2.6,  4,    .9,   .8,   2.4,  4,5, 4,    1.1, 3,    1,   1];
   const ROUGH=[1,.86, .82,  .96,  .78,  .88,  .92,  .9,   .95,  .95,  .62,  .4,   .9,.88,  .93,  .97, .6,   .62, .66];
@@ -31,6 +31,7 @@ const SURF=(()=>{
   /* n = Materialname, c = [h,s,v], ny = mittlere Steigung (1 = liegend), ctx = 'bld'|'unit'|'human'|'animal'|'veh', ep = Zeitalter, thin = Balken? */
   function kind(n,c,ny,ctx,ep,thin,nv){const[h,s,v]=c;n=n||'';
     if(/^Main\b/.test(n)&&ctx==='bld'&&nv<300)return ID.linen; /* Banner und Fähnchen der Quaternius-Gebäude: Stoff statt Ziegel */
+    if(/^skin_team/.test(n))return ID.tuch; /* Hemd in Teamfarbe: Leinen mit Falten */
     if(/skin|hair|eye|brow|moust|nose|muzzle|face|bone|berry|fire|snow|glass|window|water|leaves|bark/i.test(n))return ID.skin;
     if(ctx==='animal')return /hoov|horn|tooth|claw/i.test(n)?ID.paint:ID.fur;
     if(/metal|steel|iron|gold|silver|swat/i.test(n)&&!/swat/i.test(n))return ID.metal;
@@ -72,22 +73,24 @@ const SURF=(()=>{
   const VB='\nfloat sS=aL.z>0.0?aL.z:length(modelMatrix[0].xyz);vSp=position*sS;vSn=normal;vSl=aL;vSy=aL.z>0.0?-1.0:normalize(mat3(modelMatrix)*normal).y;\n';
   const FH=`
 uniform highp sampler2DArray uSA;uniform vec4 uSP[19];uniform vec4 uSQ[19];uniform vec4 uSN[19];uniform float uSnowR;uniform float uSOn;uniform float uWetS;
-float sOre=0.0;float sCam=0.0;float sVn=0.0;varying vec3 vSp;varying vec3 vSn;varying float vSy;flat varying vec3 vSl;float sH=0.0;float sSn=0.0;int sL=0;
+float sOre=0.0;float sCam=0.0;float sFa=0.0;float sVn=0.0;varying vec3 vSp;varying vec3 vSn;varying float vSy;flat varying vec3 vSl;float sH=0.0;float sSn=0.0;int sL=0;
 float sHash(vec3 p){p=fract(p*.3183099+.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float sNs(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);return mix(mix(mix(sHash(i),sHash(i+vec3(1,0,0)),f.x),mix(sHash(i+vec3(0,1,0)),sHash(i+vec3(1,1,0)),f.x),f.y),mix(mix(sHash(i+vec3(0,0,1)),sHash(i+vec3(1,0,1)),f.x),mix(sHash(i+vec3(0,1,1)),sHash(i+vec3(1,1,1)),f.x),f.y),f.z);}
-vec3 surfC(vec3 col){sL=int(vSl.x+.5);if(sL==21){sCam=1.0;sL=16;}if(sL>18){sOre=float(sL-18);sL=13;}if(sL<=0||uSOn<.5)return col;{vec4 T=uSN[sL];col=mix(col,dot(col,vec3(.3,.55,.15))*T.rgb,T.a);}
+vec3 surfC(vec3 col){sL=int(vSl.x+.5);if(sL==21){sCam=1.0;sL=16;}if(sL==22){sFa=1.0;sL=9;}if(sL>18){sOre=float(sL-18);sL=13;}if(sL<=0||uSOn<.5)return col;{vec4 T=uSN[sL];col=mix(col,dot(col,vec3(.3,.55,.15))*T.rgb,T.a);}
  vec3 p=vSp,n=normalize(vSn),an=abs(n);float ax=floor(vSl.y),rn=fract(vSl.y);
  if(sL<=16){vec4 S=uSP[sL];vec3 w=pow(an,vec3(6.0));w/=w.x+w.y+w.z;
   vec2 ux=ax==2.0?p.yz:p.zy,uz=ax==0.0?p.yx:p.xy,uy=ax==0.0||(ax==3.0&&an.x>an.z)?p.zx:p.xz;
   if(sL==2){ux=ux.yx;uy=uy.yx;uz=uz.yx;}
   vec2 of=rn*vec2(5.3,3.7);ux=ux*S.x+of;uy=uy*S.x+of;uz=uz*S.x+of;vec2 dxx=dFdx(ux),dxy=dFdy(ux),dyx=dFdx(uy),dyy=dFdy(uy),dzx=dFdx(uz),dzy=dFdy(uz);float ly=float(sL-1);
   vec4 t=vec4(0.0);if(w.x>.04)t+=textureGrad(uSA,vec3(ux,ly),dxx,dxy)*w.x;if(w.y>.04)t+=textureGrad(uSA,vec3(uy,ly),dyx,dyy)*w.y;if(w.z>.04)t+=textureGrad(uSA,vec3(uz,ly),dzx,dzy)*w.z;t/=dot(w,step(vec3(.04),w));
-  vec4 Q=uSQ[sL];sH=t.a;vec3 r=min(t.rgb*Q.rgb,vec3(2.4));if(sL==9||sL==10)r=vec3(dot(r,vec3(.3333)));if(sL==15){/* kurzes Fell: feine Strähnen entlang des Körpers, grosse weiche Flecken */float fw=max(length(dFdx(p)),length(dFdy(p))),fk=1.0-smoothstep(.02,.09,fw),hr=sNs(vec3(p.x*7.0,p.y*30.0,p.z*30.0))*.6+sNs(vec3(p.x*13.0+5.0,p.y*61.0,p.z*61.0))*.4;r=vec3(1.02+(hr-.5)*.42*fk+(sNs(p*1.6+9.0)-.5)*.22);sH=.5+(hr-.5)*.3*fk;}col*=mix(vec3(1.0),r*(sL==15?1.0:.78+.4*t.a),Q.a);
+  vec4 Q=uSQ[sL];sH=t.a;vec3 r=min(t.rgb*Q.rgb,vec3(2.4));if(sL==9||sL==10)r=vec3(dot(r,vec3(.3333)));if(sFa>.5){r=mix(vec3(1.0),r,.3);sH=.5;}if(sL==15){/* kurzes Fell: feine Strähnen entlang des Körpers, grosse weiche Flecken */float fw=max(length(dFdx(p)),length(dFdy(p))),fk=1.0-smoothstep(.02,.09,fw),hr=sNs(vec3(p.x*7.0,p.y*30.0,p.z*30.0))*.6+sNs(vec3(p.x*13.0+5.0,p.y*61.0,p.z*61.0))*.4;r=vec3(1.02+(hr-.5)*.42*fk+(sNs(p*1.6+9.0)-.5)*.22);sH=.5+(hr-.5)*.3*fk;}col*=mix(vec3(1.0),r*(sL==15?1.0:.78+.4*t.a),Q.a);
   if(sL==11||sL==16){float rs=smoothstep(.62,.8,sNs(p*1.7)*.6+t.a*.1+.3*sNs(p*6.0));col=mix(col,vec3(.16,.07,.03),rs*.35);}
   if(sL==16){/* Fahrzeuge: Tarnflecken, Ölspuren, Staub in den Fugen, blanke Kanten */float lm=dot(col,vec3(.3,.55,.15)),fw=max(length(dFdx(p)),length(dFdy(p)));
    if(sCam>.5&&lm>.035){float a=sNs(p*1.25+4.0)*.72+sNs(p*3.1)*.28,b=sNs(p*1.05+31.0)*.72+sNs(p*2.7+9.0)*.28;col=mix(col,lm*vec3(.62,.86,.42),smoothstep(.535,.56,a)*.85);col=mix(col,lm*vec3(1.5,1.02,.52)*.62,smoothstep(.575,.6,b)*.8);}
    float ol=smoothstep(.55,.85,sNs(vec3(p.x*5.0,p.y*1.1,p.z*5.0)));col*=1.0-.3*ol;col=mix(col,vec3(.33,.27,.18),.28*smoothstep(.45,.8,sNs(p*2.2+17.0)));
    float ch=smoothstep(.77,.82,sNs(p*11.0)*.62+sNs(p*2.9+5.0)*.38)*(1.0-smoothstep(.04,.12,fw));col=mix(col,vec3(.42,.41,.39),ch*.7);}}
+ if(sFa>.5){/* Stofffalten: gezogene Grate, unten und an den Seiten dichter; Schweiß und Staub nehmen der Farbe das Knallige */vec3 q=p+.12*vec3(sNs(p*4.0),sNs(p*4.0+7.0),sNs(p*4.0+15.0));float f1=1.0-abs(2.0*sNs(vec3(q.x*4.2,q.y*3.0+q.x*2.6,q.z*4.2))-1.0),f2=1.0-abs(2.0*sNs(vec3(q.x*8.0,q.y*5.5-q.z*4.0,q.z*8.0)+9.0)-1.0);
+  float fk=1.0-smoothstep(.03,.16,max(length(dFdx(p)),length(dFdy(p))));sFa=(pow(f1,2.5)*.7+pow(f2,3.0)*.3);float lm=dot(col,vec3(.3,.55,.15));col=mix(col,vec3(lm)*vec3(1.08,1.0,.86),.16+.14*smoothstep(.45,.75,sNs(p*3.0+21.0)));col*=mix(1.0,.62+.75*sFa,.9);sFa*=fk;}
  if(sOre>.5){/* Erzadern: dünne, verästelte Bänder im Fels */float a=abs(sNs(p*1.15+3.0)-.5+.32*(sNs(p*3.7)-.5)),b=abs(sNs(p*2.3+20.0)-.5+.3*(sNs(p*7.0)-.5));sVn=max(smoothstep(.055,.02,a)*smoothstep(.25,.5,sNs(p*.9+7.0)),.8*smoothstep(.035,.012,b));
   if(sOre<1.5){float fl=smoothstep(.35,.75,sNs(p*.8+11.0));col=mix(col,dot(col,vec3(.33))*vec3(1.15,.46,.25),.35+.45*fl);col=mix(col,vec3(.23,.055,.018)*(.6+.8*sH),sVn);}
   else col=mix(col,vec3(1.0,.62,.12)*(.65+.6*sH),sVn);}
@@ -95,13 +98,13 @@ vec3 surfC(vec3 col){sL=int(vSl.x+.5);if(sL==21){sCam=1.0;sL=16;}if(sL>18){sOre=
  if(vSl.z<=0.0){/* Sockel: Erde und Feuchtigkeit ziehen hoch */float d=1.0-smoothstep(-.1,1.1,p.y+(sNs(p*2.3)-.5)*.9);col*=mix(vec3(1.0),vec3(.62,.54,.45),d*.8);
   sSn=uSnowR*smoothstep(.38,.62,vSy+(sNs(p*3.1)-.5)*.3)*smoothstep(.2,.5,bg+.25+uSnowR*.2);col=mix(col,vec3(.83,.88,.96),sSn);}
  col*=1.0-.22*uWetS*(1.0-sSn);return col;}
-vec3 surfN(vec3 nrm,vec3 vp){if(sL<=0||sL>16||uSOn<.5)return nrm;float h=sH*uSP[sL].w*(1.0-sSn*.8);vec3 sx=dFdx(vp),sy=dFdy(vp),r1=cross(sy,nrm),r2=cross(nrm,sx);float det=dot(sx,r1);
+vec3 surfN(vec3 nrm,vec3 vp){if(sL<=0||sL>16||uSOn<.5)return nrm;float h=sH*uSP[sL].w*(1.0-sSn*.8)+sFa*.022;vec3 sx=dFdx(vp),sy=dFdy(vp),r1=cross(sy,nrm),r2=cross(nrm,sx);float det=dot(sx,r1);
  vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2);float m=abs(det)/max(length(g),1e-6);g*=min(1.0,m*1.1)*1.0;return normalize(abs(det)*nrm-g);}
 `;
   const done=new WeakSet();
   /* einzelnes Mesh (nicht verschmolzen, z. B. Fels der Mine, dessen Farbe je Erz wechselt) */
   function solo(o,ctx,ep,len){try{const g=o.geometry,m=o.material;if(!g.attributes.aL)attr(g,[{o:0,n:g.attributes.position.count,name:m.name,img:null}],ctx,ep,len?(g.computeBoundingBox(),len/Math.max(...g.boundingBox.getSize(new THREE.Vector3()).toArray(),1e-6)):0,m.color);if(!done.has(m)){let c=solos.get(m);if(!c){c=patch(m.clone());c.envMapIntensity=1;solos.set(m,c)}o.material=c}}catch(e){console.warn('SURF solo',e)}}
-  const solos=new Map();
+  const solos=new WeakMap();
   function patch(m){if(done.has(m))return m;done.add(m);m.clone=function(){return patch(Object.getPrototypeOf(m).clone.call(m))};
     m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
       sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+VH).replace('#include <begin_vertex>','#include <begin_vertex>'+VB);
