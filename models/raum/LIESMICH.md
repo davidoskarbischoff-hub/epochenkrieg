@@ -1,8 +1,9 @@
-# models/raum – Umgebung für das Spielbrett
+# models/raum – das Kaminzimmer
 
-Hier kommen die "echten" Modelle für die Umgebung um das Spielbrett hinein
-(Tisch, Lampe, Bücher, Tasse …), dazu ein Rundum-Foto (HDRI) und Oberflächen.
+Ein fertiges Zimmer in echten Metern (Tischplatte = Höhe 0), gebaut in Blender und mit fertig gerechnetem Licht:
 
-- Quellen: Poly Haven (CC0), ambientCG (CC0). Bitte Herkunft/Lizenz in models/CREDITS.md vermerken.
-- Grosse Dateien werden vor dem Einbau verkleinert (Texturen 1K, Geometrie komprimiert).
-- Achtung GitHub: Hochladen im Browser geht nur bis 25 MB pro Datei.
+- `raum.glb` – Wände, Möbel, Tisch, Kleinteile (Quellen: Poly Haven, CC0, siehe `models/CREDITS.md`)
+- `licht.webp` / `feuer.webp` – Lichtbild für Wände, Boden und Tisch (Raumlicht und Kaminfeuer getrennt, damit das Feuer im Spiel flackern kann)
+- `rundum.webp` – Rundumbild für Spiegelungen auf Messing, Glas und Lack
+
+Neu bauen: `tools/raum/` (Reihenfolge `bilder.py` → `raum.py … backen` → `pack.mjs` und `pack.py`, Aufruf steht jeweils in der ersten Zeile). Im Spiel: `js/room.js`.

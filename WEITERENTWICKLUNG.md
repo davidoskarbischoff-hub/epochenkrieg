@@ -19,7 +19,7 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 12 Bauernhof mit Scheune je Zeitalter (Holz und Stroh, Naturstein und Ziegel, Backstein und Schiefer), Mine ab der Industriezeit mit Förderturm und Maschinenhaus
 - [x] 13 Rückstoß an Geschützen und Panzern beim Schuss, Pulverdampf auch bei Škoda, Mark I, Renault und Carro
 - [x] 14 Schwer: erster Angriff später (560 s), etwas langsamerer Aufstieg. Berater-Auto hält jetzt 21 bis 25 Minuten durch (Flusstal weiter nur 13). Eine Bremse für das frühe KI-Heer brachte nichts und ist wieder draußen
-- [ ] 15 Füße am Hang
+- [x] 15 Füße am Hang: Jeder Fuß steht jetzt auf dem Boden unter sich (Becken senkt sich, Knie beugt sich, Sohle liegt an), bergauf lehnt sich der Rumpf vor. Reiter, Tiere, Karren, Geschütze und Panzer neigen sich mit dem Gelände, Gefallene liegen am Hang an
 - [x] 16 Uniformen und Hemden in Teamfarbe haben Falten und Gewebe statt einer glatten, knalligen Fläche
 - [x] 17 Soldat der Industriezeit: Käppi, dunkle Jacke in Teamfarbe, graue Hose statt Tropenhelm und Hellblau. Tornister und Riemen sind offen (es fehlt ein passendes Modell)
 - [x] 18 Weltkriegszeit: Granattrichter nach Einschlägen (Mulde, Wall, verbrannter Grund), Ketten- und Radspuren schwerer Fahrzeuge
@@ -30,7 +30,30 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 23 Ego-Ansicht: neue Figuren entstehen über mehrere Bilder verteilt, ferne Fische und Tiere entfallen (rund 90 statt 500 Objekte), die Anzeige schreibt nur bei Änderungen. Vorher wuchs der Speicher in der Ego-Ansicht im Test bis zum Absturz. Anzeige im neuen Look
 - [x] 24 Mehrspieler-Lobby und Übungsspiel im neuen Look, Ewald erklärt mit einem Satz je Schritt, Gast und Seitenwahl sehen das richtige Lager in der Vorschau
 - [x] 25 Kampagne ausgebaut: sechs Entscheidungen im Gespräch (zwei wirken Kapitel später nach), Nebenaufträge in allen Kapiteln außer II, Kapitel II mit Rast am Lager, vier neue Figuren mit Porträt. Kapitel VII mit Front, Endgegner „Die Große Gabel“ und Sturm auf das Hauptquartier (Test-Spieler: Normal und Schwer rund 24 Minuten). Feinschliff nach Davids Rückmeldung
-- [ ] 26 Kampagne: Leicht in Kapitel VII ist für den Test-Spieler nach gut 5 Minuten vorbei, Kapitel II dauert nur rund 4 Minuten. Bei Bedarf verlängern
+- [x] 26 Kampagne: Längen geprüft. Der Test-Spieler ist in Kapitel VII auf Leicht nach gut 5 und in Kapitel II nach rund 4 Minuten fertig, ein Mensch braucht deutlich länger. Bleibt bewusst so (Leicht ist zum Durchspielen gedacht, Kapitel II ist eine kurze Verfolgungsjagd)
 - [x] 27 Alle 26 Porträts der Kampagne neu: Haare, Bärte und Brauen Strähne für Strähne, eigene Gesichtszüge und Mienen je Figur
 - [x] 28 Schnee: liegt weich und natürlich auf Dächern (vorher eckige Flecken); auf bergarmen Karten liegt im Sommer kein Schnee mehr auf flachen Wiesen
 - [x] 29 Wohnhäuser: ab der Bronzezeit drei verschiedene Häuser je Zeitalter (Lehmhaus mit Flachdach, Langhaus, Fachwerk, Backstein ...), das alte Comic-Haus des Mittelalters ist weg. Türme des Hauptlagers im Mittelalter aus Mauerwerk
+
+## Davids Liste vom 24.12. abends
+- [x] 30 Einstellungen: aus dem Hauptmenü anklickbar (lag unter dem Menü), komplett neu gestaltet mit Bereichen, Suche und Vorschau
+- [x] 31 Spielanzeige: Rohstoff-Symbole aus fotogescannten Gegenständen, neue Minikarte (Relief, Gebiete, Gebäude, Goldrahmen), Berater mit Odas Porträt
+- [x] 32 Kaminzimmer: neues Wohnzimmer in echten Maßen (Kamin, Bücherwände, Kronleuchter, zwei Sessel in Blau und Rot, Ahnengalerie, Winternacht), Licht in Blender gebacken, Feuer flackert. Hintergrund des Hauptmenüs mit Kamerafahrt, Gefecht-Seite zeigt die Karte live auf dem Tisch, Anflug aufs Brett
+- [x] 33 Sprecher: alle 315 Sätze der Kampagne und des Chronisten sind auf Deutsch und Englisch gesprochen (46 Minuten, acht Stimmen). Geprüft per Spracherkennung und Pegelmessung; der Klang selbst braucht Davids Ohren
+- [~] 34 Aussehen der Zeitalter: Stein- bis Eisenzeit und Mittelalter sind durchgesehen (siehe 36, 40). Offen: Renaissance bis Weltkriegszeit in einer echten Partie ansehen
+- [x] 35 Straßen: Jedes Gebäude ist jetzt mit dem Hauptlager verbunden. Trampelpfade in Stein- und Bronzezeit, Kies in der Eisenzeit, Kopfstein ab dem Mittelalter, Bogenpflaster mit Bordstein ab der Industriezeit; Vorplätze an den Gebäuden, im Winter geräumt. Schnee läuft nicht mehr an Burgmauern herunter
+- [x] 36 Leben in den Orten: Um die Gebäude stehen jetzt je Zeitalter passende Dinge (Löffel-Denkmal, beim Gegner die Gabel, Lagerfeuer, Brunnen, Marktstände, Karren, Wäscheleinen, Bänke, Vogelscheuchen, Litfaßsäule mit Plakaten). Nachts gehen Fackeln, Laternen und Fenster an, aus Schloten und Dachluken steigt Rauch. In jedem Ort versteckt sich ein Gartenzwerg, auf dem Meer schwimmt eine Badeente. Anklicken bringt einen Spruch von Ewald. Abschaltbar in den Einstellungen
+- [x] 37 Schiffe: lagen seit dem neuen Wasser auf dem Meeresboden, jetzt schwimmen sie mit eigenem Tiefgang und schaukeln. Die Galeone hat ihre Masten, Rahen, die Laterne und den Löwen am Bug zurück
+- [x] 38 Fenstersprossen: waren aus der Nähe gebrochen, jetzt an allen 41 Gebäuden gerade und sauber (nebenbei ein Sechstel weniger Dreiecke)
+- [x] 39 Schwarzes Rechteck: Auf Grafik Hoch und Ultra konnte ein einzelner kaputter Bildpunkt kurz ein großes schwarzes Rechteck auslösen. Ursache behoben (Figuren), dazu eine Sicherung im Leuchten
+- [x] 40 Dächer: Strohdächer sahen von oben wie Pappkacheln aus. Jetzt wellige Lagen mit weichem Schatten, Moos, durchhängende Firste und krumme Spitzen. Ziegel und Schiefer sind gealtert, haben Firstziegel und je Haus einen eigenen Ton. Hütten stehen leicht verdreht, das Dorf wirkt gewachsen
+- [x] 41 Unsichtbare Häuser und Körperteile: In großen Partien mit vielen Gebäude- und Truppenarten konnten Teile dauerhaft verschwinden (der Zwischenspeicher gab Formen frei, die noch auf der Karte standen). Behoben und mit allen Truppen aller Zeitalter geprüft
+- [x] 42 Blaue Fläche: Bei seltenen Kamerastellungen schien das Meer unter der Karte durch das Gelände. Behoben
+- [x] 43 Gras und Boden aus der Nähe: schmale, gebogene Halme mit Ähren statt breiter Zacken, der Boden vor den Füßen ist scharf. Nur nah herangezoomt und in der Ego-Ansicht, dort ist der Unterschied am größten
+- [x] 44 Arbeiter an einem zugestellten Baum (dicht am Fels) liefen auf der Stelle, jetzt arbeiten sie nach 3 Sekunden dort, wo sie stehen
+- [x] 45 Waffenkammer: 27 neue Waffen und Geräte mit echtem Holz, Leder und Metall: Speere je Zeitalter, Hellebarde, Keulen, Schleuder, Bögen mit Köcher, Armbrust, Blattschwert, Signalhorn, Fernrohr, Arzttasche, Sensen, Maschinengewehr und Maschinenpistole. Auf den Schilden prangt der Löffel, beim Gegner die Gabel. Die Heiler tragen eine große Suppenkelle mit Suppe darin. Rote Ritter hatten bisher blaue Schilde, das ist behoben
+- [x] 48 Bilder im Befehlspult: Truppen stehen in richtiger Haltung, groß und schön beleuchtet statt klein mit abgespreizten Armen
+- [~] 49 Reiterei: neue Pferde aus echten Scans mit Fell in sechs Farben (Brauner, Fuchs mit Blesse, Apfelschimmel, Rappe, Falbe ...), Mähne, Schweif, Sattel und Zaumzeug. Ritter reiten mit langer Rossdecke in Teamfarbe samt Löffel oder Gabel, spätere Reiter mit Satteldecke und Mantelsack. Die Reiterei galoppiert jetzt, der Reiter geht im Sattel mit. In der Ego-Ansicht schaut man zwischen den Pferdeohren hindurch. Offen: Kamelreiter sitzen noch auf einem Pferd
+- [ ] 50 Rüstungen und Kleidung: Helme, Kettenhemden und Brustpanzer sollen wie Metall glänzen; Gürtel, Taschen, Riemen für die Soldaten der späten Zeitalter
+- [ ] 46 Mammut: ist bisher ein Bison ohne Beinbewegung. Mammut, Bär und Krokodil als richtige Tiere mit Fell und Laufbewegung
+- [ ] 47 Berater: häuft spät im Spiel Nahrung und Holz an (über 30 000), während Stein und Eisen fehlen. Er soll auf dem Markt in größeren Mengen tauschen

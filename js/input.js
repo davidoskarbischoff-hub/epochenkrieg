@@ -108,7 +108,7 @@ cv.addEventListener('pointerup',e=>{
 });
 function clickSelect(p,shift){
   const e=entityAt(0,0,p);const now=performance.now();CHR.poke(e);
-  if(!e){if(!shift)sel.clear();panelSig='';return}
+  if(!e){const k=DEKO.treffer(p);if(k)CHR.deko(k);if(!shift)sel.clear();panelSig='';return}
   if(e.team===0&&now-lastClick.t<350&&lastClick.id===e.id){
     sel.clear();G.ents.forEach(o=>{if(o.dead||o.team!==0||o.type!==e.type)return;const q=scr(o.x,o.y,0);if(q.x>=0&&q.x<=VW&&q.y>=0&&q.y<=VH)sel.add(o.id)});
   }else if(shift&&e.team===0&&e.kind==='unit'){if(sel.has(e.id))sel.delete(e.id);else{selection().forEach(o=>{if(o.kind!=='unit'||o.team!==0)sel.delete(o.id)});sel.add(e.id)}}
@@ -128,8 +128,8 @@ function tap(p){
 cv.addEventListener('wheel',e=>{e.preventDefault();if(!G)return;const p=evPos(e);const before=toWorld(p.x,p.y,true);
   cam.z=Math.max(ZOOM.min,Math.min(ZOOM.max,cam.z*Math.exp(-e.deltaY*.0015*OPT.zoomSpeed)));camUpdate();const after=toWorld(p.x,p.y,true);cam.x+=before.x-after.x;cam.y+=before.y-after.y;clampCam()},{passive:false});
 let mmDrag=false;
-function mmGo(e){const r=mm.getBoundingClientRect();centerOn((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H)}
-mm.addEventListener('pointerdown',e=>{if(!G)return;if(e.button===2&&G.running){const r=mm.getBoundingClientRect();command((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H,e.shiftKey);return}mmDrag=true;try{mm.setPointerCapture(e.pointerId)}catch(_){}mmGo(e)});
+function mmGo(e){const p=MMAP.ev(e);centerOn(p.x,p.y)}
+mm.addEventListener('pointerdown',e=>{if(!G)return;if(e.button===2&&G.running){const p=MMAP.ev(e);command(p.x,p.y,e.shiftKey);return}mmDrag=true;try{mm.setPointerCapture(e.pointerId)}catch(_){}mmGo(e)});
 mm.addEventListener('pointermove',e=>{if(mmDrag)mmGo(e)});
 mm.addEventListener('pointerup',()=>{mmDrag=false});
 mm.addEventListener('contextmenu',e=>e.preventDefault());

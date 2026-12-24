@@ -15,6 +15,8 @@ if(fs.existsSync(mf)){fs.mkdirSync(path.join(dest,'models'),{recursive:true});fs
   const tx=path.join(root,'models','poly','tex');if(fs.existsSync(tx))fs.cpSync(tx,path.join(dest,'models','poly','tex'),{recursive:true});
   console.log('Modelle:',used.size)}
 for(const n of['sounds','music','images']){const s=path.join(root,n);if(fs.existsSync(s))fs.cpSync(s,path.join(dest,n),{recursive:true,filter:f=>!/\.md$/.test(f)})}
+/* Strassenleben (js/deko.js) */
+{const s=path.join(root,'models','deko');if(fs.existsSync(s))fs.cpSync(s,path.join(dest,'models','deko'),{recursive:true})}
 /* Spielzimmer (js/room.js): Raum-Modelle (gltf/bin/Texturen) und Hintergrundbilder, ohne die grossen Rohdateien (EXR/HDR/ZIP) */
 {const s=path.join(root,'models','raum');if(fs.existsSync(s))fs.cpSync(s,path.join(dest,'models','raum'),{recursive:true,filter:f=>!/\.(md|exr|hdr|zip)$/i.test(f)})}
 console.log('Spiel kopiert nach',dest);

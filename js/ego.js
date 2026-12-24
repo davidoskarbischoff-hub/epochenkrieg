@@ -27,7 +27,7 @@ EGO.stop=(pos)=>{
   if(!EGO.on)return;EGO.on=false;document.body.classList.remove('ego');const s=EGO.saved;
   if(EGO.speedBack){if(!G.mp)G.speed=EGO.speedBack;EGO.speedBack=0}
   if(s){Object.assign(cam,{x:s.x,y:s.y,z:s.z,yaw:s.yaw,pitch:s.pitch,tyaw:s.tyaw,tpitch:s.tpitch})}
-  if(EGO.mv&&EGO.e&&!EGO.e.dead)EGO.go(0,0);const o=EGO.e&&R3.reg.get(entKey(EGO.e));if(o)o.obj.visible=true;EGO.clT=0;try{EGO.chunkLod()}catch(_){}EGO.e=null;EGO.tgt=null;EGO.ctl=false;EGO.mv=null;if(typeof ROOM!=='undefined'&&ROOM.apply)ROOM.apply();
+  if(EGO.mv&&EGO.e&&!EGO.e.dead)EGO.go(0,0);const o=EGO.e&&R3.reg.get(entKey(EGO.e));if(o)o.obj.visible=true;if(EGO.rg){EGO.rg.visible=true;EGO.rg=null}EGO.clT=0;try{EGO.chunkLod()}catch(_){}EGO.e=null;EGO.tgt=null;EGO.ctl=false;EGO.mv=null;if(typeof ROOM!=='undefined'&&ROOM.apply)ROOM.apply();
   try{if(document.pointerLockElement)document.exitPointerLock()}catch(_){}
   if(R3.ok){r3.camera.fov=R3.FOV;r3.camera.updateProjectionMatrix();r3.camera.near=.8}
   R3.nodeT=0;EGO.ui();panelSig='';if(pos)centerOn(pos.x,pos.y)};
@@ -127,7 +127,7 @@ function egoCam(){
   const ud=e.kind==='unit'&&UNITS[e.type]||{},spn=Math.hypot(e.x-EGO.lx,e.y-EGO.ly)/dtm;EGO.lx=e.x;EGO.ly=e.y;EGO.sp+=(Math.min(spn,140)-EGO.sp)*Math.min(1,dtm*6);
   EGO.bobA+=((OPT.egoBob&&EGO.ctl&&!ud.air&&!ud.naval&&EGO.sp>8?1:0)-EGO.bobA)*Math.min(1,dtm*8);EGO.bobP+=dtm*EGO.sp*.1;EGO.kick=Math.max(0,EGO.kick-dtm*4.5);
   EGO.steps(e,o,ud);
-  const bob=Math.sin(EGO.bobP*2)*.045*EGO.bobA/Math.sqrt(EGO.zoom),roll=Math.cos(EGO.bobP)*.012*EGO.bobA,kk=EGO.kick*EGO.kick*.07*EGO.kickK;
+  const rk=o.rig&&o.rig.rueck,bob=rk?(OPT.egoBob?(o.rig.rider.g.position.y-rk.p.y)*o.rig.g.scale.x*.8:0):Math.sin(EGO.bobP*2)*.045*EGO.bobA/Math.sqrt(EGO.zoom),roll=Math.cos(EGO.bobP)*.012*EGO.bobA,kk=EGO.kick*EGO.kick*.07*EGO.kickK;
   const ex=p.x,ez=p.z,ey=Math.max(p.y,gy)+EGO.eye+bob,cp=Math.cos(EGO.pitch),sy=Math.sin(EGO.yaw),cy=Math.cos(EGO.yaw);
   camera.aspect=VW/VH;camera.fov=R3.FOV*1.5/EGO.zoom;camera.near=.15;camera.updateProjectionMatrix();
   /* Schulterblick (Mausrad heraus): Kamera hinter und rechts neben der Figur, weicht Gelände und Gebäuden aus */
@@ -173,6 +173,12 @@ const VMP={
  'neu/Scythe.glb':{len:.8,fix:[0,180,0],grip:.25,at:[.36,-.3,-.64],tilt:[40,14],how:'tool'},
  'waffen/Shield_1_A.glb':{len:.3,fix:[0,-90,0],grip:.5,at:[-.36,-.17,-.64],tilt:[0,-8],how:'none'},
  'waffen/Shield_2_A.glb':{len:.3,fix:[0,-90,0],grip:.5,at:[-.36,-.17,-.64],tilt:[0,-8],how:'none'}};
+{/* Waffenkammer (models/poly, in Metern, Spitze = +Y bzw. Lauf = +X) */
+ const stich={fix:[0,40,0],at:[.30,-.34,-.6],tilt:[66,10],how:'thrust'},hieb={fix:[0,60,0],at:[.30,-.36,-.62],tilt:[40,16],how:'melee'},schild={fix:[0,-90,0],grip:.5,at:[-.36,-.17,-.64],tilt:[0,-8],how:'none'},lauf={fix:[90,90,0],at:[.2,-.22,-.5],tilt:[78,-6],how:'shoot'},bogen={fix:[0,90,0],grip:.5,at:[-.24,-.2,-.7],tilt:[0,-5],yaw:-28,how:'shoot'},ernte={fix:[0,180,0],at:[.36,-.3,-.64],tilt:[40,14],how:'tool'};
+ for(const[f,b,o]of[['speer_stein',stich,{len:1.6,grip:.4}],['speer_bronze',stich,{len:1.7,grip:.4}],['speer_eisen',stich,{len:1.75,grip:.4}],['speer_fluegel',stich,{len:1.75,grip:.4}],['hellebarde',stich,{len:1.8,grip:.42}],
+  ['keule',hieb,{len:.66,grip:.2}],['stachelkeule',hieb,{len:.72,grip:.28}],['blattschwert',hieb,{len:.66,grip:.1}],['schleuder',hieb,{len:.5,grip:.86,tilt:[4,6],at:[.27,-.1,-.62]}],['kelle',hieb,{len:1.25,grip:.56,fix:[0,-60,0],tilt:[34,8]}],['kelle_alt',hieb,{len:1.25,grip:.56,fix:[0,-60,0],tilt:[34,8]}],
+  ['rundschild',schild,{len:.4}],['langschild',schild,{len:.52}],['dreieckschild',schild,{len:.46}],['tartsche',schild,{len:.36}],['bogen',bogen,{len:.8}],['reiterbogen',bogen,{len:.7}],['armbrust',lauf,{len:.72,grip:.4,at:[.16,-.2,-.46]}],['mp',lauf,{len:.66,grip:.42}],['mg',lauf,{len:.95,grip:.35,at:[.2,-.24,-.5]}],
+  ['tasche',schild,{fix:[0,0,0],len:.3,grip:.97,at:[.34,-.2,-.7],tilt:[0,0]}],['horn',schild,{fix:[0,-60,0],len:.3,grip:.5,at:[.32,-.24,-.62],tilt:[10,20]}],['fernrohr',schild,{fix:[0,0,0],len:.3,grip:.45,at:[.28,-.26,-.6],tilt:[52,14]}],['sense',ernte,{len:1.15,grip:.42}],['sense_stein',ernte,{len:1.15,grip:.42}]])VMP['poly/'+f+'.glb']={...b,...o}}
 EGO.vmMake=()=>{const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(58,1,.05,30),g=new THREE.Group(),hemi=new THREE.HemisphereLight(0xffffff,0x666666,1),sun=new THREE.DirectionalLight(0xffffff,1);
   scene.add(g,hemi,sun,sun.target);if(r3.scene.environment)scene.environment=r3.scene.environment;
   return{scene,cam,g,hemi,sun,items:[],key:'',on:false,sw:0,swK:'melee',cd:0,yaw:0,pitch:0,sx:0,sy:0,fa:0}};
@@ -221,7 +227,8 @@ EGO.vmRetry=0;
 /* zweiter Zeichendurchgang: nur die Waffe, Tiefe vorher gelöscht */
 EGO.vmDraw=()=>{const vm=EGO.vm;if(!EGO.on||!vm||!vm.on||!r3.rd)return;const rd=r3.rd,ac=rd.autoClear;rd.autoClear=false;rd.clearDepth();rd.render(vm.scene,vm.cam);rd.autoClear=ac};
 /* eigene Figur/Gebäude ausblenden (nach r3Sync, vor dem Zeichnen) */
-EGO.hide=()=>{const o=EGO.e&&R3.reg.get(entKey(EGO.e));if(o)o.obj.visible=EGO.tp>0&&(EGO.dd===undefined||EGO.dd>.9)};
+/* eigene Figur ausblenden; wer reitet, sieht Hals und Ohren seines Pferdes */
+EGO.hide=()=>{const o=EGO.e&&R3.reg.get(entKey(EGO.e)),v=EGO.tp>0&&(EGO.dd===undefined||EGO.dd>.9),r=o&&o.rig&&o.rig.huf&&o.rig.rider?o.rig.rider.g:null;if(EGO.rg&&EGO.rg!==r)EGO.rg.visible=true;EGO.rg=r;if(r){o.obj.visible=true;r.visible=v}else if(o)o.obj.visible=v};
 /* Mausrad: hinein = Schulterblick näher, dann Augen, dann Fernrohr; heraus = umgekehrt (Gebäude: nur Fernrohr) */
 EGO.wheel=k=>{const max=Math.max(5,2+EGO.len*1.6),min=Math.max(1.6,EGO.len*.7);
   if(EGO.zoom>1||(k>0&&EGO.tpG===0)||(EGO.e&&EGO.e.kind==='bld')){EGO.zoom=Math.max(1,Math.min(6,EGO.zoom*Math.exp(k)));if(EGO.zoom<1.02)EGO.zoom=1;return}
@@ -230,7 +237,7 @@ EGO.wheel=k=>{const max=Math.max(5,2+EGO.len*1.6),min=Math.max(1.6,EGO.len*.7);
 EGO.surf=e=>{const t=terrAt(e.x,e.y);if(t<2)return'stepWater';if((typeof MOPT!=='undefined'&&MOPT.season)==='winter')return'stepSnow';if(t===3||R3.dry)return'stepHard';return'step'};
 EGO.steps=(e,o,ud)=>{if(o!==EGO.fig&&e.kind==='unit'){EGO.fig=o;EGO.ft=EGO.feet(o)}if(ud.air||ud.naval||EGO.sp<8||G.paused){EGO.ftS=0;return}
   if(o.rig&&o.rig.rider){const s=Math.floor(EGO.bobP*2.2);if(s!==EGO.hs){EGO.hs=s;SND.play('hoof',0,.5+Math.random()*.2)}return}
-  if(!EGO.ft)return;const v=EGO.fv||(EGO.fv=new THREE.Vector3()),y0=EGO.ft[0].getWorldPosition(v).y,y1=EGO.ft[1].getWorldPosition(v).y,s=y0-y1>.05?1:y1-y0>.05?-1:0;
+  if(!EGO.ft)return;const v=EGO.fv||(EGO.fv=new THREE.Vector3()),yf=b=>{b.getWorldPosition(v);return v.y-hAt(v.x*R3.S,v.z*R3.S)},y0=yf(EGO.ft[0]),y1=yf(EGO.ft[1]),s=y0-y1>.05?1:y1-y0>.05?-1:0;
   if(s&&s!==EGO.ftS){EGO.ftS=s;SND.play(EGO.surf(e),s*.12,.55+Math.random()*.2)}};
 /* Eingabe: Fang-Listener (Capture), damit die normale Maus-/Tastensteuerung nicht mitläuft */
 const _egoStop=e=>{e.stopImmediatePropagation();e.preventDefault()};

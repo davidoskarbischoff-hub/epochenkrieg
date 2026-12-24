@@ -1,5 +1,16 @@
 # Roadmap
 
+## 24.12.2026 abends: Kaminzimmer, Einstellungen, Stimmen
+- [x] Straßen in den Siedlungen: Pfade, Kies, Kopfstein und Bogenpflaster je nach Zeitalter, im Winter geräumt
+- [x] Neues Kaminzimmer in echten Maßen als Hintergrund für Hauptmenü und Gefecht-Seite, mit Kamerafahrt und Anflug aufs Brett
+- [x] Einstellungen neu gestaltet und aus dem Hauptmenü bedienbar
+- [x] Rohstoff-Symbole aus echten Gegenständen, neue Minikarte im Goldrahmen
+- [x] Strohdächer in Lagen, drei Hüttenarten in der Steinzeit
+- [x] Neue Waffen, Schilde und Geräte in allen Zeitaltern (Löffel und Gabel als Wappen, Suppenkelle für Heiler), neue Truppenbilder im Befehlspult
+- [x] Neue Reiterei: Pferde aus echten Scans, Ritter mit Rossdecke und Wappen, Galopp, Ego-Ansicht vom Pferderücken
+- [x] Fester Stand am Hang für Menschen, Tiere und Fahrzeuge, feines Gras und scharfer Boden aus der Nähe
+- [x] Sprecher für Kampagne und Chronist (Deutsch und Englisch, acht Stimmen, 46 Minuten)
+
 ## 24.12.2026: Menü, Anzeige, Kampagne
 - [x] Startbildschirm und Hauptmenü komplett neu mit drei lebendigen Szenen
 - [x] Neue Spielanzeige: Wappenschild, Befehlskonsole, eigene Symbole und Schriften
@@ -422,3 +433,5 @@ Wie bei „Toy Soldiers": Das Spiel ist ein Brettspiel mit Figuren, da passt der
 - [x] Alle Gebäude von der Steinzeit bis zur Weltkriegszeit aus echten Foto-Scans zusammengesetzt
 - [x] Panzer mit Tarnanstrich, Rückstoß, Bauernhöfe je Zeitalter, Förderturm, Falten in der Kleidung
 - [x] Städte mit Abwechslung: drei Haustypen je Zeitalter ab der Bronzezeit; neue Porträts der Kampagne; Schnee auf Dächern
+- [x] Leben in den Orten: Denkmäler, Brunnen, Laternen, Karren und Marktstände je Zeitalter, nachts leuchtende Fenster, Rauch aus den Schloten; Schiffe schwimmen wieder richtig, Galeone mit Masten
+- [x] Gealterte Dächer aus Stroh, Ziegeln und Schiefer; Hütten stehen wie gewachsen; Fehler mit unsichtbaren Häusern in großen Partien behoben

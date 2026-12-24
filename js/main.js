@@ -14,6 +14,7 @@ try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessag
 let fpsN=0,fpsT=0;
 function frame(ts){
   requestAnimationFrame(frame); /* zuerst, damit ein Fehler im Bild die Schleife nicht beendet */
+  if(OPT.fpsMax&&ts-last<1000/OPT.fpsMax-4)return; /* Einstellung „Bildrate begrenzen“ */
   const fd=ts-last;const raw=Math.min(.1,fd/1000||0);last=ts;bgLast=performance.now();
   try{
     if(NET.mp&&fd>0&&fd<2000){NetLog.frameMs(fd);NetLog.saverTick(fd)}

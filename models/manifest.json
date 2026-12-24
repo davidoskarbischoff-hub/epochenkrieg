@@ -73,35 +73,13 @@
      "farm": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Scythe.glb",
-       "scale": 0.4,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/sense_stein.glb"
       }
      },
      "hunt": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Spear.glb",
-       "scale": 0.25,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/speer_stein.glb"
       }
      },
      "fish": {
@@ -214,35 +192,13 @@
      "farm": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Scythe.glb",
-       "scale": 0.4,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/sense_stein.glb"
       }
      },
      "hunt": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Spear.glb",
-       "scale": 0.25,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/speer_bronze.glb"
       }
      },
      "fish": {
@@ -347,35 +303,13 @@
      "farm": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Scythe.glb",
-       "scale": 0.4,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/sense.glb"
       }
      },
      "hunt": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Spear.glb",
-       "scale": 0.25,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/speer_eisen.glb"
       }
      },
      "fish": {
@@ -480,35 +414,13 @@
      "farm": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Scythe.glb",
-       "scale": 0.26,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/sense.glb"
       }
      },
      "hunt": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Spear.glb",
-       "scale": 0.17,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/speer_eisen.glb"
       }
      },
      "fish": {
@@ -613,35 +525,13 @@
      "farm": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Scythe.glb",
-       "scale": 0.26,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/sense.glb"
       }
      },
      "hunt": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Spear.glb",
-       "scale": 0.17,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/speer_eisen.glb"
       }
      },
      "fish": {
@@ -747,35 +637,13 @@
      "farm": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Scythe.glb",
-       "scale": 0.4,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/sense.glb"
       }
      },
      "hunt": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Spear.glb",
-       "scale": 0.25,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/speer_eisen.glb"
       }
      },
      "fish": {
@@ -831,8 +699,7 @@
      0
     ],
     "hand": {
-     "file": "waffen/HornB_1_1_A.glb",
-     "scale": 1.4,
+     "file": "poly/horn.glb",
      "rot": [
       0,
       90,
@@ -840,7 +707,7 @@
      ],
      "pos": [
       0,
-      0,
+      0.07,
       0
      ]
     },
@@ -864,8 +731,7 @@
      1
     ],
     "hand": {
-     "file": "waffen/HornB_1_1_A.glb",
-     "scale": 1.4,
+     "file": "poly/horn.glb",
      "rot": [
       0,
       90,
@@ -873,7 +739,7 @@
      ],
      "pos": [
       0,
-      0,
+      0.07,
       0
      ]
     },
@@ -897,8 +763,7 @@
     ],
     "human": true,
     "hand": {
-     "file": "waffen/HornB_1_1_A.glb",
-     "scale": 1.4,
+     "file": "poly/horn.glb",
      "rot": [
       0,
       90,
@@ -906,7 +771,7 @@
      ],
      "pos": [
       0,
-      0,
+      0.07,
       0
      ]
     },
@@ -934,8 +799,7 @@
     },
     "human": true,
     "hand": {
-     "file": "waffen/HornB_1_1_A.glb",
-     "scale": 1.4,
+     "file": "poly/horn.glb",
      "rot": [
       0,
       90,
@@ -943,7 +807,7 @@
      ],
      "pos": [
       0,
-      0,
+      0.07,
       0
      ]
     },
@@ -971,17 +835,16 @@
     },
     "human": true,
     "hand": {
-     "file": "waffen/HornB_1_1_A.glb",
-     "scale": 1.4,
+     "file": "poly/fernrohr.glb",
      "rot": [
       0,
-      90,
+      0,
       0
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "clips": "menschen/bewegung_mann.glb",
@@ -1004,17 +867,16 @@
     },
     "human": true,
     "hand": {
-     "file": "waffen/HornB_1_1_A.glb",
-     "scale": 1.4,
+     "file": "poly/fernrohr.glb",
      "rot": [
       0,
-      90,
+      0,
       0
      ],
      "pos": [
-      0,
-      0,
-      0
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "clips": "menschen/bewegung_mann.glb",
@@ -1055,21 +917,17 @@
      0
     ],
     "hand": {
-     "file": "waffen/DruidStaff_2_1_A.glb",
-     "scale": 1.12,
+     "file": "poly/kelle_alt.glb",
      "rot": [
       180.0,
       83.2,
       -125.0
      ],
      "pos": [
-      -0.101,
-      -0.388,
-      -0.67
-     ],
-     "tint": {
-      "Atlas 1": "#a89a80"
-     }
+      -0.021,
+      0.087,
+      0.004
+     ]
     },
     "clips": "menschen/bewegung_mann.glb",
     "tint": {
@@ -1091,21 +949,17 @@
      1
     ],
     "hand": {
-     "file": "waffen/DruidStaff_2_1_A.glb",
-     "scale": 1.12,
+     "file": "poly/kelle_alt.glb",
      "rot": [
       180.0,
       83.2,
       -125.0
      ],
      "pos": [
-      -0.101,
-      -0.388,
-      -0.67
-     ],
-     "tint": {
-      "Atlas 1": "#a89a80"
-     }
+      -0.021,
+      0.087,
+      0.004
+     ]
     },
     "clips": "menschen/bewegung_frau.glb",
     "tint": {
@@ -1127,21 +981,17 @@
     ],
     "human": true,
     "hand": {
-     "file": "waffen/DruidStaff_2_1_A.glb",
-     "scale": 1.12,
+     "file": "poly/kelle_alt.glb",
      "rot": [
       180.0,
       83.2,
       -125.0
      ],
      "pos": [
-      -0.101,
-      -0.388,
-      -0.67
-     ],
-     "tint": {
-      "Atlas 1": "#a89a80"
-     }
+      -0.021,
+      0.087,
+      0.004
+     ]
     },
     "clips": "menschen/bewegung_mann.glb",
     "tint": {
@@ -1167,21 +1017,17 @@
     },
     "human": true,
     "hand": {
-     "file": "waffen/DruidStaff_2_1_A.glb",
-     "scale": 1.12,
+     "file": "poly/kelle.glb",
      "rot": [
       180.0,
       83.2,
       -125.0
      ],
      "pos": [
-      -0.101,
-      -0.388,
-      -0.67
-     ],
-     "tint": {
-      "Atlas 1": "#a89a80"
-     }
+      -0.021,
+      0.087,
+      0.004
+     ]
     },
     "clips": "menschen/bewegung_mann.glb",
     "tint": {
@@ -1207,21 +1053,17 @@
     },
     "human": true,
     "hand": {
-     "file": "waffen/DruidStaff_2_1_A.glb",
-     "scale": 1.12,
+     "file": "poly/kelle.glb",
      "rot": [
       180.0,
       83.2,
       -125.0
      ],
      "pos": [
-      -0.101,
-      -0.388,
-      -0.67
-     ],
-     "tint": {
-      "Atlas 1": "#a89a80"
-     }
+      -0.021,
+      0.087,
+      0.004
+     ]
     },
     "clips": "menschen/bewegung_mann.glb",
     "tint": {
@@ -1234,34 +1076,30 @@
      5
     ],
     "anim": {
-     "idle": "Idle_Stab",
-     "walk": "Walk_Stab",
+     "idle": "Idle",
+     "walk": "Walk",
      "attack": "UAL:Spell_Simple_Shoot",
      "work": "Interact",
      "hit": [
       "HitRecieve",
       "HitRecieve_2"
      ],
-     "ready": "Idle_Stab",
-     "run": "Run_Stab"
+     "ready": "Idle",
+     "run": "Run"
     },
     "human": true,
     "hand": {
-     "file": "waffen/DruidStaff_2_1_A.glb",
-     "scale": 1.12,
+     "file": "poly/tasche.glb",
      "rot": [
-      180.0,
-      83.2,
-      -125.0
+      180,
+      0,
+      0
      ],
      "pos": [
-      -0.101,
-      -0.388,
-      -0.67
-     ],
-     "tint": {
-      "Atlas 1": "#a89a80"
-     }
+      -0.021,
+      0.087,
+      0.004
+     ]
     },
     "clips": "menschen/bewegung_frau.glb",
     "tint": {
@@ -1351,35 +1189,13 @@
      "farm": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Scythe.glb",
-       "scale": 0.4,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/sense.glb"
       }
      },
      "hunt": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Spear.glb",
-       "scale": 0.25,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/speer_eisen.glb"
       }
      },
      "fish": {
@@ -1396,17 +1212,17 @@
      }
     },
     "hand": {
-     "file": "waffen/BattleAxe_1_1_A.glb",
-     "scale": 1.05,
+     "file": "poly/hammer.glb",
+     "scale": 0.3,
      "rot": [
-      55.2,
-      3.9,
-      -5.7
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      -0.019,
-      0.099,
-      0.021
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "clips": "menschen/bewegung_mann.glb",
@@ -1497,35 +1313,13 @@
      "farm": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Scythe.glb",
-       "scale": 0.4,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/sense.glb"
       }
      },
      "hunt": {
       "clip": "Sword_Slash",
       "tool": {
-       "file": "neu/Spear.glb",
-       "scale": 0.25,
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "pos": [
-        0,
-        0,
-        0
-       ]
+       "file": "poly/speer_eisen.glb"
       }
      },
      "fish": {
@@ -1542,17 +1336,17 @@
      }
     },
     "hand": {
-     "file": "waffen/BattleAxe_1_1_A.glb",
-     "scale": 1.05,
+     "file": "poly/hammer.glb",
+     "scale": 0.3,
      "rot": [
-      55.2,
-      3.9,
-      -5.7
+      180.0,
+      83.2,
+      -125.0
      ],
      "pos": [
-      -0.019,
-      0.099,
-      0.021
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "clips": "menschen/bewegung_mann.glb",
@@ -1586,22 +1380,20 @@
      1
     ],
     "hand": {
-     "file": "neu/Spear.glb",
-     "scale": 0.2,
+     "file": "poly/speer_bronze.glb",
      "rot": [
       180.0,
       83.2,
       -125.0
      ],
      "pos": [
-      -0.079,
-      -0.257,
-      -0.484
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "left": {
-     "file": "waffen/Shield_1_A.glb",
-     "scale": 0.65,
+     "file": "poly/rundschild.glb",
      "rot": [
       84.0,
       -23.5,
@@ -1611,10 +1403,7 @@
       -0.055,
       -0.035,
       0.001
-     ],
-     "tint": {
-      "Metalic": "team"
-     }
+     ]
     },
     "human": true,
     "clips": "menschen/bewegung_mann.glb",
@@ -1636,22 +1425,20 @@
      2
     ],
     "hand": {
-     "file": "neu/Spear.glb",
-     "scale": 0.2,
+     "file": "poly/speer_eisen.glb",
      "rot": [
       180.0,
       83.2,
       -125.0
      ],
      "pos": [
-      -0.079,
-      -0.257,
-      -0.484
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "left": {
-     "file": "waffen/Shield_1_A.glb",
-     "scale": 0.65,
+     "file": "poly/langschild.glb",
      "rot": [
       84.0,
       -23.5,
@@ -1661,10 +1448,7 @@
       -0.055,
       -0.035,
       0.001
-     ],
-     "tint": {
-      "Metalic": "team"
-     }
+     ]
     },
     "human": true,
     "clips": "menschen/bewegung_mann.glb",
@@ -1678,17 +1462,16 @@
     ],
     "human": true,
     "hand": {
-     "file": "neu/Spear.glb",
-     "scale": 0.2,
+     "file": "poly/speer_fluegel.glb",
      "rot": [
       180.0,
       83.2,
       -125.0
      ],
      "pos": [
-      -0.079,
-      -0.257,
-      -0.484
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "file": "menschen/mittel_k.glb",
@@ -1701,8 +1484,7 @@
      "run": "Run_Speer"
     },
     "left": {
-     "file": "poly/drachenschild.glb",
-     "scale": 0.85,
+     "file": "poly/dreieckschild.glb",
      "rot": [
       84.0,
       -23.5,
@@ -1725,44 +1507,26 @@
     ],
     "human": true,
     "hand": {
-     "file": "neu/Spear.glb",
-     "scale": 0.2,
+     "file": "poly/hellebarde.glb",
      "rot": [
       180.0,
       83.2,
       -125.0
      ],
      "pos": [
-      -0.079,
-      -0.257,
-      -0.484
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "file": "menschen/ren_k.glb",
     "anim": {
-     "idle": "Idle_Speer",
-     "walk": "Walk_Speer",
-     "attack": "Stoss_Shield",
+     "idle": "Idle_Stab",
+     "walk": "Walk_Stab",
+     "attack": "Stoss",
      "work": "Interact",
-     "ready": "Idle_Speer",
-     "run": "Run_Speer"
-    },
-    "left": {
-     "file": "waffen/Shield_1_A.glb",
-     "scale": 0.85,
-     "rot": [
-      84.0,
-      -23.5,
-      82.8
-     ],
-     "pos": [
-      -0.056,
-      -0.036,
-      -0.007
-     ],
-     "tint": {
-      "Metalic": "team"
-     }
+     "ready": "Idle_Stab",
+     "run": "Run_Stab"
     },
     "clips": "menschen/bewegung_mann.glb",
     "tint": {
@@ -1785,22 +1549,20 @@
      2
     ],
     "hand": {
-     "file": "waffen/Sword_1_A.glb",
-     "scale": 0.76,
+     "file": "poly/blattschwert.glb",
      "rot": [
       -124.8,
       -3.9,
       -174.3
      ],
      "pos": [
-      -0.03,
-      0.035,
-      -0.07
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "left": {
-     "file": "waffen/Shield_2_A.glb",
-     "scale": 0.65,
+     "file": "poly/rundschild.glb",
      "rot": [
       84.0,
       -23.5,
@@ -1810,10 +1572,7 @@
       -0.055,
       -0.035,
       0.001
-     ],
-     "tint": {
-      "Metalic": "team"
-     }
+     ]
     },
     "human": true,
     "clips": "menschen/bewegung_mann.glb",
@@ -1841,8 +1600,7 @@
      ]
     },
     "left": {
-     "file": "poly/drachenschild.glb",
-     "scale": 0.85,
+     "file": "poly/dreieckschild.glb",
      "rot": [
       84.0,
       -23.5,
@@ -1888,21 +1646,17 @@
      ]
     },
     "left": {
-     "file": "waffen/Shield_2_A.glb",
-     "scale": 0.85,
+     "file": "poly/tartsche.glb",
      "rot": [
       84.0,
       -23.5,
       82.8
      ],
      "pos": [
-      -0.056,
-      -0.036,
-      -0.007
-     ],
-     "tint": {
-      "Metalic": "team"
-     }
+      -0.055,
+      -0.035,
+      0.001
+     ]
     },
     "file": "menschen/ren_k.glb",
     "anim": {
@@ -1935,48 +1689,31 @@
     ],
     "human": true,
     "hand": {
-     "file": "waffen/Bow_1_1_A_001.glb",
-     "scale": 0.55,
+     "file": "poly/bogen.glb",
      "rot": [
-      -76.8,
-      -54.2,
-      -72.5
+      -1.1,
+      10.1,
+      55.5
      ],
      "pos": [
-      -0.036,
-      0.064,
-      0.007
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "wear": [
      {
-      "file": "waffen/Arrow_1_A.glb",
+      "file": "poly/koecher.glb",
       "bone": "^Chest$",
-      "scale": 1.0,
       "pos": [
-       0,
-       -0.12,
-       -0.1
+       -0.215,
+       -0.02,
+       0.0
       ],
       "rot": [
-       180,
+       -28,
        0,
-       10
-      ]
-     },
-     {
-      "file": "waffen/Arrow_2_A.glb",
-      "bone": "^Chest$",
-      "scale": 1.0,
-      "pos": [
-       0.03,
-       -0.12,
-       -0.1
-      ],
-      "rot": [
-       180,
-       0,
-       -10
+       -4
       ]
      }
     ],
@@ -2000,48 +1737,31 @@
     ],
     "human": true,
     "hand": {
-     "file": "waffen/Bow_1_1_A_001.glb",
-     "scale": 0.55,
+     "file": "poly/bogen.glb",
      "rot": [
-      -76.8,
-      -54.2,
-      -72.5
+      -1.1,
+      10.1,
+      55.5
      ],
      "pos": [
-      -0.036,
-      0.064,
-      0.007
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "wear": [
      {
-      "file": "waffen/Arrow_1_A.glb",
+      "file": "poly/koecher.glb",
       "bone": "^Chest$",
-      "scale": 1.0,
       "pos": [
-       0,
-       -0.12,
-       -0.1
+       -0.215,
+       -0.02,
+       0.0
       ],
       "rot": [
-       180,
+       -28,
        0,
-       10
-      ]
-     },
-     {
-      "file": "waffen/Arrow_2_A.glb",
-      "bone": "^Chest$",
-      "scale": 1.0,
-      "pos": [
-       0.03,
-       -0.12,
-       -0.1
-      ],
-      "rot": [
-       180,
-       0,
-       -10
+       -4
       ]
      }
     ],
@@ -2058,30 +1778,29 @@
      3
     ],
     "anim": {
-     "idle": "Idle",
-     "walk": "Walk",
-     "attack": "Bow_Shoot",
+     "idle": "Idle_Gun",
+     "walk": "Walk_Gun",
+     "attack": "Gun_Shoot",
      "work": "Interact",
      "hit": [
       "HitRecieve",
       "HitRecieve_2"
      ],
-     "ready": "Idle",
-     "run": "Run"
+     "ready": "Idle_Gun_Pointing",
+     "run": "Run_Shoot"
     },
     "human": true,
     "hand": {
-     "file": "neu/Wooden Bow.glb",
-     "scale": 0.45,
+     "file": "poly/armbrust.glb",
      "rot": [
-      178.8,
-      -10.1,
-      124.5
+      1.7,
+      8.2,
+      56
      ],
      "pos": [
-      -0.051,
-      0.043,
-      0.01
+      -0.015,
+      0.131,
+      0.004
      ]
     },
     "clips": "menschen/bewegung_mann.glb",
@@ -2262,17 +1981,16 @@
     },
     "human": true,
     "hand": {
-     "file": "neu/Assault Rifle.glb",
-     "scale": 0.16,
+     "file": "poly/mp.glb",
      "rot": [
       1.7,
       8.2,
       56
      ],
      "pos": [
-      -0.039,
-      0.103,
-      0.007
+      -0.015,
+      0.131,
+      0.004
      ]
     },
     "clips": "menschen/bewegung_mann.glb",
@@ -2301,17 +2019,16 @@
     },
     "human": true,
     "hand": {
-     "file": "neu/Assault Rifle.glb",
-     "scale": 0.16,
+     "file": "poly/mg.glb",
      "rot": [
       1.7,
       8.2,
       56
      ],
      "pos": [
-      -0.039,
-      0.103,
-      0.007
+      -0.015,
+      0.131,
+      0.004
      ]
     },
     "clips": "menschen/bewegung_mann.glb",
@@ -2379,17 +2096,16 @@
      "run": "Run_Keule"
     },
     "hand": {
-     "file": "neu/Wooden Torch.glb",
-     "scale": 0.42,
+     "file": "poly/keule.glb",
      "rot": [
       180.0,
       83.2,
       -125.0
      ],
      "pos": [
-      -0.013,
-      0.135,
-      0.072
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "human": true,
@@ -2412,8 +2128,7 @@
      "run": "Run_Keule"
     },
     "hand": {
-     "file": "waffen/SpikedClub_1_A.glb",
-     "scale": 0.8,
+     "file": "poly/stachelkeule.glb",
      "rot": [
       180.0,
       83.2,
@@ -2423,10 +2138,7 @@
       -0.021,
       0.087,
       0.004
-     ],
-     "tint": {
-      "Metalic": "#c8964e"
-     }
+     ]
     },
     "human": true,
     "epochs": [
@@ -2449,17 +2161,16 @@
     "run": "Run"
    },
    "hand": {
-    "file": "neu/Bone.glb",
-    "scale": 0.3,
+    "file": "poly/schleuder.glb",
     "rot": [
-     -90,
+     180,
      0,
      0
     ],
     "pos": [
-     0,
-     0,
-     0
+     -0.021,
+     0.087,
+     0.004
     ]
    },
    "human": true,
@@ -2502,7 +2213,8 @@
      "x": -0.42,
      "y": 0.55,
      "h": 1.3
-    }
+    },
+    "lift": -0.2
    },
    {
     "file": "neu/boat-sail-a.glb",
@@ -2530,10 +2242,11 @@
      "colormap": "#b49a80"
     },
     "flag": {
-     "x": -0.1,
-     "y": 1.0,
+     "x": 0.08,
+     "y": 0.94,
      "h": 1.2
-    }
+    },
+    "lift": -0.28
    },
    {
     "file": "neu/boat-fishing-small.glb",
@@ -2561,10 +2274,11 @@
      "colormap": "#a9b7c0"
     },
     "flag": {
-     "x": -0.38,
-     "y": 1.0,
+     "x": -0.46,
+     "y": 0.4,
      "h": 1.6
-    }
+    },
+    "lift": -0.34
    }
   ],
   "warship": {
@@ -2574,19 +2288,20 @@
    "tint": {
     "White": "team",
     "Red": "team"
-   }
+   },
+   "lift": -0.22
   },
   "galleon": {
    "file": "poly/galeone.glb",
-   "len": 14,
+   "len": 15,
    "yaw": 90,
-   "lift": -0.6,
+   "lift": -0.93,
    "tint": {
     "skin_segel": "team+"
    },
    "flag": {
-    "x": -0.42,
-    "y": 0.42,
+    "x": -0.478,
+    "y": 0.35,
     "h": 2.2
    }
   },
@@ -2677,17 +2392,16 @@
    },
    "human": true,
    "hand": {
-    "file": "archiv/Submachine Gun.glb",
-    "scale": 0.16,
+    "file": "poly/mp.glb",
     "rot": [
      1.7,
      8.2,
      56
     ],
     "pos": [
-     -0.038,
-     0.118,
-     0.007
+     -0.015,
+     0.131,
+     0.004
     ]
    },
    "clips": "menschen/bewegung_mann.glb",
@@ -2813,7 +2527,7 @@
    },
    "human": true,
    "hand": {
-    "file": "neu/Assault Rifle.glb",
+    "file": "poly/gewehr.glb",
     "scale": 0.16,
     "rot": [
      1.7,
@@ -2821,9 +2535,12 @@
      56
     ],
     "pos": [
-     -0.039,
-     0.103,
-     0.007
+     -0.015,
+     0.131,
+     0.004
+    ],
+    "dazu": [
+     "poly/bajonett.glb"
     ]
    },
    "clips": "menschen/bewegung_mann.glb",
@@ -2847,7 +2564,7 @@
    },
    "human": true,
    "hand": {
-    "file": "neu/Assault Rifle.glb",
+    "file": "poly/gewehr.glb",
     "scale": 0.16,
     "rot": [
      1.7,
@@ -2855,9 +2572,9 @@
      56
     ],
     "pos": [
-     -0.039,
-     0.103,
-     0.007
+     -0.015,
+     0.131,
+     0.004
     ]
    },
    "clips": "menschen/bewegung_mann.glb",
@@ -2876,278 +2593,397 @@
     "#9a5942": "team"
    }
   },
-  "knight": {
-   "file": "neu/White Horse.glb",
-   "height": 2.45,
-   "anim": {
-    "idle": "Idle_2",
-    "walk": "Walk",
-    "attack": "Attack_Kick"
-   },
-   "rider": {
-    "as": [
-     "rider_m"
+  "knight": [
+   {
+    "file": "poly/pferd_ritter.glb",
+    "height": 2.9,
+    "yaw": 90,
+    "anim": {
+     "idle": "Idle_2",
+     "walk": "Walk",
+     "run": "Gallop",
+     "attack": "Attack_Kick"
+    },
+    "rider": {
+     "as": [
+      "rider_m"
+     ],
+     "sitz": "Reitsitz",
+     "x": -0.03
+    },
+    "fell": {
+     "g": "#5f3a22",
+     "d": "#1a1412",
+     "h": "#7d5638",
+     "m": "#15100e"
+    },
+    "vary": [
+     {
+      "file": "poly/pferd_ritter.glb",
+      "fell": {
+       "g": "#5f3a22",
+       "d": "#1a1412",
+       "h": "#7d5638",
+       "m": "#15100e"
+      }
+     },
+     {
+      "file": "poly/pferd_ritter.glb",
+      "fell": {
+       "g": "#38241a",
+       "d": "#120d0b",
+       "h": "#573c2a",
+       "m": "#0f0c0b"
+      }
+     },
+     {
+      "file": "poly/pferd_ritter.glb",
+      "fell": {
+       "g": "#74452a",
+       "d": "#603a24",
+       "h": "#946040",
+       "m": "#85573a",
+       "w": 1
+      }
+     },
+     {
+      "file": "poly/pferd_ritter.glb",
+      "fell": {
+       "g": "#94938f",
+       "d": "#47474a",
+       "h": "#c2c0ba",
+       "m": "#c6c3bd",
+       "apfel": 0.28571
+      }
+     },
+     {
+      "file": "poly/pferd_ritter.glb",
+      "fell": {
+       "g": "#1f1a18",
+       "d": "#110f0e",
+       "h": "#2f2825",
+       "m": "#0e0c0b",
+       "w": 1
+      }
+     },
+     {
+      "file": "poly/pferd_ritter.glb",
+      "fell": {
+       "g": "#987a50",
+       "d": "#2a2018",
+       "h": "#b8996c",
+       "m": "#1d1713"
+      }
+     }
     ],
-    "seat": 0.72,
-    "sitz": "Reitsitz"
+    "epochs": [
+     3
+    ]
    },
-   "yaw": 90,
-   "vary": [
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#6b4a30",
-      "Hair": "#1d1712",
-      "Main_Light": "#5c3f2a",
-      "Muzzle": "#3a2a20",
-      "Hooves": "#3a322a"
-     }
+   {
+    "file": "poly/pferd_sattel.glb",
+    "height": 2.9,
+    "yaw": 90,
+    "anim": {
+     "idle": "Idle_2",
+     "walk": "Walk",
+     "run": "Gallop",
+     "attack": "Attack_Kick"
     },
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#4a3325",
-      "Hair": "#17120e",
-      "Main_Light": "#3e2a1f",
-      "Muzzle": "#2a1e18",
-      "Hooves": "#3a322a"
-     }
+    "rider": {
+     "as": [
+      "rider_m"
+     ],
+     "sitz": "Reitsitz",
+     "x": -0.03
     },
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8a5a34",
-      "Hair": "#6e4526",
-      "Main_Light": "#7a4f2e",
-      "Muzzle": "#4a3022",
-      "Hooves": "#3a322a"
-     }
+    "fell": {
+     "g": "#5f3a22",
+     "d": "#1a1412",
+     "h": "#7d5638",
+     "m": "#15100e"
     },
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8d8a84",
-      "Hair": "#4d4a46",
-      "Main_Light": "#7d7a75",
-      "Muzzle": "#4a4542",
-      "Hooves": "#3a322a"
+    "vary": [
+     {
+      "file": "poly/pferd_sattel.glb",
+      "fell": {
+       "g": "#5f3a22",
+       "d": "#1a1412",
+       "h": "#7d5638",
+       "m": "#15100e"
+      }
+     },
+     {
+      "file": "poly/pferd_sattel.glb",
+      "fell": {
+       "g": "#38241a",
+       "d": "#120d0b",
+       "h": "#573c2a",
+       "m": "#0f0c0b"
+      }
+     },
+     {
+      "file": "poly/pferd_sattel.glb",
+      "fell": {
+       "g": "#74452a",
+       "d": "#603a24",
+       "h": "#946040",
+       "m": "#85573a",
+       "w": 1
+      }
+     },
+     {
+      "file": "poly/pferd_sattel.glb",
+      "fell": {
+       "g": "#94938f",
+       "d": "#47474a",
+       "h": "#c2c0ba",
+       "m": "#c6c3bd",
+       "apfel": 0.28571
+      }
+     },
+     {
+      "file": "poly/pferd_sattel.glb",
+      "fell": {
+       "g": "#1f1a18",
+       "d": "#110f0e",
+       "h": "#2f2825",
+       "m": "#0e0c0b",
+       "w": 1
+      }
+     },
+     {
+      "file": "poly/pferd_sattel.glb",
+      "fell": {
+       "g": "#987a50",
+       "d": "#2a2018",
+       "h": "#b8996c",
+       "m": "#1d1713"
+      }
      }
-    },
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#2f2824",
-      "Hair": "#141110",
-      "Main_Light": "#28211e",
-      "Muzzle": "#1e1917",
-      "Hooves": "#3a322a"
-     }
-    }
-   ]
-  },
+    ],
+    "epochs": [
+     4,
+     5,
+     6
+    ]
+   }
+  ],
   "kurass": {
-   "file": "neu/White Horse.glb",
+   "file": "poly/pferd_sattel.glb",
    "height": 2.9,
+   "yaw": 90,
    "anim": {
     "idle": "Idle_2",
     "walk": "Walk",
+    "run": "Gallop",
     "attack": "Attack_Kick"
    },
    "rider": {
     "as": [
      "rider_m"
     ],
-    "seat": 0.72,
-    "sitz": "Reitsitz"
+    "sitz": "Reitsitz",
+    "x": -0.03
    },
-   "yaw": 90,
+   "fell": {
+    "g": "#5f3a22",
+    "d": "#1a1412",
+    "h": "#7d5638",
+    "m": "#15100e"
+   },
    "vary": [
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#6b4a30",
-      "Hair": "#1d1712",
-      "Main_Light": "#5c3f2a",
-      "Muzzle": "#3a2a20",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#5f3a22",
+      "d": "#1a1412",
+      "h": "#7d5638",
+      "m": "#15100e"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#4a3325",
-      "Hair": "#17120e",
-      "Main_Light": "#3e2a1f",
-      "Muzzle": "#2a1e18",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#38241a",
+      "d": "#120d0b",
+      "h": "#573c2a",
+      "m": "#0f0c0b"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8a5a34",
-      "Hair": "#6e4526",
-      "Main_Light": "#7a4f2e",
-      "Muzzle": "#4a3022",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#74452a",
+      "d": "#603a24",
+      "h": "#946040",
+      "m": "#85573a",
+      "w": 1
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8d8a84",
-      "Hair": "#4d4a46",
-      "Main_Light": "#7d7a75",
-      "Muzzle": "#4a4542",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#94938f",
+      "d": "#47474a",
+      "h": "#c2c0ba",
+      "m": "#c6c3bd",
+      "apfel": 0.28571
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#2f2824",
-      "Hair": "#141110",
-      "Main_Light": "#28211e",
-      "Muzzle": "#1e1917",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#1f1a18",
+      "d": "#110f0e",
+      "h": "#2f2825",
+      "m": "#0e0c0b",
+      "w": 1
+     }
+    },
+    {
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#987a50",
+      "d": "#2a2018",
+      "h": "#b8996c",
+      "m": "#1d1713"
      }
     }
    ]
   },
   "kosak": {
-   "file": "neu/White Horse.glb",
+   "file": "poly/pferd_sattel.glb",
    "height": 2.9,
+   "yaw": 90,
    "anim": {
     "idle": "Idle_2",
     "walk": "Walk",
+    "run": "Gallop",
     "attack": "Attack_Kick"
    },
    "rider": {
     "as": [
      "rider_m"
     ],
-    "seat": 0.72,
-    "sitz": "Reitsitz"
+    "sitz": "Reitsitz",
+    "x": -0.03
    },
-   "yaw": 90,
+   "fell": {
+    "g": "#5f3a22",
+    "d": "#1a1412",
+    "h": "#7d5638",
+    "m": "#15100e"
+   },
    "vary": [
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#6b4a30",
-      "Hair": "#1d1712",
-      "Main_Light": "#5c3f2a",
-      "Muzzle": "#3a2a20",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#5f3a22",
+      "d": "#1a1412",
+      "h": "#7d5638",
+      "m": "#15100e"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#4a3325",
-      "Hair": "#17120e",
-      "Main_Light": "#3e2a1f",
-      "Muzzle": "#2a1e18",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#38241a",
+      "d": "#120d0b",
+      "h": "#573c2a",
+      "m": "#0f0c0b"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8a5a34",
-      "Hair": "#6e4526",
-      "Main_Light": "#7a4f2e",
-      "Muzzle": "#4a3022",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#74452a",
+      "d": "#603a24",
+      "h": "#946040",
+      "m": "#85573a",
+      "w": 1
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8d8a84",
-      "Hair": "#4d4a46",
-      "Main_Light": "#7d7a75",
-      "Muzzle": "#4a4542",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#94938f",
+      "d": "#47474a",
+      "h": "#c2c0ba",
+      "m": "#c6c3bd",
+      "apfel": 0.28571
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#2f2824",
-      "Hair": "#141110",
-      "Main_Light": "#28211e",
-      "Muzzle": "#1e1917",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#1f1a18",
+      "d": "#110f0e",
+      "h": "#2f2825",
+      "m": "#0e0c0b",
+      "w": 1
+     }
+    },
+    {
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#987a50",
+      "d": "#2a2018",
+      "h": "#b8996c",
+      "m": "#1d1713"
      }
     }
    ]
   },
   "kamel": {
-   "file": "neu/White Horse.glb",
+   "file": "poly/pferd_sattel.glb",
    "height": 2.9,
+   "yaw": 90,
    "anim": {
     "idle": "Idle_2",
     "walk": "Walk",
+    "run": "Gallop",
     "attack": "Attack_Kick"
    },
    "rider": {
     "as": [
      "rider_m"
     ],
-    "seat": 0.72,
-    "sitz": "Reitsitz"
+    "sitz": "Reitsitz",
+    "x": -0.03
    },
-   "yaw": 90,
+   "fell": {
+    "g": "#987a50",
+    "d": "#2a2018",
+    "h": "#b8996c",
+    "m": "#1d1713"
+   },
    "vary": [
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#6b4a30",
-      "Hair": "#1d1712",
-      "Main_Light": "#5c3f2a",
-      "Muzzle": "#3a2a20",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#987a50",
+      "d": "#2a2018",
+      "h": "#b8996c",
+      "m": "#1d1713"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#4a3325",
-      "Hair": "#17120e",
-      "Main_Light": "#3e2a1f",
-      "Muzzle": "#2a1e18",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#8a6a44",
+      "d": "#2a2018",
+      "h": "#a98a5e",
+      "m": "#1d1713"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8a5a34",
-      "Hair": "#6e4526",
-      "Main_Light": "#7a4f2e",
-      "Muzzle": "#4a3022",
-      "Hooves": "#3a322a"
-     }
-    },
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8d8a84",
-      "Hair": "#4d4a46",
-      "Main_Light": "#7d7a75",
-      "Muzzle": "#4a4542",
-      "Hooves": "#3a322a"
-     }
-    },
-    {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#2f2824",
-      "Hair": "#141110",
-      "Main_Light": "#28211e",
-      "Muzzle": "#1e1917",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#a68c66",
+      "d": "#2a2018",
+      "h": "#c4ad86",
+      "m": "#1d1713"
      }
     }
    ]
@@ -3159,22 +2995,20 @@
     ],
     "human": true,
     "hand": {
-     "file": "neu/Spear.glb",
-     "scale": 0.2,
+     "file": "poly/speer_fluegel.glb",
      "rot": [
       180.0,
       83.2,
       -125.0
      ],
      "pos": [
-      -0.079,
-      -0.257,
-      -0.484
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "left": {
-     "file": "poly/drachenschild.glb",
-     "scale": 0.85,
+     "file": "poly/dreieckschild.glb",
      "rot": [
       84.0,
       -23.5,
@@ -3206,35 +3040,30 @@
     ],
     "human": true,
     "hand": {
-     "file": "neu/Spear.glb",
-     "scale": 0.2,
+     "file": "poly/speer_fluegel.glb",
      "rot": [
       180.0,
       83.2,
       -125.0
      ],
      "pos": [
-      -0.079,
-      -0.257,
-      -0.484
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "left": {
-     "file": "waffen/Shield_2_A.glb",
-     "scale": 0.85,
+     "file": "poly/tartsche.glb",
      "rot": [
       84.0,
       -23.5,
       82.8
      ],
      "pos": [
-      -0.056,
-      -0.036,
-      -0.007
-     ],
-     "tint": {
-      "Metalic": "team"
-     }
+      -0.055,
+      -0.035,
+      0.001
+     ]
     },
     "file": "menschen/ren_k.glb",
     "anim": {
@@ -3345,17 +3174,16 @@
     },
     "human": true,
     "hand": {
-     "file": "neu/Wooden Bow.glb",
-     "scale": 0.45,
+     "file": "poly/reiterbogen.glb",
      "rot": [
-      178.8,
-      -10.1,
-      124.5
+      -1.1,
+      10.1,
+      55.5
      ],
      "pos": [
-      -0.051,
-      0.043,
-      0.01
+      -0.021,
+      0.087,
+      0.004
      ]
     },
     "clips": "menschen/bewegung_mann.glb",
@@ -3476,70 +3304,84 @@
    }
   ],
   "hbow": {
-   "file": "neu/White Horse.glb",
-   "height": 2.45,
+   "file": "poly/pferd_sattel.glb",
+   "height": 2.9,
+   "yaw": 90,
    "anim": {
     "idle": "Idle_2",
     "walk": "Walk",
+    "run": "Gallop",
     "attack": "Attack_Kick"
    },
    "rider": {
     "as": [
      "rider_r"
     ],
-    "seat": 0.72,
-    "sitz": "Reitsitz"
+    "sitz": "Reitsitz",
+    "x": -0.03
    },
-   "yaw": 90,
+   "fell": {
+    "g": "#5f3a22",
+    "d": "#1a1412",
+    "h": "#7d5638",
+    "m": "#15100e"
+   },
    "vary": [
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#6b4a30",
-      "Hair": "#1d1712",
-      "Main_Light": "#5c3f2a",
-      "Muzzle": "#3a2a20",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#5f3a22",
+      "d": "#1a1412",
+      "h": "#7d5638",
+      "m": "#15100e"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#4a3325",
-      "Hair": "#17120e",
-      "Main_Light": "#3e2a1f",
-      "Muzzle": "#2a1e18",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#38241a",
+      "d": "#120d0b",
+      "h": "#573c2a",
+      "m": "#0f0c0b"
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8a5a34",
-      "Hair": "#6e4526",
-      "Main_Light": "#7a4f2e",
-      "Muzzle": "#4a3022",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#74452a",
+      "d": "#603a24",
+      "h": "#946040",
+      "m": "#85573a",
+      "w": 1
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#8d8a84",
-      "Hair": "#4d4a46",
-      "Main_Light": "#7d7a75",
-      "Muzzle": "#4a4542",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#94938f",
+      "d": "#47474a",
+      "h": "#c2c0ba",
+      "m": "#c6c3bd",
+      "apfel": 0.28571
      }
     },
     {
-     "file": "neu/White Horse.glb",
-     "tint": {
-      "Main": "#2f2824",
-      "Hair": "#141110",
-      "Main_Light": "#28211e",
-      "Muzzle": "#1e1917",
-      "Hooves": "#3a322a"
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#1f1a18",
+      "d": "#110f0e",
+      "h": "#2f2825",
+      "m": "#0e0c0b",
+      "w": 1
+     }
+    },
+    {
+     "file": "poly/pferd_sattel.glb",
+     "fell": {
+      "g": "#987a50",
+      "d": "#2a2018",
+      "h": "#b8996c",
+      "m": "#1d1713"
      }
     }
    ]
@@ -3642,7 +3484,8 @@
      "x": -0.4,
      "y": 0.45,
      "h": 2.2
-    }
+    },
+    "lift": -0.55
    }
   ],
   "howitzer": [
@@ -3773,12 +3616,6 @@
     },
     "props": [
      {
-      "file": "poly/feuerstelle.glb",
-      "w": 2,
-      "x": -0.35,
-      "z": 1.12
-     },
-     {
       "file": "natur/stein1.glb",
       "h": 2.2,
       "x": 0.9,
@@ -3789,12 +3626,6 @@
       "h": 1.6,
       "x": 1.05,
       "z": -0.05
-     },
-     {
-      "file": "natur/stumpf1.glb",
-      "w": 1.1,
-      "x": -0.72,
-      "z": 1.15
      },
      {
       "file": "archiv/Skull.glb",
@@ -3917,12 +3748,18 @@
     ],
     "file": "poly/rundhuette.glb",
     "fit": 0.9,
-    "props": [
+    "variants": [
      {
-      "file": "natur/stumpf1.glb",
-      "w": 0.9,
-      "x": 0.95,
-      "z": 0.8
+      "file": "poly/rundhuette.glb",
+      "fit": 0.9
+     },
+     {
+      "file": "poly/rundhuette2.glb",
+      "fit": 0.95
+     },
+     {
+      "file": "poly/rundhuette3.glb",
+      "fit": 1.0
      }
     ]
    },
@@ -4026,23 +3863,7 @@
      "z": 0.1,
      "y": 0.97,
      "h": 0.8
-    },
-    "props": [
-     {
-      "file": "military/Jeep.glb",
-      "h": 1.2,
-      "x": 0.95,
-      "z": 0.95,
-      "ry": 30
-     },
-     {
-      "file": "military/Truck.glb",
-      "h": 1.5,
-      "x": -0.95,
-      "z": 0.95,
-      "ry": -20
-     }
-    ]
+    }
    },
    {
     "file": "poly/wache.glb",
@@ -4376,12 +4197,6 @@
     },
     "props": [
      {
-      "file": "neu/Market Stalls.glb",
-      "w": 4.6,
-      "x": -0.75,
-      "z": 1.0
-     },
-     {
       "file": "poly/faesser.glb",
       "w": 2,
       "x": 0.75,
@@ -4403,12 +4218,6 @@
      "h": 0.7
     },
     "props": [
-     {
-      "file": "neu/Market Stalls.glb",
-      "w": 4.6,
-      "x": -0.75,
-      "z": 1.0
-     },
      {
       "file": "poly/faesser.glb",
       "w": 2,
@@ -5995,52 +5804,6 @@
    "yaw": -90
   }
  },
- "icons": {
-  "food": {
-   "file": "neu/Steak.glb",
-   "rot": [
-    0,
-    0,
-    0
-   ]
-  },
-  "wood": {
-   "file": "neu/Logs.glb"
-  },
-  "stone": {
-   "file": "neu/Rock Medium.glb"
-  },
-  "iron": {
-   "file": "neu/Gold Ingots.glb",
-   "tint": "#c8d2de",
-   "metal": 0.9,
-   "rough": 0.35
-  },
-  "gold": {
-   "file": "neu/Gold Ingots.glb"
-  },
-  "oil": {
-   "file": "neu/Barrel.glb",
-   "tint": "#26262a",
-   "metal": 0.5,
-   "rough": 0.4
-  },
-  "pop": {
-   "file": "neu/Farmer.glb",
-   "focus": 0.28
-  },
-  "wk": {
-   "file": "neu/Backpack.glb"
-  },
-  "troop": {
-   "file": "neu/Shield Heater.glb",
-   "rot": [
-    0,
-    0,
-    0
-   ]
-  }
- },
  "wprops": {
   "_info": "Beiwerk für die Arbeits-Haltungen (js/workpose.js): bag = Beutel für die Beeren; pack = Rucksack (Teile aus neu/Adventurer.glb, Tönung nach Materialname); cargo_<rohstoff> = Ladung obenauf (w = Länge in Körperhöhen, sc = Streckung x/y/z, rot in Grad, dy = Höhe, tint/metal).",
   "bag": {
@@ -6322,7 +6085,6 @@
   "neu/Bizon.glb",
   "neu/Lizard.glb",
   "neu/Stag.glb",
-  "neu/White Horse.glb",
   "neu/Wolf.glb",
   "neu/fische/Whale.glb",
   "neu/fische/Dolphin.glb"
@@ -6330,13 +6092,6 @@
  "spec": {
   "hq": {
    "eco": [
-    {
-     "file": "neu/Market Stalls.glb",
-     "x": -0.7,
-     "z": 1.18,
-     "ry": 0,
-     "w": 4.2
-    },
     {
      "file": "poly/kiste.glb",
      "x": 0.45,
@@ -6591,13 +6346,6 @@
      "z": -0.05,
      "ry": 80,
      "w": 1.3
-    },
-    {
-     "file": "neu/Market Stalls.glb",
-     "x": 0.35,
-     "z": 1.25,
-     "ry": 0,
-     "w": 3.6
     }
    ],
    "bank": [

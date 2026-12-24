@@ -608,3 +608,5 @@ body.ego #advisor{display:none}
 @media(max-width:640px){#wonbar{flex-direction:column;gap:6px}#wonbar button{min-width:150px;padding:5px 10px 6px}}
 /* Ego-Hinweis rutscht unter die Wunder-Leiste */
 body:has(#wonbar:not([hidden])) #egohud .eg-txt{top:calc(var(--topH,60px) + 84px)}
+
+#miniF{display:none}

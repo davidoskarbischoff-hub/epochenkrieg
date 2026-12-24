@@ -34,13 +34,13 @@ const AMB=(()=>{
   /* Maschinenlärm: Raffinerie, Bohrturm und Industrie-Mine im Bild */
   function mach(){if(EGO.on||cam.z>.6){const eg=EGO.on,c=eg?EGO.e:cam,R=eg?300:VW/2/cam.z*1.05;let k=0;for(const b of G.ents)if(b.kind==='bld'&&b.built&&!b.dead&&(b.type==='refinery'||b.type==='derrick'||b.type==='mine'&&b.lvl>4)&&shown(b)){const d=Math.hypot(b.x-c.x,b.y-c.y);if(d<R)k+=1-d/R}return Math.min(1,k)*(eg?1:smooth3(.6,1.3,cam.z))}return 0}
   function tick(){march();life();const now=performance.now();if(now-at<250)return;const dt=Math.min(1,(now-at)/1000);at=now;if(typeof SND==='undefined'||!boot())return;
-    const menu=document.body.classList.contains('mm'),on=G&&G.running&&!menu&&OPT.ambience!==false,vol=on?SND.sfx*.8*(G.paused?.35:1):0;g.gain.setTargetAtTime(vol,ac.currentTime,.6);
+    const cl=document.body.classList,menu=cl.contains('mm'),zi=menu&&cl.contains('room')&&!cl.contains('art')&&typeof ROOM!=='undefined'&&ROOM.on&&OPT.ambience!==false,on=G&&G.running&&!menu&&OPT.ambience!==false,vol=zi?SND.sfx*.8:on?SND.sfx*.8*(G.paused?.35:1):0;g.gain.setTargetAtTime(vol,ac.currentTime,.6);
     if(on){const s=look(),ni=R3.night||0,ra=R3.rain||0,se=(typeof MOPT!=='undefined'&&MOPT.season)||'summer',far=EGO.on?0:1-smooth3(.45,1.1,cam.z),wi=se==='winter';
       want.voegel=(wi?.12:se==='autumn'?.5:1)*(.22+.78*s.fo)*(1-ni)*(1-ra*.85)*(1-s.wt*.7)*(R3.dry?.25:1);
       want.grillen=(wi?0:se==='autumn'?.4:1)*(smooth3(.35,.8,ni)+(R3.dry?.25:0))*(1-ra)*(1-s.wt*.6);
       want.wind=.16+.65*s.mt+.4*far+(wi?.25:0)+(R3.dry?.25:0)+ra*.15;
       want.brandung=Math.min(1,s.sho*.75+s.wt*.4);want.regen=ra*(wi?.0:1);want.feuer=s.fire;want.maschine=mach();want.schlacht=Math.pow(SND.battle||0,1.3);
       lp.frequency.setTargetAtTime(15000-far*9500,ac.currentTime,.5)/* weit weg = dumpfer */}
-    else for(const k in L)want[k]=0;
+    else{for(const k in L)want[k]=0;if(zi){want.feuer=.62;want.wind=.13;lp.frequency.setTargetAtTime(9000,ac.currentTime,.5)}/* Kaminzimmer: Knistern, draussen leiser Winterwind */}
     for(const k in L){const w=Math.max(0,Math.min(1,want[k]||0));if(w<.015&&!T[k])continue;const t=track(k);if(!t.ok)continue;t.v+=(w-t.v)*(1-Math.exp(-dt/(k==='schlacht'?1.2:1.8)));if(t.v>.012)run(t,true);else if(w<.01)run(t,false);t.g.gain.setTargetAtTime(t.v*L[k],ac.currentTime,.25)}}
   return{tick,pickB,BSND,dbg:()=>({want:Object.fromEntries(Object.entries(want).map(([k,v])=>[k,+(+v).toFixed(2)])),v:Object.fromEntries(Object.entries(T).map(([k,t])=>[k,[+t.v.toFixed(2),t.ok,!!t.src]]))})}})();

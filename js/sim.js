@@ -4,7 +4,7 @@
 /* ---------- game ---------- */
 let mapSeed=0,mapFresh=false,mapKey='',curMap='coast';
 function newGame(d,reuse,opts){cam.yaw=cam.tyaw=0;cam.pitch=cam.tpitch=1.14;
-  opts=opts||{};startK=opts.size==='S'?.5:opts.size==='M'?.78:1;playF=opts.size==='S'?.62:opts.size==='M'?.84:.9;/* auch gross: schmales Randgebirge statt harter Kartenkante im Meer */if(!opts.mp)setTeamColors('#3d72b8','#b9442f');diff=d;if(opts.aiStyle)aiStyle=opts.aiStyle;const AS=aiStyle==='random'?AI_PICK[Math.floor(Math.random()*AI_PICK.length)]:aiStyle;if(opts.map)curMap=opts.map;else if(typeof window.__map==='string')curMap=window.__map;
+  opts=opts||{};startK=opts.size==='S'?.5:opts.size==='M'?.78:1;playF=opts.size==='S'?.62:opts.size==='M'?.84:.9;/* auch gross: schmales Randgebirge statt harter Kartenkante im Meer */if(!opts.mp)setTeamColors(OPT.colMe,OPT.colFoe);diff=d;if(opts.aiStyle)aiStyle=opts.aiStyle;const AS=aiStyle==='random'?AI_PICK[Math.floor(Math.random()*AI_PICK.length)]:aiStyle;if(opts.map)curMap=opts.map;else if(typeof window.__map==='string')curMap=window.__map;
   /* Karten-Regler (Wasser, Gebirge, Jahreszeit): gelten für diese Karte und bleiben bis zum nächsten Aufruf gemerkt */
   if(opts.water!==undefined)MOPT.water=Math.max(0,Math.min(2,opts.water|0));if(opts.mount!==undefined)MOPT.mount=Math.max(0,Math.min(2,opts.mount|0));if(opts.season!==undefined)MOPT.sel=opts.season;
   G={late:[],nation:[null,null],nfx:[nationFx(),nationFx()],t:0,ents:[],byId:new Map(),nid:1,res:[{food:200,wood:200,stone:100,iron:0,gold:0,oil:0},{food:200,wood:200,stone:100,iron:0,gold:0,oil:0}],epoch:[0,0],adv:[null,null],jobs:[[],[]],tech:[new Set(),new Set()],rs:[[],[]],tfx:[techFx(new Set()),techFx(new Set())],pop:[0,0],cap:[0,0],speed:1,paused:false,running:false,over:null,overShown:false,proj:[],fx:[],aiT:1,alertT:-99,ping:null,ev:[],alertT1:-99,mem:new Map(),ai:{style:AS,next:DIFF[d].first*AI_STYLES[AS].first,wave:DIFF[d].wave*AI_STYLES[AS].wave,ex:new Uint8Array(FW*FH),seen:new Map(),attack:false,towT:0,shipNext:200,exPt:null},stats:{lost:[0,0],trained:[0,0]}};
@@ -277,6 +277,8 @@ function updUnit(u,dt){
     else{
       // Absprache: ist der Baum/Busch schon voll besetzt, ein freies Vorkommen in der Nähe suchen
       if((G.load[n.id]||0)>NODES[n.type].cap&&G.t-(u.rs||0)>1.5){u.rs=G.t;const alt=d.naval?boatPick(u,n):nearestNode(u.rtype||n.rt,u.x,u.y,350,u,true);if(alt&&alt.id!==n.id){G.load[n.id]--;G.load[alt.id]=(G.load[alt.id]||0)+1;u.tid=alt.id;u.pf=null;n=alt}}
+      /* Standplatz am Baum zugestellt (dichter Wald, Fels): nach 3 s dort arbeiten, wo man steht, statt auf der Stelle zu laufen */
+      if(fs&&fs===u.tsP&&Math.hypot(n.x-u.x,n.y-u.y)<n.r+u.r+22){u.tw=(u.tw||0)+dt;if(u.tw>3){u.tw=0;u.tsP=fs={x:u.x,y:u.y}}}else u.tw=0;
       moveToward(u,fs?fs.x:n.x,fs?fs.y:n.y,dt,n.id);
       if(u.pf&&u.pf.fail){(u.bad||(u.bad={}))[n.id]=G.t;if(d.naval){const nb=G.nbad||(G.nbad={}),k=u.team+':'+n.id,o=nb[k];nb[k]={t:G.t,p:Math.min(480,o?o.p*2:60)}}u.tid=null;u.pf=null}}
     break}

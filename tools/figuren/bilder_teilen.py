@@ -21,6 +21,7 @@ used=set()
 for p,(j,bi,H) in F.items():
     weg=set()
     for im,(h,d) in zip(j.get('images',[]),H):
+        if im.get('uri','').endswith('.webp'):used.add(os.path.basename(im['uri']));continue # Material-Bogen der Waffenkammer: feste Namen
         if Z[h]<2 or len(d)<8000:
             if 'uri' in im:used.add(os.path.basename(im['uri']))
             continue

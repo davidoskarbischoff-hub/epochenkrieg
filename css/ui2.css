@@ -8,15 +8,15 @@
 /* Klassisch: der Wrapper #side verschwindet, Info und Aktionen bleiben Kinder der Konsole */
 #side{display:contents}
 
-body.ui2{--u:1;--rim:color-mix(in srgb,var(--fr) 28%,rgba(255,255,255,.34));--rim2:rgba(255,255,255,.17);
+body.ui2{--u:calc(1*var(--us,1));--rim:color-mix(in srgb,var(--fr) 28%,rgba(255,255,255,.34));--rim2:rgba(255,255,255,.17);
   --glass:linear-gradient(180deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.07) 44%,rgba(255,255,255,0) 100%),linear-gradient(var(--tint),var(--tint)),rgba(15,19,27,.55);
   --glassS:0 8px 26px rgba(0,0,0,.30),0 1px 3px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.07),inset 0 0 16px rgba(255,255,255,.06);
   --glow:0 0 0 1px color-mix(in srgb,var(--fr) 60%,#fff),0 0 16px color-mix(in srgb,var(--fr) 55%,transparent);
   --ink:#f6f1e6;--ink2:#d2cab9;--miniW:calc(176px*var(--u));--miniH:calc(124px*var(--u));--sideW:calc(304px*var(--u));--btnsW:260px}
-@media (min-width:1700px){body.ui2{--u:1.25}}
-@media (min-width:2400px){body.ui2{--u:1.5}}
-@media (max-width:900px){body.ui2{--u:.94}}
-@media (max-width:640px){body.ui2{--u:.9;--miniW:calc(132px*var(--u));--miniH:calc(92px*var(--u))}}
+@media (min-width:1700px){body.ui2{--u:calc(1.25*var(--us,1))}}
+@media (min-width:2400px){body.ui2{--u:calc(1.5*var(--us,1))}}
+@media (max-width:900px){body.ui2{--u:calc(.94*var(--us,1))}}
+@media (max-width:640px){body.ui2{--u:calc(.9*var(--us,1));--miniW:calc(132px*var(--u));--miniH:calc(92px*var(--u))}}
 
 /* ---------- altes Gerüst abschalten ---------- */
 body.ui2 #app #panel{display:contents}

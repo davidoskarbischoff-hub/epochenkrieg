@@ -8,113 +8,24 @@ function toggleMenu(){
   if(menuOpen){if(G&&G.running&&!G.paused&&!G.mp){G.paused=true;menuPaused=true}else menuPaused=false;renderMenu();m.hidden=false}
   else{m.hidden=true;if(menuPaused&&G){G.paused=false;menuPaused=false}$('pauseBtn').textContent=G&&G.paused?tr('Weiter'):tr('Pause')}
 }
-/* Pause-Menü im Stil eines PC-Spiels: Hauptmenü links, Optionen mit Reitern (Spiel, Grafik, Ton, Steuerung, KI & Berater) */
-let optTab='game';
+/* Pause-Menü; die Einstellungen stehen in optionen.js */
 function renderMenu(){
   const m=$('menu');
   m.innerHTML=`<div class="gm"><div class="gm-frame"><div class="gm-crest">⚔</div><h1 class="gm-title">Epochenkrieg</h1><div class="gm-sub">${tr('Pause')}</div><div class="gm-rule"></div>
-  <nav class="gm-nav"><button class="go" id="mResume">${tr('Spiel fortsetzen')}</button>${SAVE.can()?`<button id="mSave">${tr('Speichern')}</button>`:''}${!NET.mp?`<button id="mLoad">${tr('Laden')}${SAVE.info()?`<small class="sv-ts">${SAVE.label()}</small>`:''}</button>`:''}<button id="mOpt">${tr('Optionen')}</button><button id="mMulti">${tr('Mehrspieler')}</button>${window.EK_APP?`<button id="mUpd">${tr('Nach Updates suchen')}</button>`:''}<button id="mNew">${tr('Neues Spiel')}</button></nav>
+  <nav class="gm-nav"><button class="go" id="mResume">${tr('Spiel fortsetzen')}</button>${SAVE.can()?`<button id="mSave">${tr('Speichern')}</button>`:''}${!NET.mp?`<button id="mLoad">${tr('Laden')}${SAVE.info()?`<small class="sv-ts">${SAVE.label()}</small>`:''}</button>`:''}<button id="mOpt">${tr('Einstellungen')}</button><button id="mMulti">${tr('Mehrspieler')}</button>${window.EK_APP?`<button id="mUpd">${tr('Nach Updates suchen')}</button>`:''}<button id="mNew">${tr('Neues Spiel')}</button></nav>
   <div class="gm-foot">${versionLabel()} · ${tr('Tipp')}: M = ${tr('Ton')}, F = ${tr('Kampfrausch')}, Esc = ${tr('Menü')}</div></div></div>`;
-  $('mResume').onclick=toggleMenu;$('mOpt').onclick=renderOptions;
+  $('mResume').onclick=toggleMenu;$('mOpt').onclick=()=>renderOptions();
   const up=$('mUpd');if(up)up.onclick=()=>{window.EK_APP.checkForUpdates();toggleMenu()};
   $('mNew').onclick=()=>{toggleMenu();showStart()};
   const sv=$('mSave');if(sv)sv.onclick=()=>SAVE.panel({save:true,done:()=>{if(!$('menu').hidden)toggleMenu()}});
   const ld=$('mLoad');if(ld)ld.onclick=()=>SAVE.panel({save:SAVE.can(),done:()=>{if(!$('menu').hidden)toggleMenu()}});
   $('mMulti').onclick=()=>{toggleMenu();if(window.Lobby)Lobby.open()};
 }
-function renderOptions(){
-  const m=$('menu'),pc=v=>Math.round(v*100)+' %',tabs=[['game','Spiel'],['gfx','Grafik'],['snd','Ton'],['ctl','Steuerung'],['ai','KI & Berater'],['cred','Mitwirkende']];
-  const row=(label,ctl,desc)=>`<div class="orow"><div class="ol"><b>${tr(label)}</b>${desc?`<small>${tr(desc)}</small>`:''}</div><div class="oc">${ctl}</div></div>`;
-  const tog=(id,on)=>`<label class="sw"><input type="checkbox" id="${id}" ${on?'checked':''}><span></span></label>`;
-  const seg=(id,vals,cur)=>`<div class="seg" id="${id}">${vals.map(([v,n])=>`<button data-v="${v}" aria-pressed="${String(v)===String(cur)}">${tr(n)}</button>`).join('')}</div>`;
-  const rng=(id,min,max,step,val,out)=>`<div class="rg"><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}o">${out}</output></div>`;
-  let body='';
-  if(optTab==='game')body=row('Kamera-Geschwindigkeit',rng('oCam',.4,2.2,.1,OPT.camSpeed,OPT.camSpeed.toFixed(1)+'×'),'Wie schnell die Karte mit Tasten und Bildschirmrand wandert')
-    +row('Kamera-Drehung',rng('oRot',.3,2.5,.1,OPT.camRot,OPT.camRot.toFixed(1)+'×'),'Wie schnell sich die Kamera beim Drehen und Neigen bewegt')
-    +row('Ego: Mausempfindlichkeit',rng('oEgoS',.3,2.5,.1,OPT.egoSens,OPT.egoSens.toFixed(1)+'×'),'Wie schnell sich der Blick in der Ego-Ansicht dreht')
-    +row('Kamera bebt bei Einstürzen',tog('oShake',OPT.shake),'Kurzes Zittern, wenn ein Gebäude in der Nähe zusammenbricht')
-    +row('Ego: Kopf-Wippen',tog('oEgoB',OPT.egoBob),'Die Kamera wippt leicht, wenn die Figur läuft')
-    +row('Ego: Waffe im Bild',tog('oEgoW',OPT.egoWeapon!==false),'Zeigt in der Ego-Ansicht die Waffe der Figur unten im Bild')
-    +row('Chronist Ewald',tog('oChron',OPT.chron!==false),'Ewald und Grimbart kommentieren deine Partie (nur Einzelspieler)')
-    +row('Auto-Speichern',tog('oASave',OPT.autosave!==false),'Alle 5 Spielminuten in den Platz „Automatisch“ speichern (nur Einzelspieler)')
-    +row('Kamera zurücksetzen','<button id="oCamR" type="button" class="kmbtn">'+tr('Zurücksetzen')+'</button>','Drehung und Neigung auf Standard. Umschauen: Taste halten (Standard R) und die Maus bewegen')
-    +row('Bildschirmrand-Scrollen',tog('oEdge',OPT.edgeScroll),'Maus an den Rand schieben, um die Karte zu bewegen')
-    +row('Zoom-Stärke',rng('oZoom',.4,2.5,.1,OPT.zoomSpeed,OPT.zoomSpeed.toFixed(1)+'×'),'Wie stark das Mausrad zoomt')
-    +row('Lebensbalken',seg('oHp',[['hurt','Verletzte'],['all','Alle'],['off','Aus']],OPT.hpBars),'Wann Balken über Einheiten und Gebäuden stehen')
-    +row('Oberfläche',seg('oUi',[['new','Kommandopult'],['classic','Klassisch']],OPT.uiClassic?'classic':'new'),'Kommandopult mit Symbolkacheln oder die frühere Konsole unten')
-    +row('Hinweise beim Verweilen',tog('oTips',OPT.tips),'Text erscheint, wenn die Maus kurz auf einem Symbol liegt')
-    +row('Meldungen',tog('oToasts',OPT.toasts),'Kleine Texte am Rand (Warnungen bleiben immer)')
-    +row('Wildtiere (nächstes Spiel)',seg('oWild',[['none','Keine'],['half','Wenige'],['normal','Normal'],['double','Viele']],wildAmt()),'Wie viele wilde Tiere auf der Karte leben')
-    +row('Sprache',seg('oLang',[['de','Deutsch'],['en','English']],LANG));
-  if(optTab==='gfx')body=row('Qualität',seg('oGfx',[[0,'Niedrig'],[1,'Mittel'],[2,'Hoch'],[3,'Ultra']],gfxQ),'Schärfe, Schatten, Gras, Leuchten und Rauch – „Ultra“ braucht eine gute Grafikkarte')
-    +row('Schatten',tog('oShadow',OPT.shadows),'Aus macht das Spiel auf schwachen Geräten schneller')
-    +row('Gras und Blumen',tog('oGrass',OPT.grass))
-    +row('Farbfilter',tog('oGrade',OPT.grade),'Etwas kräftigerer Kontrast und kräftigere Farben')
-    +row('Team-Markierung',seg('oTm',[['off','Aus'],['soft','Dezent'],['strong','Deutlich']],OPT.teamMark),'Ring unter Einheiten und Gebäuden in Teamfarbe (eigene Kreis, Gegner Raute) und Lebensbalken nach Team')
-    +row('Leuchten (Bloom)',tog('oBloom',OPT.bloom),'Helle Stellen strahlen weich nach – kostet etwas Leistung')
-    +row('Umgebungsverdunkelung',tog('oAo',OPT.ao!==false),'Ecken, Fugen und Fusspunkte werden leicht abgedunkelt (GTAO) – nur bei Grafik Ultra, kostet Leistung')
-    +row('Wolkenschatten',tog('oCloud',OPT.cloudShade),'Weiche Schatten ziehen langsam über das Gelände – nur Optik, aus bei Grafik Niedrig')
-    +row('Vogelschwärme',tog('oBirds',OPT.birds),'Krähen, Möwen, Geier und Wildgänse ziehen über die Karte')
-    +row('Wetter (Laub, Schnee, Regen)',tog('oWeather',OPT.weather),'Fallende Blätter im Herbst, Blütenblätter im Frühling, Schnee im Winter, gelegentlich Regen – nur Optik')
-    +row('Tageszeit',seg('oTod',[['off','Aus'],['soft','Dezent'],['full','Voll']],OPT.tod),'Die Sonne wandert über den Tag (25 Spielminuten): Morgen- und Abendlicht; „Voll“ mit dunkler Nacht – nur Optik')
-    +row('Reichweiten-Ringe',tog('oRange',OPT.rangeRing),'Zeigt für ausgewählte Fernkämpfer und Türme einen Ring mit ihrer Reichweite')
-    +row('Spielzimmer',tog('oRoom',OPT.room),'Karte liegt als Brett auf einem Schreibtisch in einer Werkstatt')
-    +row('Intro-Animation',tog('oIntro',OPT.intro!==false),'Der Titel blendet beim Start weich ins Hauptmenü über')
-    +row('Raum: Fotostudio',tog('oRoomSt',OPT.roomStudio),'Statt der Maler-Werkstatt ein helles Fotostudio')
-    +row('Bildrate anzeigen',tog('oFps',OPT.fps));
-  if(optTab==='snd')body=row('Ton an',tog('oMute',!SND.muted),'Taste M schaltet alles stumm')
-    +row('Musik',rng('mv',0,100,1,Math.round(SND.music*100),pc(SND.music)))
-    +row('Effekte',rng('sv',0,100,1,Math.round(SND.sfx*100),pc(SND.sfx)))
-    +row('Kampfmusik',tog('oWar',OPT.combatMusic),'Trommeln und Bläser bei Gefechten')
-    +row('Stimmen',tog('oVoice',OPT.voices),'Brummen der Arbeiter, Kampfschreie, Kriegshorn')
-    +row('Umgebungsklang',tog('oAmb',OPT.ambience),'Vögel, Wind, Brandung, Regen und Grillen, passend zu dem, was im Bild ist');
-  if(optTab==='ctl'){const K=[['WASD / Pfeile','Karte bewegen'],['Mausrad','Zoom'],['Mittlere Maustaste ziehen / Alt + Linksziehen','Kamera drehen und neigen'],['Umschalt + Mittlere Maustaste ziehen','Karte schieben'],['Zwei Finger verdrehen / gemeinsam hoch und runter','Kamera drehen / neigen (Touch)'],['Linksklick / Rahmen','Auswählen'],['Doppelklick','Alle gleichen im Bild'],['Rechtsklick','Bewegen, sammeln, bauen, angreifen, reparieren'],['Q','Angriffsmarsch'],['F','Kampfrausch'],['G','Formation wechseln (Linie, Keil, Kolonne, Karree, Kreis)'],['H','Zum Hauptlager'],['E','Späher erkunden'],['.','Untätigen Arbeiter wählen'],['Y / X','Berater: annehmen / ablehnen'],['Leertaste','Pause'],['M','Ton an/aus'],['Esc','Menü']];
-    const fixed=K.filter(([k])=>!['Q','F','G','H','E','.','Y / X','Leertaste','M'].includes(k));
-    body='<h3 class="ktitle">'+tr('Tastenkürzel (zum Ändern anklicken)')+'</h3><div class="keymap">'+KEYDEF.map(([a,d,lab])=>`<div class="kmrow"><span>${tr(lab)}</span><button class="kmbtn" data-a="${a}">${keyLabel(OPT.keys[a]||'')||'–'}</button></div>`).join('')+'</div><div class="kmnote">'+tr('Esc bricht ab. Eine Taste, die schon vergeben ist, wird der alten Aktion weggenommen.')+' <button class="kmreset" id="kmReset">'+tr('Standard')+'</button></div><h3 class="ktitle">'+tr('Maus und Karte')+'</h3><div class="keys">'+fixed.map(([k,d])=>`<div><kbd>${k}</kbd><span>${tr(d)}</span></div>`).join('')+'</div>'}
-  if(optTab==='cred')body=`<div class="credits"><p>${tr('Epochenkrieg – Idee und Spielgestaltung: Daveson für Deus Vult Infidel. Programmiert mit Claude (Anthropic).')}</p>
+function creditsHTML(){return `<div class="credits"><p>${tr('Epochenkrieg – Idee und Spielgestaltung: Daveson für Deus Vult Infidel. Programmiert mit Claude (Anthropic).')}</p>
     <h4>${tr('3D-Modelle')}</h4><ul><li>Quaternius (quaternius.com) – CC0</li><li>Poly Haven (polyhaven.com) – CC0</li><li>Kenney (kenney.nl) – CC0</li><li>Poly by Google – CC BY 3.0 (${tr('Boote, Katapult, Flugzeug, Luftschiff, Ballon')})</li><li>Gilang Romadhan – CC BY (${tr('Flugzeug')})</li><li>J-Toastie – CC BY (${tr('Fischernetz')})</li><li>MakeHuman (makehumancommunity.org) – CC0; ${tr('Kleidung und Frisuren')}: Elvaerwyn, punkduck, Mindfront, culturalibre, DredNicolson, JALdMIC, MaciekG, DressUpDoc u. a. – CC BY</li><li>${tr('Weitere Pakete von itch.io und poly.pizza (Dinosaurier, Fahrzeuge, Natur, Türme, Menschen, Architektur) – siehe models/CREDITS.md')}</li></ul>
     <h4>${tr('Klänge und Musik')}</h4><ul><li>Kenney (kenney.nl) – CC0 (${tr('Geräusche, Fanfaren')})</li><li>${tr('Orchester: Musopen (Borodin, Grieg, Mendelssohn, Brahms, Tschaikowski, Beethoven) – gemeinfrei')}</li><li>${tr('Weitere Stücke: siehe music/CREDITS.md')}</li></ul>
     <h4>${tr('Technik')}</h4><ul><li>three.js – MIT</li><li>PeerJS – MIT</li><li>meshoptimizer – MIT</li><li>${tr('Schriften')}: Cinzel, Alegreya, Alegreya Sans – SIL OFL 1.1</li></ul>
-    <p><small>${tr('Vielen Dank an alle, die ihre Werke frei zur Verfügung stellen.')}</small></p></div>`;
-  if(optTab==='ai')body=row('Berater',tog('advChk',advOn),'Schlägt Aktionen vor (Annehmen: Y, Ablehnen: X)')
-    +row('Berater im Auto-Modus',tog('oAuto',advisor.auto),'Der Berater führt seine Vorschläge selbst aus')
-    +row('Taktik des Beraters',seg('oStrat',Object.entries(STRATS).map(([k,v])=>[k,v.name]),advisor.strat),'Ändert, was er zuerst vorschlägt')
-    +row('Arbeiter denken mit',tog('abChk',autoBuildOn),'Arbeiter reparieren, bauen Lager und Türme und machen Gebäude fertig')
-    +row('Truppen denken mit',tog('gdChk',guardOn),'Truppen im Leerlauf schützen Arbeiter vor gefährlichen Wildtieren und gehen Streife (nur Einzelspieler)')
-    +row('Gegner-Typ (nächstes Spiel)',seg('oAiS',Object.entries(AI_STYLES).map(([k,v])=>[k,v.name]),aiStyle),'Wirkt beim nächsten „Neues Spiel“')
-    +row('Schwierigkeit (nächstes Spiel)',seg('oDiff',[['leicht','leicht'],['normal','normal'],['schwer','schwer']],diff),'Wirkt beim nächsten „Neues Spiel“');
-  m.innerHTML=`<div class="gm"><div class="gm-frame wide"><h1 class="gm-title sm">${tr('Optionen')}</h1><div class="gm-rule"></div>
-   <div class="otabs" role="tablist">${tabs.map(([k,n])=>`<button data-t="${k}" aria-pressed="${k===optTab}">${tr(n)}</button>`).join('')}</div>
-   <div class="obody">${body}</div><div class="gm-rule"></div>
-   <div class="btnrow"><button class="btn2" id="oReset">${tr('Zurücksetzen')}</button><button class="go" id="oBack">${tr('Übernehmen')}</button></div></div></div>`;
-  m.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{optTab=b.dataset.t;renderOptions()});
-  const q=id=>document.getElementById(id),bind=(id,fn)=>{const e=q(id);if(e)fn(e)};
-  const segB=(id,fn)=>bind(id,e=>e.querySelectorAll('button').forEach(b=>b.onclick=()=>{fn(b.dataset.v);e.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
-  bind('oCam',e=>e.oninput=()=>{optSet('camSpeed',+e.value);q('oCamo').textContent=(+e.value).toFixed(1)+'×'});
-  bind('oEgoS',e=>e.oninput=()=>{optSet('egoSens',+e.value);q('oEgoSo').textContent=(+e.value).toFixed(1)+'×'});bind('oShake',e=>e.onchange=()=>optSet('shake',e.checked));bind('oEgoB',e=>e.onchange=()=>optSet('egoBob',e.checked));bind('oEgoW',e=>e.onchange=()=>optSet('egoWeapon',e.checked));
-  bind('oCamR',e=>e.onclick=()=>camReset());
-  bind('oEdge',e=>e.onchange=()=>optSet('edgeScroll',e.checked));
-  bind('oRot',e=>e.oninput=()=>{optSet('camRot',+e.value);q('oRoto').textContent=(+e.value).toFixed(1)+'×'});
-  bind('oZoom',e=>e.oninput=()=>{optSet('zoomSpeed',+e.value);q('oZoomo').textContent=(+e.value).toFixed(1)+'×'});
-  segB('oUi',v=>{optSet('uiClassic',v==='classic');panelSig='';infoCache='';if(G)updateUI()});segB('oHp',v=>optSet('hpBars',v));segB('oTm',v=>optSet('teamMark',v));segB('oTod',v=>optSet('tod',v));bind('oTips',e=>e.onchange=()=>optSet('tips',e.checked));bind('oToasts',e=>e.onchange=()=>optSet('toasts',e.checked));
-  segB('oLang',v=>{applyLang(v);renderOptions()});
-  segB('oWild',v=>{try{localStorage.setItem('ek-wild',v)}catch(_){}renderOptions()});
-  document.querySelectorAll('.kmbtn').forEach(b=>b.onclick=()=>{b.textContent=tr('Taste drücken …');b.classList.add('wait');
-    const h=ev=>{ev.preventDefault();ev.stopPropagation();removeEventListener('keydown',h,true);if(ev.key!=='Escape'&&ev.key!=='Shift'&&ev.key!=='Control'&&ev.key!=='Alt'&&ev.key!=='Meta'){keySet(b.dataset.a,ev.key.length===1?ev.key.toLowerCase():ev.key)}renderOptions()};addEventListener('keydown',h,true)});
-  bind('kmReset',e=>e.onclick=()=>{keysReset();renderOptions()});
-  segB('oGfx',v=>setGfx(+v));bind('oShadow',e=>e.onchange=()=>optSet('shadows',e.checked));bind('oRange',e=>e.onchange=()=>optSet('rangeRing',e.checked));bind('oBirds',e=>e.onchange=()=>optSet('birds',e.checked));bind('oGrass',e=>e.onchange=()=>optSet('grass',e.checked));bind('oBloom',e=>e.onchange=()=>optSet('bloom',e.checked));bind('oAo',e=>e.onchange=()=>optSet('ao',e.checked));bind('oCloud',e=>e.onchange=()=>optSet('cloudShade',e.checked));bind('oWeather',e=>e.onchange=()=>optSet('weather',e.checked));bind('oRoom',e=>e.onchange=()=>{optSet('room',e.checked);if(typeof ROOM!=='undefined'){if(!ROOM.g&&e.checked)ROOM.init();else ROOM.apply()}});bind('oIntro',e=>e.onchange=()=>optSet('intro',e.checked));bind('oASave',e=>e.onchange=()=>optSet('autosave',e.checked));bind('oChron',e=>e.onchange=()=>optSet('chron',e.checked));bind('oRoomSt',e=>e.onchange=()=>{optSet('roomStudio',e.checked);if(typeof ROOM!=='undefined')ROOM.setBg()});bind('oGrade',e=>e.onchange=()=>optSet('grade',e.checked));bind('oFps',e=>e.onchange=()=>optSet('fps',e.checked));
-  bind('oMute',e=>e.onchange=()=>SND.setMute(!e.checked));
-  bind('mv',e=>e.oninput=()=>{SND.init();SND.setMusic(e.value/100);q('mvo').textContent=pc(SND.music)});
-  bind('sv',e=>{e.oninput=()=>{SND.init();SND.setSfx(e.value/100);q('svo').textContent=pc(SND.sfx)};e.onchange=()=>SND.play('select')});
-  bind('oWar',e=>e.onchange=()=>optSet('combatMusic',e.checked));bind('oAmb',e=>e.onchange=()=>optSet('ambience',e.checked));bind('oVoice',e=>e.onchange=()=>optSet('voices',e.checked));
-  bind('advChk',e=>e.onchange=()=>{advOn=e.checked;try{localStorage.setItem('ek-advisor',advOn?'1':'0')}catch(_){}if(!advOn)advisor.cur=null});
-  bind('oAuto',e=>e.onchange=()=>{advisor.auto=e.checked;advisor.autoAt=(G?G.t:0)+2});
-  segB('oStrat',v=>{advSetStrat(v)});
-  bind('gdChk',e=>e.onchange=()=>{guardOn=e.checked;try{localStorage.setItem('ek-guard',guardOn?'1':'0')}catch(_){}});
-  bind('abChk',e=>e.onchange=()=>{autoBuildOn=e.checked;try{localStorage.setItem('ek-autobuild2',autoBuildOn?'1':'0')}catch(_){}});
-  segB('oAiS',v=>{aiStyle=v});segB('oDiff',v=>{diff=v});
-  q('oReset').onclick=()=>{optReset();setGfx(1);renderOptions()};q('oBack').onclick=renderMenu;
-}
+    <p><small>${tr('Vielen Dank an alle, die ihre Werke frei zur Verfügung stellen.')}</small></p></div>`}
 function applyLang(l){setLang(l);panelSig='';infoCache='';$('speedBtn').textContent=tr('Tempo {0}×',G?G.speed:1);$('pauseBtn').textContent=G&&G.paused?tr('Weiter'):tr('Pause');if(!$('overlay').hidden&&$('overlay').querySelector('[data-l]'))showStart();if(G)updateUI();try{window.Lobby&&Lobby.refresh()}catch(_){}}
 $('menuBtn').onclick=()=>{SND.init();toggleMenu()};
 ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(typeof SND!=='undefined')SND.init()},{once:true}));

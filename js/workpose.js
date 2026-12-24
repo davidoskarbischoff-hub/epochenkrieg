@@ -15,7 +15,8 @@ const WPOSE=(()=>{
   const BASE={chop:{clip:'Idle'},mine:{clip:'Idle'},build:{clip:'Idle'},farm:{clip:'Idle'},hunt:{clip:'Idle'},
     pick:{clip:'UAL:Fixing_Kneeling',from:.25,at:1.9,out:4.3,rate:1.15,fade:.3,outRate:1.5,outFade:.5}};
   /* Werkzeuge: Griffpunkte entlang des Stiels in Modelleinheiten (Ursprung = Griff, +Y = Kopfende, +X = Schneide); r = rechte, l = linke Hand, mul = Grösse */
-  const TOOLS={'poly/axt.glb':{mul:1.1,r:.05,l:-.5},'poly/hammer.glb':{mul:.9,r:.15,l:-.75},'poly/hammer.glb|build':{mul:.95,r:-.1,l:-.55},'neu/Scythe.glb':{mul:1,r:-.3,l:-1.15},'neu/Spear.glb':{mul:.55,r:-1.3,l:.35}};
+  const TOOLS={'poly/axt.glb':{mul:1.1,r:.05,l:-.5},'poly/hammer.glb':{mul:.9,r:.15,l:-.75},'poly/hammer.glb|build':{mul:.95,r:-.1,l:-.55},'neu/Scythe.glb':{mul:1,r:-.3,l:-1.15},'neu/Spear.glb':{mul:.55,r:-1.3,l:.35},
+    /* Waffenkammer: Modelle in Metern */'poly/sense.glb':{mul:1,r:-.12,l:-.46},'poly/sense_stein.glb':{mul:1,r:-.12,l:-.46},'poly/speer_stein.glb':{mul:.85,r:-.5,l:-.24},'poly/speer_bronze.glb':{mul:.85,r:-.5,l:-.24},'poly/speer_eisen.glb':{mul:.85,r:-.5,l:-.24}};
   /* Beiwerk (manifest.wprops): Beutel beim Beerenpflücken; Last auf dem Rücken */
   const hs=(a,b)=>{const s=Math.sin(a*12.9898+b*78.233)*43758.5453;return s-Math.floor(s)};
   function kf(ph,keys,out){let i=0;while(i<keys.length-2&&ph>keys[i+1][0])i++;const a=keys[i],b=keys[i+1],x=cl((ph-a[0])/((b[0]-a[0])||1),0,1),e=b[2]?Math.pow(x,b[2]):sm(x);
@@ -59,6 +60,7 @@ const WPOSE=(()=>{
       k0:0,tg:0,cur:null,sv:[],tl:{},tip:new THREE.Vector3(),gl:{t:1+hs(u&&u.id||0,1)*3,n:0,y:0,to:0,t2:0},c:{ph:0,n:0,dt:.016},props:{}};
     const all=[pel,W.hips,W.abd,W.tor,W.che,W.nek,W.hd,...ua,...la,...wr,...ul,...ll];if(W.ind)all.push(...ft);
     W.faust=!!(root.getObjectByName('Index1R')||root.getObjectByName('Index1.R'))&&!!(rig.gl&&rig.gl.userData&&rig.gl.userData.mensch);if(W.faust)all.push(...wr);W.sv=[...new Set(all)].map(b=>({b,q:new THREE.Quaternion(),p:new THREE.Vector3()}));
+    {const q=new THREE.Vector3();ft[0].getWorldPosition(q);wrap.worldToLocal(q);W.ah=Math.max(.01,q.y)}/* Knöchelhöhe über der Sohle (Ruhelage), für den Stand am Hang (tritt.js) */
     W.F0=[new THREE.Vector3(),new THREE.Vector3()];W.FQ=[new THREE.Quaternion(),new THREE.Quaternion()];
     /* Ruhelage (Bindepose) des Brustbeins merken: Last und Rucksack hängen später in einem Rahmen, der an der Figur ausgerichtet ist, egal in welcher Haltung sie gerade steht */
     {const qc=new THREE.Quaternion(),qw=new THREE.Quaternion(),ws=new THREE.Vector3(),ww=new THREE.Vector3(),c0=new THREE.Vector3();bn.chest.getWorldQuaternion(qc);wrap.getWorldQuaternion(qw);bn.chest.getWorldScale(ws);wrap.getWorldScale(ww);

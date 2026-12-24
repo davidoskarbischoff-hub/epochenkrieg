@@ -5,3 +5,8 @@ desktop/game/
 *.log
 .claude/worktrees/
 __pycache__/
+tools/stimmen/v/
+tools/stimmen/m/
+tools/stimmen/out/
+tools/stimmen/rep.json
+tools/stimmen/auftrag.json
