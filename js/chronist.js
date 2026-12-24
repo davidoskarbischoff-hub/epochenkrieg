@@ -80,6 +80,24 @@ const CHR=(()=>{
     animal:[['Das Tier würde gern in Ruhe gelassen werden.','The animal would like to be left alone.'],['Es guckt. Du guckst. Eine Freundschaft beginnt. Oder ein Abendessen.','It stares. You stare. A friendship begins. Or a dinner.']],
     enemy:[{w:GR,x:['Finger weg von meinen Leuten!','Hands off my people!']},{w:GR,x:['Ich gebe keine Auskunft! Auch nicht über die Gabel!','No comment! Not about the fork either!']}],
     mammoth:[['Bitte nicht füttern. Es füttert sich selbst. Mit Zäunen.','Please do not feed it. It feeds itself. On fences.']]};
+  /* Klick auf ein Stück der Dekoration (js/deko.js, Arten in ART) */
+  const D={
+    denkl:[['Das Löffeldenkmal. Der echte Löffel ist kleiner. Und weg.','The spoon monument. The real spoon is smaller. And gone.'],['Auf dem Sockel steht auf Latein „Unser Löffel“. Das ist, nun ja, optimistisch.','The plinth says “Our spoon” in Latin. That is, well, optimistic.'],['Bitte nicht hinaufklettern. Ulf hängt noch vom letzten Mal oben.','Please do not climb it. Ulf is still up there from last time.']],
+    denkg:[{w:GR,x:['Finger weg vom Denkmal! Die Farbe ist noch feucht! Und spitz!','Hands off the monument! The paint is still wet! And pointy!']},['Eine Gabel aus Gold. Suppe kann man damit nicht essen. Aber man kann sehr wichtig danebenstehen.','A golden fork. You cannot eat soup with it. But you can stand next to it and look very important.']],
+    zwerg:[['Ein Gartenzwerg. Keiner hat ihn aufgestellt. Er steht nur jeden Morgen woanders.','A garden gnome. Nobody put it there. It simply stands somewhere else every morning.'],['Der Zwerg hat gezwinkert. Das schreibe ich nicht auf. Doch, ich schreibe es auf.','The gnome winked. I am not writing that down. Yes, I am.']],
+    ente:[['Eine gelbe Ente, groß wie ein Fass. Der Fischer redet seit Tagen nicht mehr.','A yellow duck the size of a barrel. The fisherman has not spoken for days.'],['Sie hat gequietscht. Ich habe es genau gehört. Die Seekarte braucht ein neues Symbol.','It squeaked. I heard it clearly. The sea chart needs a new symbol.']],
+    saeule:[['Neues an der Litfaßsäule: Das Suppenfest fällt aus. Grund: Löffelmangel.','News on the advertising column: the soup festival is cancelled. Reason: a shortage of spoons.'],['Hier klebt Werbung über Werbung über Werbung. Ganz unten steht ein Rezept für Mammut.','There is an ad on top of an ad on top of an ad. Right at the bottom is a recipe for mammoth.']],
+    scheuche:[['Die Vogelscheuche arbeitet rund um die Uhr, klagt nie und trägt unsere Farben. Bitte ein Beispiel nehmen.','The scarecrow works around the clock, never complains and wears our colours. Please follow its example.'],['Die Krähen sitzen inzwischen auf ihr. Sie sagen, sie könne gut zuhören.','The crows now sit on it. They say it is a good listener.']],
+    brunnen:[['Man wirft eine Münze hinein und wünscht sich etwas. Unten liegen vierzig Münzen und kein Löffel.','You throw in a coin and make a wish. There are forty coins down there and no spoon.'],['Das Wasser ist frisch. Der Eimer nicht.','The water is fresh. The bucket is not.']],
+    feuer:[['Am Lagerfeuer erzählt Oda die Geschichte vom Löffel. Er wird jedes Mal größer.','By the campfire Oda tells the story of the spoon. It gets bigger every time.'],['Vorsicht, heiß. Das haben wir gestern gelernt. Und vorgestern.','Careful, hot. We learned that yesterday. And the day before.']],
+    stand:[['Frisches Obst! Die Birnen sind von hier. Die Preise von woanders.','Fresh fruit! The pears are local. The prices are not.'],['Bitte nicht drücken. Das Obst, meine ich.','Please do not squeeze. The fruit, I mean.']],
+    weg:[['Löffel nach links, Gabeln verboten, Suppe geradeaus. Endlich klare Verkehrsregeln.','Spoons to the left, no forks, soup straight ahead. Clear traffic rules at last.']],
+    waesche:[['Waschtag. Die lange Unterhose gehört dem Bürgermeister. Das ist hiermit historisch belegt.','Laundry day. The long johns belong to the mayor. This is hereby a historical fact.']],
+    heu:[['Schöner Heuhaufen. Wer eine Nadel sucht: Wir suchen einen Löffel. Bitte hinten anstellen.','Nice haystack. Anyone looking for a needle: we are looking for a spoon. Please join the queue.']],
+    bank:[['Hier sitzt man und denkt nach. Meistens sitzt man nur.','This is where one sits and thinks. Mostly one just sits.']],
+    karren:[['Ein Karren. Zwei Räder, drei Meinungen, wohin er soll.','A cart. Two wheels, three opinions on where it should go.']]};
+  let dk={t:0,i:{}};
+  function deko(k){const l=D[k],n=performance.now();if(!l||!okay()||G.paused||n-dk.t<2600)return false;const i=(dk.i[k]||0)%l.length,q=l[i],w=q.w||E,x=q.x||q,tx=X(x);dk.i[k]=i+1;dk.t=n;if(S)S.last=G.t;show(`images/figuren/${w}${Math.min(6,G.epoch[w===GR?1:0])}.webp`,nm(w),tx,w===GR,Math.max(3+tx.length*.055,VOX.say(w,x)+.6));return true}
   let S=null,box=null,hide=0,acc=0,pk={id:0,n:0,t:0,i:{}};
   const okay=()=>OPT.chron!==false&&G&&G.running&&!G.kamp&&!G.tut&&!NET.mp&&!G.over&&!document.body.classList.contains('mm');
   const nm=w=>X(NPC[w].n[Math.min(NPC[w].n.length-1,G.epoch[w===GR?1:0])]);
@@ -112,4 +130,4 @@ const CHR=(()=>{
     let im='';try{if(e.kind!=='animal')im=ICON3.thing(e.kind==='unit'?'unit':'bld',e.type)}catch(_){}const d=(e.kind==='unit'?UNITS:e.kind==='bld'?BLDS:ANIMALS)[e.type];show(im||`images/figuren/ewald${Math.min(6,G.epoch[0])}.webp`,im&&d?tr(d.name):nm(E),X(q),false,3)}
   /* Schlusswort für das Endbild */
   function endHTML(){if(OPT.chron===false||NET.mp)return'';const l=G.over==='win'?(G.t<900?END.fast:END.win):END.lose,q=l[(G.t|0)%l.length];VOX.say(E,q);return`<div class="chr-e"><img alt="" src="images/figuren/ewald${Math.min(6,G.epoch[0])}.webp"><p><b>${nm(E)}</b>${X(q)}</p></div>`}
-  return{tick,poke,say,endHTML,L,P,get S(){return S}}})();
+  return{tick,poke,say,deko,endHTML,L,P,D,get S(){return S}}})();

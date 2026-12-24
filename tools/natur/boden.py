@@ -3,7 +3,7 @@
 import numpy as np,sys,os
 from PIL import Image
 S=sys.argv[1].rstrip('/')+'/';PF=len(sys.argv)>2 and sys.argv[2]=='pflaster'
-L=['cobblestone_floor_04','patterned_cobblestone'] if PF else ['Grass004','forrest_ground_01','park_dirt','brown_mud_leaves_01','rock_face_03','coast_sand_01','snow_02','river_small_rocks','dry_ground_rocks']
+L=['cobblestone_floor_04','patterned_cobblestone'] if PF else ['Grass004','forrest_ground_01','brown_mud_dry','brown_mud_leaves_01','rock_face_03','coast_sand_01','snow_02','river_small_rocks','dry_ground_rocks']
 CX,CY=(2,1) if PF else (3,3);VOR='pflaster_' if PF else ''
 N=512;A=Image.new('RGB',(CX*N,CY*N));B=Image.new('RGB',(CX*N,CY*N));mean=[]
 for i,n in enumerate(L):

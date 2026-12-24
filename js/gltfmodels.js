@@ -48,8 +48,11 @@ const EKMODELS=(()=>{
         out.normal.push(nn.x,nn.y,nn.z)});
       for(let t=0;t<ix.length;t+=3){const[i,j,k]=[ix[t],ix[t+1],ix[t+2]],x=vert(i),y=vert(j),z=vert(k),e=edge(i,j),f=edge(j,k),h=edge(k,i);idx.push(x,e,h,e,y,f,h,f,z,e,f,h)}
       for(const n in out)ng.setAttribute(n,n==='skinIndex'?new THREE.Uint16BufferAttribute(out[n],4):new THREE.Float32BufferAttribute(out[n],n==='normal'?3:A[n].itemSize));ng.setIndex(idx);L.m.geometry=ng;const mm=[].concat(L.m.material);for(const x of mm)x.flatShading=false}}
+  /* lichtloses Innere (Schiffsrumpf hinter den Geschützpforten): ohne Spiegelung, sonst glänzt es im Streiflicht hell */
+  const DUNKEL=new THREE.MeshBasicMaterial({color:0x040302,side:THREE.DoubleSide});DUNKEL.name='skin_dunkel';
   function prepare(root,team){
     root.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;
+      if(o.material&&o.material.name==='skin_dunkel'){o.material=DUNKEL;o.castShadow=false;return}
       const fix=m=>{if(!m)return m;if(/team|farbe/i.test(m.name||'')){const k=m.uuid+':'+team;let c=teamMats.get(k);if(!c){c=m.clone();c.color.set(TC[team]);c.name=m.name;teamMats.set(k,c)}return c}
         if(m.isMeshStandardMaterial&&m.envMapIntensity>.5)m.envMapIntensity=.3;return m};
       o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material)})}
@@ -316,7 +319,7 @@ const EKMODELS=(()=>{
         const tx=!!L[0].o.material.map,uv=tx?new Float32Array(nv*2):null,pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),colA=new Float32Array(nv*3),si=new Uint16Array(nv*4),sw=new Float32Array(nv*4),idx=nv>65535?new Uint32Array(ni):new Uint16Array(ni);let o0=0,oi=0;const parts=[];
         for(const p of L){const o=p.o,g=o.geometry,P=g.attributes.position,N=g.attributes.normal,C=g.attributes.color,c=o.material.color,n=P.count,UV=g.attributes.uv;
           const vc=o.material.vertexColors&&C,SI=g.attributes.skinIndex,SW=g.attributes.skinWeight;
-          let rm=null,e=null,flip=false;parts.push({o:o0,n,name:o.material.name,img:SF&&o.material.map&&o.material.map.image?SURF.pixels(o.material.map.image):null});
+          let rm=null,e=null,flip=false;parts.push({o:o0,n,name:o.material.name,glas:GLAS(o.material),img:SF&&o.material.map&&o.material.map.image?SURF.pixels(o.material.map.image):null});
           if(p.bo){e=p.M.elements;nm.getNormalMatrix(p.M);flip=p.M.determinant()<0}else rm=o.skeleton.bones.map(b=>S.bi.get(b));
           for(let i=0;i<n;i++){const j=o0+i;if(uv){uv[j*2]=UV.getX(i);uv[j*2+1]=UV.getY(i)}
             if(p.bo){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);pos[j*3]=e[0]*x+e[4]*y+e[8]*z+e[12];pos[j*3+1]=e[1]*x+e[5]*y+e[9]*z+e[13];pos[j*3+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
@@ -343,6 +346,8 @@ const EKMODELS=(()=>{
      opt.skip = Objekte, die unberührt bleiben (Flaggen, umschaltbare Teile, Figuren), opt.all = auch einzelne Meshes umbauen (Beiwerk-Behälter), opt.cache = gleiche Gebäude teilen sich
      die fertigen Daten (nur für Modelle aus Dateien: stabile Geometrie-Kennungen). Ohne Cache gehören die Daten dem Objekt (userData.own → r3Drop gibt sie beim Entfernen frei). */
   const statCache=new Map(),STAT_MAX=100,msMat=new Map(),STONE=/stone|rock/i;
+  /* Fensterscheiben aus waffen.mjs erkennt man an Glanz und Metallanteil; 24 = buntes Kirchenfenster (surface3d.js lässt sie nachts leuchten) */
+  const GLAS=m=>m.metalness>.5&&m.metalness<.6&&m.roughness<.2&&m.map&&m.map.image?(m.map.image.width>8?24:23):0;
   function mergeStatic(tops,into,opt){
     opt=opt||{};const skip=opt.skip||[],SF=typeof SURF!=='undefined'&&!window.__noSurf,ctx=opt.ctx||'bld',ep=opt.ep||0;into.updateMatrixWorld(true);
     const inv=new THREE.Matrix4().copy(into.matrixWorld).invert(),groups=new Map(),nm=new THREE.Matrix3(),v3=new THREE.Vector3();
@@ -354,7 +359,7 @@ const EKMODELS=(()=>{
       if(opt.noStone&&STONE.test(m.name||'')){if(SF&&!m.map)SURF.solo(o,'rock',2);return}/* Erz-Färbung der Mine greift auf das Material „stone/rock“ zu */
       const extra=MAPS.filter(k=>m[k]);if((m.map||extra.length)&&!g.attributes.uv)return;
       if(m.vertexColors&&!g.attributes.color)return;if(!vis(o)||inSkip(o))return;
-      const k=[SF?'S'+ctx+ep:m.metalness.toFixed(1),SF?'':m.roughness.toFixed(1),m.side,m.flatShading?1:0,m.emissive.getHex(),m.emissiveIntensity.toFixed(2),SF?'':m.envMapIntensity.toFixed(2),m.map?m.map.uuid:'',extra.map(x=>m[x].uuid).join(),STONE.test(m.name||'')?m.name:'',o.castShadow?1:0,o.receiveShadow?1:0,m.depthWrite?1:0].join('|');
+      const k=[SF?'S'+ctx+ep+(GLAS(m)?'g':''):m.metalness.toFixed(1),SF?'':m.roughness.toFixed(1),m.side,m.flatShading?1:0,m.emissive.getHex(),m.emissiveIntensity.toFixed(2),SF?'':m.envMapIntensity.toFixed(2),m.map?m.map.uuid:'',extra.map(x=>m[x].uuid).join(),STONE.test(m.name||'')?m.name:'',o.castShadow?1:0,o.receiveShadow?1:0,m.depthWrite?1:0].join('|');
       (groups.get(k)||groups.set(k,[]).get(k)).push(o)})}
     let removed=0;
     for(const[k,L]of groups){
@@ -366,7 +371,7 @@ const EKMODELS=(()=>{
       else{
         let nv=0,ni=0;for(const o of L){const g=o.geometry;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count}
         const tx=!!L[0].material.map||MAPS.some(x=>L[0].material[x]),pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),col=new Float32Array(nv*3),uv=tx?new Float32Array(nv*2):null,idx=nv>65535?new Uint32Array(ni):new Uint16Array(ni);let o0=0,oi=0;const parts=[];
-        L.forEach((o,li)=>{const g=o.geometry,P=g.attributes.position,N=g.attributes.normal,C=g.attributes.color,UV=g.attributes.uv,c=o.material.color,vc=o.material.vertexColors&&C,M=rel[li],e=M.elements,n=P.count;nm.getNormalMatrix(M);const flip=M.determinant()<0;parts.push({o:o0,n,name:o.material.name,img:SF&&o.material.map&&o.material.map.image?SURF.pixels(o.material.map.image):null});
+        L.forEach((o,li)=>{const g=o.geometry,P=g.attributes.position,N=g.attributes.normal,C=g.attributes.color,UV=g.attributes.uv,c=o.material.color,vc=o.material.vertexColors&&C,M=rel[li],e=M.elements,n=P.count;nm.getNormalMatrix(M);const flip=M.determinant()<0;parts.push({o:o0,n,name:o.material.name,glas:GLAS(o.material),img:SF&&o.material.map&&o.material.map.image?SURF.pixels(o.material.map.image):null});
           for(let i=0;i<n;i++){const j=o0+i,x=P.getX(i),y=P.getY(i),z=P.getZ(i);pos[j*3]=e[0]*x+e[4]*y+e[8]*z+e[12];pos[j*3+1]=e[1]*x+e[5]*y+e[9]*z+e[13];pos[j*3+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
             v3.set(N.getX(i),N.getY(i),N.getZ(i)).applyMatrix3(nm).normalize();nor[j*3]=v3.x;nor[j*3+1]=v3.y;nor[j*3+2]=v3.z;
             col[j*3]=c.r*(vc?C.getX(i):1);col[j*3+1]=c.g*(vc?C.getY(i):1);col[j*3+2]=c.b*(vc?C.getZ(i):1);if(uv){uv[j*2]=UV.getX(i);uv[j*2+1]=UV.getY(i)}}

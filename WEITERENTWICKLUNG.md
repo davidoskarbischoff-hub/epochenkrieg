@@ -42,4 +42,6 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [~] 33 Sprecher: Kampagne und Chronist auf Deutsch und Englisch mit eigener Stimme je Figur
 - [~] 34 Aussehen der Zeitalter: Strohdächer in Lagen mit ausgefransten Kanten, drei Hüttenarten in der Steinzeit. Danach die übrigen Zeitalter ansehen
 - [x] 35 Straßen: Jedes Gebäude ist jetzt mit dem Hauptlager verbunden. Trampelpfade in Stein- und Bronzezeit, Kies in der Eisenzeit, Kopfstein ab dem Mittelalter, Bogenpflaster mit Bordstein ab der Industriezeit; Vorplätze an den Gebäuden, im Winter geräumt. Schnee läuft nicht mehr an Burgmauern herunter
-- [~] 36 Leben in den Orten: Denkmäler, Brunnen, Karren, Laternen, Bänke, Marktstände passend zum Zeitalter
+- [x] 36 Leben in den Orten: Um die Gebäude stehen jetzt je Zeitalter passende Dinge (Löffel-Denkmal, beim Gegner die Gabel, Lagerfeuer, Brunnen, Marktstände, Karren, Wäscheleinen, Bänke, Vogelscheuchen, Litfaßsäule mit Plakaten). Nachts gehen Fackeln, Laternen und Fenster an, aus Schloten und Dachluken steigt Rauch. In jedem Ort versteckt sich ein Gartenzwerg, auf dem Meer schwimmt eine Badeente. Anklicken bringt einen Spruch von Ewald. Abschaltbar in den Einstellungen
+- [x] 37 Schiffe: lagen seit dem neuen Wasser auf dem Meeresboden, jetzt schwimmen sie mit eigenem Tiefgang und schaukeln. Die Galeone hat ihre Masten, Rahen, die Laterne und den Löwen am Bug zurück
+- [ ] 38 Fenstersprossen sind aus der Nähe (Ego-Ansicht) gebrochen, fällt nachts bei Licht auf

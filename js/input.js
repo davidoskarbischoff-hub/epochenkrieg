@@ -108,7 +108,7 @@ cv.addEventListener('pointerup',e=>{
 });
 function clickSelect(p,shift){
   const e=entityAt(0,0,p);const now=performance.now();CHR.poke(e);
-  if(!e){if(!shift)sel.clear();panelSig='';return}
+  if(!e){const k=DEKO.treffer(p);if(k)CHR.deko(k);if(!shift)sel.clear();panelSig='';return}
   if(e.team===0&&now-lastClick.t<350&&lastClick.id===e.id){
     sel.clear();G.ents.forEach(o=>{if(o.dead||o.team!==0||o.type!==e.type)return;const q=scr(o.x,o.y,0);if(q.x>=0&&q.x<=VW&&q.y>=0&&q.y<=VH)sel.add(o.id)});
   }else if(shift&&e.team===0&&e.kind==='unit'){if(sel.has(e.id))sel.delete(e.id);else{selection().forEach(o=>{if(o.kind!=='unit'||o.team!==0)sel.delete(o.id)});sel.add(e.id)}}

@@ -31,6 +31,7 @@ const SURF=(()=>{
   /* n = Materialname, c = [h,s,v], ny = mittlere Steigung (1 = liegend), ctx = 'bld'|'unit'|'human'|'animal'|'veh', ep = Zeitalter, thin = Balken? */
   function kind(n,c,ny,ctx,ep,thin,nv){const[h,s,v]=c;n=n||'';
     if(/^Main\b/.test(n)&&ctx==='bld'&&nv<300)return ID.linen; /* Banner und Fähnchen der Quaternius-Gebäude: Stoff statt Ziegel */
+    if(/^Stump/.test(n))return ID.wood; /* Baumstumpf-Scan */
     if(/^skin_team/.test(n))return ID.tuch; /* Hemd in Teamfarbe: Leinen mit Falten */
     if(/skin|hair|eye|brow|moust|nose|muzzle|face|bone|berry|fire|snow|glass|window|water|leaves|bark/i.test(n))return ID.skin;
     if(ctx==='animal')return /hoov|horn|tooth|claw/i.test(n)?ID.paint:ID.fur;
@@ -64,19 +65,19 @@ const SURF=(()=>{
       if(im&&UV){const w=im.w,h=im.h,u=((UV[i*2]%1)+1)%1,v=((UV[i*2+1]%1)+1)%1,o=(Math.min(h-1,(v*h)|0)*w+Math.min(w-1,(u*w)|0))*4,l=z=>Math.pow(z/255,2.2);tx=l(im.d[o]);ty=l(im.d[o+1]);tz=l(im.d[o+2])}
       b.c[0]+=C[i*3]*tx;b.c[1]+=C[i*3+1]*ty;b.c[2]+=C[i*3+2]*tz;for(let k=0;k<3;k++){const z=P[i*3+k];if(z<b.a[k])b.a[k]=z;if(z>b.a[k+3])b.a[k+3]=z}}
     for(const b of B.values()){const e=[0,1,2].map(k=>b.a[k+3]-b.a[k]),s=e.slice().sort((x,y)=>y-x),long=e.indexOf(s[0]),thin=s[1]<s[0]*.36;
-      b.l=kind(parts[b.p].name,hsv(b.c[0]/b.n,b.c[1]/b.n,b.c[2]/b.n),b.ny/b.n,ctx,ep,thin,parts[b.p].n);
+      b.l=parts[b.p].glas||kind(parts[b.p].name,hsv(b.c[0]/b.n,b.c[1]/b.n,b.c[2]/b.n),b.ny/b.n,ctx,ep,thin,parts[b.p].n);
       const roof=b.l===ID.tiles||b.l===ID.thatch||b.l===ID.shingle,wall=b.l===ID.planks&&e[1]>s[0]*.3&&s[2]<s[0]*.5;b.ax=roof?3:b.l===ID.wood||b.l===ID.planks?(wall?1:long):1;b.r=((b.i*7919)%97)/100}
     for(let i=0;i<nv;i++){const b=B.get(find(i));A[i*3]=b.l;A[i*3+1]=b.ax+b.r;A[i*3+2]=scale||0}
     g.setAttribute('aL',new THREE.BufferAttribute(A,3));return B}
   /* ---- Shader ---- */
-  const VH='\nattribute vec3 aL;varying vec3 vSp;varying vec3 vSn;varying float vSy;flat varying vec3 vSl;\n';
-  const VB='\nfloat sS=aL.z>0.0?aL.z:length(modelMatrix[0].xyz);vSp=position*sS;vSn=normal;vSl=aL;vSy=aL.z>0.0?-1.0:normalize(mat3(modelMatrix)*normal).y;\n';
+  const VH='\nattribute vec3 aL;varying vec3 vSp;varying vec3 vSn;varying float vSy;flat varying vec3 vSl;flat varying vec2 vSb;\n';
+  const VB='\nfloat sS=aL.z>0.0?aL.z:length(modelMatrix[0].xyz);vSp=position*sS;vSn=normal;vSl=aL;vSb=modelMatrix[3].xz;vSy=aL.z>0.0?-1.0:normalize(mat3(modelMatrix)*normal).y;\n';
   const FH=`
 uniform highp sampler2DArray uSA;uniform vec4 uSP[19];uniform vec4 uSQ[19];uniform vec4 uSN[19];uniform float uSnowR;uniform float uSOn;uniform float uWetS;
-float sOre=0.0;float sCam=0.0;float sFa=0.0;float sVn=0.0;varying vec3 vSp;varying vec3 vSn;varying float vSy;flat varying vec3 vSl;float sH=0.0;float sSn=0.0;int sL=0;
+float sOre=0.0;float sGl=0.0;float sCam=0.0;float sFa=0.0;float sVn=0.0;varying vec3 vSp;varying vec3 vSn;varying float vSy;flat varying vec3 vSl;flat varying vec2 vSb;float sH=0.0;float sSn=0.0;int sL=0;
 float sHash(vec3 p){p=fract(p*.3183099+.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float sNs(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);return mix(mix(mix(sHash(i),sHash(i+vec3(1,0,0)),f.x),mix(sHash(i+vec3(0,1,0)),sHash(i+vec3(1,1,0)),f.x),f.y),mix(mix(sHash(i+vec3(0,0,1)),sHash(i+vec3(1,0,1)),f.x),mix(sHash(i+vec3(0,1,1)),sHash(i+vec3(1,1,1)),f.x),f.y),f.z);}
-vec3 surfC(vec3 col){sL=int(vSl.x+.5);if(sL==21){sCam=1.0;sL=16;}if(sL==22){sFa=1.0;sL=9;}if(sL>18){sOre=float(sL-18);sL=13;}if(sL<=0||uSOn<.5)return col;{vec4 T=uSN[sL];col=mix(col,dot(col,vec3(.3,.55,.15))*T.rgb,T.a);}
+vec3 surfC(vec3 col){sL=int(vSl.x+.5);if(sL>=23){sGl=float(sL-22);sL=0;}if(sL==21){sCam=1.0;sL=16;}if(sL==22){sFa=1.0;sL=9;}if(sL>18){sOre=float(sL-18);sL=13;}if(sL<=0||uSOn<.5)return col;{vec4 T=uSN[sL];col=mix(col,dot(col,vec3(.3,.55,.15))*T.rgb,T.a);}
  vec3 p=vSp,n=normalize(vSn),an=abs(n);float ax=floor(vSl.y),rn=fract(vSl.y);
  if(sL<=16){vec4 S=uSP[sL];vec3 w=pow(an,vec3(6.0));w/=w.x+w.y+w.z;
   vec2 ux=ax==2.0?p.yz:p.zy,uz=ax==0.0?p.yx:p.xy,uy=ax==0.0||(ax==3.0&&an.x>an.z)?p.zx:p.xz;
@@ -113,7 +114,14 @@ vec3 surfN(vec3 nrm,vec3 vp){if(sL<=0||sL>16||uSOn<.5)return nrm;float h=sH*uSP[
       sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+FH).replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=surfC(diffuseColor.rgb);')
         .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nif(sL>0){roughnessFactor=clamp(uSP[sL].y*(1.08-.22*sH),.05,1.0);if(sOre>.5)roughnessFactor=mix(roughnessFactor,sOre>1.5?.26:.5,sVn);roughnessFactor=mix(roughnessFactor,.8,sSn);roughnessFactor=mix(roughnessFactor,.3,uWetS*.6*(1.0-sSn));}')
         .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nif(sL>0)metalnessFactor=(sOre>.5?sVn*(sOre>1.5?.85:.35):uSP[sL].z)*(1.0-sSn);')
-        .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=surfN(normal,-vViewPosition);')};
-    m.customProgramCacheKey=()=>'surf1';return m}
+        .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=surfN(normal,-vViewPosition);')
+        /* Fenster: bei Nacht geht in jedem zweiten bis dritten eine Lampe an, nacheinander und verschieden hell; Kirchenfenster (Glas 2) leuchten in ihren Farben */
+        .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+if(sGl>.5&&uNacht>.01){float r=fract(fract(vSl.y)*17.31+vSb.x*.173+vSb.y*.317),q=fract(r*31.7);float an=smoothstep(q*.55+.08,q*.55+.2,uNacht)*step(sGl>1.5?-1.0:.42,r);vec2 fu=vec2(.5);
+#ifdef USE_MAP
+fu=vMapUv;
+#endif
+float mi=1.0-.45*length((fu-vec2(.5,.62))*vec2(1.2,1.0));totalEmissiveRadiance+=(sGl>1.5?diffuseColor.rgb*vec3(2.6,2.0,1.4):mix(vec3(1.0,.36,.07),vec3(.95,.52,.18),q))*an*mi*(.6+.5*q);}`);LATE(sh)};
+    m.customProgramCacheKey=()=>'surf2';return m}
   function frame(){U.uWetS.value=typeof TER!=='undefined'&&TER.U.uWet?TER.U.uWet.value:0;U.uSnowR.value=typeof TER!=='undefined'?TER.U.uSnow.value:0}
   return{T,U,ID,load,attr,patch,solo,pixels,frame,kind,hsv}})();

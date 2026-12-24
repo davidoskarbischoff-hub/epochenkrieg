@@ -63,7 +63,6 @@ function partsStep(vis){
       if(e.kind==='bld'){const h=entH(e),r=e.r,hp=e.hp/e.maxHp;
         if(!e.built){if((e._d=(e._d||0)-dt)<=0){e._d=.35+R()*.3;addPart('dust',e.x+(R()-.5)*r*1.6,e.y+r*.4,2,(R()-.5)*14,(R()-.5)*6,8,1.1,5,'196,170,128')}continue}
         if(hp<.5){if(!R3.fire3/* 3D-Flammen übernehmen (r3Fire) */)if((e._f=(e._f||0)-dt)<=0){e._f=.06+hp*.12;const fx=(R()-.5)*r*1.4;addPart('fire',e.x+fx,e.y,R()*h*.5,(R()-.5)*8,0,26+R()*24,.55+R()*.35,5+R()*5,'');if(R()<.4)addPart('smoke',e.x+fx,e.y,h*.6,6+R()*8,0,18+R()*10,1.8,6,'40,38,36')}}
-        else if(e.type==='house'&&G.epoch[e.team]>=1||(e.type==='hq'&&G.epoch[e.team]<=1)){if((e._sm=(e._sm||0)-dt)<=0){e._sm=.55+R()*.5;addPart('smoke',e.x+(e.type==='house'?r*.3:0),e.y-r*.3,h*(e.type==='house'?.95:.9),5,0,16,2.6,5,'170,168,164')}}
       }else if(e.kind==='unit'||e.kind==='animal'){const d=e.kind==='unit'?UNITS[e.type]:ANIMALS[e.type],mv=T-(e.mvT||-9)<.2;
         if(mv){if((e._d=(e._d||0)-dt)<=0){e._d=.16+R()*.08;if(d.naval){if(!R3.fire3)addPart('foam',e.x-Math.cos(e.fa)*e.r,e.y-Math.sin(e.fa)*e.r,0,0,0,0,.9,e.r*.5,'235,250,250')}else if(terrAt(e.x,e.y)===2)addPart('dust',e.x+(R()-.5)*4,e.y+1,1,(R()-.5)*8,-2,6,.8,d.siege||/^(knight|hbow|kosak|kurass|kamel)$/.test(e.type)?5:2.4,TER_DUST())}}
         if(e.swing&&e.swing!==e._ps){e._ps=e.swing;if(T-e.swing<.12&&e.state==='attack'&&!d.ranged)for(let i=0;i<5;i++)addPart('spark',e.x+Math.cos(e.fa)*e.r*1.7,e.y+Math.sin(e.fa)*e.r*1.7,10+R()*8,(R()-.5)*60+Math.cos(e.fa)*30,(R()-.5)*30,40+R()*50,.3+R()*.2,1.6,'255,226,140')}
@@ -158,8 +157,8 @@ function draw(){
   for(const p of G.proj){
     /* Ego-Turm: eigener Freischuss als lange helle Spur, die aus Augenhöhe zum Zielpunkt abfällt (sonst nur ein 7-px-Strich in 1,6 Höhe = von hinten unsichtbar) */
     const egT=EGO.on&&EGO.e&&p.free&&p.src===EGO.e.id,sb=egT?G.byId.get(p.src):null;
-    if(sb){const t0=Math.hypot(p.tx-sb.x,p.ty-sb.y)||1,S=R3.S,ea=Math.max(0,hAt(sb.x,sb.y))+EGO.eye-.5,ta=hAt(p.tx,p.ty)+.3,L=34,cx=Math.cos(p.a),cy=Math.sin(p.a);
-      const zAt=(x,y)=>{const f=Math.max(0,Math.min(1,Math.hypot(x-sb.x,y-sb.y)/t0));return Math.max(4,(ea*(1-f)+ta*f-hAt(x,y))*S)};/* Höhe über Grund: gerade Linie vom Auge zum Zielpunkt */
+    if(sb){const t0=Math.hypot(p.tx-sb.x,p.ty-sb.y)||1,S=R3.S,ea=Math.max(0,hAt(sb.x,sb.y))+EGO.eye-.5,ta=hW(p.tx,p.ty)+.3,L=34,cx=Math.cos(p.a),cy=Math.sin(p.a);
+      const zAt=(x,y)=>{const f=Math.max(0,Math.min(1,Math.hypot(x-sb.x,y-sb.y)/t0));return Math.max(4,(ea*(1-f)+ta*f-hW(x,y))*S)};/* Höhe über Grund: gerade Linie vom Auge zum Zielpunkt */
       const q=scr(p.x,p.y,zAt(p.x,p.y));if(!q.front)continue;const a=scr(p.x-cx*L,p.y-cy*L,zAt(p.x-cx*L,p.y-cy*L));
       ctx.lineCap='round';ctx.strokeStyle='rgba(30,22,14,.85)';ctx.lineWidth=4.2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(q.x,q.y);ctx.stroke();
       ctx.strokeStyle='#fff0c0';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.lineCap='butt';continue}
