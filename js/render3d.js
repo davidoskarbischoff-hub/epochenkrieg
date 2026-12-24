@@ -775,6 +775,7 @@ function r3Impact3(q){const R=Math.random,x=q.x,y=q.y,w=terrAt(x,y)<2;
   const n=q.pw?1:.6;if(q.pw)for(let i=0;i<9;i++){const a=R()*6.283,v=18+R()*50;addPart('spark',x,y,5,Math.cos(a)*v,Math.sin(a)*v,20+R()*60,.25+R()*.3,1.8,'255,196,96')}
   for(let i=0;i<14*n;i++){const a=R()*6.283,v=14+R()*40;addPart('chip',x,y,3,Math.cos(a)*v,Math.sin(a)*v,50+R()*75,1,2,R()<.5?'92,74,52':'120,104,80');PARTS[PARTS.length-1].big=1.4+R()*2}
   for(let i=0;i<13*n;i++){const a=R()*6.283,v=6+R()*22;addPart('dust',x,y,3+R()*6,Math.cos(a)*v,Math.sin(a)*v,18+R()*26,1.3+R()*.9,10+R()*7,q.pw?'104,92,78':'150,132,106')}
+  TER.crater(x+(R()-.5)*14,y+(R()-.5)*14,(q.pw?11+R()*7:7+R()*2),q.pw);
   if(OPT.shake!==false)RUIN.beben=Math.min(1,RUIN.beben+Math.max(0,1-Math.hypot(x-cam.x,y-cam.y)/420)*(q.pw?.16:.07))}
 function r3Proj(){
   if(!R3.ok){R3.proj3=false;return}const P=r3.proj||(r3ProjInit(),r3.proj),Sc=R3.S,on=!!(G&&G.proj)&&!R3.saverOn;R3.proj3=on;

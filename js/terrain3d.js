@@ -18,7 +18,7 @@ const TER=(()=>{
     T.wait=Promise.all([one('images/boden/farbe.jpg',T.alb),one('images/boden/relief.jpg',T.nrm)]).then(()=>{T.ready=true}).catch(e=>console.warn('Bodentexturen',e))}
   const dtex=(d,w,h,f)=>{const t=new THREE.DataTexture(d,w,h,f||THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.LinearFilter;t.unpackAlignment=1;t.needsUpdate=true;return t};
   const lin=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
-  const U={uAlb:{value:null},uNrm:{value:null},uMac:{value:null},uQ:{value:1},uCtl:{value:null},uSho:{value:null},uWear:{value:null},uFow:{value:null},uBor:{value:null},uSz:{value:null},uTint:{value:[]},uMix:{value:[]},uMean:{value:MEAN.map(m=>new THREE.Vector3(...m))},
+  const U={uAlb:{value:null},uNrm:{value:null},uMac:{value:null},uQ:{value:1},uCtl:{value:null},uSho:{value:null},uWear:{value:null},uScar:{value:null},uFow:{value:null},uBor:{value:null},uSz:{value:null},uTint:{value:[]},uMix:{value:[]},uMean:{value:MEAN.map(m=>new THREE.Vector3(...m))},
     uSnow:{value:0},uSn:{value:null},uDry:{value:0},uWet:{value:0},uT0:{value:null},uT1:{value:null},uBk:{value:1},uOre:{value:0}};
   /* ---------- Trampelpfade: 10-px-Raster 0..1, wächst unter laufenden Einheiten und um Gebäude, verblasst über Minuten. Rein optisch, je Rechner für sich. ---------- */
   const WC=10;let ww=0,wh=0,wear=null,wearB=null,wG=null,wt=0,wrow=0;
@@ -30,15 +30,35 @@ const TER=(()=>{
   const unpackWear=a=>{pendW=a;wG=null};
   function ring(e,k){if(e.type==='farm'||e.type==='wall'||e.type==='harbor')return;const rr=e.r*1.75+8,x0=Math.max(0,((e.x-rr)/WC)|0),x1=Math.min(ww-1,((e.x+rr)/WC)|0),y0=Math.max(0,((e.y-rr)/WC)|0),y1=Math.min(wh-1,((e.y+rr)/WC)|0);
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const d=Math.hypot((x+.5)*WC-e.x,(y+.5)*WC-e.y),v=k*(1-ss((d-e.r*.8)/(rr-e.r*.8)));const i=y*ww+x;if(v>wear[i])wear[i]=v}}
-  function tick(dt){if(!G||!wear)return;if(wG!==G)wearInit();if(G.paused||G.netPause)dt=0;wt-=dt;
+  function tick(dt){if(!G||!wear)return;if(wG!==G)wearInit();if(sG!==G)scarInit();if(G.paused||G.netPause)dt=0;wt-=dt;
     if(wt<=0&&dt>0){wt=.35;const sp=Math.min(5,G.speed||1);
-      for(const e of G.ents){if(e.dead||e.inm||e.inb)continue;if(e.kind==='unit'){const d=UNITS[e.type];if(d.naval||d.air||G.t-(e.mvT||-9)>.3)continue;const fx=e.x/WC-.5,fy=e.y/WC-.5,ix=fx|0,iy=fy|0,a=(d.siege||d.cls==='cav'?.05:.026)*Math.sqrt(sp);
+      for(const e of G.ents){if(e.dead||e.inm||e.inb)continue;if(e.kind==='unit'){const d=UNITS[e.type];if(d.naval||d.air)continue;if(d.siege&&d.r>=10&&shown(e))track(e);if(G.t-(e.mvT||-9)>.3)continue;const fx=e.x/WC-.5,fy=e.y/WC-.5,ix=fx|0,iy=fy|0,a=(d.siege||d.cls==='cav'?.05:.026)*Math.sqrt(sp);
           for(const[ox,oy]of[[0,0],[1,0],[0,1],[1,1]]){const x=ix+ox,y=iy+oy;if(x<0||y<0||x>=ww||y>=wh)continue;const k=(1-Math.abs(fx-x))*(1-Math.abs(fy-y)),i=y*ww+x;if(k>0)wear[i]=Math.min(1,wear[i]+a*k*(1-wear[i]*.7))}}
         else if(e.kind==='bld'&&(e.built||e.prog>.2)&&!shown_(e))ring(e,.75)}
-      const dec=Math.pow(.9992,sp);for(let i=0;i<wear.length;i++)if(wear[i]>0){wear[i]*=dec;wearB[i]=wear[i]*255}else wearB[i]=0;
+      scarFade(sp);const dec=Math.pow(.9992,sp);for(let i=0;i<wear.length;i++)if(wear[i]>0){wear[i]*=dec;wearB[i]=wear[i]*255}else wearB[i]=0;
       U.uWear.value.needsUpdate=true}}
   const shown_=e=>typeof shown==='function'&&!shown(e);
   const wearAt=(x,y)=>wear?wear[Math.min(wh-1,(y/WC)|0)*ww+Math.min(ww-1,(x/WC)|0)]:0;
+  /* ---------- Kampfspuren: feines Raster (4 Punkte je Welteinheit), R = Tiefe (128 = eben, darunter Trichter, darüber Wall), G = aufgerissene Erde 0..1. Trichter nach Einschlägen, Kettenspuren und Radspuren schwerer Fahrzeuge.
+     Es werden nur kleine Ausschnitte auf die Grafikkarte geladen; Fahrspuren verblassen in Minuten, Trichter bleiben lange. Rein optisch, je Rechner für sich, nicht im Spielstand (dort bleibt nur der kahle Boden). ---------- */
+  const SK=4/10;let sw=0,sh=0,scar=null,srow=null,sG=null,sy=0;
+  function scarInit(){sw=Math.ceil(W*SK);sh=Math.ceil(H*SK);if(!scar||scar.length!==sw*sh*2){scar=new Uint8Array(sw*sh*2);srow=new Uint8Array(sh)}for(let i=0;i<scar.length;i+=2){scar[i]=128;scar[i+1]=0}srow.fill(0);sG=G;if(U.uScar.value)U.uScar.value.dispose();U.uScar.value=dtex(scar,sw,sh,THREE.RGFormat)}
+  function scarUp(x0,y0,x1,y1){const rd=r3.rd;if(!rd||!rd.copyTextureToTexture)return;const w=x1-x0+1,h=y1-y0+1,d=new Uint8Array(w*h*2);for(let y=0;y<h;y++)d.set(scar.subarray(((y0+y)*sw+x0)*2,((y0+y)*sw+x1+1)*2),y*w*2);
+    const t=new THREE.DataTexture(d,w,h,THREE.RGFormat);t.unpackAlignment=1;rd.copyTextureToTexture(new THREE.Vector2(x0,y0),t,U.uScar.value)}
+  const boxS=(x,y,q)=>[Math.max(0,((x-q)*SK)|0),Math.max(0,((y-q)*SK)|0),Math.min(sw-1,((x+q)*SK)|0),Math.min(sh-1,((y+q)*SK)|0)];
+  /* Trichter: x,y und r in Spielpixeln, burn = Pulver (schwarzer Grund) */
+  function crater(x,y,r,burn){if(!scar||sG!==G||terrAt(x,y)!==2)return;for(const e of G.ents)if(e.kind==='bld'&&!e.dead&&Math.hypot(e.x-x,e.y-y)<e.r+r*.5)return;
+    const q=r*1.7,[x0,y0,x1,y1]=boxS(x,y,q),a0=Math.random()*6.28;if(x1<x0||y1<y0)return;
+    for(let Y=y0;Y<=y1;Y++){srow[Y]=1;for(let X=x0;X<=x1;X++){const dx=(X+.5)/SK-x,dy=(Y+.5)/SK-y,w=Math.atan2(dy,dx),d=Math.hypot(dx,dy)/r/(1+.1*Math.sin(w*3+a0)+.07*Math.sin(w*5+a0*2));if(d>1.65)continue;const i=(Y*sw+X)*2;
+      const h=d<1?-1+d*d*1.35:.35*(1-ss((d-1)/.6)),g=(1-ss((d-.95)/.7))*(burn?1:.62);scar[i]=Math.max(20,Math.min(235,(scar[i]-128)*(d<1.1?.35:1)+128+h*(burn?95:60)));scar[i+1]=Math.max(scar[i+1],g*250)}}
+    scarUp(x0,y0,x1,y1);const c0=Math.max(0,((x-r)/WC)|0),c1=Math.min(ww-1,((x+r)/WC)|0),r0=Math.max(0,((y-r)/WC)|0),r1=Math.min(wh-1,((y+r)/WC)|0);for(let Y=r0;Y<=r1;Y++)for(let X=c0;X<=c1;X++)wear[Y*ww+X]=Math.max(wear[Y*ww+X],.8)}
+  const KETTE=/^(tank|mark1|renault|carro)$/;
+  function track(e){const px=e._kx,py=e._ky;if(px==null||Math.hypot(e.x-px,e.y-py)>60){e._kx=e.x;e._ky=e.y;return}const L=Math.hypot(e.x-px,e.y-py);if(L<4)return;e._kx=e.x;e._ky=e.y;if(terrAt(e.x,e.y)!==2)return;
+    const k=KETTE.test(e.type),nx=-(e.y-py)/L,ny=(e.x-px)/L,g=k?e.r*.42:e.r*.5,b=k?2.1:1.1,v=k?120:80,[x0,y0,x1,y1]=[Math.min(px,e.x),Math.min(py,e.y),Math.max(px,e.x),Math.max(py,e.y)].map((q,i)=>i<2?Math.max(0,((q-g-b-3)*SK)|0):Math.min((i===2?sw:sh)-1,((q+g+b+3)*SK)|0));
+    for(let Y=y0;Y<=y1;Y++){srow[Y]=1;for(let X=x0;X<=x1;X++){const qx=(X+.5)/SK-px,qy=(Y+.5)/SK-py,t=(qx*ny-qy*nx)/L;if(t<-.05||t>1.05)continue;const s=Math.abs(Math.abs(qx*nx+qy*ny)-g),m=1-ss((s-b*.4)/(b+.6));if(m<=0)continue;const i=(Y*sw+X)*2;if(scar[i+1]<v*m)scar[i+1]=v*m;if(scar[i]>=108)scar[i]=Math.min(scar[i],128-m*(k?20:12))}}
+    scarUp(x0,y0,x1,y1)}
+  /* ein Streifen je Takt verblasst (ganzes Bild in rund 14 s) */
+  function scarFade(sp){const y0=sy,y1=Math.min(sh-1,sy+31);sy=y1+1>=sh?0:y1+1;let on=0;for(let y=y0;y<=y1;y++)on|=srow[y];if(!on)return;for(let y=y0;y<=y1;y++){if(!srow[y])continue;let u=0;for(let i=y*sw*2,n=i+sw*2;i<n;i+=2){const g=scar[i+1];if(!g)continue;const h=Math.max(0,g-(g>130?1:4)*sp);scar[i+1]=h;if(h)u=1;else scar[i]=128}srow[y]=u}scarUp(0,y0,sw-1,y1)}
   /* ---------- Gebiet: Abstandsfeld beider Seiten (1 = Grenze) ---------- */
   let bd=null;
   function border(){if(!terrK)return;const n=FW*FH;if(!bd||bd.length!==n*2){bd=new Uint8Array(n*2);if(U.uBor.value)U.uBor.value.dispose();U.uBor.value=dtex(bd,FW,FH,THREE.RGFormat)}
@@ -66,7 +86,7 @@ const TER=(()=>{
   const VN='float th21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float tvn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(th21(i),th21(i+vec2(1,0)),f.x),mix(th21(i+vec2(0,1)),th21(i+vec2(1,1)),f.x),f.y);}';
   const HEAD='varying vec3 vWp;varying vec3 vWn;varying float vAo;';
   const FRAG=`
-uniform highp sampler2DArray uAlb;uniform highp sampler2DArray uNrm;uniform sampler2D uMac;uniform float uQ;uniform sampler2D uCtl;uniform sampler2D uSho;uniform sampler2D uWear;uniform sampler2D uFow;uniform sampler2D uBor;
+uniform highp sampler2DArray uAlb;uniform highp sampler2DArray uNrm;uniform sampler2D uMac;uniform float uQ;uniform sampler2D uCtl;uniform sampler2D uSho;uniform sampler2D uWear;uniform sampler2D uScar;uniform sampler2D uFow;uniform sampler2D uBor;
 uniform vec2 uSz;uniform vec3 uTint[9];uniform float uMix[9];uniform vec3 uMean[9];uniform float uSnow;uniform vec2 uSn;uniform float uDry;uniform float uWet;uniform vec3 uT0;uniform vec3 uT1;uniform float uBk;uniform float uOre;uniform float uCT;uniform float uCK;
 ${VN}
 const float SC[9]=float[9](.15,.1,.11,.11,.055,.1,.06,.12,.095);
@@ -105,10 +125,14 @@ vec3 ground(vec3 wp,vec3 wn){
   col+=a/uMean[i]*tint*b;nx+=(q.rg*2.0-1.0)*b*(i==6?.5:i==4?1.5:1.0);ro+=b*(i==6?.7:i==4?.86:i==5?.92:.97);hh+=q.b*b;tot+=b;}
  col/=tot;nx/=tot;ro/=tot;hh/=tot;
  col*=.72+.42*hh;col*=.9+.2*nf;
+/* Kampfspuren: aufgerissene Erde, Trichter mit Wall, verbrannter Grund */
+ vec2 dSc=vec2(0.0);{vec2 u2=uv+(vec2(tvn(p*2.6),tvn(p*2.6+31.0))-.5)*.3/uSz+(vec2(tvn(p*9.0),tvn(p*9.0+17.0))-.5)*.16/uSz,s0=texture(uScar,u2).rg;if(s0.g>.01){vec2 e=vec2(.25)/uSz;float k=smoothstep(.03,.4,s0.g)*(1.0-sea)*(1.0-rk*.6),n5=tvn(p*5.0);
+  dSc=vec2(texture(uScar,u2+vec2(e.x,0.0)).r-texture(uScar,u2-vec2(e.x,0.0)).r,texture(uScar,u2+vec2(0.0,e.y)).r-texture(uScar,u2-vec2(0.0,e.y)).r)*k*3.6;
+  vec3 ed=mix(uMean[2],uTint[2],uMix[2])*(.35+.8*hh)*(.62+.3*n5)*(1.0+1.1*max(0.0,s0.r-.5));col=mix(col,ed,k*.82);float dp=max(0.0,.5-s0.r);col*=1.0-dp*1.1*k;col=mix(col,vec3(.018,.016,.014),smoothstep(.62,.98,s0.g+(n5-.5)*.2)*smoothstep(.04,.3,dp)*.8);ro=mix(ro,.98,k);}}
  /* nasser Saum am Ufer und Regen: dunkler und glänzender */
  float wet=max(smoothstep(.16,-.2,wp.y+(n3-.5)*.1)*sho,uWet*(.45+.55*smoothstep(.6,.35,hh)));col*=1.0-.34*wet;ro=mix(ro,.38,wet*.8);
  if(uCK>0.0){vec2 cp=p*0.0032+vec2(uCT*0.0022,uCT*0.0009);float cs=smoothstep(0.47,0.6,tvn(cp)*0.7+tvn(cp*2.3+7.0)*0.3);col*=1.0-uCK*cs*vec3(0.5,0.45,0.35);}
- tN=normalize(wn+vec3(nx.x,0.0,-nx.y)*.85);tRough=ro;return col*vAo;}
+ tN=normalize(wn+vec3(nx.x,0.0,-nx.y)*.85-vec3(dSc.x,0.0,dSc.y));tRough=ro;return col*vAo;}
 vec3 overlay(vec3 col,vec3 wp){vec2 uv=wp.xz/uSz;
  float f=soft4(uFow,uv,vec2(2.0)/uSz).a;float lu=dot(col,vec3(.3,.55,.15));col=mix(col,vec3(lu)*vec3(.5,.58,.72)*.62,clamp(f*1.4,0.0,.93));
  vec2 e=vec2(2.0)/uSz;vec4 k=soft4(uBor,uv,e)*1.6,kx=soft4(uBor,uv+vec2(e.x,0.0),e)*1.6-soft4(uBor,uv-vec2(e.x,0.0),e)*1.6,ky=soft4(uBor,uv+vec2(0.0,e.y),e)*1.6-soft4(uBor,uv-vec2(0.0,e.y),e)*1.6;
@@ -123,7 +147,7 @@ vec3 overlay(vec3 col,vec3 wp){vec2 uv=wp.xz/uSz;
       sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+HEAD+FRAG).replace('#include <map_fragment>','diffuseColor.rgb=ground(vWp,normalize(vWn));')
         .replace('#include <roughnessmap_fragment>','float roughnessFactor=tRough;').replace('#include <normal_fragment_maps>','normal=normalize((viewMatrix*vec4(tN,0.0)).xyz);')
         .replace('#include <opaque_fragment>','#include <opaque_fragment>\ngl_FragColor.rgb=overlay(gl_FragColor.rgb,vWp);')};
-    m.customProgramCacheKey=()=>'ter1';return m}
+    m.customProgramCacheKey=()=>'ter2';return m}
   /* Werte für die laufende Karte setzen (einmal je Partie, aus r3Map) */
   function setup(SX,SZ,lg,my){
     if(!T.alb)load();U.uAlb.value=T.alb;U.uNrm.value=T.nrm;U.uSz.value=new THREE.Vector2(SX,SZ);
@@ -131,12 +155,12 @@ vec3 overlay(vec3 col,vec3 wp){vec2 uv=wp.xz/uSz;
     U.uTint.value=[one(.64,.86,.55),one(.86,.98,.72),v(s2(P.earth),1.05),v(mixC(s2(P.earth),P.grass,.45),.62),v(P.rock,.85),v(P.sand,.78),one(.86,.9,.97),v(mixC(P.rock,P.sand,.25),.66),v(P.grass,.78)];
     U.uMix.value=[.8,.8,.6,.7,.7,.72,1,.8,.75];
     U.uSnow.value=P.snow||0;U.uSn.value=my>2.2&&R3.pk>0?new THREE.Vector2(my*.44/R3.pk,my*.6/R3.pk):new THREE.Vector2(98,99);U.uDry.value=R3.dry?1:0;
-    macroInit();const c=control(lg);wearInit();if(fowT)fowT.dispose();fowT=U.uFow.value=new THREE.CanvasTexture(fogCv);fowT.flipY=false;fowT.generateMipmaps=false;fowT.minFilter=THREE.LinearFilter;border();return c}
+    macroInit();const c=control(lg);wearInit();scarInit();if(fowT)fowT.dispose();fowT=U.uFow.value=new THREE.CanvasTexture(fogCv);fowT.flipY=false;fowT.generateMipmaps=false;fowT.minFilter=THREE.LinearFilter;border();return c}
   /* Mulden und Bergfüsse dunkler, Kuppen heller (aus der Krümmung des Höhenfelds) */
   function ao(a,NX,NZ){const o=new Float32Array(NX*NZ),at=(i,j)=>a[Math.max(0,Math.min(NZ-1,j))*NX+Math.max(0,Math.min(NX-1,i))];for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const h=at(i,j);let s=0;for(const r of[2,5])for(let k=0;k<8;k++){const c=k*.785;s+=Math.max(-.6,Math.min(1.2,(at(i+Math.round(Math.cos(c)*r),j+Math.round(Math.sin(c)*r))-h)/r))}o[j*NX+i]=Math.max(.5,Math.min(1.12,1-s/16*.95))}return o}
   let fowT=null,blank=null;
   function frame(dt){U.uQ.value=gfxQ>0?1:0;fowT.needsUpdate=true;if(!blank){blank=new THREE.DataTexture(new Uint8Array(4),1,1);blank.needsUpdate=true}U.uFow.value=typeof ROOM!=='undefined'&&ROOM.wide()?blank:fowT;/* Menü/Anflug: ganze Karte ohne Kriegsnebel */U.uWet.value=(R3.rain||0);U.uOre.value=NODES&&nodeEpochOk({type:'stone'},0)?1:0;U.uT0.value=(U.uT0.value||new THREE.Color()).set(TC[0]);U.uT1.value=(U.uT1.value||new THREE.Color()).set(TC[1]);U.uBk.value=EGO.on||(typeof ROOM!=='undefined'&&ROOM.wide())?0:1;tick(dt)}
-  return{T,U,material,beach:()=>BE=beach(),setup,ao,frame,border,wearAt,macro,get wear(){return wear},packWear,unpackWear,wearBytes:()=>wearB}})();
+  return{T,U,material,beach:()=>BE=beach(),setup,ao,frame,border,wearAt,crater,track,macro,get wear(){return wear},packWear,unpackWear,wearBytes:()=>wearB}})();
 /* Kriegsnebel auch auf Pflanzen und Felsen (Instanzen): dieselbe Entsättigung wie im Boden, eine Abfrage je Eckpunkt am Fusspunkt. Vorher leuchteten Gras und Bäume grün auf grauem Boden */
 function NEB(s){s.uniforms.uFow=TER.U.uFow;s.uniforms.uSz=TER.U.uSz;
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform sampler2D uFow;uniform vec2 uSz;varying float vNeb;').replace('#include <begin_vertex>',`#include <begin_vertex>

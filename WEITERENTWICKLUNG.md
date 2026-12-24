@@ -22,4 +22,8 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [ ] 15 Füße am Hang
 - [x] 16 Uniformen und Hemden in Teamfarbe haben Falten und Gewebe statt einer glatten, knalligen Fläche
 - [x] 17 Soldat der Industriezeit: Käppi, dunkle Jacke in Teamfarbe, graue Hose statt Tropenhelm und Hellblau. Tornister und Riemen sind offen (es fehlt ein passendes Modell)
-- [ ] 18 Weltkriegszeit: leere Kampffläche beleben (Krater nach Einschlägen, Kettenspuren)
+- [x] 18 Weltkriegszeit: Granattrichter nach Einschlägen (Mulde, Wall, verbrannter Grund), Ketten- und Radspuren schwerer Fahrzeuge
+- [ ] 19 Startbildschirm, Hauptmenü und Ladeablauf komplett neu, aufwendiger (Wunsch David 24.12.)
+- [ ] 20 Spielanzeige (HUD) komplett neu, weg vom Indie-Look (Wunsch David 24.12.)
+- [ ] 21 Geschichte mit Humor und Markenzeichen: Kampagne „Der Löffelkrieg“ und ein Chronist, der die Partie kommentiert (Wunsch David 24.12.)
+- [ ] 22 Einschätzung Engine-Wechsel festhalten (Wunsch David 24.12.)
