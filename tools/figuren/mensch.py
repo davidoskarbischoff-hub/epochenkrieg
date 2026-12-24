@@ -341,8 +341,17 @@ def packen(sizes,N):
         if w>N or y+hh>N:return None
         P[i]=(x,y);x+=w;h=max(h,hh)
     return P
+def augen(v,k,off):
+    X=(v+off)*k;l,r=X[base()['G']['joint-l-eye']].mean(0),X[base()['G']['joint-r-eye']].mean(0);return (l+r)/2,abs(l[0]-r[0])/.06
+def gesicht(v,k,off,form):
+    """Gesicht umformen: Liste (x,y,z,Radius,dx,dy,dz) in Metern, gemessen ab der Mitte zwischen den Augen; x!=0 wirkt gespiegelt auf beiden Seiten"""
+    X=(v+off)*k;o,e=augen(v,k,off);D=np.zeros_like(X)
+    for x,y,z,r,dx,dy,dz in form:
+        for q in((1,-1) if x else (1,)):
+            c=o+np.array([x*q,y,z])*e;w=np.exp(-((X-c)**2).sum(1)/(2*(r*e)**2));D+=w[:,None]*np.array([dx*q,dy,dz])*e
+    return (X+D)/k-off
 def bau(spec,N=1024):
-    B=base();v=koerper(spec['ziele']);p,R,k,off=skelett(v,spec.get('h',1.80));parts=[];dele=set();cl=[]
+    B=base();v=koerper(spec['ziele']);p,R,k,off=skelett(v,spec.get('h',1.80));v=gesicht(v,k,off,spec['form']) if spec.get('form') else v;parts=[];dele=set();cl=[]
     for q in spec['teile']:
         c=Clo(Q+'/a/'+q['f']) if isinstance(q,dict) else Clo(Q+'/a/'+q);q=q if isinstance(q,dict) else {'f':q};cl.append((q,c))
         if not q.get('nodel') and not q.get('weste'):
@@ -351,7 +360,7 @@ def bau(spec,N=1024):
     for q,c in cl:
         if q.get('rock') and not q.get('weste'):
             Yc=((c.fit(v)+off)*k)[:,1];saum=max(Yc.min(),q.get('ab',0));Yp=((bd.fit(v)+off)*k)[:,1];wb=bd.weights(B['W']);arm=wb[:,[i for i,b in enumerate(BONES) if re.match('Shoulder|UpperArm|LowerArm|Wrist|Index|Middle|Ring|Pinky|Thumb',b)]].sum(1);weg|=(Yp>saum+.07)&(Yp<min(p['Hips'][1]+.05,q.get('bis',9)-.05))&(arm<.05)
-    sk=spec['haut'];cl.insert(0,({'f':'haut','mat':glob.glob(Q+'/a/skins/'+sk+'/*.mhmat')[0],'px':spec.get('hautpx',1.),'gain':spec.get('hautgain')},bd))
+    sk=spec['haut'];cl.insert(0,({**({'ab':spec['hautab']} if 'hautab' in spec else {}),'f':'haut','mat':glob.glob(Q+'/a/skins/'+sk+'/*.mhmat')[0],'px':spec.get('hautpx',1.),'gain':spec.get('hautgain')},bd))
     V=[];Nn=[];U=[];W=[];Fa=[];M=[];rects=[];imgs=[];src=[];nv=0;WB=B['W']
     sch=0
     for q,c in cl:
@@ -427,7 +436,7 @@ def schreiben(m,f,q=82):
     pr=[]
     for pi,(mi,gew) in enumerate(m['teile']):
         F=m['F'][m['M']==pi]
-        if len(F):pr.append({'extras':{'gew':gew},'attributes':att,'indices':w.acc(F.reshape(-1).astype(np.uint16 if len(m['V'])<65536 else np.uint32),'SCALAR',34963),'material':mi})
+        if len(F):pr.append({'extras':{'gew':gew,**({'teil':m['namen'][pi]} if 'namen' in m else {})},'attributes':att,'indices':w.acc(F.reshape(-1).astype(np.uint16 if len(m['V'])<65536 else np.uint32),'SCALAR',34963),'material':mi})
     ib=[]
     for b in BONES:M=np.eye(4);M[:3,:3]=m['R'][b];M[:3,3]=m['p'][b];ib.append(np.linalg.inv(M).T)
     b=io.BytesIO();al=(m['tex'][...,3]<200).mean()>.002;Image.fromarray(m['tex'] if al else m['tex'][...,:3]).save(b,'WEBP',quality=q,method=6)

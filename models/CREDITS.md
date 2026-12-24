@@ -121,6 +121,7 @@ Poly Haven (polyhaven.com), alle CC0: cannon_01, bolt_action_rifle_7_62 (Gewehr;
 Code: `js/vendor/meshopt-simplifier.js` = meshoptimizer 1.3.0 von Arseny Kapoulkine (MIT-Lizenz).
 
 ## Startbildschirm, Porträts und Schriften (24.12.2026)
+- Haare, Bärte und Brauen der Porträts sind im eigenen Werkzeug gewachsen (`tools/figuren/haar.js`), keine fremden Vorlagen.
 - `images/start/`: Szenen aus dem eigenen Spiel (Werkzeug `tools/titel/buehne/`), Himmel aus Poly Haven (CC0): belfast_sunset_puresky, the_sky_is_on_fire.
 - `images/figuren/`: Ewald, Oda, Grimbart, Ulf, Bolle, Tante Hilde und Meister Quirl, gebaut mit `tools/figuren/portraits.py` und `portraits.js` aus MakeHuman (CC0) und der oben genannten Kleidung (CC0/CC-BY).
 - `fonts/`: Cinzel (Natanael Gama), Alegreya und Alegreya Sans (Juan Pablo del Peral, Huerta Tipográfica), alle SIL Open Font License 1.1, Lizenztexte liegen im Ordner.

@@ -421,3 +421,4 @@ Wie bei „Toy Soldiers": Das Spiel ist ein Brettspiel mit Figuren, da passt der
 - [x] Echte Modelle für Feldkanone, Graben und Bohrturm
 - [x] Alle Gebäude von der Steinzeit bis zur Weltkriegszeit aus echten Foto-Scans zusammengesetzt
 - [x] Panzer mit Tarnanstrich, Rückstoß, Bauernhöfe je Zeitalter, Förderturm, Falten in der Kleidung
+- [x] Städte mit Abwechslung: drei Haustypen je Zeitalter ab der Bronzezeit; neue Porträts der Kampagne; Schnee auf Dächern

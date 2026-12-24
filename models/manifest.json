@@ -3807,39 +3807,109 @@
   ],
   "house": [
    {
-    "file": "neu/House-RSwoYSLblu.glb",
+    "file": "poly/fachwerk1.glb",
     "epochs": [
      3
     ],
-    "fit": 1
+    "fit": 0.9,
+    "variants": [
+     {
+      "file": "poly/fachwerk1.glb",
+      "fit": 0.9
+     },
+     {
+      "file": "poly/fachwerk2.glb",
+      "fit": 1.08
+     },
+     {
+      "file": "poly/fachwerk3.glb",
+      "fit": 0.9
+     }
+    ]
    },
    {
     "file": "poly/haus5.glb",
     "epochs": [
      5
     ],
-    "fit": 0.85
+    "fit": 0.85,
+    "variants": [
+     {
+      "file": "poly/haus5.glb",
+      "fit": 0.85
+     },
+     {
+      "file": "poly/haus5b.glb",
+      "fit": 0.85
+     },
+     {
+      "file": "poly/haus5c.glb",
+      "fit": 1.05
+     }
+    ]
    },
    {
     "file": "poly/haus6.glb",
     "epochs": [
      6
     ],
-    "fit": 1
+    "fit": 0.85,
+    "variants": [
+     {
+      "file": "poly/haus6.glb",
+      "fit": 0.85
+     },
+     {
+      "file": "poly/haus6b.glb",
+      "fit": 0.85
+     },
+     {
+      "file": "poly/haus6c.glb",
+      "fit": 1.03
+     }
+    ]
    },
    {
     "file": "poly/haus4.glb",
     "epochs": [
      4
     ],
-    "fit": 0.85
+    "fit": 0.85,
+    "variants": [
+     {
+      "file": "poly/haus4.glb",
+      "fit": 0.85
+     },
+     {
+      "file": "poly/haus4b.glb",
+      "fit": 0.85
+     },
+     {
+      "file": "poly/haus4c.glb",
+      "fit": 1.05
+     }
+    ]
    },
    {
     "epochs": [
      2
     ],
     "file": "poly/kate.glb",
-    "fit": 0.9
+    "fit": 0.9,
+    "variants": [
+     {
+      "file": "poly/kate.glb",
+      "fit": 0.9
+     },
+     {
+      "file": "poly/kate2.glb",
+      "fit": 1.05
+     },
+     {
+      "file": "poly/kate3.glb",
+      "fit": 1.0
+     }
+    ]
    },
    {
     "epochs": [
@@ -3861,7 +3931,21 @@
      1
     ],
     "file": "poly/lehmhaus.glb",
-    "fit": 0.9
+    "fit": 0.9,
+    "variants": [
+     {
+      "file": "poly/lehmhaus.glb",
+      "fit": 0.9
+     },
+     {
+      "file": "poly/lehmhaus3.glb",
+      "fit": 0.9
+     },
+     {
+      "file": "poly/lehmhaus2.glb",
+      "fit": 1.0
+     }
+    ]
    }
   ],
   "store": [

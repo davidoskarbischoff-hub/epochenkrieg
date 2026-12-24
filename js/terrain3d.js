@@ -154,7 +154,7 @@ vec3 overlay(vec3 col,vec3 wp){vec2 uv=wp.xz/uSz;
     const P=mapPal(curMap,R3.se||'summer'),v=(c,k)=>new THREE.Vector3(lin(c[0])*k,lin(c[1])*k,lin(c[2])*k),s2=s=>s.split(',').map(Number),one=(r,g,b)=>new THREE.Vector3(r,g,b);
     U.uTint.value=[one(.64,.86,.55),one(.86,.98,.72),v(s2(P.earth),1.05),v(mixC(s2(P.earth),P.grass,.45),.62),v(P.rock,.85),v(P.sand,.78),one(.86,.9,.97),v(mixC(P.rock,P.sand,.25),.66),v(P.grass,.78)];
     U.uMix.value=[.8,.8,.6,.7,.7,.72,1,.8,.75];
-    U.uSnow.value=P.snow||0;U.uSn.value=my>2.2&&R3.pk>0?new THREE.Vector2(my*.44/R3.pk,my*.6/R3.pk):new THREE.Vector2(98,99);U.uDry.value=R3.dry?1:0;
+    U.uSnow.value=P.snow||0;U.uSn.value=my>2.2&&R3.pk>0?(R3.sno=Math.max(my*.44/R3.pk,P.snow?0:5.8)/* auf bergarmen Karten sonst Schnee auf flachen Wiesen */,new THREE.Vector2(R3.sno,R3.sno+my*.16/R3.pk)):new THREE.Vector2(98,99);U.uDry.value=R3.dry?1:0;
     macroInit();const c=control(lg);wearInit();scarInit();if(fowT)fowT.dispose();fowT=U.uFow.value=new THREE.CanvasTexture(fogCv);fowT.flipY=false;fowT.generateMipmaps=false;fowT.minFilter=THREE.LinearFilter;border();return c}
   /* Mulden und Bergfüsse dunkler, Kuppen heller (aus der Krümmung des Höhenfelds) */
   function ao(a,NX,NZ){const o=new Float32Array(NX*NZ),at=(i,j)=>a[Math.max(0,Math.min(NZ-1,j))*NX+Math.max(0,Math.min(NX-1,i))];for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const h=at(i,j);let s=0;for(const r of[2,5])for(let k=0;k<8;k++){const c=k*.785;s+=Math.max(-.6,Math.min(1.2,(at(i+Math.round(Math.cos(c)*r),j+Math.round(Math.sin(c)*r))-h)/r))}o[j*NX+i]=Math.max(.5,Math.min(1.12,1-s/16*.95))}return o}

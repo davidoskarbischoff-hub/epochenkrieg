@@ -31,3 +31,6 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 24 Mehrspieler-Lobby und Übungsspiel im neuen Look, Ewald erklärt mit einem Satz je Schritt, Gast und Seitenwahl sehen das richtige Lager in der Vorschau
 - [x] 25 Kampagne ausgebaut: sechs Entscheidungen im Gespräch (zwei wirken Kapitel später nach), Nebenaufträge in allen Kapiteln außer II, Kapitel II mit Rast am Lager, vier neue Figuren mit Porträt. Kapitel VII mit Front, Endgegner „Die Große Gabel“ und Sturm auf das Hauptquartier (Test-Spieler: Normal und Schwer rund 24 Minuten). Feinschliff nach Davids Rückmeldung
 - [ ] 26 Kampagne: Leicht in Kapitel VII ist für den Test-Spieler nach gut 5 Minuten vorbei, Kapitel II dauert nur rund 4 Minuten. Bei Bedarf verlängern
+- [x] 27 Alle 26 Porträts der Kampagne neu: Haare, Bärte und Brauen Strähne für Strähne, eigene Gesichtszüge und Mienen je Figur
+- [x] 28 Schnee: liegt weich und natürlich auf Dächern (vorher eckige Flecken); auf bergarmen Karten liegt im Sommer kein Schnee mehr auf flachen Wiesen
+- [x] 29 Wohnhäuser: ab der Bronzezeit drei verschiedene Häuser je Zeitalter (Lehmhaus mit Flachdach, Langhaus, Fachwerk, Backstein ...), das alte Comic-Haus des Mittelalters ist weg. Türme des Hauptlagers im Mittelalter aus Mauerwerk
