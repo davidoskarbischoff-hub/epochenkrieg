@@ -1,5 +1,12 @@
 # Roadmap
 
+## 24.12.2026: Menü, Anzeige, Kampagne
+- [x] Startbildschirm und Hauptmenü komplett neu mit drei lebendigen Szenen
+- [x] Neue Spielanzeige: Wappenschild, Befehlskonsole, eigene Symbole und Schriften
+- [x] Kampagne „Der Löffelkrieg“ mit sieben Kapiteln, Porträts und Humor
+- [x] Wehende Fahnen mit Löffel und Gabel, Türme der Weltkriegszeit treffen Flugzeuge, Berater baut gemischte Armeen
+- [ ] Der Chronist Ewald kommentiert auch normale Partien
+
 ## 23.12.2026: Weiterentwicklung
 - [x] Weltwunder ist jetzt eine Kathedrale mit Buntglas; Ausbauten zeigen echte Banner, Kanonen, Boote, Schatztruhen; Langhallen, Markthalle, Speicher, Häfen, Hangar
 - [x] Neue große Gebäude aus echten Fassaden: Pfalz, Palazzo, Rathaus, Kasernen, Bürgerhäuser, Fabrik, Bohrturm, Sandsack-Stellung

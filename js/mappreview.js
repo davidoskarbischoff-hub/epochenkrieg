@@ -101,7 +101,7 @@ const MPV=(()=>{
       x.beginPath();x.moveTo(px-q*.55,py+q*.4);x.lineTo(px-q*.55,py-q*.1);x.lineTo(px,py-q*.55);x.lineTo(px+q*.55,py-q*.1);x.lineTo(px+q*.55,py+q*.4);x.closePath();x.fillStyle='#fff';x.fill()}
     if(opt.syms){const cx=w-34*sc/3,cy=34*sc/3,R0=20*sc/3;x.save();x.translate(cx,cy);x.globalAlpha=.85;x.beginPath();x.arc(0,0,R0,0,6.283);x.fillStyle='rgba(20,15,8,.55)';x.fill();x.lineWidth=Math.max(1,sc*.35);x.strokeStyle='#e3b66a';x.stroke();
       x.beginPath();x.moveTo(0,-R0*.85);x.lineTo(R0*.2,0);x.lineTo(0,R0*.25);x.lineTo(-R0*.2,0);x.closePath();x.fillStyle='#f3d79a';x.fill();x.beginPath();x.moveTo(0,R0*.85);x.lineTo(R0*.16,0);x.lineTo(-R0*.16,0);x.closePath();x.fillStyle='#8a6a32';x.fill();
-      x.fillStyle='#f3d79a';x.font='bold '+Math.round(R0*.6)+'px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('N',0,-R0*1.35);x.restore()}
+      x.fillStyle='#f3d79a';x.font='bold '+Math.round(R0*.6)+'px Cinzel,Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('N',0,-R0*1.35);x.restore()}
     return cv}
 
   /* ----- Kacheln: gestaffelt erzeugen (je Aufruf höchstens eine Karte), mit Zwischenspeicher ----- */

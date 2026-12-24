@@ -397,7 +397,7 @@ const EKMODELS=(()=>{
       /* Fahne in Teamfarbe für Fahrzeuge/Schiffe ohne farbbares Material: flag:{x,y,z,h} – x = Anteil der Länge ab Mitte (+ = Bug), y = Anteil der Höhe (Mastfuss), z = Anteil der Breite, h = Mastlänge (Welteinheiten) */
       if(en.flag){const F=en.flag,fb=box(wrap),fs=fb.getSize(new THREE.Vector3()),ph=F.h||1.4,fx=(fb.min.x+fb.max.x)/2+(F.x||0)*fs.x,fz=(fb.min.z+fb.max.z)/2+(F.z||0)*fs.z,fy=fb.min.y+(F.y===undefined?1:F.y)*fs.y;
         const pole=new THREE.Mesh(new THREE.CylinderGeometry(.03,.04,ph,5),m3Plain(0x4a3a2a,.8));pole.position.set(fx,fy+ph/2,fz);pole.castShadow=true;
-        const cl=new THREE.Mesh(new THREE.BoxGeometry(ph*.5,ph*.3,.03),m3Team(u.team));cl.position.set(fx-ph*.25,fy+ph*.82,fz);cl.castShadow=true;/* Tuch weht nach hinten */wrap.add(pole);wrap.add(cl)}
+        const cl=FLAG.mesh(ph*.6,ph*.36,u.team);cl.rotation.y=Math.PI;cl.position.set(fx,fy+ph*.8,fz);/* Tuch weht nach hinten */wrap.add(pole);wrap.add(cl)}
       const rig={g:wrap,gltf:true,boat:kind!=="animal"&&!!(typeof UNITS!=="undefined"&&UNITS[u.type]&&UNITS[u.type].naval)/* Schiff: Kielwasser in r3Unit */,bend:en.human?findBone(root,/^(Abdomen|Spine|Spine1|spine|DEF-spine\.?001)$/i):null,bendA:0,human:!!(en.human||(en.rider&&!en.rider.free)),legs:[],arms:[],tools:{},acts:{},cur:null,gl};
       if(en.human&&typeof WPOSE!=='undefined'&&!window.__noWpose){try{rig.wp=WPOSE.setup(rig,root,wrap,k,u);if(rig.wp)WPOSE.props(rig,root,wrap,k)}catch(err){console.warn('WPOSE',err);rig.wp=null}}
       const cg=(vr&&vr.clips)||en.clips,cl=cg&&files.has(cg)?files.get(cg).animations:gl.animations;/* Bewegungen aus eigener Datei (menschen/bewegung_*.glb, gleiches Skelett) */
@@ -442,7 +442,7 @@ const EKMODELS=(()=>{
       /* Fahne in Spielerfarbe: flag:{x,z,y,h} – x/z in Gebäude-Radien, y = Anteil der Modellhöhe (1 = ganz oben), h = Mastlänge in Radien */
       if(en.flag){const F=en.flag,H=wrap.userData.h,ph=(F.h||.9)*R_,pole=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,ph,5),m3Plain(0x4a3a2a,.8));
         pole.position.set((F.x||0)*R_,(F.y===undefined?1:F.y)*H+ph/2-.05,(F.z||0)*R_);wrap.add(pole);const fp=new THREE.Group();fp.position.set(pole.position.x,pole.position.y+ph*.32,pole.position.z);fp.userData.flag=true;
-        const cl=new THREE.Mesh(new THREE.BoxGeometry(ph*.5,ph*.32,.03),m3Team(team));cl.position.x=ph*.25/* Tuch zeigt zur Kamera */;pole.castShadow=cl.castShadow=true;fp.add(cl);wrap.add(fp);wrap.userData.flags.push(fp)}
+        const cl=FLAG.mesh(ph*.6,ph*.38,team);pole.castShadow=true;fp.add(cl);wrap.add(fp);wrap.userData.flags.push(fp)}
       /* Beiwerk neben dem Gebäude (z. B. Pranger, Galgen): props:[{file,h,x,z,ry,y}] – x/z in Gebäude-Radien, h = Höhe in Welteinheiten */
       /* Ausbau (Handelshof, Drillplatz ...): echtes Beiwerk aus dem Manifest-Abschnitt spec statt Code-Formen */const spP=sp&&!en.spec&&manifest.spec&&manifest.spec[type]&&manifest.spec[type][sp];if(spP&&spP.some(q=>files.has(q.file)))wrap.userData.spec=sp;
       for(const pr of(en.props||[]).concat(spP||[])){if(pr.from&&(ep||0)<pr.from)continue;const g2=files.get(pr.file);if(!g2)continue;const o=EKGLTF.SkeletonUtils.clone(g2.scene);prepare(o,team);if(pr.cmap)cmapOf(o,pr.cmap===true?en.cmap:pr.cmap);if(pr.tint)tintMats(o,pr.tint,team);stoffM(o,pr.stoff);o.rotation.y=(pr.ry||0)*Math.PI/180;

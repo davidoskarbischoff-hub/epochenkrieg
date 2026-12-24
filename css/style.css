@@ -5,8 +5,8 @@
   --bark:var(--bg2); --bark-2:#23252a; --bark-3:#2f323850; --edge:#6a5436; --bone:#ece4d2; --bone-dim:#a8a291;
   --bronze:#c99245; --lapis:#3d72b8; --madder:#b9442f; --good:#8fbf63; --warn:#e0a24a;
   --food:#c2553f; --wood:#9a6c3c; --stone:#aaa69c;
-  --f-display:"IM Fell English SC", "Iowan Old Style", Georgia, serif;
-  --f-ui:"Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-display:"Cinzel", Georgia, serif;--f-text:"Alegreya", Georgia, serif;
+  --f-ui:"Alegreya Sans", system-ui, sans-serif;
   color-scheme: dark;
 }
 html,body{height:100%}
@@ -584,7 +584,7 @@ body.ego #advisor{display:none}
 @media (max-width:640px){#mpchat.lob #mpchatlog{max-height:84px}}
 
 /* Werte-Fenster im Info-Feld (i-Knopf) */
-.ib{margin-left:auto;font:italic 700 14px Georgia,serif;color:var(--gold2,#c9a468)}.ib+.x{margin-left:4px}.ib.on{background:var(--gold3,#7a5f33);color:#fff3d6;border-color:var(--gold1,#f5e3ae)}
+.ib{margin-left:auto;font:italic 700 14px var(--f-display);color:var(--gold2,#c9a468)}.ib+.x{margin-left:4px}.ib.on{background:var(--gold3,#7a5f33);color:#fff3d6;border-color:var(--gold1,#f5e3ae)}
 .ustats{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;margin:6px 0 4px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid rgba(201,164,104,.2);font-size:12.5px}
 .ustats .kv{display:flex;justify-content:space-between;gap:8px;align-items:baseline;min-width:0}.ustats .kv span{color:#a89c84}.ustats .kv b{font-weight:600;color:#efe3c6;text-align:right}
 

@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..','..'),dest=path.join(__dirname,'..','game');
 fs.rmSync(dest,{recursive:true,force:true});fs.mkdirSync(dest,{recursive:true});
-for(const n of['index.html','css','js']){const s=path.join(root,n);if(!fs.existsSync(s)){console.error('Fehlt:',s);process.exit(1)}fs.cpSync(s,path.join(dest,n),{recursive:true})}
+for(const n of['index.html','css','js','fonts']){const s=path.join(root,n);if(!fs.existsSync(s)){console.error('Fehlt:',s);process.exit(1)}fs.cpSync(s,path.join(dest,n),{recursive:true})}
 /* Modelle: nur die im Manifest eingetragenen Dateien mitnehmen (der Ordner models/neu ist sehr gross, die App soll klein bleiben) */
 const mf=path.join(root,'models','manifest.json');
 if(fs.existsSync(mf)){fs.mkdirSync(path.join(dest,'models'),{recursive:true});fs.copyFileSync(mf,path.join(dest,'models','manifest.json'));

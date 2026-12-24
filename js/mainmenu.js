@@ -26,85 +26,60 @@
     back:'<path d="M15 5l-7 7 7 7"/>',
     map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>'};
   const ico=n=>`<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
+  Object.assign(EN,{"10 000 Jahre Krieg. Wegen eines Löffels.": "10,000 years of war. Over a spoon.", "Faustkeile werden geschärft …": "Sharpening hand axes …", "Mammuts werden überredet …": "Persuading mammoths …", "Bäume werden gezählt. Alle …": "Counting trees. All of them …", "Ritter suchen ihre Handschuhe …": "Knights are looking for their gloves …", "Der Löffel wird poliert …": "Polishing the spoon …", "Der Löffel ist weg …": "The spoon is gone …", "Krieg wird erklärt …": "Declaring war …", "Klicken oder Taste drücken": "Click or press any key", "Kampagne": "Campaign", "Gefecht": "Skirmish", "Grundausbildung": "Basic training", "Spielstände": "Saved games", "Gegen die KI: Karte, Jahreszeit und Gegner wählen": "Against the AI: pick map, season and opponent", "Zu zweit online, mit einem Einladungslink": "Two players online via invite link", "Die Regeln Schritt für Schritt. Dauert zehn Minuten, spart zehntausend Jahre.": "The rules step by step. Takes ten minutes, saves ten thousand years.", "Frühere Partien fortsetzen": "Resume earlier games", "Am Anfang war der Löffel. Dann war er weg.": "In the beginning was the spoon. Then it was gone.", "Es wurde verhandelt. Mit einem Rammbock.": "There were negotiations. With a battering ram.", "Tausende Jahre Fortschritt, und niemand hat mal im Schrank nachgesehen.": "Thousands of years of progress, and nobody ever checked the cupboard."});
   Object.assign(EN,{'Kartencode':'Map code','Kartencode kopiert':'Map code copied','Kartencode übernommen':'Map code applied','Ungültiger Kartencode':'Invalid map code','Kopieren':'Copy','Kartencode: Kartenart, Größe, Wasser, Gebirge, Jahreszeit und Nummer. Kopieren und weitergeben – wer ihn einfügt, bekommt dieselbe Karte.':'Map code: map type, size, water, mountains, season and number. Copy and share it – whoever pastes it gets the same map.','Neu hier? Im Hauptmenü gibt es ein Tutorial, das die Grundlagen Schritt für Schritt zeigt.':'New here? The main menu has a tutorial that shows the basics step by step.','Weiterspielen':'Continue','Letzter Spielstand: {0}':'Latest save: {0}','Gegen die KI – Karte und Partie wählen':'Against the AI – pick map and match','Spielstände von früher fortsetzen':'Resume an earlier game','Online mit Einladungslink':'Online via invite link','Schritt für Schritt lernen':'Learn step by step','Grafik, Ton, Steuerung, Sprache':'Graphics, sound, controls, language','Wer am Spiel mitgewirkt hat':'Who helped make the game','Führe deinen Stamm durch sieben Zeitalter':'Lead your tribe through seven ages','Karte':'Map','Gegner':'Opponent','Starten':'Start'});
   const music=()=>{try{if(typeof SND!=='undefined'){SND.init();SND.setEpoch(7)}}catch(_){}}; /* Menümusik: Smetana, Die Moldau (PIECES[7]) */
   /* Hintergrund: Bedienelemente des Spiels ausblenden, Kamera fährt langsam */
   function bg(on){document.body.classList.toggle('mm',on);if(on&&!bg.raf){const t0=performance.now();const fly=()=>{if(!document.body.classList.contains('mm')){bg.raf=0;return}const t=(performance.now()-t0)/1000*.025;
     if(typeof cam!=='undefined'&&typeof W!=='undefined'){const hq=G&&G.ents.find(e=>e.type==='hq'&&e.team===0)||{x:W/2,y:H/2};cam.x=hq.x+Math.cos(t*4)*260;cam.y=hq.y+Math.sin(t*4)*180;cam.z=.9;clampCam()}bg.raf=requestAnimationFrame(fly)};bg.raf=requestAnimationFrame(fly)}}
-  /* Titelbild: Wenn images/titel.jpg (oder .png/.webp) existiert, liegt es auf dem Kartondeckel; sonst gemalte Platzhalter-Grafik (SVG). */
-  const TITLE_FILES=['images/titel.jpg','images/titel.png','images/titel.webp'];let titleSrc;
-  const PLACEHOLDER=`<svg class="mm-svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-    <linearGradient id="mmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2c4a"/><stop offset=".45" stop-color="#7a4a58"/><stop offset=".75" stop-color="#d98a55"/><stop offset="1" stop-color="#f3c373"/></linearGradient>
-    <radialGradient id="mmSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2c4"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb457" stop-opacity="0"/></radialGradient></defs>
-    <rect width="600" height="400" fill="url(#mmSky)"/><circle cx="300" cy="236" r="150" fill="url(#mmSun)"/>
-    <g fill="#f6dfb0" opacity=".7"><circle cx="70" cy="50" r="1.6"/><circle cx="150" cy="86" r="1.2"/><circle cx="470" cy="60" r="1.5"/><circle cx="540" cy="110" r="1.1"/><circle cx="380" cy="40" r="1.2"/><circle cx="230" cy="30" r="1.4"/></g>
-    <path d="M0 262 L70 218 L130 250 L205 196 L290 258 L360 214 L440 252 L520 208 L600 246 V400 H0Z" fill="#5b3b4d" opacity=".9"/>
-    <path d="M0 300 Q120 262 240 292 T480 284 T600 296 V400 H0Z" fill="#35273a"/>
-    <g fill="#150f17"><path d="M0 332 Q150 304 300 326 T600 320 V400 H0Z"/>
-      <path d="M44 322 L70 284 L96 322Z"/><path d="M62 322 L70 300 L78 322Z" fill="#35273a"/>
-      <path d="M118 322 q0 -26 24 -26 q24 0 24 26Z"/><path d="M200 324 V292 h8 v8 h8 v-8 h8 v8 h8 v-8 h8 v32Z"/><path d="M214 324 V308 a8 8 0 0 1 16 0 V324Z" fill="#35273a"/>
-      <path d="M290 326 V262 h22 V326Z"/><path d="M286 262 h30 l-15 -20Z"/>
-      <path d="M352 326 V294 h58 V326Z"/><path d="M362 294 V268 h9 V294Z M382 294 V258 h9 V294Z"/>
-      <path d="M440 326 V296 l22 -10 l22 10 V326Z"/><path d="M500 328 V300 h46 V328Z"/><path d="M510 300 l18 -12 l18 12Z"/></g>
-    <g fill="#150f17" opacity=".85"><path d="M440 120 l30 -3 l8 -9 l3 9 l24 3 l-24 5 l-3 9 l-8 -9Z"/><path d="M90 150 l18 -2 l5 -5 l2 5 l14 2 l-14 3 l-2 5 l-5 -5Z"/></g></svg>`;
-  function titleArt(cls){return `<div class="mm-art ${cls||''}">${PLACEHOLDER}<img class="mm-img" alt="" hidden></div>`}
-  function loadTitle(root){const img=root.querySelector('.mm-img');if(!img)return;const show=src=>{img.onload=()=>{img.hidden=false;document.body.classList.add('title-img');const sv=root.querySelector('.mm-svg');if(sv)sv.style.display='none'};img.src=src};
-    if(titleSrc!==undefined){if(titleSrc)show(titleSrc);return}
-    const next=i=>{if(i>=TITLE_FILES.length){titleSrc='';return}const t=new Image();t.onload=()=>{titleSrc=TITLE_FILES[i];show(titleSrc)};t.onerror=()=>next(i+1);t.src=TITLE_FILES[i]};next(0)}
-  /* Ladebildschirm als Brettspiel-Karton: Deckel mit Titelbild, Fortschritt als Aufbau-Meldungen; Klick hebt den Deckel ab und gibt das Spielzimmer frei */
-  const LOAD_MSG=[[0,'Der Karton wird bereitgestellt …'],[22,'Das Spielbrett wird ausgeklappt …'],[48,'Die Figuren werden aufgestellt …'],[72,'Wälder werden gepflanzt …'],[90,'Die Lampe wird angezündet …']];
+  /* Startbild und Hauptseite stehen auf der Bühne (stage.js: bildfüllende Szenen); der Titel bleibt beim Wechsel stehen */
+  const LOAD_MSG=[[0,'Faustkeile werden geschärft …'],[16,'Mammuts werden überredet …'],[32,'Bäume werden gezählt. Alle …'],[48,'Ritter suchen ihre Handschuhe …'],[64,'Der Löffel wird poliert …'],[80,'Der Löffel ist weg …'],[92,'Krieg wird erklärt …']];
+  const head=()=>`<header class="hm-logo">${STAGE.logo}<div><h1>Epochenkrieg</h1><p>${tr('10 000 Jahre Krieg. Wegen eines Löffels.')}</p></div></header>`;
   function splash(){
-    const o=ov();o.hidden=false;o.className='mmv';bg(true);
-    o.innerHTML=`<div class="mm-splash"><div class="mm-box" id="mmBox"><div class="mm-tray"><div class="mm-in"><div class="mm-sheet"><b>Epochenkrieg</b></div></div><div class="mm-wall f"></div><div class="mm-wall r"></div></div><div class="mm-lid">
-        ${titleArt('lid')}<div class="mm-label"><h1 class="mm-logo">Epochenkrieg</h1><p class="mm-tag2">${tr('Das Strategiespiel von der Steinzeit bis zur Neuzeit')}</p></div>
-        <div class="mm-foil"><span>${tr('1–4 Spieler')}</span><span>${tr('7 Zeitalter')}</span></div></div></div>
-      <div class="mm-load"><div class="mm-bar"><i id="mmBar"></i></div><p class="mm-hint" id="mmHint">${tr(LOAD_MSG[0][1])}</p><p class="mm-by">Daveson ${tr('für')} Deus Vult Infidel</p></div></div>`;
-    loadTitle(o);
+    const o=ov();o.hidden=false;o.className='mmv hmv';bg(true);STAGE.show();STAGE.prep(6);
+    o.innerHTML=`<div class="hm hm-start"><p class="hm-by">Daveson Spiele <i>${tr('für')}</i> Deus Vult Infidel</p>${head()}
+      <div class="hm-load"><div class="hm-bar"><i id="mmBar"></i></div><p id="mmHint">${tr(LOAD_MSG[0][1])}</p></div></div>`;
     const t0=performance.now();let p=0,shown=-1;
     const roomOk=()=>{try{return typeof R3==='undefined'||!R3.ok||(typeof OPT!=='undefined'&&OPT.room===false)||(typeof ROOM!=='undefined'&&ROOM.ready&&!!ROOM.sky)}catch(_){return true}};
-    const tick=()=>{if(splashDone||!o.querySelector('.mm-splash'))return;/* Lobby per Einladungslink hat das Ladebild ersetzt */const ready=(typeof EKMODELS==='undefined'||EKMODELS.ready)&&roomOk()||performance.now()-t0>60000;
+    let gone=false;const enter=()=>{if(gone||!o.classList.contains('mm-ready'))return;gone=splashDone=true;document.removeEventListener('keydown',key,true);o.onclick=null;music();try{sfx('horn')}catch(_){}
+      o.classList.add('hm-go');setTimeout(()=>{if(o.querySelector('.hm-start'))main()},OPT.intro===false?0:620)};
+    const key=e=>{if(!o.querySelector('.hm-start')){document.removeEventListener('keydown',key,true);return}if(['Shift','Control','Alt','Meta','F11','F5','F12'].includes(e.key))return;e.preventDefault();e.stopPropagation();enter()};
+    const tick=()=>{if(splashDone||!o.querySelector('.hm-start'))return;/* Lobby per Einladungslink hat das Ladebild ersetzt */const ready=(typeof EKMODELS==='undefined'||EKMODELS.ready)&&roomOk()||performance.now()-t0>60000;
       p=Math.min(ready?100:92,p+(ready?4:Math.max(.15,(92-p)*.012)));const b=$('mmBar');if(b)b.style.width=p+'%';
       let k=0;LOAD_MSG.forEach((m,i)=>{if(p>=m[0])k=i});const h=$('mmHint');
-      if(p>=100){if(h)h.textContent=tr('Klicken, um den Karton zu öffnen');o.classList.add('mm-ready')}else if(h&&k!==shown){shown=k;h.textContent=tr(LOAD_MSG[k][1])}
+      if(p>=100){STAGE.prep(4);if(h)h.textContent=tr('Klicken oder Taste drücken');o.classList.add('mm-ready');return}else if(h&&k!==shown){shown=k;h.textContent=tr(LOAD_MSG[k][1])}
       setTimeout(tick,60)};tick();
-    /* Öffnen: Deckel hebt ab (CSS-3D, ca. 3 s), Kamera taucht in den Karton, dann Spielzimmer; Klick/Taste überspringt, OPT.intro=false = sofort */
-    let fin=null;const done=()=>{if(!fin)return;if(fin)fin();fin=null;document.removeEventListener('keydown',skip,true);o.classList.remove('mm-opening','mm-diving');main()};
-    const skip=e=>{if(e&&e.type==='keydown'&&['Shift','Control','Alt','Meta'].includes(e.key))return;if(e)e.stopPropagation();done()};
-    o.onclick=()=>{if(fin){done();return}if(!o.querySelector('.mm-splash')){o.onclick=null;return}if(!o.classList.contains('mm-ready'))return;splashDone=true;music();try{sfx('click')}catch(_){}
-      if(typeof OPT!=='undefined'&&OPT.intro===false){o.onclick=null;main();return}
-      o.classList.add('mm-opening');const ts=[setTimeout(()=>{try{sfx('click')}catch(_){}},900),setTimeout(()=>o.classList.add('mm-diving'),1500),setTimeout(()=>done(),3200)];
-      fin=()=>ts.forEach(clearTimeout);const f0=fin;fin=()=>{f0()};document.addEventListener('keydown',skip,true)}}
-  const ACC=['#d2a872','#d3915a','#a9b7c6','#c98a8a','#86aee0','#d49a5a','#b9c27a'],ROMAN=['I','II','III','IV','V','VI','VII','VIII'];
-  /* ein Eintrag der Hauptseite: Symbol, Titel, Unterzeile; cls = Zusatzklasse, tag = Schild rechts */
-  const mbtn=(id,ic,title,sub,cls,i,tag)=>`<button class="mm-b ${cls||''}" id="${id}" style="--i:${i}"${/mm-off/.test(cls||'')?' disabled':''}><span class="mm-ic">${ico(ic)}</span><span class="mm-bt"><b>${tr(title)}</b>${sub?`<small>${sub}</small>`:''}</span>${tag||''}</button>`;
-  /* Zeitalter-Leiste: erst enger, dann nur Ziffern, damit sie nie über den Fensterrand ragt (Schriften sind je Gerät verschieden, deshalb gemessen statt festgelegt) */
-  function fitEras(){const e=document.querySelector('.mm-eras'),ol=e&&e.querySelector('ol');if(!ol||!e.offsetWidth)return;e.classList.remove('c1','c2');
-    const room=()=>e.clientWidth-2*28,tooWide=()=>ol.getBoundingClientRect().width>room();
-    if(tooWide())e.classList.add('c1');if(tooWide())e.classList.add('c2')}
-  if(!window.__mmFit){window.__mmFit=1;let ft=0;window.addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fitEras,60)})}
+    o.onclick=enter;document.addEventListener('keydown',key,true)}
+  /* ein Eintrag der Hauptseite: Titel, Beschreibung (steht unter der Liste, sobald der Eintrag gewählt ist), Schild */
+  const nav=(id,t,d,cls,tag)=>`<button class="hm-b ${cls||''}" id="${id}" data-d="${d.replace(/"/g,'&quot;')}"><span>${tr(t)}</span>${tag?`<em>${tag}</em>`:''}</button>`;
+  let hmKey=null;const hmOff=()=>{if(hmKey){document.removeEventListener('keydown',hmKey,true);hmKey=null}};
+  const leave=()=>{hmOff();STAGE.onScene(null)};
   function main(){
-    const o=ov();o.hidden=false;o.className='mmv';bg(true);o.onclick=null;if(G&&!NET.mp)G.running=false; /* alte Partie ruht im Hintergrund */
-    if(window.TUT&&TUT.on)TUT.stop();
-    const sv=window.SAVE&&SAVE.info(),svSub=sv?tr(EPOCHS[Math.min(sv.ep,EPOCHS.length-1)].name)+' · '+SAVE.label():'',soon=r=>`<span class="mm-tag soon">${tr('Bald')} · ${r}</span>`;let n=0;
-    o.innerHTML=`<div class="mm-side">${titleArt('mini')}<h1 class="mm-logo sm">Epochenkrieg</h1>
-      <div class="mm-orn" aria-hidden="true"><i></i><svg viewBox="0 0 16 16"><path d="M8 1l2.2 5.8L16 8l-5.8 2.2L8 16l-2.2-5.8L0 8l5.8-2.2z"/></svg><i></i></div>
-      <p class="mm-by">Daveson ${tr('für')} Deus Vult Infidel</p>
-      <nav class="mm-nav">${sv?mbtn('mmCont','cont','Weiterspielen',svSub,'mm-main',n++):''}
-      ${mbtn('mmSp','swords','Einzelspieler',tr('Gegen die KI – Karte und Partie wählen'),sv?'':'mm-main',n++)}
-      ${window.SAVE?mbtn('mmLoad','disk','Spielstand laden',tr('Spielstände von früher fortsetzen'),'',n++):''}
-      ${mbtn('mmMp','globe','Mehrspieler',tr('Online mit Einladungslink'),'',n++,'<span class="mm-tag beta">Beta</span>')}
-      ${mbtn('mmTut','scroll','Tutorial',tr('Schritt für Schritt lernen'),'',n++)}
-      ${mbtn('mmStory','book','Story','','mm-off',n++,soon('Release 4'))}
-      ${mbtn('mmOpt','gear','Einstellungen',tr('Grafik, Ton, Steuerung, Sprache'),'',n++)}${mbtn('mmCred','star','Mitwirkende',tr('Wer am Spiel mitgewirkt hat'),'',n++)}</nav>
-      <div class="mm-foot"><div class="mm-lang">${['de','en'].map(l=>`<button data-l="${l}" aria-pressed="${l===LANG}">${l==='de'?'Deutsch':'English'}</button>`).join('')}</div><small>${versionLabel()}</small></div></div>
-      <div class="mm-eras"><p>${tr('Führe deinen Stamm durch sieben Zeitalter')}</p><ol>${EPOCHS.slice(0,7).map((e,i)=>`<li style="--c:${ACC[i]||ACC[0]}"><i>${ROMAN[i]}</i><span>${tr(e.name)}</span></li>`).join('')}</ol></div>`;
-    loadTitle(o);fitEras();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitEras);
-    const closeMenu=()=>{music();MPV.stop();bg(false);o.className='';if(typeof ROOM!=='undefined')ROOM.pkey=null;o.hidden=true};
-    $('mmSp').onclick=()=>{sfx('click');single()};
-    const mc=$('mmCont');if(mc)mc.title=tr('Letzter Spielstand: {0}',svSub);if(mc)mc.onclick=async()=>{sfx('click');const l=SAVE.list().filter(x=>x.meta).sort((a,b)=>b.meta.ts-a.meta.ts)[0];if(l&&await SAVE.load(l.slot))closeMenu()};
+    const o=ov(),was=!!o.querySelector('.hm-start');o.hidden=false;o.className='mmv hmv'+(was?' hm-in':'');bg(true);STAGE.show();o.onclick=null;if(G&&!NET.mp)G.running=false; /* alte Partie ruht im Hintergrund */
+    if(window.TUT&&TUT.on)TUT.stop();if(window.KAMP)KAMP.leave();
+    const sv=window.SAVE&&SAVE.info(),svSub=sv?tr(EPOCHS[Math.min(sv.ep,EPOCHS.length-1)].name)+' · '+SAVE.label():'';
+    o.innerHTML=`<div class="hm">${head()}
+      <nav class="hm-nav">${sv?nav('mmCont','Weiterspielen',tr('Letzter Spielstand: {0}',svSub),'top'):''}
+      ${window.KAMP?nav('mmStory','Kampagne',KAMP.menuText(),sv?'':'top',KAMP.badge()):''}
+      ${nav('mmSp','Gefecht',tr('Gegen die KI: Karte, Jahreszeit und Gegner wählen'))}
+      ${nav('mmMp','Mehrspieler',tr('Zu zweit online, mit einem Einladungslink'),'','Beta')}
+      ${nav('mmTut','Grundausbildung',tr('Die Regeln Schritt für Schritt. Dauert zehn Minuten, spart zehntausend Jahre.'))}
+      ${window.SAVE?nav('mmLoad','Spielstände',tr('Frühere Partien fortsetzen')):''}
+      ${nav('mmOpt','Einstellungen',tr('Grafik, Ton, Steuerung, Sprache'))}${nav('mmCred','Mitwirkende',tr('Wer am Spiel mitgewirkt hat'))}</nav>
+      <p class="hm-d" id="hmD"></p>
+      <aside class="hm-q" id="hmQ"><small></small><blockquote></blockquote><div>${STAGE.SC.map((s,i)=>`<button data-sc="${i}" aria-label="${tr(s.t)}"></button>`).join('')}</div></aside>
+      <footer class="hm-f"><div class="hm-lang">${['de','en'].map(l=>`<button data-l="${l}" aria-pressed="${l===LANG}">${l==='de'?'Deutsch':'English'}</button>`).join('')}</div><small>${versionLabel()}</small></footer></div>`;
+    STAGE.onScene((s,i)=>{const q=$('hmQ');if(!q)return;q.classList.remove('an');void q.offsetWidth;q.querySelector('small').textContent=tr(s.t);q.querySelector('blockquote').textContent=tr(s.q);q.classList.add('an');q.querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sc===i))});
+    o.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>STAGE.go(+b.dataset.sc));
+    const B=[...o.querySelectorAll('.hm-b')],pick=b=>{B.forEach(x=>x.classList.toggle('sel',x===b));$('hmD').textContent=b.dataset.d};B.forEach(b=>{b.onmouseenter=b.onfocus=()=>{if(!b.classList.contains('sel')){pick(b);try{sfx('select')}catch(_){}}}});pick(B[0]);
+    hmOff();hmKey=e=>{if(!o.querySelector('.hm-nav')||menuOpen||document.getElementById('svdlg'))return;const i=B.findIndex(x=>x.classList.contains('sel'));if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();pick(B[(i+(e.key==='ArrowDown'?1:-1)+B.length)%B.length]);try{sfx('select')}catch(_){}}else if(e.key==='Enter'&&(!document.activeElement||document.activeElement===document.body)){e.preventDefault();B[i].click()}};document.addEventListener('keydown',hmKey,true);
+    const closeMenu=()=>{music();leave();STAGE.hide(true);MPV.stop();bg(false);o.className='';if(typeof ROOM!=='undefined')ROOM.pkey=null;o.hidden=true};
+    $('mmSp').onclick=()=>{sfx('click');leave();STAGE.hide(true);single()};
+    const mst=$('mmStory');if(mst)mst.onclick=()=>{sfx('click');leave();KAMP.open(main)};
+    const mc=$('mmCont');if(mc)mc.onclick=async()=>{sfx('click');const l=SAVE.list().filter(x=>x.meta).sort((a,b)=>b.meta.ts-a.meta.ts)[0];if(l&&await SAVE.load(l.slot))closeMenu()};
     const mld=$('mmLoad');if(mld)mld.onclick=()=>{sfx('click');SAVE.panel({done:closeMenu})};
-    $('mmMp').onclick=()=>{music();if(window.Lobby){bg(false);Lobby.open()}};
-    $('mmTut').onclick=()=>{sfx('click');if(window.TUT)TUT.start()};$('mmOpt').onclick=()=>openOpt('game');$('mmCred').onclick=()=>openOpt('cred');
+    $('mmMp').onclick=()=>{music();if(window.Lobby){leave();STAGE.hide(true);bg(false);Lobby.open()}};
+    $('mmTut').onclick=()=>{sfx('click');if(window.TUT){leave();STAGE.hide();TUT.start()}};$('mmOpt').onclick=()=>{sfx('click');openOpt('game')};$('mmCred').onclick=()=>{sfx('click');openOpt('cred')};
     o.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{applyLang(b.dataset.l);main()})}
   function openOpt(tab){if(!menuOpen)toggleMenu();optTab=tab;renderOptions()}
   /* Einstellungen aus dem Hauptmenü: „Übernehmen“ schließt zurück zum Hauptmenü */
@@ -127,7 +102,7 @@
     if(!map||!['S','M','L'].includes(p[1])||![0,1,2].includes(water)||![0,1,2].includes(mount)||!season||!(seed>=0&&seed<=1e9))return null;return{map,size:p[1],water,mount,season,seed}};
   function single(){
     const o=ov();o.className='mmv';bg(true);const wild=typeof wildAmt==='function'?wildAmt():'normal';
-    o.innerHTML=`<div class="mm-sp"><div class="mm-head"><button class="mm-back" id="mmBack">${ico('back')}${tr('Zurück')}</button><h2>${tr('Einzelspieler')}</h2></div>
+    o.innerHTML=`<div class="mm-sp"><div class="mm-head"><button class="mm-back" id="mmBack">${ico('back')}${tr('Zurück')}</button><h2>${tr('Gefecht')}</h2></div>
       <div class="mm-grid">
         <section class="mm-col"><h3><i>1</i>${tr('Karte')}</h3>
           <div class="mm-pv"><div class="mm-frame"><canvas id="mmPv" width="720" height="480"></canvas><div class="mm-busy" id="mmBusy"><i></i></div></div>
@@ -179,5 +154,5 @@
       newGame(diff,false,{map:SP.map,aiStyle,size:SP.size,seed:SP.seed,water:SP.water,mount:SP.mount,season:SP.season});if(typeof ROOM!=='undefined')ROOM.pkey=null;G.running=true;G.started=true;o.hidden=true;toast(tr('Tipp: Wähle deine Arbeiter aus und schick sie per Rechtsklick zu Beeren oder Bäumen.'));try{if(!localStorage.getItem('ek-tut')){localStorage.setItem('ek-tut','1');setTimeout(()=>toast(tr('Neu hier? Im Hauptmenü gibt es ein Tutorial, das die Grundlagen Schritt für Schritt zeigt.')),2500)}}catch(_){}},20))};
     refresh(true)}
   /* Einstieg: beim ersten Mal Ladebildschirm, danach (Neues Spiel, Zurück aus der Lobby) direkt Hauptseite */
-  window.showStart=function(){if(NET.mp){endMP();if(window.Lobby)Lobby.leave()}if(splashDone)main();else splash()};
+  window.showStart=function(){if(window.EGO&&EGO.on)EGO.stop();if(NET.mp){endMP();if(window.Lobby)Lobby.leave()}if(splashDone)main();else splash()};
 })();

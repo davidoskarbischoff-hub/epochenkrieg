@@ -23,7 +23,8 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 16 Uniformen und Hemden in Teamfarbe haben Falten und Gewebe statt einer glatten, knalligen Fläche
 - [x] 17 Soldat der Industriezeit: Käppi, dunkle Jacke in Teamfarbe, graue Hose statt Tropenhelm und Hellblau. Tornister und Riemen sind offen (es fehlt ein passendes Modell)
 - [x] 18 Weltkriegszeit: Granattrichter nach Einschlägen (Mulde, Wall, verbrannter Grund), Ketten- und Radspuren schwerer Fahrzeuge
-- [ ] 19 Startbildschirm, Hauptmenü und Ladeablauf komplett neu, aufwendiger (Wunsch David 24.12.)
-- [ ] 20 Spielanzeige (HUD) komplett neu, weg vom Indie-Look (Wunsch David 24.12.)
-- [ ] 21 Geschichte mit Humor und Markenzeichen: Kampagne „Der Löffelkrieg“ und ein Chronist, der die Partie kommentiert (Wunsch David 24.12.)
+- [x] 19 Startbildschirm und Hauptmenü komplett neu: drei gemalte Szenen aus dem Spiel (Steinzeit, Burg, Weltkrieg) mit Tiefe, ziehenden Wolken, Funken und Licht, neue Schriften, große Titelzeile, Kampagne an erster Stelle
+- [~] 20 Spielanzeige komplett neu: Wappenschild mit Zeitalter, Rohstoffleiste ohne Kästen, breite Befehlskonsole unten, eigene Linien-Symbole. Offen: kleine Fenster und Handy prüfen
+- [~] 21 Kampagne „Der Löffelkrieg“: sieben Kapitel, eins je Zeitalter, mit Dialogen, Porträts, Zielen, Bonuszielen und Epilog. Löffel und Gabel wehen auf den Fahnen. Offen: Kapitel VII nachbalancieren, Chronist kommentiert auch normale Partien
 - [ ] 22 Einschätzung Engine-Wechsel festhalten (Wunsch David 24.12.)
+- [ ] 23 Ruckler beim Wechsel in die Ego-Ansicht: rund 500 Skelette (Fische, Tiere der ganzen Karte) werden im ersten Bild angelegt; nur nahe Tiere und Schwärme zeichnen

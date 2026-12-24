@@ -98,6 +98,9 @@ Alle Figuren sind aus **MakeHuman** (makehumancommunity.org) gebaut: Körper, Ge
 | punkduck_lace_up_blouse | punkduck | CC-BY | http://www.makehumancommunity.org/node/1775 |
 | punkduck_medieval_boots | punkduck | CC-BY | http://www.makehumancommunity.org/node/1381 |
 | punkduck_riding_boots | punkduck | CC-BY | http://www.makehumancommunity.org/node/1566 |
+| culturalibre_cl_don_quixote_hat (Porträt) | culturalibre | CC-BY | http://www.makehumancommunity.org |
+| elvs_charity_veil1, elvs_tophat1 (Porträts) | Elvaerwyn | CC-BY | http://www.makehumancommunity.org |
+| maciekg_horned_helmet (Porträt) | MaciekG | CC-BY | http://www.makehumancommunity.org/node/1487 |
 | rehmanpolanski_hair_bun_brown | RehmanPolanski | CC0 | http://www.makehumancommunity.org/node/2477 |
 | sonntag78_junglebook_hair | sonntag78 | CC0 | http://www.makehumancommunity.org/node/174 |
 | toigo_fisherman_sweater | MargaretToigo | CC0 | http://www.makehumancommunity.org/node/1187 |
@@ -116,3 +119,8 @@ Tiger und Säbelzahntiger sind Umformungen des Wolfs von Quaternius (CC0), Fell 
 Poly Haven (polyhaven.com), alle CC0: cannon_01, bolt_action_rifle_7_62 (Gewehr; als Muskete umgeformt), antique_estoc, wooden_handle_saber, wooden_axe_02, wooden_hammer_01, kite_shield, wooden_military_crate, ammo_box, ship_pinnace (Galeone), modular_fort_01 (Burg, Turm, Mauer, Tor: Bauteile neu zusammengesetzt), stone_fire_pit, treasure_chest, wooden_barrels_01, modular_factory_facade und modular_urban_apartments_facade (Residenzen, Kasernen, Häuser, Fabrik), modular_wooden_pier, modular_electricity_poles, modular_industrial_pipes_01 (Bohrturm), compost_bags mit Stoff hessian_230 (Sandsäcke); Texturen roof_slates_02, clay_roof_tiles_02, corrugated_iron_02, medieval_blocks_02, beige_wall_001, white_sandstone_bricks_03, weathered_brown_planks, thatch_roof_angled, clay_plaster (Lehmwände), green_metal_rust (Geschütze). Buntglas: selbst gerechnet. Vereinfacht mit `tools/figuren/waffen.mjs`.
 
 Code: `js/vendor/meshopt-simplifier.js` = meshoptimizer 1.3.0 von Arseny Kapoulkine (MIT-Lizenz).
+
+## Startbildschirm, Porträts und Schriften (24.12.2026)
+- `images/start/`: Szenen aus dem eigenen Spiel (Werkzeug `tools/titel/buehne/`), Himmel aus Poly Haven (CC0): belfast_sunset_puresky, the_sky_is_on_fire.
+- `images/figuren/`: Ewald, Oda, Grimbart und Ulf, gebaut mit `tools/figuren/portraits.py` und `portraits.js` aus MakeHuman (CC0) und der oben genannten Kleidung (CC0/CC-BY).
+- `fonts/`: Cinzel (Natanael Gama), Alegreya und Alegreya Sans (Juan Pablo del Peral, Huerta Tipográfica), alle SIL Open Font License 1.1, Lizenztexte liegen im Ordner.

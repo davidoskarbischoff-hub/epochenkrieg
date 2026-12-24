@@ -40,7 +40,7 @@ function renderOptions(){
     +row('Bildschirmrand-Scrollen',tog('oEdge',OPT.edgeScroll),'Maus an den Rand schieben, um die Karte zu bewegen')
     +row('Zoom-Stärke',rng('oZoom',.4,2.5,.1,OPT.zoomSpeed,OPT.zoomSpeed.toFixed(1)+'×'),'Wie stark das Mausrad zoomt')
     +row('Lebensbalken',seg('oHp',[['hurt','Verletzte'],['all','Alle'],['off','Aus']],OPT.hpBars),'Wann Balken über Einheiten und Gebäuden stehen')
-    +row('Oberfläche',seg('oUi',[['new','Liquid Glass'],['classic','Klassisch']],OPT.uiClassic?'classic':'new'),'Liquid-Glass-Oberfläche (Glasflächen, Seitenleiste) oder die klassische Konsole unten')
+    +row('Oberfläche',seg('oUi',[['new','Kommandopult'],['classic','Klassisch']],OPT.uiClassic?'classic':'new'),'Kommandopult mit Symbolkacheln oder die frühere Konsole unten')
     +row('Hinweise beim Verweilen',tog('oTips',OPT.tips),'Text erscheint, wenn die Maus kurz auf einem Symbol liegt')
     +row('Meldungen',tog('oToasts',OPT.toasts),'Kleine Texte am Rand (Warnungen bleiben immer)')
     +row('Wildtiere (nächstes Spiel)',seg('oWild',[['none','Keine'],['half','Wenige'],['normal','Normal'],['double','Viele']],wildAmt()),'Wie viele wilde Tiere auf der Karte leben')
@@ -58,7 +58,7 @@ function renderOptions(){
     +row('Tageszeit',seg('oTod',[['off','Aus'],['soft','Dezent'],['full','Voll']],OPT.tod),'Die Sonne wandert über den Tag (25 Spielminuten): Morgen- und Abendlicht; „Voll“ mit dunkler Nacht – nur Optik')
     +row('Reichweiten-Ringe',tog('oRange',OPT.rangeRing),'Zeigt für ausgewählte Fernkämpfer und Türme einen Ring mit ihrer Reichweite')
     +row('Spielzimmer',tog('oRoom',OPT.room),'Karte liegt als Brett auf einem Schreibtisch in einer Werkstatt')
-    +row('Intro-Animation',tog('oIntro',OPT.intro!==false),'Der Spielkarton öffnet sich beim Start; Klick oder Taste überspringt')
+    +row('Intro-Animation',tog('oIntro',OPT.intro!==false),'Der Titel blendet beim Start weich ins Hauptmenü über')
     +row('Raum: Fotostudio',tog('oRoomSt',OPT.roomStudio),'Statt der Maler-Werkstatt ein helles Fotostudio')
     +row('Bildrate anzeigen',tog('oFps',OPT.fps));
   if(optTab==='snd')body=row('Ton an',tog('oMute',!SND.muted),'Taste M schaltet alles stumm')
@@ -71,9 +71,9 @@ function renderOptions(){
     const fixed=K.filter(([k])=>!['Q','F','G','H','E','.','Y / X','Leertaste','M'].includes(k));
     body='<h3 class="ktitle">'+tr('Tastenkürzel (zum Ändern anklicken)')+'</h3><div class="keymap">'+KEYDEF.map(([a,d,lab])=>`<div class="kmrow"><span>${tr(lab)}</span><button class="kmbtn" data-a="${a}">${keyLabel(OPT.keys[a]||'')||'–'}</button></div>`).join('')+'</div><div class="kmnote">'+tr('Esc bricht ab. Eine Taste, die schon vergeben ist, wird der alten Aktion weggenommen.')+' <button class="kmreset" id="kmReset">'+tr('Standard')+'</button></div><h3 class="ktitle">'+tr('Maus und Karte')+'</h3><div class="keys">'+fixed.map(([k,d])=>`<div><kbd>${k}</kbd><span>${tr(d)}</span></div>`).join('')+'</div>'}
   if(optTab==='cred')body=`<div class="credits"><p>${tr('Epochenkrieg – Idee und Spielgestaltung: Daveson für Deus Vult Infidel. Programmiert mit Claude (Anthropic).')}</p>
-    <h4>${tr('3D-Modelle')}</h4><ul><li>Quaternius (quaternius.com) – CC0</li><li>Kenney (kenney.nl) – CC0</li><li>Poly by Google – CC BY 3.0 (${tr('Boote, Katapult, Flugzeug, Luftschiff, Ballon')})</li><li>Gilang Romadhan – CC BY (${tr('Flugzeug')})</li><li>J-Toastie – CC BY (${tr('Fischernetz')})</li><li>MakeHuman (makehumancommunity.org) – CC0; ${tr('Kleidung und Frisuren')}: Elvaerwyn, punkduck, Mindfront, culturalibre, DredNicolson, JALdMIC, MaciekG, DressUpDoc u. a. – CC BY</li><li>${tr('Weitere Pakete von itch.io und poly.pizza (Dinosaurier, Fahrzeuge, Natur, Türme, Menschen, Architektur) – siehe models/CREDITS.md')}</li></ul>
-    <h4>${tr('Klänge und Musik')}</h4><ul><li>Kenney (kenney.nl) – CC0 (${tr('Geräusche, Fanfaren')})</li><li>${tr('Hintergrundmusik: eigene Synthesizer-Fassungen nach Satie, Pachelbel und Grieg (gemeinfrei)')}</li></ul>
-    <h4>${tr('Technik')}</h4><ul><li>three.js – MIT</li><li>PeerJS – MIT</li></ul>
+    <h4>${tr('3D-Modelle')}</h4><ul><li>Quaternius (quaternius.com) – CC0</li><li>Poly Haven (polyhaven.com) – CC0</li><li>Kenney (kenney.nl) – CC0</li><li>Poly by Google – CC BY 3.0 (${tr('Boote, Katapult, Flugzeug, Luftschiff, Ballon')})</li><li>Gilang Romadhan – CC BY (${tr('Flugzeug')})</li><li>J-Toastie – CC BY (${tr('Fischernetz')})</li><li>MakeHuman (makehumancommunity.org) – CC0; ${tr('Kleidung und Frisuren')}: Elvaerwyn, punkduck, Mindfront, culturalibre, DredNicolson, JALdMIC, MaciekG, DressUpDoc u. a. – CC BY</li><li>${tr('Weitere Pakete von itch.io und poly.pizza (Dinosaurier, Fahrzeuge, Natur, Türme, Menschen, Architektur) – siehe models/CREDITS.md')}</li></ul>
+    <h4>${tr('Klänge und Musik')}</h4><ul><li>Kenney (kenney.nl) – CC0 (${tr('Geräusche, Fanfaren')})</li><li>${tr('Orchester: Musopen (Borodin, Grieg, Mendelssohn, Brahms, Tschaikowski, Beethoven) – gemeinfrei')}</li><li>${tr('Weitere Stücke: siehe music/CREDITS.md')}</li></ul>
+    <h4>${tr('Technik')}</h4><ul><li>three.js – MIT</li><li>PeerJS – MIT</li><li>meshoptimizer – MIT</li><li>${tr('Schriften')}: Cinzel, Alegreya, Alegreya Sans – SIL OFL 1.1</li></ul>
     <p><small>${tr('Vielen Dank an alle, die ihre Werke frei zur Verfügung stellen.')}</small></p></div>`;
   if(optTab==='ai')body=row('Berater',tog('advChk',advOn),'Schlägt Aktionen vor (Annehmen: Y, Ablehnen: X)')
     +row('Berater im Auto-Modus',tog('oAuto',advisor.auto),'Der Berater führt seine Vorschläge selbst aus')
@@ -303,7 +303,7 @@ function unitTip(k){const d=UNITS[k];if(!d)return'';const e=Math.min(6,G.epoch[0
   document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[data-tt],[data-tip],.act');if(el===cur)return;hide();if(!el)return;cur=el;if(el.title)el.title='';
     timer=setTimeout(()=>{if(!OPT.tips)return;const c=content(el);if(!c||!document.body.contains(el)){return}tip.innerHTML=`<b>${c.h}</b>${c.t?`<p>${c.t}</p>`:''}${c.c?`<div class="tc">${c.c}</div>`:''}`;tip.hidden=false;
       const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;
-      if(el.closest('#side')&&ui2()){x=r.left-w-10;y=Math.min(r.top,innerHeight-h-8);if(x<8){x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2));y=r.top-h-8<8?r.bottom+8:r.top-h-8}}else if(el.closest('#mini')){x=r.right+10;y=r.bottom-h}tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px'},650)});
+      if(el.closest('#side')&&ui2()&&innerWidth>900){y=Math.min(r.top,innerHeight-(uiInsets().b||0))-h-10;x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))}else if(el.closest('#side')&&ui2()){x=r.left-w-10;y=Math.min(r.top,innerHeight-h-8);if(x<8){x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2));y=r.top-h-8<8?r.bottom+8:r.top-h-8}}else if(el.closest('#mini')){x=r.right+10;y=r.bottom-h}tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px'},el.classList.contains('act')?140:550)});
   document.addEventListener('mousedown',hide);document.addEventListener('mouseout',e=>{if(!e.relatedTarget)hide()});}
 
 /* ---------- Zeitalter-Baum: alle Zeitalter in einer Reihe, nach der Industriezeit verzweigt er sich in Nationen (Kaiserreiche | Demokratien) ---------- */
@@ -330,7 +330,7 @@ addEventListener('keydown',e=>{if(kA(e)==='tree'){if(!G||!G.running||menuOpen)re
 
 /* Vorschaubild für Ausbildungs- und Baukacheln */
 function actIcon(a){const k=a.key||'';let kind=null,type=null;if(k[0]==='t'&&UNITS[k.slice(1)]){kind='unit';type=k.slice(1)}else if(k[0]==='b'&&BLDS[k.slice(1)]){kind='bld';type=k.slice(1)}else if(a.ib){kind='bld';type=a.ib}
-  if(!kind||typeof ICON3==='undefined')return'';const u=ICON3.thing(kind,type);return u?`<img class="aic" src="${u}" alt="">`:''}
+  const sy=ui2()?symSvg(k):'';if(!kind||typeof ICON3==='undefined')return sy;const u=ICON3.thing(kind,type);return u?`<img class="aic" src="${u}" alt="">`:sy}
 
 /* Versionsanzeige im Menü: in der Desktop-App die App-Version, im Browser „Web-Version“ */
 function versionLabel(){return window.EK_APP?tr('App-Version')+' '+window.EK_APP.version:tr('Web-Version')}

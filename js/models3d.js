@@ -66,7 +66,7 @@ function bStyle(ep){const m=MAT[ep],s=STY[ep];return{wall:m3Mat(s.w,m.wall),roof
 function windows(g,st,xs,y,z,w=.5,h=.7){for(const x of xs){const f=put(g,new THREE.BoxGeometry(w+.2,h+.2,.1),woodD(),x,y,z,false);put(g,new THREE.BoxGeometry(w,h,.12),m3Plain(st.ep>=3?0xbad4e6:0x1d1812,.2,{metalness:.2}),x,y,z+.02,false)}}
 function door(g,x,z,w,h){put(g,new THREE.BoxGeometry(w+.2,h+.1,.14),woodD(),x,h/2,z,false);const d=put(g,new THREE.BoxGeometry(w,h,.18),m3Mat('planks',0x4a3220),x,h/2-.02,z+.02,false);return d}
 function crenels(g,w,d,y,n,st,sz=.45){for(let i=0;i<n;i++){const x=-w/2+sz/2+i*((w-sz)/(n-1));for(const z of[-d/2+sz/2,d/2-sz/2])put(g,new THREE.BoxGeometry(sz,sz*1.1,sz),st.wall,x,y+sz*.55,z)}}
-function flagPole(g,x,y,z,len,team){put(g,cyl(.05,.05,len,6),woodD(),x,y+len/2,z,false);const f=put(g,new THREE.PlaneGeometry(len*.55,len*.32,6,1),new THREE.MeshStandardMaterial({color:TC[team],side:THREE.DoubleSide,roughness:.7}),x+len*.28,y+len*.82,z,false);f.userData.flag=true;f.castShadow=false;return f}
+function flagPole(g,x,y,z,len,team){put(g,cyl(.05,.05,len,6),woodD(),x,y+len/2,z,false);const f=FLAG.mesh(len*.6,len*.36,team);f.position.set(x,y+len*.8,z);g.add(f);f.userData.flag=true;return f}
 function turret(g,x,z,r,h,st,roofCol,team){
   put(g,cyl(r,r*1.1,h,14),st.ep>=2?m3Mat('stone',MAT[st.ep].wall):st.wall,x,h/2,z);
   if(st.ep>=2&&st.ep<4){const n=8;for(let i=0;i<n;i++){const a=i/n*6.283;put(g,new THREE.BoxGeometry(r*.5,r*.5,r*.5),m3Mat('stone',MAT[st.ep].wall),x+Math.cos(a)*r*1.05,h+r*.22,z+Math.sin(a)*r*1.05)}put(g,cyl(r*1.15,r*1.15,.2,14),m3Mat('stone',MAT[st.ep].wall),x,h,z)}

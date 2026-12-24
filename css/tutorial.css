@@ -5,7 +5,7 @@
 .tt-h{display:flex;justify-content:space-between;align-items:center;font:600 11px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2,#c9a468)}
 .tt-x{width:24px;height:24px;border-radius:50%;border:1px solid rgba(201,164,104,.45);background:rgba(0,0,0,.3);color:#d9c79a;cursor:pointer;font-size:16px;line-height:1;padding:0}
 .tt-x:hover{border-color:var(--gold1,#f5e3ae);color:#fff}
-.tt-t{margin:4px 0 4px;font:600 21px Georgia,serif;color:var(--gold1,#f5e3ae);text-shadow:0 2px 0 #2a1d0d}
+.tt-t{margin:4px 0 4px;font:600 21px var(--f-display);color:var(--gold1,#f5e3ae);text-shadow:0 2px 0 #2a1d0d}
 .tt-p{margin:0;font:14.5px/1.45 system-ui,sans-serif;color:#e4d8bd}
 .tt-bar{height:4px;margin:11px 0 10px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden}.tt-bar i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,var(--gold2,#c9a468),var(--gold1,#f5e3ae));transition:width .5s ease}
 .tt-b{display:flex;gap:8px;justify-content:flex-end;min-height:34px}
