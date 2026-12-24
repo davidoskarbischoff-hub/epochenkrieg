@@ -122,5 +122,5 @@ Code: `js/vendor/meshopt-simplifier.js` = meshoptimizer 1.3.0 von Arseny Kapoulk
 
 ## Startbildschirm, Porträts und Schriften (24.12.2026)
 - `images/start/`: Szenen aus dem eigenen Spiel (Werkzeug `tools/titel/buehne/`), Himmel aus Poly Haven (CC0): belfast_sunset_puresky, the_sky_is_on_fire.
-- `images/figuren/`: Ewald, Oda, Grimbart und Ulf, gebaut mit `tools/figuren/portraits.py` und `portraits.js` aus MakeHuman (CC0) und der oben genannten Kleidung (CC0/CC-BY).
+- `images/figuren/`: Ewald, Oda, Grimbart, Ulf, Bolle, Tante Hilde und Meister Quirl, gebaut mit `tools/figuren/portraits.py` und `portraits.js` aus MakeHuman (CC0) und der oben genannten Kleidung (CC0/CC-BY).
 - `fonts/`: Cinzel (Natanael Gama), Alegreya und Alegreya Sans (Juan Pablo del Peral, Huerta Tipográfica), alle SIL Open Font License 1.1, Lizenztexte liegen im Ordner.

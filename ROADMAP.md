@@ -4,6 +4,7 @@
 - [x] Startbildschirm und Hauptmenü komplett neu mit drei lebendigen Szenen
 - [x] Neue Spielanzeige: Wappenschild, Befehlskonsole, eigene Symbole und Schriften
 - [x] Kampagne „Der Löffelkrieg“ mit sieben Kapiteln, Porträts und Humor
+- [x] Kampagne: Entscheidungen, die Kapitel später nachwirken, Nebenaufträge und vier neue Figuren (Bolle, Tante Hilde, Meister Quirl, Ulf der Schiffbrüchige)
 - [x] Wehende Fahnen mit Löffel und Gabel, Türme der Weltkriegszeit treffen Flugzeuge, Berater baut gemischte Armeen
 - [x] Der Chronist Ewald kommentiert auch normale Partien, oft angeklickte Einheiten antworten
 - [x] Große Kartenvorschau zeigte die Startplätze vertauscht, behoben; Schalter „Auto-Speichern“ wirkte auf den Berater, behoben

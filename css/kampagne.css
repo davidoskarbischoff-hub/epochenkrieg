@@ -72,3 +72,10 @@ body.kp-cine #view::before,body.kp-cine #view::after{content:"";position:absolut
 .kpe-n{display:flex;flex-wrap:wrap;gap:10px}
 .kpe.epi{cursor:pointer;background:#07080c!important}.kpe-e{max-width:860px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;animation:hmFade .7s both}.kpe-e img{width:min(260px,40vh);aspect-ratio:1;object-fit:cover;border:2px solid #c99a50}.kpe-e p{margin:0;font:400 clamp(20px,3.6vh,32px)/1.4 var(--f-text);color:#f3e8cd}.kpe-e small{color:#a79a7c;font:400 15px var(--f-ui)}
 @media (max-width:640px){.kpe-c{padding:20px}.kpe-f{position:static;width:120px}}
+
+/* Entscheidungen im Dialog und Nebenaufträge */
+#kpD .kd-c{display:none;flex-direction:column;gap:8px;margin-top:14px}#kpD.wahl .kd-c{display:flex;visibility:hidden}#kpD.wahl.fertig .kd-c{visibility:visible;animation:kpUp .25s ease both}
+#kpD.wahl{cursor:default}#kpD.wahl .kd-n{display:none}#kpD.big.wahl .kd-t{padding-right:24px}
+#kpD .kd-c .kpb{display:flex;gap:12px;align-items:center;text-align:left;font-size:clamp(16px,2.2vh,20px);padding:.55em 1em .5em}#kpD .kd-c kbd{flex:none;min-width:1.6em;padding:.2em 0;border:1px solid rgba(226,184,104,.6);text-align:center;font:700 .8em/1 var(--f-ui);color:#ffdf96;background:rgba(0,0,0,.35)}
+#kpG li.si i{border-color:#8fc0ff}#kpG li.si span{color:#cfe2ff}.kpA.si{color:#7db4ff}
+.kp-s>p.kp-m{margin-top:1em;padding-left:.8em;border-left:3px solid #7db4ff;font-size:clamp(16px,2.1vh,19px);font-style:italic;color:#cfe2ff}

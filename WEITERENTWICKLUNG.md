@@ -29,4 +29,5 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 22 Einschätzung Engine-Wechsel: steht in `ENGINE.md` (jetzt nicht, erst Desktop-App; später am ehesten Godot 4)
 - [x] 23 Ego-Ansicht: neue Figuren entstehen über mehrere Bilder verteilt, ferne Fische und Tiere entfallen (rund 90 statt 500 Objekte), die Anzeige schreibt nur bei Änderungen. Vorher wuchs der Speicher in der Ego-Ansicht im Test bis zum Absturz. Anzeige im neuen Look
 - [x] 24 Mehrspieler-Lobby und Übungsspiel im neuen Look, Ewald erklärt mit einem Satz je Schritt, Gast und Seitenwahl sehen das richtige Lager in der Vorschau
-- [ ] 25 Kampagne: Zwischenziele und Überraschungen je Kapitel ausbauen, Rückmeldung von David abwarten
+- [x] 25 Kampagne ausgebaut: sechs Entscheidungen im Gespräch (zwei wirken Kapitel später nach), Nebenaufträge in allen Kapiteln außer II, Kapitel II mit Rast am Lager, vier neue Figuren mit Porträt. Kapitel VII mit Front, Endgegner „Die Große Gabel“ und Sturm auf das Hauptquartier (Test-Spieler: Normal und Schwer rund 24 Minuten). Feinschliff nach Davids Rückmeldung
+- [ ] 26 Kampagne: Leicht in Kapitel VII ist für den Test-Spieler nach gut 5 Minuten vorbei, Kapitel II dauert nur rund 4 Minuten. Bei Bedarf verlängern

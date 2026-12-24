@@ -4,3 +4,4 @@ desktop/dist/
 desktop/game/
 *.log
 .claude/worktrees/
+__pycache__/

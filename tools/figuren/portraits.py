@@ -34,6 +34,10 @@ FIG.clear();FIG.update({
  'p_grimbart5':lambda:gr([K('male_elegantsuit01',sat=.6),K('elvs_tophat1')]),
  'p_grimbart6':lambda:gr([K('mindfront_lusekofta',team=True,norm=.4,dick=.008),K('mindfront_helmet_kz45',sat=0,norm=.3)]),
  'p_ulf1':lambda:br(mann([w(MT,stoff='leinen',gain=[1.2,1.0,.75]),H('cortu_short_messy_hair',tint=[1.5,1.15,.6])],'f',M(0)),'eyebrow002',[1.4,1.1,.7]),
+ 'p_ulf4':lambda:br(mann([K(SU,sat=0,norm=.6,tint=[1.1,1.05,.95],dick=.008),K('toigo_fisherman_sweater',sat=.5,dick=.012),H('cortu_short_messy_hair',tint=[1.5,1.15,.6])],'f',M(0)),'eyebrow002',[1.4,1.1,.7]),
+ 'p_bolle0':lambda:br(mann([w(MT,stoff='fell',gain=[1.2,.95,.6]),K('mrgreaterthan_m1_helmet',stoff='holz',tint=[1.25,.95,.65])],'c',M(1.)),'eyebrow012',[.3,.25,.2]),
+ 'p_hilde2':lambda:br(frau([w(MT,stoff='leinen',gain=[.8,.42,.4]),w(AT,norm=.4,sat=0,tint=[.75,.5,.6],dick=.02,bis=1.1),H('rehmanpolanski_hair_bun_brown',sat=0,norm=.62)],'v'),'eyebrow008',[1.7,1.7,1.7]),
+ 'p_quirl3':lambda:br(mann([w(VT,stoff='leinen',gain=[1.5,1.45,1.35],dick=.009),K('elvs_unisex_chef_hat_1')],'a',M(0)),'eyebrow011',[.6,.4,.3]),
 })
 if __name__=='__main__':
     pat=sys.argv[3] if len(sys.argv)>3 else '.'
