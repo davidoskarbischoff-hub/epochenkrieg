@@ -11,5 +11,5 @@ for(const f of['kapitel.js','chronist.js']){const s=fs.readFileSync(R+f,'utf8'),
 const u=new Map();for(const l of out)u.set(l.w+l.de,l);const L=[...u.values()];
 const c={};for(const l of L){c[l.w]=c[l.w]||[0,0];c[l.w][0]++;c[l.w][1]+=l.de.length}console.log(c,'gesamt',L.length,L.reduce((a,l)=>a+l.de.length+l.en.length,0));console.log(skip.join('\n'));
 const H=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)}; // wie in js/stimmen.js
-const o=[];for(const l of L){if(l.w.startsWith('?P')||!l.de)continue;const w=l.w[0]==='?'?'ewald':l.w;o.push({id:w+'_'+H(l.de),w,de:l.de,en:l.en})}
+const o=[];for(const l of L){if(l.w.startsWith('?P')||!/\p{L}/u.test(l.de))continue;/* „…“ bleibt stumm */const w=l.w[0]==='?'?'ewald':l.w;o.push({id:w+'_'+H(l.de),w,de:l.de,en:l.en})}
 fs.writeFileSync(__dirname+'/auftrag.json',JSON.stringify(o));console.log(o.length,'Sätze')
