@@ -269,7 +269,12 @@ const EKMODELS=(()=>{
         sie bewegen sich genau wie vorher, kosten aber keinen eigenen Zeichenaufruf (aus 6–8 Aufrufen je Soldat werden 2–3).
      3) Jedes fertige Teil wird je Zusammensetzung nur EINMAL gebaut (mergeCache): gleiche Figuren teilen sich Eckpunkt-Daten und Material (weniger Speicher, schnelleres Erzeugen,
         kein „Leck“ von Grafikspeicher bei jeder neuen Figur). Dazu eine grobe Fassung (lodTris, nur ein anderer Index) für kleine Darstellung. keep = Objekte, die nicht zusammengefasst werden dürfen (umschaltbare Handwerkzeuge). */
-  const mergeCache=new Map(),MERGE_MAX=120;
+  const mergeCache=new Map(),MERGE_MAX=140;
+  /* Zwischenspeicher aufräumen: nur Formen freigeben, die nirgends mehr in der Szene stehen. dispose() an einer Form, die noch gezeichnet wird, macht sie dauerhaft unsichtbar
+     (Three.js legt ihre Daten nach dem Schattenbild nicht neu an); früher verschwanden so in grossen Partien Häuser und Körperteile. Sind alle in Gebrauch, darf der Speicher wachsen. */
+  function ausmisten(C,max){const t=performance.now();if(C.size<=max||t<(C.tn||0)||typeof r3==='undefined'||!r3.scene)return;C.tn=t+4000;const use=new Set();
+    r3.scene.traverse(o=>{if(!o.isMesh)return;use.add(o.geometry);if(o.userData.hi)use.add(o.userData.hi);if(o.userData.lo)use.add(o.userData.lo)});
+    for(const[k,e]of C){if(C.size<=max*.85)break;const lo=e.lo||e.g.userData.lo;if(t-e.t<5000||use.has(e.g)||lo&&use.has(lo))continue;C.delete(k);if(lo)lo.dispose();e.g.dispose();if(e.eigen)e.m.dispose()}}
   const m4key=M=>{let s='';for(let i=0;i<16;i++)s+=M.elements[i].toFixed(4)+',';return s};
   /* Grobe Fassung: Eckpunkte in einem Raster zusammenlegen, je Zelle bleibt EIN vorhandener Eckpunkt (der nahe am Schwerpunkt) mit seinen eigenen Haut-Gewichten.
      Es entstehen keine neuen Eckpunkte: die grobe Fassung teilt alle Daten mit der feinen und hat nur einen kürzeren Index. Rückgabe null, wenn sich das nicht lohnt. */
@@ -313,7 +318,7 @@ const EKMODELS=(()=>{
       const col=o=>o.material.color.getHexString()+(o.material.vertexColors?'v':'');
       const ck=k.slice(k.indexOf('|'))+'#'+S.bones.length+'#'+L.map(p=>p.bo?'r'+p.o.geometry.uuid+'@'+p.bo.name+m4key(p.M)+col(p.o):'s'+p.o.geometry.uuid+col(p.o)).join(';');
       let ent=mergeCache.get(ck);
-      if(ent){mergeCache.delete(ck);mergeCache.set(ck,ent)}
+      if(ent){ent.t=performance.now();mergeCache.delete(ck);mergeCache.set(ck,ent)}
       else{
         let nv=0,ni=0;for(const p of L){const g=p.o.geometry;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count}
         const tx=!!L[0].o.material.map,uv=tx?new Float32Array(nv*2):null,pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),colA=new Float32Array(nv*3),si=new Uint16Array(nv*4),sw=new Float32Array(nv*4),idx=nv>65535?new Uint32Array(ni):new Uint16Array(ni);let o0=0,oi=0;const parts=[];
@@ -335,8 +340,7 @@ const EKMODELS=(()=>{
         g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4));if(uv)g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));g.setIndex(new THREE.BufferAttribute(idx,1));
         const m=L[0].o.material.clone();m.vertexColors=true;m.color.setRGB(1,1,1);m.needsUpdate=true;
         if(SF){g.computeBoundingBox();const z=g.boundingBox.getSize(new THREE.Vector3());try{SURF.attr(g,parts,ctx,ep||0,(ctx==='human'?2.3:4)/Math.max(z.x,z.y,z.z,1e-6));m.envMapIntensity=1;SURF.patch(m)}catch(err){console.warn('SURF',err)}}
-        ent={g,m,lo:window.__noLod?null:lodTris(g)};mergeCache.set(ck,ent);
-        if(mergeCache.size>MERGE_MAX){const old=mergeCache.keys().next().value,oe=mergeCache.get(old);mergeCache.delete(old);oe.g.dispose();if(oe.lo)oe.lo.dispose()}}
+        ent={g,m,lo:window.__noLod?null:lodTris(g),t:performance.now(),eigen:1};mergeCache.set(ck,ent);ausmisten(mergeCache,MERGE_MAX)}
       if(!S.skel)S.skel=new THREE.Skeleton(S.bones,S.inv);
       const f=bs,sm=new THREE.SkinnedMesh(ent.g,ent.m);sm.name='merged';sm.position.copy(f.position);sm.quaternion.copy(f.quaternion);sm.scale.copy(f.scale);sm.castShadow=f.castShadow;sm.receiveShadow=f.receiveShadow;sm.frustumCulled=f.frustumCulled;
       if(ent.lo){sm.userData.hi=ent.g;sm.userData.lo=ent.lo}
@@ -345,7 +349,7 @@ const EKMODELS=(()=>{
      die Materialfarbe wird zur Eckpunkt-Farbe) werden zu EINEM Mesh zusammengefasst, das im Raum von `into` liegt. tops = Objekte, deren Meshes eingesammelt werden,
      opt.skip = Objekte, die unberührt bleiben (Flaggen, umschaltbare Teile, Figuren), opt.all = auch einzelne Meshes umbauen (Beiwerk-Behälter), opt.cache = gleiche Gebäude teilen sich
      die fertigen Daten (nur für Modelle aus Dateien: stabile Geometrie-Kennungen). Ohne Cache gehören die Daten dem Objekt (userData.own → r3Drop gibt sie beim Entfernen frei). */
-  const statCache=new Map(),STAT_MAX=100,msMat=new Map(),STONE=/stone|rock/i;
+  const statCache=new Map(),STAT_MAX=130,msMat=new Map(),STONE=/stone|rock/i;
   /* Fensterscheiben aus waffen.mjs erkennt man an Glanz und Metallanteil; 24 = buntes Kirchenfenster (surface3d.js lässt sie nachts leuchten) */
   const GLAS=m=>m.metalness>.5&&m.metalness<.6&&m.roughness<.2&&m.map&&m.map.image?(m.map.image.width>8?24:23):0;
   function mergeStatic(tops,into,opt){
@@ -367,7 +371,7 @@ const EKMODELS=(()=>{
       const rel=L.map(o=>new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld)),colS=o=>o.material.color.getHexString()+(o.material.vertexColors?'v':'');
       const ck=opt.cache?k+'#'+L.map((o,i)=>o.geometry.uuid+m4key(rel[i])+colS(o)).join(';'):null;
       let ent=ck&&statCache.get(ck);
-      if(ent){statCache.delete(ck);statCache.set(ck,ent)}
+      if(ent){ent.t=performance.now();statCache.delete(ck);statCache.set(ck,ent)}
       else{
         let nv=0,ni=0;for(const o of L){const g=o.geometry;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count}
         const tx=!!L[0].material.map||MAPS.some(x=>L[0].material[x]),pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),col=new Float32Array(nv*3),uv=tx?new Float32Array(nv*2):null,idx=nv>65535?new Uint32Array(ni):new Uint16Array(ni);let o0=0,oi=0;const parts=[];
@@ -380,7 +384,7 @@ const EKMODELS=(()=>{
         const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));if(uv)g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(new THREE.BufferAttribute(idx,1));
         let m=msMat.get(k);if(!m){m=L[0].material.clone();m.vertexColors=true;m.color.setRGB(1,1,1);m.needsUpdate=true;if(ctx==='bld'&&m.side===THREE.FrontSide){m.side=THREE.DoubleSide;m.shadowSide=THREE.BackSide}/* Dächer haben in den Modellen keine Unterseite: aus der Ego-Ansicht sah man hindurch */if(SF){m.envMapIntensity=1;SURF.patch(m)}msMat.set(k,m)}
         if(SF)try{SURF.attr(g,parts,ctx,ep,0)}catch(err){console.warn('SURF',err)}
-        ent={g,m};if(ck){statCache.set(ck,ent);if(statCache.size>STAT_MAX){const old=statCache.keys().next().value,oe=statCache.get(old);statCache.delete(old);oe.g.dispose()}}else g.userData.own=true}
+        ent={g,m,t:performance.now()};if(ck){statCache.set(ck,ent);ausmisten(statCache,STAT_MAX)}else g.userData.own=true}
       const f=L[0],mesh=new THREE.Mesh(ent.g,ent.m);mesh.name='merged';mesh.castShadow=f.castShadow;mesh.receiveShadow=f.receiveShadow;into.add(mesh);
       for(const o of L){o.parent.remove(o);removed++}}
     return removed}
@@ -607,7 +611,7 @@ const EKMODELS=(()=>{
     for(const p of L){const gl=files.get(p.file);if(!gl)continue;const o=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(o,0);if(p.tint)tintMats(o,p.tint);stoffM(o,p.stoff);o.rotation.set((p.rx||0)*Math.PI/180,(p.ry||0)*Math.PI/180,(p.rz||0)*Math.PI/180);const b=box(o),s=b.getSize(new THREE.Vector3()),q=p.h?p.h/s.y:(p.w||1)/Math.max(s.x,s.z);o.scale.multiplyScalar(q);const b2=box(o);o.position.x+=(p.x||0)-(b2.min.x+b2.max.x)/2;o.position.z+=(p.z||0)-(b2.min.z+b2.max.z)/2;o.position.y+=(p.y||0)-b2.min.y+(gh?gh(p.x||0,p.z||0):0);
       const w=new THREE.Group();w.add(o);(p.loot?lo:keep).push(w)}
     if(!keep.length&&!lo.length)return null;const add=L=>{const h=new THREE.Group();L.forEach(o=>h.add(o));g.add(h);try{mergeStatic(L,h,{cache:false,all:true,ep:1})}catch(err){console.warn('makeSite',err)}return h};add(keep);if(lo.length)g.userData.loot=add(lo);return g}
-  return Object.assign(R,{makeSite,lodTris,mergeStatic,init,cmapLoad,loadWhen,tag,has,held,heldTool,makeUnit,makeBld,makeSea,nodeParts,nodeN,nodeMeta,nodeL:nodeList,animate,register,files,ualFor,failed,refSize,dbg:()=>({refCache}),util:{findBone,ik2,turnW,aimBone,box,prepare,pickClip,V,Q,man:()=>manifest}})
+  return Object.assign(R,{makeSite,lodTris,mergeStatic,init,cmapLoad,loadWhen,tag,has,held,heldTool,makeUnit,makeBld,makeSea,nodeParts,nodeN,nodeMeta,nodeL:nodeList,animate,register,files,ualFor,failed,refSize,dbg:()=>({refCache,mergeCache,statCache}),util:{findBone,ik2,turnW,aimBone,box,prepare,pickClip,V,Q,man:()=>manifest}})
 })();
 /* Modelle in die Bau-Funktionen einhängen (Rückfall auf die Code-Modelle, wenn nichts passt) */
 (()=>{const origU=buildUnit,origB=buildBld;window.origBuildUnit=origU;

@@ -105,7 +105,7 @@ void main(){float r=length(vU-.5)*2.;if(r>=1.)discard;float f=vI.y>1.5?1.:.86+.1
     else{const quer=s==='f'||s==='b',a0=quer?u0.x0:u0.z0,a1=quer?u0.x1:u0.z1,m=(a0+a1)/2,h=(a1-a0)/2,neben=Math.abs(u)>1,a=neben?m+Math.sign(u)*(h*Math.abs(u)+hw+.15):m+u*Math.max(0,h-hw),P=u0[s],mx=s==='f'||s==='r',def=s==='f'?u0.z1:s==='b'?u0.z0:s==='r'?u0.x1:u0.x0;let k=null;
       if(neben)k=mx?def-2*hd:def+2*hd;else for(let i=Math.floor(((a-hw)/u0.X*.5+.5)*BN);i<=Math.floor(((a+hw)/u0.X*.5+.5)*BN);i++){const v=P[i];if(v===undefined||Math.abs(v)>90)continue;k=k===null?v:mx?Math.max(k,v):Math.min(k,v)}
       if(k===null)k=def;const d=mx?k+ab+hd:k-ab-hd;if(quer){lx=a;lz=d}else{lx=d;lz=a}ry=s==='f'?0:s==='b'?PI:s==='r'?PI/2:-PI/2}
-    return lege(e.x+lx*Sc,e.y+lz*Sc,ry,o)}
+    const dw=hausDreh(e),c=Math.cos(dw),z=Math.sin(dw);return lege(e.x+(lx*c+lz*z)*Sc,e.y+(lz*c-lx*z)*Sc,ry+dw,o)}
   /* Mitte (px) + Drehung → Lage des Ursprungs und Halbmasse */
   function lege(x,y,ry,o){const c=Math.cos(ry),s=Math.sin(ry);return{x,y,ry,ox:x-(o.cx*c+o.cz*s)*Sc,oy:y-(-o.cx*s+o.cz*c)*Sc,a:(Math.abs(c)*o.hw+Math.abs(s)*o.hd)*Sc,b:(Math.abs(s)*o.hw+Math.abs(c)*o.hd)*Sc}}
   const ECK=[[0,0],[-1,-1],[1,-1],[-1,1],[1,1]];
@@ -119,7 +119,7 @@ void main(){float r=length(vU-.5)*2.;if(r>=1.)discard;float f=vI.y>1.5?1.:.86+.1
 
   /* ---------- Aufstellen ---------- */
   function plan(){const voll=gfxQ>0&&!R3.saverOn,neuI=new Map(),v0=navVer,alt=stempel.map(q=>q.x+','+q.y).join(';');for(const q of stempel)navStamp(q,-1);stempel=[];HI=[];let offen=false,zw=[null,null],zwH=[9,9],nh=[0,0];LA=[];
-    for(const e of G.ents){if(e.dead)continue;if(e.kind==='bld'){const u=e.built?umriss(e):null,a=e.r*1.05;HI.push(u?{e,x:e.x+(u.x0+u.x1)*Sc/2,y:e.y+(u.z0+u.z1)*Sc/2,a:(u.x1-u.x0)*Sc/2,b:(u.z1-u.z0)*Sc/2,m:2}:{e,x:e.x,y:e.y,a,b:a,m:2})}
+    for(const e of G.ents){if(e.dead)continue;if(e.kind==='bld'){const u=e.built?umriss(e):null,a=e.r*1.05;if(u){const w=hausDreh(e),c=Math.cos(w),z=Math.sin(w),mx=(u.x0+u.x1)/2,mz=(u.z0+u.z1)/2,hx=(u.x1-u.x0)/2,hz=(u.z1-u.z0)/2;HI.push({e,x:e.x+(mx*c+mz*z)*Sc,y:e.y+(mz*c-mx*z)*Sc,a:(hx*Math.abs(c)+hz*Math.abs(z))*Sc,b:(hz*Math.abs(c)+hx*Math.abs(z))*Sc,m:2})}else HI.push({e,x:e.x,y:e.y,a,b:a,m:2})}
       else if(e.kind==='node'&&!e.sea&&e.type!=='field')HI.push({e,x:e.x,y:e.y,a:e.r*.8,b:e.r*.8,m:1})}
     const setz=(id,n,p,o,team,x)=>{const k=id+'.'+n+'.'+Math.round(p.ox/4)+'.'+Math.round(p.oy/4);if(neuI.has(k))return;neuI.set(k,Object.assign({k,n,x:p.ox,y:p.oy,mx:p.x,my:p.y,ry:p.ry,h:p.h,team,g:GROSS.test(n),r:Math.max(o.hw,o.hd)*Sc,q:1},x));HI.push({x:p.x,y:p.y,a:p.a,b:p.b,m:3,e:null});if(LI[n]&&n!=='feuer0')LA.push([p.x,p.y]);if(p.r&&!NET.client){const q={x:Math.round(p.x),y:Math.round(p.y),r:p.r-5,type:'deko'};stempel.push(q)}};
     if(OPT.deko!==false)for(let k=0;k<2;k++){const N=WEGE.netz[k];if(!N)continue;const w=k?'g':'l',hb=WEGE.HB[N.lv]*(N.lv<2?.62:.92),WP=[];for(const q of N.W)for(let i=0;i<q.p.length;i+=2)WP.push([q.p[i][0],q.p[i][1],hb]);

@@ -431,3 +431,4 @@ Wie bei „Toy Soldiers": Das Spiel ist ein Brettspiel mit Figuren, da passt der
 - [x] Panzer mit Tarnanstrich, Rückstoß, Bauernhöfe je Zeitalter, Förderturm, Falten in der Kleidung
 - [x] Städte mit Abwechslung: drei Haustypen je Zeitalter ab der Bronzezeit; neue Porträts der Kampagne; Schnee auf Dächern
 - [x] Leben in den Orten: Denkmäler, Brunnen, Laternen, Karren und Marktstände je Zeitalter, nachts leuchtende Fenster, Rauch aus den Schloten; Schiffe schwimmen wieder richtig, Galeone mit Masten
+- [x] Gealterte Dächer aus Stroh, Ziegeln und Schiefer; Hütten stehen wie gewachsen; Fehler mit unsichtbaren Häusern in großen Partien behoben

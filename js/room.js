@@ -100,7 +100,7 @@ const ROOM={on:false,ready:false,g:null,K:400,DESK:-6,mode:'game',t:0,fly:null,a
   /* an/aus: Hintergrund, Meer nur auf dem Brett, Sichtweite */
   ROOM.apply=function(){if(!R3.ok)return;const on=ROOM.ready&&!(typeof OPT!=='undefined'&&OPT.room===false);ROOM.on=on;if(ROOM.g)ROOM.g.visible=on;if(ROOM.board)ROOM.board.visible=on;document.body.classList.toggle('room',on);
     const sc=r3.scene;if(on){sc.background=new THREE.Color(0x07060a);sc.fog.color.set(0x8f877a)}else{const A=R3.atmo;sc.background=new THREE.Color(A?A.sky:0x16384f);sc.fog.color.set(A?A.fog:0x9db8c4)}
-    if(r3.sea){if(on){r3.sea.scale.set(W/R3.S/3600,1,H/R3.S/3600)}else r3.sea.scale.set(1,1,1)}
+    if(r3.sea)r3.sea.visible=!on;/* offenes Meer nur ohne Zimmer, sonst liegt dort der Tisch */
     r3.camera.far=on?6000:1400;r3.camera.updateProjectionMatrix()};
   /* Kamerafahrt im Menü: Haltepunkte [Kamera, Ziel, Öffnungswinkel] in Metern, weich verbunden (Catmull-Rom), an jedem Punkt wird die Fahrt langsamer */
   const FAHRT=[[[.12,-2.5,1.02],[-.34,.4,.05],46],[[-.98,-1.25,.46],[.12,.45,.03],45],[[-.62,-.9,.3],[-.28,2.2,.24],42],[[.8,-1.3,.5],[-.62,.6,.05],45],[[.45,-2.1,1.2],[-.42,.3,-.05],46]],SEK=15;

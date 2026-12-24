@@ -26,7 +26,7 @@ const WEGE=(()=>{
   /* Suche ohne festes Ziel: von der Tür (Südseite) aus zum nächsten Feld des Netzes */
   const N8=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];let D=null,P=null,S=null,gen=0,HI=new Int32Array(8192),HF=new Float32Array(8192);
   function weg(e,mark,kl){if(!D||D.length!==NW*NH){D=new Float32Array(NW*NH);P=new Int32Array(NW*NH);S=new Uint32Array(NW*NH);gen=0}
-    let s=-1,bd=1e9;const R=e.r+44;for(let y=e.y-R;y<=e.y+R;y+=NS)for(let x=e.x-R;x<=e.x+R;x+=NS){if(x<0||y<0||x>=W||y>=H)continue;const i=navCell(x,y);if(!offen(i))continue;const d=e.type==='farm'?Math.hypot(x-e.x,y-e.y):Math.hypot(x-e.x,y-(e.y+e.r+9));if(d<bd){bd=d;s=i}}
+    let s=-1,bd=1e9;const R=e.r+44,dw=hausDreh(e),tx=e.x+Math.sin(dw)*(e.r+9),ty=e.y+Math.cos(dw)*(e.r+9);/* Tür, mit dem Haus gedreht */for(let y=e.y-R;y<=e.y+R;y+=NS)for(let x=e.x-R;x<=e.x+R;x+=NS){if(x<0||y<0||x>=W||y>=H)continue;const i=navCell(x,y);if(!offen(i))continue;const d=e.type==='farm'?Math.hypot(x-e.x,y-e.y):Math.hypot(x-tx,y-ty);if(d<bd){bd=d;s=i}}
     if(s<0||bd>e.r+40)return null;gen+=2;let hn=0;const G0=gen,G1=gen+1;
     const push=(i,v)=>{if(hn>=HI.length)return;let k=hn++;while(k>0){const q=(k-1)>>1;if(HF[q]<=v)break;HI[k]=HI[q];HF[k]=HF[q];k=q}HI[k]=i;HF[k]=v},pop=()=>{const r=HI[0];hn--;if(hn>0){const li=HI[hn],lf=HF[hn];let k=0;for(;;){const l=2*k+1;if(l>=hn)break;const m=l+1<hn&&HF[l+1]<HF[l]?l+1:l;if(HF[m]>=lf)break;HI[k]=HI[m];HF[k]=HF[m];k=m}HI[k]=li;HF[k]=lf}return r};
     D[s]=0;P[s]=-1;S[s]=G0;push(s,0);let z=-1,n=0;const kr=kl<2?1.1:.25;/* frühe Pfade schlängeln sich, Strassen laufen gerade */
@@ -34,7 +34,7 @@ const WEGE=(()=>{
       for(const[dx,dy,c]of N8){const a=x+dx,b=y+dy;if(a<1||b<1||a>=NW-1||b>=NH-1)continue;const j=b*NW+a;if(S[j]===G1||!offen(j)||(c>1&&(!offen(y*NW+a)||!offen(b*NW+x))))continue;
         let f=1+kr*nz(a*.17,b*.17);for(const o of[1,-1,NW,-NW])if(!offen(j+o))f+=.3;f+=Math.abs(hAt((a+.5)*NS,(b+.5)*NS)-h)*2.4;const d=D[i]+c*f;if(S[j]!==G0||d<D[j]){S[j]=G0;D[j]=d;P[j]=i;push(j,d)}}}
     if(z<0)return null;const Z=[];for(let i=z;i>=0;i=P[i]){mark[i]=1;Z.push(i)}Z.reverse();
-    let p=Z.filter((_,i)=>i===0||i===Z.length-1||i%3===0).map(i=>[(i%NW+.5)*NS,(((i/NW)|0)+.5)*NS]);if(e.type!=='farm')p.unshift([e.x,e.y+e.r*.6]);
+    let p=Z.filter((_,i)=>i===0||i===Z.length-1||i%3===0).map(i=>[(i%NW+.5)*NS,(((i/NW)|0)+.5)*NS]);if(e.type!=='farm')p.unshift([e.x+Math.sin(dw)*e.r*.6,e.y+Math.cos(dw)*e.r*.6]);
     for(let r=0;r<3;r++){const q=[p[0]];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}q.push(p[p.length-1]);p=q}
     return{id:e.id,p}}
   /* Netz ins Raster malen: v = 0,5 am Wegrand, 1 in der Mitte, 0 eine halbe Wegbreite weiter draussen */
