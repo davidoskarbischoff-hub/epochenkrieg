@@ -663,7 +663,10 @@ function r3Post(dt){const key=r3PostKey();if(!key){if(R3.post)r3PostDrop();retur
     let ao=null,bloom=null;
     if(key&2){ao=new E.GTAOPass(r3.scene,r3.camera,w,h);ao.output=E.GTAOPass.OUTPUT.Default;ao.blendIntensity=.75;
       ao.updateGtaoMaterial({radius:.9,distanceExponent:1,thickness:1,scale:1,samples:12,distanceFallOff:1,screenSpaceRadius:false});ao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:4,radiusExponent:1,rings:2,samples:12});comp.addPass(ao)}
-    if(key&1){bloom=new E.UnrealBloomPass(new THREE.Vector2(w,h),.2,.5,2.0);comp.addPass(bloom)}
+    if(key&1){bloom=new E.UnrealBloomPass(new THREE.Vector2(w,h),.2,.5,2.0);
+      /* Sicherung: ein einzelner ungültiger Bildpunkt (NaN) würde vom Weichzeichner zu einem grossen schwarzen Rechteck */
+      const hp=bloom.materialHighPassFilter,rd='vec4 texel = texture2D( tDiffuse, vUv );';if(hp&&hp.fragmentShader.includes(rd))hp.fragmentShader=hp.fragmentShader.replace(rd,rd+'if(!(texel.r<1e4&&texel.g<1e4&&texel.b<1e4))texel=vec4(0.0,0.0,0.0,1.0);texel.rgb=clamp(texel.rgb,0.0,60.0);');
+      comp.addPass(bloom)}
     comp.addPass(new E.OutputPass());
     P=R3.post={key,comp,ao,bloom,rt}}catch(e){console.warn('post',e);R3.post=null;window.__noPost=1;return false}}
   P.comp.render(dt);return true}

@@ -123,7 +123,7 @@ vec3 ground(vec3 wp,vec3 wn){
  vec3 mac=texture(uMac,uv).rgb;vec3 col=vec3(0.0);vec2 nx=vec2(0.0);float tot=0.0,ro=0.0,hh=0.0;
  for(int i=0;i<11;i++){float b=max(0.0,hb[i]-(mh-.22));if(b<=0.0||w[i]<=.03)continue;vec3 a;vec4 q=nn[i];
   if(i==4&&sl>.1){/* Steilwand: Textur seitlich auflegen, sonst zieht sie sich in die Länge */
-   vec3 bw=pow(abs(wn),vec3(4.0));bw/=bw.x+bw.y+bw.z;vec2 pa=wp.zy,pb=wp.xy;vec4 na=lay(uNrm,4,pa,dFdx(pa),dFdy(pa),am),nb=lay(uNrm,4,pb,dFdx(pb),dFdy(pb),am);
+   vec3 bw=pow(abs(wn),vec3(4.0));bw/=max(bw.x+bw.y+bw.z,1e-5);vec2 pa=wp.zy,pb=wp.xy;vec4 na=lay(uNrm,4,pa,dFdx(pa),dFdy(pa),am),nb=lay(uNrm,4,pb,dFdx(pb),dFdy(pb),am);
    a=lay(uAlb,4,p,dx,dy,am).rgb*bw.y+lay(uAlb,4,pa,dFdx(pa),dFdy(pa),am).rgb*bw.x+lay(uAlb,4,pb,dFdx(pb),dFdy(pb),am).rgb*bw.z;q=q*bw.y+na*bw.x+nb*bw.z;
    a*=.82+.3*smoothstep(.2,.8,.5+.5*sin(wp.y*2.1+n2*5.0));}
   else a=lay(uAlb,i,p,dx,dy,am).rgb;

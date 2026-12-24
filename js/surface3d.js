@@ -71,15 +71,15 @@ const SURF=(()=>{
     g.setAttribute('aL',new THREE.BufferAttribute(A,3));return B}
   /* ---- Shader ---- */
   const VH='\nattribute vec3 aL;varying vec3 vSp;varying vec3 vSn;varying float vSy;flat varying vec3 vSl;flat varying vec2 vSb;\n';
-  const VB='\nfloat sS=aL.z>0.0?aL.z:length(modelMatrix[0].xyz);vSp=position*sS;vSn=normal;vSl=aL;vSb=modelMatrix[3].xz;vSy=aL.z>0.0?-1.0:normalize(mat3(modelMatrix)*normal).y;\n';
+  const VB='\nfloat sS=aL.z>0.0?aL.z:length(modelMatrix[0].xyz);vSp=position*sS;vSn=normal;vSl=aL;vSb=modelMatrix[3].xz;vec3 sN=mat3(modelMatrix)*normal;vSy=aL.z>0.0?-1.0:sN.y/max(length(sN),1e-6);\n';
   const FH=`
 uniform highp sampler2DArray uSA;uniform vec4 uSP[19];uniform vec4 uSQ[19];uniform vec4 uSN[19];uniform float uSnowR;uniform float uSOn;uniform float uWetS;
 float sOre=0.0;float sGl=0.0;float sCam=0.0;float sFa=0.0;float sVn=0.0;varying vec3 vSp;varying vec3 vSn;varying float vSy;flat varying vec3 vSl;flat varying vec2 vSb;float sH=0.0;float sSn=0.0;int sL=0;
 float sHash(vec3 p){p=fract(p*.3183099+.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float sNs(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);return mix(mix(mix(sHash(i),sHash(i+vec3(1,0,0)),f.x),mix(sHash(i+vec3(0,1,0)),sHash(i+vec3(1,1,0)),f.x),f.y),mix(mix(sHash(i+vec3(0,0,1)),sHash(i+vec3(1,0,1)),f.x),mix(sHash(i+vec3(0,1,1)),sHash(i+vec3(1,1,1)),f.x),f.y),f.z);}
 vec3 surfC(vec3 col){sL=int(vSl.x+.5);if(sL>=23){sGl=float(sL-22);sL=0;}if(sL==21){sCam=1.0;sL=16;}if(sL==22){sFa=1.0;sL=9;}if(sL>18){sOre=float(sL-18);sL=13;}if(sL<=0||uSOn<.5)return col;{vec4 T=uSN[sL];col=mix(col,dot(col,vec3(.3,.55,.15))*T.rgb,T.a);}
- vec3 p=vSp,n=normalize(vSn),an=abs(n);float ax=floor(vSl.y),rn=fract(vSl.y);
- if(sL<=16){vec4 S=uSP[sL];vec3 w=pow(an,vec3(6.0));w/=w.x+w.y+w.z;
+ vec3 p=vSp,n=vSn/max(length(vSn),1e-5),an=abs(n);float ax=floor(vSl.y),rn=fract(vSl.y);
+ if(sL<=16){vec4 S=uSP[sL];vec3 w=pow(an,vec3(6.0));w/=max(w.x+w.y+w.z,1e-5);
   vec2 ux=ax==2.0?p.yz:p.zy,uz=ax==0.0?p.yx:p.xy,uy=ax==0.0||(ax==3.0&&an.x>an.z)?p.zx:p.xz;
   if(sL==2){ux=ux.yx;uy=uy.yx;uz=uz.yx;}
   vec2 of=rn*vec2(5.3,3.7);ux=ux*S.x+of;uy=uy*S.x+of;uz=uz*S.x+of;vec2 dxx=dFdx(ux),dxy=dFdy(ux),dyx=dFdx(uy),dyy=dFdy(uy),dzx=dFdx(uz),dzy=dFdy(uz);float ly=float(sL-1);
@@ -102,7 +102,7 @@ vec3 surfC(vec3 col){sL=int(vSl.x+.5);if(sL>=23){sGl=float(sL-22);sL=0;}if(sL==2
    sSn=uSnowR*smoothstep(.27,.47,sy+(q-.5)*.42+(sH-.5)*.16);col=mix(col,vec3(.83,.88,.96)*(.86+.13*a+.07*b)*(.93+.14*sH),sSn);}}
  col*=1.0-.22*uWetS*(1.0-sSn);return col;}
 vec3 surfN(vec3 nrm,vec3 vp){if(sL<=0||sL>16||uSOn<.5)return nrm;float h=sH*uSP[sL].w*(1.0-sSn*.6)+sFa*.022;vec3 sx=dFdx(vp),sy=dFdy(vp),r1=cross(sy,nrm),r2=cross(nrm,sx);float det=dot(sx,r1);
- vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2);float m=abs(det)/max(length(g),1e-6);g*=min(1.0,m*1.1)*1.0;return normalize(abs(det)*nrm-g);}
+ vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2);float m=abs(det)/max(length(g),1e-6);g*=min(1.0,m*1.1)*1.0;/* winzige Dreiecke: nie durch null teilen, ein einziges NaN wird vom Leuchten zum schwarzen Rechteck aufgeblasen */vec3 q=abs(det)*nrm-g;float l=dot(q,q);return l>1e-30&&l<1e20?q*inversesqrt(l):nrm;}
 `;
   const done=new WeakSet();
   /* einzelnes Mesh (nicht verschmolzen, z. B. Fels der Mine, dessen Farbe je Erz wechselt) */

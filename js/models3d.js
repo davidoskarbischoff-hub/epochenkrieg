@@ -4,6 +4,11 @@
 'use strict';
 /* Alle Standard-Materialien bekommen eine schwache Umgebungsspiegelung (Himmel) – Farben wirken satter und Oberflächen „glänzen“ leicht; Metall überschreibt das mit eigenem Wert. */
 (()=>{const Base=THREE.MeshStandardMaterial;if(Base.__ek)return;class MSM extends Base{constructor(p){super(p);if(!p||p.envMapIntensity===undefined)this.envMapIntensity=1}}MSM.__ek=true;THREE.MeshStandardMaterial=MSM})();
+/* Nie durch null teilen: Ein Eckpunkt ohne Oberflächenrichtung (kommt in Modelldateien vor) ergäbe einen ungültigen Bildpunkt (NaN), den das Leuchten zum schwarzen Rechteck aufbläst. */
+{const C=THREE.ShaderChunk,r=(k,a,b)=>{if(!C[k].includes(a))console.warn('Shader-Sicherung fehlt',k);C[k]=C[k].replace(a,b)};
+r('normal_vertex','vNormal = normalize( transformedNormal );','vNormal = dot( transformedNormal, transformedNormal ) > 1e-20 ? normalize( transformedNormal ) : vec3( 0.0, 0.0, 1.0 );');
+r('normal_fragment_begin','vec3 normal = normalize( vNormal );','vec3 normal = dot( vNormal, vNormal ) > 1e-12 ? normalize( vNormal ) : vec3( 0.0, 0.0, 1.0 );');
+r('normal_fragment_begin','vec3 normal = normalize( cross( fdx, fdy ) );','vec3 normal = cross( fdx, fdy );normal = dot( normal, normal ) > 1e-28 ? normalize( normal ) : vec3( 0.0, 0.0, 1.0 );')}
 const M3={tex:{},mat:{}};
 
 /* ---------- Mustertexturen (hell, grau – die Farbe kommt vom Material) ---------- */
