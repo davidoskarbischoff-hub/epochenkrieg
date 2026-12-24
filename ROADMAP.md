@@ -9,7 +9,7 @@
 - [x] Neue Waffen, Schilde und Geräte in allen Zeitaltern (Löffel und Gabel als Wappen, Suppenkelle für Heiler), neue Truppenbilder im Befehlspult
 - [x] Neue Reiterei: Pferde aus echten Scans, Ritter mit Rossdecke und Wappen, Galopp, Ego-Ansicht vom Pferderücken
 - [x] Fester Stand am Hang für Menschen, Tiere und Fahrzeuge, feines Gras und scharfer Boden aus der Nähe
-- [ ] Sprecher für Kampagne und Chronist (Deutsch und Englisch)
+- [x] Sprecher für Kampagne und Chronist (Deutsch und Englisch, acht Stimmen, 46 Minuten)
 
 ## 24.12.2026: Menü, Anzeige, Kampagne
 - [x] Startbildschirm und Hauptmenü komplett neu mit drei lebendigen Szenen

@@ -5,7 +5,7 @@ Jede Figur hat eine erfundene Stimme (keine echte Person nachgemacht): `stimme/<
 
 Neue oder geänderte Sätze nachsprechen (in diesem Ordner):
 1. einmalig: `python3 -m venv v`, darin `torch torchaudio qwen-tts faster-whisper num2words librosa soundfile huggingface_hub` installieren, Modelle `Qwen/Qwen3-TTS-12Hz-1.7B-Base` nach `m/Base` und `…-VoiceDesign` nach `m/VoiceDesign` laden
-2. `node saetze.js` sammelt alle Sätze → `auftrag.json`
+2. `node saetze.js` (braucht das npm-Paket `acorn`) sammelt alle Sätze → `auftrag.json`
 3. `python sprechen.py` spricht alles, was in `out/` noch fehlt, und prüft jeden Satz mit Spracherkennung (bis zu 3 Versuche, Ergebnis `rep.json`)
 4. `python packen.py ../../sounds/story` → Opus-Dateien und `liste.json`
 
