@@ -115,12 +115,15 @@ const EKMODELS=(()=>{
   /* Umbauen eines Modells ohne neue Datei: Material einfärben (tint), Teile verstecken (hide), Waffen/Werkzeuge in die Hände (hand/off), Fell-Hüftrock (pelt).
      So wird aus der nackten Basisfigur ein Steinzeit-Jäger, aus der Mittelalterfigur ein Speerträger usw. Siehe MODELLE.md. */
   function findBone(root,re){let f=null;root.traverse(o=>{if(!f&&o.isBone&&re.test(o.name))f=o});return f}
+  /* Schildzeichen: Knoten wappen_0 = Löffel (Blau), wappen_1 = Gabel (Rot); das fremde wird ausgeblendet */
+  const wappen=(p,team)=>p.traverse(o=>{const q=/^wappen_([01])/.exec(o.name||'');if(q)o.visible=+q[1]===(team||0)});
   function attach(root,bone,spec,k,team){
-    const gl=files.get(spec.file);if(!bone||!gl)return null;const p=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(p,0);
+    const gl=files.get(spec.file);if(!bone||!gl)return null;const p=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(p,team||0);wappen(p,team);
     if(spec.tint){const t={};for(const n in spec.tint)t[n]=spec.tint[n]==='team'?(TC[team||0]||'#888888'):spec.tint[n];tintMats(p,t)}/* Waffe umfärben: tint:{"Metalic":"#b08040"} (Bronze) */const holder=new THREE.Group();holder.add(p);bone.add(holder);root.updateMatrixWorld(true);
     const ws=new THREE.Vector3();bone.getWorldScale(ws);const sc=k*(spec.scale||1)/(ws.x||1);holder.scale.setScalar(sc);
     const r=spec.rot||[0,0,0];holder.rotation.set(r[0]*Math.PI/180,r[1]*Math.PI/180,r[2]*Math.PI/180);
-    const q=spec.pos||[0,0,0];holder.position.set(q[0]*k/(ws.x||1),q[1]*k/(ws.x||1),q[2]*k/(ws.x||1));return holder}
+    const q=spec.pos||[0,0,0];holder.position.set(q[0]*k/(ws.x||1),q[1]*k/(ws.x||1),q[2]*k/(ws.x||1));
+    for(const f of spec.dazu||[]){/* Zubehör in Metern mit denselben Achsen (Seitengewehr am Lauf) */const g2=files.get(f);if(!g2)continue;const z=EKGLTF.SkeletonUtils.clone(g2.scene);prepare(z,team||0);z.scale.setScalar(1/(spec.scale||1));holder.add(z)}return holder}
   /* Eigene Farbtabelle je Eintrag (Kenney-Bausätze haben unterschiedliche colormap-Aufteilungen): cmap:'neu/variation-c.png' */
   const cmapCache={},cmapP={};
   function cmapLoad(f){return cmapP[f]||(cmapP[f]=new Promise(res=>{const x=new THREE.TextureLoader().load('models/'+f,()=>res(x),undefined,()=>res(x));x.flipY=false;x.colorSpace=THREE.SRGBColorSpace;x.magFilter=THREE.NearestFilter;cmapCache[f]=x}))}
@@ -156,7 +159,7 @@ const EKMODELS=(()=>{
       if(o.isSkinnedMesh){g=g.clone();const P=g.attributes.position,v=new THREE.Vector3();for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);o.applyBoneTransform(i,v);P.setXYZ(i,v.x,v.y,v.z)}
         ['skinIndex','skinWeight'].forEach(a=>g.deleteAttribute(a));g.computeVertexNormals()}/* Ruhelage einbacken */
       const m=new THREE.Mesh(g,o.material);m.name=o.name;m.applyMatrix4(o.matrixWorld);part.add(m)});
-    prepare(part,0);if(w.tint){const t={};for(const n in w.tint)t[n]=w.tint[n]==='team'?TC[team]:w.tint[n];tintMats(part,t)}
+    prepare(part,team||0);if(w.tint){const t={};for(const n in w.tint)t[n]=w.tint[n]==='team'?TC[team]:w.tint[n];tintMats(part,t)}
     const c=box(part).getCenter(new THREE.Vector3());part.children.forEach(m=>m.position.sub(c));
     const r=w.rot||[0,0,0],D=Math.PI/180,inner=new THREE.Group();inner.rotation.set(r[0]*D,r[1]*D,r[2]*D);inner.scale.setScalar(w.scale||1);inner.add(part);
     const holder=new THREE.Group();holder.add(inner);bone.add(holder);root.updateMatrixWorld(true);
@@ -258,7 +261,9 @@ const EKMODELS=(()=>{
   const texPool=new Map();
   function dedupTex(gl){
     const seen=new Set();
-    gl.scene.traverse(o=>{if(!o.isMesh)return;for(const m of[].concat(o.material)){if(!m||!m.map||seen.has(m))continue;seen.add(m);const t=m.map,im=t.image;
+    /* Bilder aus models/poly/tex werden von vielen Dateien geteilt: gleicher Name = gleiches Bild (auch Relief-Bilder) */
+    gl.scene.traverse(o=>{if(o.isMesh)for(const m of[].concat(o.material))for(const s of['map','normalMap']){const t=m&&m[s];if(!t||!/^tex\//.test(t.name||''))continue;const k='n|'+t.name+t.colorSpace,p=texPool.get(k);if(p&&p!==t){m[s]=p;t.dispose()}else if(!p){t.anisotropy=4;texPool.set(k,t)}}});
+    gl.scene.traverse(o=>{if(!o.isMesh)return;for(const m of[].concat(o.material)){if(!m||!m.map||seen.has(m))continue;seen.add(m);const t=m.map,im=t.image;if(/^tex\//.test(t.name||''))continue;
       if(!im||!(im.width>0&&im.width<=1024&&im.height>0&&im.height<=1024))continue;
       try{const c=document.createElement('canvas');const gr=im.width>512||im.height>512;/* grosse Bilder (Fassaden) verkleinert vergleichen, spart Zeit */c.width=gr?96:im.width;c.height=gr?96:im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height).data;let h=2166136261>>>0;for(let i=0;i<d.length;i++){h^=d[i];h=Math.imul(h,16777619)>>>0}
         const k=h+'|'+im.width+'x'+im.height+'|'+t.flipY+t.colorSpace+t.wrapS+t.wrapT+t.magFilter+t.minFilter+'|'+t.offset.x+','+t.offset.y+','+t.repeat.x+','+t.repeat.y+','+t.rotation,p=texPool.get(k);
@@ -340,7 +345,7 @@ const EKMODELS=(()=>{
         g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4));if(uv)g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));g.setIndex(new THREE.BufferAttribute(idx,1));
         const m=L[0].o.material.clone();m.vertexColors=true;m.color.setRGB(1,1,1);m.needsUpdate=true;
         if(SF){g.computeBoundingBox();const z=g.boundingBox.getSize(new THREE.Vector3());try{SURF.attr(g,parts,ctx,ep||0,(ctx==='human'?2.3:4)/Math.max(z.x,z.y,z.z,1e-6));m.envMapIntensity=1;SURF.patch(m)}catch(err){console.warn('SURF',err)}}
-        ent={g,m,lo:window.__noLod?null:lodTris(g),t:performance.now(),eigen:1};mergeCache.set(ck,ent);ausmisten(mergeCache,MERGE_MAX)}
+        ent={g,m,lo:window.__noLod?null:/^waffe/.test(L[0].o.material.name)?lodTris(g,700,.34,.012):lodTris(g),t:performance.now(),eigen:1};mergeCache.set(ck,ent);ausmisten(mergeCache,MERGE_MAX)}
       if(!S.skel)S.skel=new THREE.Skeleton(S.bones,S.inv);
       const f=bs,sm=new THREE.SkinnedMesh(ent.g,ent.m);sm.name='merged';sm.position.copy(f.position);sm.quaternion.copy(f.quaternion);sm.scale.copy(f.scale);sm.castShadow=f.castShadow;sm.receiveShadow=f.receiveShadow;sm.frustumCulled=f.frustumCulled;
       if(ent.lo){sm.userData.hi=ent.g;sm.userData.lo=ent.lo}
@@ -558,7 +563,7 @@ const EKMODELS=(()=>{
     /* Kenney-Bausätze verweisen auf Textures/colormap.png: stattdessen die Farbtabelle aus dem Manifest (cmap) nehmen */
     const mgr=new THREE.LoadingManager();if(manifest.cmap)mgr.setURLModifier(u=>/colormap\.png$/.test(u)?'models/'+manifest.cmap:u);
     loader=new EKGLTF.GLTFLoader(mgr);try{loader.setMeshoptDecoder(EKGLTF.MeshoptDecoder)}catch(_){}
-    const want=new Set();for(const L of Object.values(manifest.sites||{}))for(const x of L)want.add(x.file);if(manifest.ual)want.add(manifest.ual);for(const x of Object.values(manifest.icons||{}))if(x&&x.file)want.add(x.file);for(const x of Object.values(manifest.wprops||{}))if(x&&x.file)want.add(x.file);for(const sn of Object.keys(manifest.sea||{}))for(const f of(manifest.sea[sn].files||[]))want.add(f);for(const sn of Object.keys(manifest.sea||{}))for(const x of manifest.sea[sn].extra||[])want.add(x.file);for(const s of['units','buildings','animals','nodes'])for(const en of Object.values(manifest[s]||{}))for(const x of Array.isArray(en)?en:[en])if(x&&x.file&&!x.off&&!x.when){want.add(x.file);if(x.clips)want.add(x.clips);for(const f of x.vary||[]){want.add(typeof f==='string'?f:f.file);if(f.clips)want.add(f.clips)}for(const v of x.variants||[]){if(v.file)want.add(v.file);for(const pr of v.props||[])if(pr&&pr.file)want.add(pr.file)}if(x.hand&&x.hand.file)want.add(x.hand.file);if(x.left&&x.left.file)want.add(x.left.file);if(x.work)for(const w of Object.values(x.work)){if(w.tool&&w.tool.file)want.add(w.tool.file);if(w.net&&w.net.file)want.add(w.net.file)}if(x.extra&&x.extra.file)want.add(x.extra.file);for(const l of Object.values(x.load||{}))if(l&&l.file)want.add(l.file);for(const pr of(x.props||[]).concat(x.extras||[],x.wear||[]))if(pr&&pr.file)want.add(pr.file)}
+    const want=new Set();for(const L of Object.values(manifest.sites||{}))for(const x of L)want.add(x.file);if(manifest.ual)want.add(manifest.ual);for(const x of Object.values(manifest.icons||{}))if(x&&x.file)want.add(x.file);for(const x of Object.values(manifest.wprops||{}))if(x&&x.file)want.add(x.file);for(const sn of Object.keys(manifest.sea||{}))for(const f of(manifest.sea[sn].files||[]))want.add(f);for(const sn of Object.keys(manifest.sea||{}))for(const x of manifest.sea[sn].extra||[])want.add(x.file);for(const s of['units','buildings','animals','nodes'])for(const en of Object.values(manifest[s]||{}))for(const x of Array.isArray(en)?en:[en])if(x&&x.file&&!x.off&&!x.when){want.add(x.file);if(x.clips)want.add(x.clips);for(const f of x.vary||[]){want.add(typeof f==='string'?f:f.file);if(f.clips)want.add(f.clips)}for(const v of x.variants||[]){if(v.file)want.add(v.file);for(const pr of v.props||[])if(pr&&pr.file)want.add(pr.file)}if(x.hand&&x.hand.file)want.add(x.hand.file);for(const f of(x.hand&&x.hand.dazu)||[])want.add(f);if(x.left&&x.left.file)want.add(x.left.file);if(x.work)for(const w of Object.values(x.work)){if(w.tool&&w.tool.file)want.add(w.tool.file);if(w.net&&w.net.file)want.add(w.net.file)}if(x.extra&&x.extra.file)want.add(x.extra.file);for(const l of Object.values(x.load||{}))if(l&&l.file)want.add(l.file);for(const pr of(x.props||[]).concat(x.extras||[],x.wear||[]))if(pr&&pr.file)want.add(pr.file)}
     const cm=new Set();for(const s of['units','buildings','animals','nodes'])for(const en of Object.values(manifest[s]||{}))for(const x of Array.isArray(en)?en:[en])if(x){if(x.cmap)cm.add(x.cmap);for(const pr of x.props||[])if(pr&&typeof pr.cmap==='string')cm.add(pr.cmap)}
     await Promise.all([...cm].map(cmapLoad));
     /* Gestaffeltes Laden (Paket D5): Dateien, die erst ab Zeitalter 2 gebraucht werden (frühestes Zeitalter aller Einträge, die sie nutzen), laden erst nach dem Menü im Hintergrund,
@@ -592,17 +597,19 @@ const EKMODELS=(()=>{
     let n=0;await Promise.all([...need].map(async f=>{if(!loadingF.has(f))loadingF.set(f,loader.loadAsync('models/'+f).then(g=>{files.set(f,g);n++}).catch(err=>{failed.push(f);console.warn('Modell nicht geladen:',f,err&&err.message)}));await loadingF.get(f)}));
     if(n)pCache.clear();return n}
   /* Waffe(n) einer Einheit als eigene Modelle (Ego-Ansicht, Bild der Waffe): [{p,side:'hand'|'left',file,spec}], p = frisch geklont und umgefärbt, noch ohne Haltung */
+  const stoffe=p=>{if(typeof SURF!=='undefined'&&!window.__noSurf)p.traverse(o=>{if(o.isMesh&&/^waffe/.test(o.material.name))SURF.solo(o,'human',0)})};/* Metall und Teamfarbe auch in der Ego-Ansicht */
   function held(u){
     const en=u&&entryFor('unit',u.type,u.lvl||0),out=[];if(!en)return out;
     for(const side of['hand','left']){const spec=en[side],gl=spec&&files.get(spec.file);if(!gl)continue;
-      const p=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(p,u.team||0);
+      const p=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(p,u.team||0);wappen(p,u.team);stoffe(p);
       if(spec.tint){const t={};for(const n in spec.tint)t[n]=spec.tint[n]==='team'?(TC[u.team||0]||'#888888'):spec.tint[n];tintMats(p,t)}
+      for(const f of spec.dazu||[]){const g2=files.get(f);if(!g2)continue;const z=EKGLTF.SkeletonUtils.clone(g2.scene);prepare(z,u.team||0);stoffe(z);z.scale.setScalar(1/(spec.scale||1));p.add(z)}
       p.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});out.push({p,side,file:spec.file,spec})}
     return out}
   /* Werkzeug eines Arbeiters für eine Tätigkeit (work.<art>.tool im Manifest), wie held(): frisch geklont, noch ohne Haltung; null, wenn es keins gibt */
   function heldTool(u,kind){
     const en=u&&entryFor('unit',u.type,u.lvl||0),spec=en&&en.work&&en.work[kind]&&en.work[kind].tool,gl=spec&&files.get(spec.file);if(!gl)return null;
-    const p=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(p,u.team||0);if(spec.tint){const t={};for(const n in spec.tint)t[n]=spec.tint[n]==='team'?(TC[u.team||0]||'#888888'):spec.tint[n];tintMats(p,t)}
+    const p=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(p,u.team||0);wappen(p,u.team);stoffe(p);if(spec.tint){const t={};for(const n in spec.tint)t[n]=spec.tint[n]==='team'?(TC[u.team||0]||'#888888'):spec.tint[n];tintMats(p,t)}
     p.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});return{p,side:'hand',file:spec.file,spec,kind}}
   /* für Tests/Vorschau: Modell von Hand eintragen */
   function register(kind,type,entry,gltf){if(!manifest)manifest={units:{},buildings:{}};const s=secOf(kind);(manifest[s]||(manifest[s]={}))[type]=entry;files.set(entry.file,gltf);R.ver++}

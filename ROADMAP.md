@@ -6,6 +6,7 @@
 - [x] Einstellungen neu gestaltet und aus dem Hauptmenü bedienbar
 - [x] Rohstoff-Symbole aus echten Gegenständen, neue Minikarte im Goldrahmen
 - [x] Strohdächer in Lagen, drei Hüttenarten in der Steinzeit
+- [x] Neue Waffen, Schilde und Geräte in allen Zeitaltern (Löffel und Gabel als Wappen, Suppenkelle für Heiler), neue Truppenbilder im Befehlspult
 - [x] Fester Stand am Hang für Menschen, Tiere und Fahrzeuge, feines Gras und scharfer Boden aus der Nähe
 - [ ] Sprecher für Kampagne und Chronist (Deutsch und Englisch)
 

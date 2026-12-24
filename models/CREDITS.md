@@ -119,6 +119,8 @@ Tiger und Säbelzahntiger sind Umformungen des Wolfs von Quaternius (CC0), Fell 
 ## Waffen und Geräte (`models/poly/`)
 Poly Haven (polyhaven.com), alle CC0: cannon_01, bolt_action_rifle_7_62 (Gewehr; als Muskete umgeformt), antique_estoc, wooden_handle_saber, wooden_axe_02, wooden_hammer_01, kite_shield, wooden_military_crate, ammo_box, ship_pinnace (Galeone), modular_fort_01 (Burg, Turm, Mauer, Tor: Bauteile neu zusammengesetzt), stone_fire_pit, treasure_chest, wooden_barrels_01, modular_factory_facade und modular_urban_apartments_facade (Residenzen, Kasernen, Häuser, Fabrik), modular_wooden_pier, modular_electricity_poles, modular_industrial_pipes_01 (Bohrturm), compost_bags mit Stoff hessian_230 (Sandsäcke); Texturen roof_slates_02, clay_roof_tiles_02, corrugated_iron_02, medieval_blocks_02, beige_wall_001, white_sandstone_bricks_03, weathered_brown_planks, thatch_roof_angled, clay_plaster (Lehmwände), green_metal_rust (Geschütze). Buntglas: selbst gerechnet. Vereinfacht mit `tools/figuren/waffen.mjs`.
 
+Waffenkammer (Speere, Hellebarde, Keulen, Schleuder, Bögen, Köcher, Armbrust, Schilde, Blattschwert, Suppenkelle, Arzttasche, Horn, Fernrohr, Sensen, MG, MP, Seitengewehr): eigene Modelle aus `tools/figuren/waffenkammer.mjs`. Material-Bogen `poly/tex/waffen.webp` aus `tools/figuren/waffen_atlas.py`; darin Fotos von Poly Haven (CC0): olive_veneer, oak_veneer_01, natural_walnut_veneer, smoked_walnut_veneer, bark_willow_02, fabric_leather_02, brown_leather, hessian_230, rough_linen. Metalle, Wicklungen, Farbe und Zierband sind gerechnet.
+
 Code: `js/vendor/meshopt-simplifier.js` = meshoptimizer 1.3.0 von Arseny Kapoulkine (MIT-Lizenz).
 
 ## Startbildschirm, Porträts und Schriften (24.12.2026)

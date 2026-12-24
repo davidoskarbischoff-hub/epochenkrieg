@@ -5,7 +5,7 @@
 const SURF=(()=>{
   const MEAN=[[0.1508, 0.1265, 0.0994], [0.12, 0.0736, 0.0439], [0.0942, 0.0848, 0.0718], [0.3095, 0.086, 0.0266], [0.2925, 0.2496, 0.1908], [0.0765, 0.0557, 0.0311], [0.1532, 0.098, 0.0816], [0.1693, 0.1023, 0.045], [0.2848, 0.4078, 0.6133], [0.0828, 0.0271, 0.0054], [0.4143, 0.2872, 0.1335], [0.1072, 0.0826, 0.061], [0.2311, 0.1443, 0.0829], [0.2762, 0.2281, 0.1512], [0.8151, 0.6512, 0.5032], [0.0899, 0.0669, 0.0485]];
   /* Nummer = Reihenfolge im Bogen images/stoffe (4×4) + 1; 17 Haut/Haar, 18 Farbe/Lack: ohne Bild */
-  const ID={wood:1,planks:2,thatch:3,tiles:4,shingle:5,stone:6,brick:7,plaster:8,linen:9,leather:10,metal:11,concrete:12,rock:13,rubble:14,fur:15,armor:16,skin:17,paint:18,eisenerz:19,golderz:20,tarn:21,tuch:22};
+  const ID={wood:1,planks:2,thatch:3,tiles:4,shingle:5,stone:6,brick:7,plaster:8,linen:9,leather:10,metal:11,concrete:12,rock:13,rubble:14,fur:15,armor:16,skin:17,paint:18,eisenerz:19,golderz:20,tarn:21,tuch:22,wteam:25};
   /*          –  wood plank thatc tiles shing stone brick plast linen leath metal concr rock rubbl fur  armor skin paint */
   const TILE=[1, 2.6, 3.2,  2.4,  3.4,  3.2,  3.6,  2.6,  4,    .9,   .8,   2.4,  4,5, 4,    1.1, 3,    1,   1];
   const ROUGH=[1,.86, .82,  .96,  .78,  .88,  .92,  .9,   .95,  .95,  .62,  .4,   .9,.88,  .93,  .97, .6,   .62, .66];
@@ -32,6 +32,7 @@ const SURF=(()=>{
   function kind(n,c,ny,ctx,ep,thin,nv){const[h,s,v]=c;n=n||'';
     if(/^Main\b/.test(n)&&ctx==='bld'&&nv<300)return ID.linen; /* Banner und Fähnchen der Quaternius-Gebäude: Stoff statt Ziegel */
     if(/^Stump/.test(n))return ID.wood; /* Baumstumpf-Scan */
+    if(/^waffe/.test(n))return /team/.test(n)?ID.wteam:ID.skin; /* Waffenkammer: eigenes Bild; Deckkraft = 1 − .6 × Metall, bei waffe_team 1 − .6 × Teamfarbe */
     if(/^skin_team/.test(n))return ID.tuch; /* Hemd in Teamfarbe: Leinen mit Falten */
     if(/skin|hair|eye|brow|moust|nose|muzzle|face|bone|berry|fire|snow|glass|window|water|leaves|bark/i.test(n))return ID.skin;
     if(ctx==='animal')return /hoov|horn|tooth|claw/i.test(n)?ID.paint:ID.fur;
@@ -74,10 +75,10 @@ const SURF=(()=>{
   const VB='\nfloat sS=aL.z>0.0?aL.z:length(modelMatrix[0].xyz);vSp=position*sS;vSn=normal;vSl=aL;vSb=modelMatrix[3].xz;vec3 sN=mat3(modelMatrix)*normal;vSy=aL.z>0.0?-1.0:sN.y/max(length(sN),1e-6);\n';
   const FH=`
 uniform highp sampler2DArray uSA;uniform vec4 uSP[19];uniform vec4 uSQ[19];uniform vec4 uSN[19];uniform float uSnowR;uniform float uSOn;uniform float uWetS;
-float sOre=0.0;float sGl=0.0;float sCam=0.0;float sFa=0.0;float sVn=0.0;varying vec3 vSp;varying vec3 vSn;varying float vSy;flat varying vec3 vSl;flat varying vec2 vSb;float sH=0.0;float sSn=0.0;int sL=0;
+float sMe=0.0;float sOre=0.0;float sGl=0.0;float sCam=0.0;float sFa=0.0;float sVn=0.0;varying vec3 vSp;varying vec3 vSn;varying float vSy;flat varying vec3 vSl;flat varying vec2 vSb;float sH=0.0;float sSn=0.0;int sL=0;
 float sHash(vec3 p){p=fract(p*.3183099+.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float sNs(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);return mix(mix(mix(sHash(i),sHash(i+vec3(1,0,0)),f.x),mix(sHash(i+vec3(0,1,0)),sHash(i+vec3(1,1,0)),f.x),f.y),mix(mix(sHash(i+vec3(0,0,1)),sHash(i+vec3(1,0,1)),f.x),mix(sHash(i+vec3(0,1,1)),sHash(i+vec3(1,1,1)),f.x),f.y),f.z);}
-vec3 surfC(vec3 col){sL=int(vSl.x+.5);if(sL>=23){sGl=float(sL-22);sL=0;}if(sL==21){sCam=1.0;sL=16;}if(sL==22){sFa=1.0;sL=9;}if(sL>18){sOre=float(sL-18);sL=13;}if(sL<=0||uSOn<.5)return col;{vec4 T=uSN[sL];col=mix(col,dot(col,vec3(.3,.55,.15))*T.rgb,T.a);}
+vec3 surfC(vec3 col,float al){sL=int(vSl.x+.5);if(sL==25)sL=17;else if(sL==17)sMe=clamp((1.0-al)/.6,0.0,1.0);if(sL>=23){sGl=float(sL-22);sL=0;}if(sL==21){sCam=1.0;sL=16;}if(sL==22){sFa=1.0;sL=9;}if(sL>18){sOre=float(sL-18);sL=13;}if(sL<=0||uSOn<.5)return col;{vec4 T=uSN[sL];col=mix(col,dot(col,vec3(.3,.55,.15))*T.rgb,T.a);}
  vec3 p=vSp,n=vSn/max(length(vSn),1e-5),an=abs(n);float ax=floor(vSl.y),rn=fract(vSl.y);
  if(sL<=16){vec4 S=uSP[sL];vec3 w=pow(an,vec3(6.0));w/=max(w.x+w.y+w.z,1e-5);
   vec2 ux=ax==2.0?p.yz:p.zy,uz=ax==0.0?p.yx:p.xy,uy=ax==0.0||(ax==3.0&&an.x>an.z)?p.zx:p.xz;
@@ -111,9 +112,17 @@ vec3 surfN(vec3 nrm,vec3 vp){if(sL<=0||sL>16||uSOn<.5)return nrm;float h=sH*uSP[
   function patch(m){if(done.has(m))return m;done.add(m);m.clone=function(){return patch(Object.getPrototypeOf(m).clone.call(m))};
     m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
       sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+VH).replace('#include <begin_vertex>','#include <begin_vertex>'+VB);
-      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+FH).replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=surfC(diffuseColor.rgb);')
-        .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nif(sL>0){roughnessFactor=clamp(uSP[sL].y*(1.08-.22*sH),.05,1.0);if(sOre>.5)roughnessFactor=mix(roughnessFactor,sOre>1.5?.26:.5,sVn);roughnessFactor=mix(roughnessFactor,.8,sSn);roughnessFactor=mix(roughnessFactor,.3,uWetS*.6*(1.0-sSn));}')
-        .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nif(sL>0)metalnessFactor=(sOre>.5?sVn*(sOre>1.5?.85:.35):uSP[sL].z)*(1.0-sSn);')
+      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+FH).replace('#include <color_fragment>',`#include <color_fragment>
+#if defined(USE_MAP)&&defined(USE_COLOR)
+if(vSl.x>24.5){/* Teamfarbe nur, wo Farbe auf dem Brett ist; Hiebe und Kanten zeigen Holz */vec4 tx=texture2D(map,vMapUv);diffuseColor.rgb=mix(tx.rgb*min(1.0,1.9*max(diffuse.r*vColor.r,max(diffuse.g*vColor.g,diffuse.b*vColor.b))),diffuseColor.rgb*1.12,clamp((1.0-tx.a)/.6,0.0,1.0));}
+#endif
+#ifdef USE_ALPHATEST
+diffuseColor.rgb=surfC(diffuseColor.rgb,1.0);
+#else
+diffuseColor.rgb=surfC(diffuseColor.rgb,diffuseColor.a);diffuseColor.a=1.0;
+#endif`)
+        .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nif(sL>0){roughnessFactor=clamp(uSP[sL].y*(1.08-.22*sH),.05,1.0);if(sOre>.5)roughnessFactor=mix(roughnessFactor,sOre>1.5?.26:.5,sVn);if(sMe>0.0)roughnessFactor=mix(roughnessFactor,clamp(.66-.55*dot(diffuseColor.rgb,vec3(.33)),.2,.62),sMe);roughnessFactor=mix(roughnessFactor,.8,sSn);roughnessFactor=mix(roughnessFactor,.3,uWetS*.6*(1.0-sSn));}')
+        .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nif(sL>0)metalnessFactor=(sMe>0.0?sMe:sOre>.5?sVn*(sOre>1.5?.85:.35):uSP[sL].z)*(1.0-sSn);')
         .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=surfN(normal,-vViewPosition);')
         /* Fenster: bei Nacht geht in jedem zweiten bis dritten eine Lampe an, nacheinander und verschieden hell; Kirchenfenster (Glas 2) leuchten in ihren Farben */
         .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
@@ -122,6 +131,6 @@ if(sGl>.5&&uNacht>.01){float r=fract(fract(vSl.y)*17.31+vSb.x*.173+vSb.y*.317),q
 fu=vMapUv;
 #endif
 float mi=1.0-.45*length((fu-vec2(.5,.62))*vec2(1.2,1.0));totalEmissiveRadiance+=(sGl>1.5?diffuseColor.rgb*vec3(2.6,2.0,1.4):mix(vec3(1.0,.36,.07),vec3(.95,.52,.18),q))*an*mi*(.6+.5*q);}`);LATE(sh)};
-    m.customProgramCacheKey=()=>'surf2';return m}
+    m.customProgramCacheKey=()=>'surf3';return m}
   function frame(){U.uWetS.value=typeof TER!=='undefined'&&TER.U.uWet?TER.U.uWet.value:0;U.uSnowR.value=typeof TER!=='undefined'?TER.U.uSnow.value:0}
   return{T,U,ID,load,attr,patch,solo,pixels,frame,kind,hsv}})();

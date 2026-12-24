@@ -51,6 +51,9 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 42 Blaue Fläche: Bei seltenen Kamerastellungen schien das Meer unter der Karte durch das Gelände. Behoben
 - [x] 43 Gras und Boden aus der Nähe: schmale, gebogene Halme mit Ähren statt breiter Zacken, der Boden vor den Füßen ist scharf. Nur nah herangezoomt und in der Ego-Ansicht, dort ist der Unterschied am größten
 - [x] 44 Arbeiter an einem zugestellten Baum (dicht am Fels) liefen auf der Stelle, jetzt arbeiten sie nach 3 Sekunden dort, wo sie stehen
-- [ ] 45 Waffenkammer: Speere, Schilde, Bogen, Keule, Schleuder und das Maschinengewehr sind noch grobe Comic-Modelle (fällt in der Ego-Ansicht auf), eine echte Armbrust fehlt
+- [x] 45 Waffenkammer: 27 neue Waffen und Geräte mit echtem Holz, Leder und Metall: Speere je Zeitalter, Hellebarde, Keulen, Schleuder, Bögen mit Köcher, Armbrust, Blattschwert, Signalhorn, Fernrohr, Arzttasche, Sensen, Maschinengewehr und Maschinenpistole. Auf den Schilden prangt der Löffel, beim Gegner die Gabel. Die Heiler tragen eine große Suppenkelle mit Suppe darin. Rote Ritter hatten bisher blaue Schilde, das ist behoben
+- [x] 48 Bilder im Befehlspult: Truppen stehen in richtiger Haltung, groß und schön beleuchtet statt klein mit abgespreizten Armen
+- [ ] 49 Reiterei: Pferde mit glattem Fell, Sattel und Zaumzeug, Ritter mit Schabracke in Teamfarbe; Kamelreiter bekommen ein echtes Kamel
+- [ ] 50 Rüstungen und Kleidung: Helme, Kettenhemden und Brustpanzer sollen wie Metall glänzen; Gürtel, Taschen, Riemen für die Soldaten der späten Zeitalter
 - [ ] 46 Mammut: ist bisher ein Bison ohne Beinbewegung. Mammut, Bär und Krokodil als richtige Tiere mit Fell und Laufbewegung
 - [ ] 47 Berater: häuft spät im Spiel Nahrung und Holz an (über 30 000), während Stein und Eisen fehlen. Er soll auf dem Markt in größeren Mengen tauschen

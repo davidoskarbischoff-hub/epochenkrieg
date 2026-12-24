@@ -173,6 +173,12 @@ const VMP={
  'neu/Scythe.glb':{len:.8,fix:[0,180,0],grip:.25,at:[.36,-.3,-.64],tilt:[40,14],how:'tool'},
  'waffen/Shield_1_A.glb':{len:.3,fix:[0,-90,0],grip:.5,at:[-.36,-.17,-.64],tilt:[0,-8],how:'none'},
  'waffen/Shield_2_A.glb':{len:.3,fix:[0,-90,0],grip:.5,at:[-.36,-.17,-.64],tilt:[0,-8],how:'none'}};
+{/* Waffenkammer (models/poly, in Metern, Spitze = +Y bzw. Lauf = +X) */
+ const stich={fix:[0,40,0],at:[.30,-.34,-.6],tilt:[66,10],how:'thrust'},hieb={fix:[0,60,0],at:[.30,-.36,-.62],tilt:[40,16],how:'melee'},schild={fix:[0,-90,0],grip:.5,at:[-.36,-.17,-.64],tilt:[0,-8],how:'none'},lauf={fix:[90,90,0],at:[.2,-.22,-.5],tilt:[78,-6],how:'shoot'},bogen={fix:[0,90,0],grip:.5,at:[-.24,-.2,-.7],tilt:[0,-5],yaw:-28,how:'shoot'},ernte={fix:[0,180,0],at:[.36,-.3,-.64],tilt:[40,14],how:'tool'};
+ for(const[f,b,o]of[['speer_stein',stich,{len:1.6,grip:.4}],['speer_bronze',stich,{len:1.7,grip:.4}],['speer_eisen',stich,{len:1.75,grip:.4}],['speer_fluegel',stich,{len:1.75,grip:.4}],['hellebarde',stich,{len:1.8,grip:.42}],
+  ['keule',hieb,{len:.66,grip:.2}],['stachelkeule',hieb,{len:.72,grip:.28}],['blattschwert',hieb,{len:.66,grip:.1}],['schleuder',hieb,{len:.5,grip:.86,tilt:[4,6],at:[.27,-.1,-.62]}],['kelle',hieb,{len:1.25,grip:.56,fix:[0,-60,0],tilt:[34,8]}],['kelle_alt',hieb,{len:1.25,grip:.56,fix:[0,-60,0],tilt:[34,8]}],
+  ['rundschild',schild,{len:.4}],['langschild',schild,{len:.52}],['dreieckschild',schild,{len:.46}],['tartsche',schild,{len:.36}],['bogen',bogen,{len:.8}],['reiterbogen',bogen,{len:.7}],['armbrust',lauf,{len:.72,grip:.4,at:[.16,-.2,-.46]}],['mp',lauf,{len:.66,grip:.42}],['mg',lauf,{len:.95,grip:.35,at:[.2,-.24,-.5]}],
+  ['tasche',schild,{fix:[0,0,0],len:.3,grip:.97,at:[.34,-.2,-.7],tilt:[0,0]}],['horn',schild,{fix:[0,-60,0],len:.3,grip:.5,at:[.32,-.24,-.62],tilt:[10,20]}],['fernrohr',schild,{fix:[0,0,0],len:.3,grip:.45,at:[.28,-.26,-.6],tilt:[52,14]}],['sense',ernte,{len:1.15,grip:.42}],['sense_stein',ernte,{len:1.15,grip:.42}]])VMP['poly/'+f+'.glb']={...b,...o}}
 EGO.vmMake=()=>{const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(58,1,.05,30),g=new THREE.Group(),hemi=new THREE.HemisphereLight(0xffffff,0x666666,1),sun=new THREE.DirectionalLight(0xffffff,1);
   scene.add(g,hemi,sun,sun.target);if(r3.scene.environment)scene.environment=r3.scene.environment;
   return{scene,cam,g,hemi,sun,items:[],key:'',on:false,sw:0,swK:'melee',cd:0,yaw:0,pitch:0,sx:0,sy:0,fa:0}};
