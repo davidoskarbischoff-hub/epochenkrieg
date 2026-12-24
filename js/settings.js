@@ -1,6 +1,6 @@
 /* Epochenkrieg – Einstellungen (Optionen-Menü). Werte werden im Browser gespeichert (localStorage) und von den anderen Dateien gelesen (OPT.xyz). */
 'use strict';
-const OPT_DEF={chron:true,shake:true,birds:true,tod:'soft',rangeRing:true,camSpeed:1,camRot:1,edgeScroll:true,zoomSpeed:1,hpBars:'hurt',teamMark:'soft',tips:true,fps:false,shadows:true,grass:true,grade:true,bloom:true,ao:true,weather:true,cloudShade:true,combatMusic:true,voices:true,ambience:true,toasts:true,room:true,roomStudio:false,intro:true,autosave:true,uiClassic:false,egoBob:true,egoWeapon:true,egoSens:1};
+const OPT_DEF={menuRoom:true,speech:true,speechVol:.9,chron:true,shake:true,birds:true,tod:'soft',rangeRing:true,camSpeed:1,camRot:1,edgeScroll:true,zoomSpeed:1,hpBars:'hurt',teamMark:'soft',tips:true,fps:false,shadows:true,grass:true,grade:true,bloom:true,ao:true,weather:true,cloudShade:true,combatMusic:true,voices:true,ambience:true,toasts:true,room:true,intro:true,autosave:true,uiClassic:false,egoBob:true,egoWeapon:true,egoSens:1,res:1,fpsMax:0,bright:1,uiScale:1,master:1,bgMute:false,colMe:'#3d72b8',colFoe:'#b9442f'};
 /* Tastenkürzel: Aktion → Standardtaste (im Menü „Steuerung“ änderbar) */
 const KEYDEF=[['pause',' ','Pause','Leertaste'],['attack','q','Angriffsmarsch'],['rage','f','Kampfrausch'],['form','g','Formation wechseln'],['home','h','Zum Hauptlager'],['explore','e','Späher erkunden'],['idle','.','Untätigen Arbeiter wählen'],['loop','l','Befehlskette wiederholen'],['yes','y','Berater: annehmen'],['no','x','Berater: ablehnen'],['tree','t','Zeitalter-Baum'],['mute','m','Ton an/aus'],['rotL','z','Kamera nach links drehen'],['rotR','c','Kamera nach rechts drehen'],['tiltU','PageUp','Kamera flacher neigen'],['tiltD','PageDown','Kamera steiler neigen'],['look','r','Umschauen (halten + Maus bewegen)'],['camReset','n','Kamera zurücksetzen'],['ego','v','Ego-Ansicht (aus den Augen schauen)'],['egoNext','Tab','Ego: nächste eigene Einheit (Umschalt = vorherige)'],['alertGo','b','Zum letzten Angriff springen']];
 OPT_DEF.keys=Object.fromEntries(KEYDEF.map(k=>[k[0],k[1]]));
@@ -20,8 +20,10 @@ function ui2(){return document.body.classList.contains('ui2')}
 function uiApply(){const on=!OPT.uiClassic;if(document.body.classList.contains('ui2')!==on){document.body.classList.toggle('ui2',on);if(typeof resize==='function'&&typeof G!=='undefined')try{resize()}catch(_){}}}
 function optApply(){
   uiApply();
-  try{const gl=document.getElementById('gl');if(gl)gl.style.filter=OPT.grade?'contrast(1.07) saturate(1.1)':'';
+  try{const gl=document.getElementById('gl');if(gl){const fl=(OPT.grade?'contrast(1.07) saturate(1.1)':'')+(OPT.bright!==1?` brightness(${OPT.bright})`:'');gl.style.filter=fl;const st=document.getElementById('stage');if(st)st.style.filter=OPT.bright!==1?`brightness(${OPT.bright})`:''}
+    if(OPT.res!==optApply.res){optApply.res=OPT.res;if(typeof r3Resize==='function')r3Resize()}
+    document.body.style.setProperty('--us',OPT.uiScale);
     if(typeof r3!=='undefined'&&r3&&r3.sun){r3.sun.castShadow=OPT.shadows;for(const k of['i_tuft','i_flower'])if(r3[k])r3[k].visible=OPT.grass}
-    if(typeof SND!=='undefined'&&SND.setFlags)SND.setFlags({war:OPT.combatMusic,voice:OPT.voices});
+    if(typeof SND!=='undefined'&&SND.setFlags){SND.setFlags({war:OPT.combatMusic,voice:OPT.voices});SND.setMaster(OPT.master)}
     const f=document.getElementById('fps');if(f)f.hidden=!OPT.fps;const bl=document.getElementById('bloom');if(bl)bl.hidden=!(OPT.bloom&&typeof GQ!=='undefined'&&GQ[gfxQ].bloom)||!!(typeof R3!=='undefined'&&R3.postOn)}catch(_){}}
 uiApply();

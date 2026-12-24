@@ -1,5 +1,12 @@
 # Roadmap
 
+## 24.12.2026 abends: Kaminzimmer, Einstellungen, Stimmen
+- [x] Neues Kaminzimmer in echten Maßen als Hintergrund für Hauptmenü und Gefecht-Seite, mit Kamerafahrt und Anflug aufs Brett
+- [x] Einstellungen neu gestaltet und aus dem Hauptmenü bedienbar
+- [x] Rohstoff-Symbole aus echten Gegenständen, neue Minikarte im Goldrahmen
+- [x] Strohdächer in Lagen, drei Hüttenarten in der Steinzeit
+- [ ] Sprecher für Kampagne und Chronist (Deutsch und Englisch)
+
 ## 24.12.2026: Menü, Anzeige, Kampagne
 - [x] Startbildschirm und Hauptmenü komplett neu mit drei lebendigen Szenen
 - [x] Neue Spielanzeige: Wappenschild, Befehlskonsole, eigene Symbole und Schriften

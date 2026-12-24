@@ -55,7 +55,7 @@
   let hmKey=null;const hmOff=()=>{if(hmKey){document.removeEventListener('keydown',hmKey,true);hmKey=null}};
   const leave=()=>{hmOff();STAGE.onScene(null)};
   function main(){
-    const o=ov(),was=!!o.querySelector('.hm-start');o.hidden=false;o.className='mmv hmv'+(was?' hm-in':'');bg(true);STAGE.show();o.onclick=null;if(G&&!NET.mp)G.running=false; /* alte Partie ruht im Hintergrund */
+    const o=ov(),was=!!o.querySelector('.hm-start');o.hidden=false;o.className='mmv hmv'+(was?' hm-in':'');bg(true);const zimmer=typeof ROOM!=='undefined'&&ROOM.on&&OPT.menuRoom!==false&&gfxQ>0;if(zimmer)STAGE.hide(was);else STAGE.show();o.onclick=null;if(G&&!NET.mp)G.running=false; /* alte Partie ruht im Hintergrund */
     if(window.TUT&&TUT.on)TUT.stop();if(window.KAMP)KAMP.leave();
     const sv=window.SAVE&&SAVE.info(),svSub=sv?tr(EPOCHS[Math.min(sv.ep,EPOCHS.length-1)].name)+' · '+SAVE.label():'';
     o.innerHTML=`<div class="hm">${head()}
@@ -69,8 +69,10 @@
       <p class="hm-d" id="hmD"></p>
       <aside class="hm-q" id="hmQ"><small></small><blockquote></blockquote><div>${STAGE.SC.map((s,i)=>`<button data-sc="${i}" aria-label="${tr(s.t)}"></button>`).join('')}</div></aside>
       <footer class="hm-f"><div class="hm-lang">${['de','en'].map(l=>`<button data-l="${l}" aria-pressed="${l===LANG}">${l==='de'?'Deutsch':'English'}</button>`).join('')}</div><small>${versionLabel()}</small></footer></div>`;
-    STAGE.onScene((s,i)=>{const q=$('hmQ');if(!q)return;q.classList.remove('an');void q.offsetWidth;q.querySelector('small').textContent=tr(s.t);q.querySelector('blockquote').textContent=tr(s.q);q.classList.add('an');q.querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sc===i))});
-    o.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>STAGE.go(+b.dataset.sc));
+    const satz=(s,i)=>{const q=$('hmQ');if(!q)return;q.classList.remove('an');void q.offsetWidth;q.querySelector('small').textContent=tr(s.t);q.querySelector('blockquote').textContent=tr(s.q);q.classList.add('an');q.querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sc===i))};
+    /* im Kaminzimmer wechseln nur die Sätze, sonst die gemalten Szenen */
+    clearInterval(main.iv);let qi=(Math.random()*STAGE.SC.length)|0;const dreh=i=>{qi=(i+STAGE.SC.length)%STAGE.SC.length;satz(STAGE.SC[qi],qi)};if(zimmer){STAGE.onScene(null);dreh(qi);main.iv=setInterval(()=>{if(!$('hmQ')){clearInterval(main.iv);return}dreh(qi+1)},12000)}else STAGE.onScene(satz);
+    o.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>zimmer?dreh(+b.dataset.sc):STAGE.go(+b.dataset.sc));
     const B=[...o.querySelectorAll('.hm-b')],pick=b=>{B.forEach(x=>x.classList.toggle('sel',x===b));$('hmD').textContent=b.dataset.d};B.forEach(b=>{b.onmouseenter=b.onfocus=()=>{if(!b.classList.contains('sel')){pick(b);try{sfx('select')}catch(_){}}}});pick(B[0]);
     hmOff();hmKey=e=>{if(!o.querySelector('.hm-nav')||menuOpen||document.getElementById('svdlg'))return;const i=B.findIndex(x=>x.classList.contains('sel'));if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();pick(B[(i+(e.key==='ArrowDown'?1:-1)+B.length)%B.length]);try{sfx('select')}catch(_){}}else if(e.key==='Enter'&&(!document.activeElement||document.activeElement===document.body)){e.preventDefault();B[i].click()}};document.addEventListener('keydown',hmKey,true);
     const closeMenu=()=>{music();leave();STAGE.hide(true);MPV.stop();bg(false);o.className='';if(typeof ROOM!=='undefined')ROOM.pkey=null;o.hidden=true};
@@ -82,8 +84,6 @@
     $('mmTut').onclick=()=>{sfx('click');if(window.TUT){leave();STAGE.hide();TUT.start()}};$('mmOpt').onclick=()=>{sfx('click');openOpt('game')};$('mmCred').onclick=()=>{sfx('click');openOpt('cred')};
     o.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{applyLang(b.dataset.l);main()})}
   function openOpt(tab){if(!menuOpen)toggleMenu();optTab=tab;renderOptions()}
-  /* Einstellungen aus dem Hauptmenü: „Übernehmen“ schließt zurück zum Hauptmenü */
-  const origOpt=renderOptions;window.renderOptions=function(){origOpt();if(document.body.classList.contains('mm')){const b=$('oBack');if(b)b.onclick=()=>toggleMenu()}};
   const slider=(id,list,cur,label)=>{const i=Math.max(0,list.findIndex(v=>v[0]===cur));return `<div class="mm-tile mm-sl"><b>${tr(label)}</b><input type="range" id="${id}" min="0" max="${list.length-1}" step="1" value="${i}" style="--p:${i/(list.length-1)*100}%">
     <div class="mm-ticks">${list.map((v,k)=>`<span data-k="${k}" class="${k===i?'on':''}">${tr(v[1])}</span>`).join('')}</div></div>`};
   /* Karten-Auswahl (bleibt gemerkt): Karte, Größe, Wasser, Gebirge, Jahreszeit; seed = Nummer der Karte (Vorschau und Start nutzen denselben Wert) */

@@ -128,8 +128,8 @@ function tap(p){
 cv.addEventListener('wheel',e=>{e.preventDefault();if(!G)return;const p=evPos(e);const before=toWorld(p.x,p.y,true);
   cam.z=Math.max(ZOOM.min,Math.min(ZOOM.max,cam.z*Math.exp(-e.deltaY*.0015*OPT.zoomSpeed)));camUpdate();const after=toWorld(p.x,p.y,true);cam.x+=before.x-after.x;cam.y+=before.y-after.y;clampCam()},{passive:false});
 let mmDrag=false;
-function mmGo(e){const r=mm.getBoundingClientRect();centerOn((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H)}
-mm.addEventListener('pointerdown',e=>{if(!G)return;if(e.button===2&&G.running){const r=mm.getBoundingClientRect();command((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H,e.shiftKey);return}mmDrag=true;try{mm.setPointerCapture(e.pointerId)}catch(_){}mmGo(e)});
+function mmGo(e){const p=MMAP.ev(e);centerOn(p.x,p.y)}
+mm.addEventListener('pointerdown',e=>{if(!G)return;if(e.button===2&&G.running){const p=MMAP.ev(e);command(p.x,p.y,e.shiftKey);return}mmDrag=true;try{mm.setPointerCapture(e.pointerId)}catch(_){}mmGo(e)});
 mm.addEventListener('pointermove',e=>{if(mmDrag)mmGo(e)});
 mm.addEventListener('pointerup',()=>{mmDrag=false});
 mm.addEventListener('contextmenu',e=>e.preventDefault());

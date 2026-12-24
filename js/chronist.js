@@ -83,11 +83,11 @@ const CHR=(()=>{
   let S=null,box=null,hide=0,acc=0,pk={id:0,n:0,t:0,i:{}};
   const okay=()=>OPT.chron!==false&&G&&G.running&&!G.kamp&&!G.tut&&!NET.mp&&!G.over&&!document.body.classList.contains('mm');
   const nm=w=>X(NPC[w].n[Math.min(NPC[w].n.length-1,G.epoch[w===GR?1:0])]);
-  function show(img,name,text,foe,sec){const v=$('view');if(!v)return;if(!box||!box.isConnected){box=document.createElement('div');box.id='chr';box.onclick=()=>{hide=0;box.hidden=true};v.appendChild(box)}
+  function show(img,name,text,foe,sec){const v=$('view');if(!v)return;if(!box||!box.isConnected){box=document.createElement('div');box.id='chr';box.onclick=()=>{hide=0;box.hidden=true;VOX.stop()};v.appendChild(box)}
     box.innerHTML=`<img alt=""><div><b></b><p></p></div>`;const im=box.firstChild;im.onerror=()=>im.style.visibility='hidden';im.src=img;box.querySelector('b').textContent=name;box.querySelector('p').textContent=text;box.className=foe?'foe':'';box.hidden=false;box.style.animation='none';void box.offsetWidth;box.style.animation='';hide=performance.now()+(sec||3.2+text.length*.055)*1000}
   /* Satz zum Anlass k sagen; pr 2 = wichtig (kurzer Abstand), 1 = normal, 0 = nur in Ruhe */
   function say(k,pr){const l=L[k];if(!l||!S)return false;const gap=[95,45,9][pr];if(G.t-S.last<gap)return false;const c=l.filter(q=>!S.used.has(X(q.x||q)));if(!c.length)return false;const q=c[(Math.random()*c.length)|0],w=q.w||E,tx=X(q.x||q);S.used.add(tx);S.last=G.t;
-    show(`images/figuren/${w}${Math.min(6,G.epoch[w===GR?1:0])}.webp`,nm(w),tx,w===GR);return true}
+    show(`images/figuren/${w}${Math.min(6,G.epoch[w===GR?1:0])}.webp`,nm(w),tx,w===GR,Math.max(3.2+tx.length*.055,VOX.say(w,q.x||q)+.8));return true}
   const once=(k,pr)=>{if(S.on[k])return;if(say(k,pr))S.on[k]=1};
   function look(){const C=G.chron||[];
     /* neue Einträge der Chronik */
@@ -108,8 +108,8 @@ const CHR=(()=>{
   /* wiederholtes Anklicken */
   const kind=e=>{if(e.team===1)return'enemy';if(e.kind==='animal')return e.type==='mammoth'?'mammoth':'animal';if(e.kind==='bld')return e.type==='hq'?'hq':e.type==='house'?'house':'bld';const u=UNITS[e.type]||{};return e.type==='worker'?'worker':e.type==='scout'?'scout':u.air?'air':u.naval?'ship':u.cls==='med'?'healer':u.cls==='cav'?'horse':u.cls==='siege'?'siege':u.ranged?'ranged':'soldier'};
   function poke(e){const n=performance.now();if(!e||!e.kind||e.kind==='node'){pk.n=0;return}if(pk.id===e.id&&n-pk.t<1600)pk.n++;else pk.n=1;pk.id=e.id;pk.t=n;if(pk.n<4||pk.n%2||OPT.chron===false||!G||!G.running||document.body.classList.contains('mm'))return;
-    const k=kind(e),l=P[k],i=(pk.i[k]||0)%l.length,q=l[i];pk.i[k]=i+1;if(q.w)return show(`images/figuren/${q.w}${Math.min(6,G.epoch[1])}.webp`,nm(q.w),X(q.x),true,3.2);
+    const k=kind(e),l=P[k],i=(pk.i[k]||0)%l.length,q=l[i];pk.i[k]=i+1;if(q.w){VOX.say(q.w,q.x);return show(`images/figuren/${q.w}${Math.min(6,G.epoch[1])}.webp`,nm(q.w),X(q.x),true,3.6)}
     let im='';try{if(e.kind!=='animal')im=ICON3.thing(e.kind==='unit'?'unit':'bld',e.type)}catch(_){}const d=(e.kind==='unit'?UNITS:e.kind==='bld'?BLDS:ANIMALS)[e.type];show(im||`images/figuren/ewald${Math.min(6,G.epoch[0])}.webp`,im&&d?tr(d.name):nm(E),X(q),false,3)}
   /* Schlusswort für das Endbild */
-  function endHTML(){if(OPT.chron===false||NET.mp)return'';const l=G.over==='win'?(G.t<900?END.fast:END.win):END.lose,q=l[(G.t|0)%l.length];return`<div class="chr-e"><img alt="" src="images/figuren/ewald${Math.min(6,G.epoch[0])}.webp"><p><b>${nm(E)}</b>${X(q)}</p></div>`}
+  function endHTML(){if(OPT.chron===false||NET.mp)return'';const l=G.over==='win'?(G.t<900?END.fast:END.win):END.lose,q=l[(G.t|0)%l.length];VOX.say(E,q);return`<div class="chr-e"><img alt="" src="images/figuren/ewald${Math.min(6,G.epoch[0])}.webp"><p><b>${nm(E)}</b>${X(q)}</p></div>`}
   return{tick,poke,say,endHTML,L,P,get S(){return S}}})();

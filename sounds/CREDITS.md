@@ -34,3 +34,6 @@ Zugeschnitten, tiefer gestimmt, zu Chören gemischt mit `tools/klang/stimmen.py`
 |---|---|---|
 | `amboss.ogg` | Blacksmith's hammer | vishwajai |
 | `saege.ogg`, `amb_maschine.ogg` | 30 CC0 SFX loops | rubberduck |
+
+## Sprecher der Geschichte (24.12.2026)
+`sounds/story/` (Kampagne und Chronist, Deutsch und Englisch): gesprochen vom offenen Modell Qwen3-TTS 1.7B (Alibaba Qwen, Apache-2.0) mit eigens entworfenen, erfundenen Stimmen, Werkzeug `tools/stimmen/`. Es wurde keine echte Person nachgeahmt.

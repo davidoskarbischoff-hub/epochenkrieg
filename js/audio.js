@@ -1,6 +1,6 @@
 /* Epochenkrieg – Klang. Synthesizer im Browser (Web Audio) plus kurze Aufnahmen aus sounds/ und music/jingles/ (siehe SAMPLES). */
 const SND=(()=>{
-let flags={war:true,voice:true},cur=null,ac=null,master,sfxG,musG,musBase,musWar,musHi,muted=false,bat=0,noiseBuf,musicV=.7,sfxV=.7,musTimer=null,epoch=0,fight=0,alertV=0,tn=0,mdst=null;
+let flags={war:true,voice:true},cur=null,ac=null,master,sfxG,musG,musBase,musWar,musHi,muted=false,mastV=1,away=false,bat=0,noiseBuf,musicV=.7,sfxV=.7,musTimer=null,epoch=0,fight=0,alertV=0,tn=0,mdst=null;
 const last={};
 try{muted=localStorage.getItem('ek-mute')==='1'}catch(_){}
 try{const m=localStorage.getItem('ek-music-v'),f=localStorage.getItem('ek-sfx-v');if(m!==null)musicV=+m;if(f!==null)sfxV=+f}catch(_){}
@@ -11,7 +11,7 @@ function outChain(c){const m=c.createGain(),cp=c.createDynamicsCompressor();m.ga
 function init(){
   if(ac){if(ac.state==='suspended')ac.resume();return}
   const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-  ac=new C();master=outChain(ac);master.gain.value=muted?0:.8;
+  ac=new C();master=outChain(ac);master.gain.value=muted||away?0:.8*mastV;
   sfxG=ac.createGain();sfxG.gain.value=sfxV*.57;sfxG.connect(master);
   musG=ac.createGain();musG.gain.value=musicV*.45;musG.connect(master);setTimeout(()=>loadSamples(),0);
   musBase=ac.createGain();musBase.connect(musG);musWar=ac.createGain();musWar.gain.value=0;musWar.connect(musG);musHi=ac.createGain();musHi.gain.value=0;musHi.connect(musG);mdst=musBase;
@@ -57,17 +57,17 @@ function mTick(){
         el.addEventListener('error',()=>{t.bad=true;t.go=false});
         el.addEventListener('ended',()=>{t.pos=0;if(!(mBattle&&flags.war)&&epoch!==7)mTurn[epoch]=(mTurn[epoch]||0)+1})}
       if(t.dead){t.el.src='music/'+MF[k][0];t.dead=0;t.rest=0}
-      t.el.muted=muted;
+      t.el.muted=muted||away;
       if(pz){if(!t.el.paused)t.el.pause();continue}
       if(t.el.paused&&!t.bad){const pr=t.el.play();if(pr&&pr.catch)pr.catch(()=>{})}
       if(t.pos&&!t.rest&&t.el.readyState>0){try{t.el.currentTime=t.pos}catch(_){}t.rest=1}
       if(!t.el.paused&&t.el.currentTime>0)t.go=true;
       t.v+=(1-t.v)*FADE*2.2;if(t.v>.995)t.v=1;
-      t.el.volume=Math.max(0,Math.min(1,t.v*musicV*MGAIN[k]));
+      t.el.volume=Math.max(0,Math.min(1,t.v*musicV*mastV*dk()*MGAIN[k]));
     }else if(t&&!t.dead){
       t.v-=Math.max(FADE*.5,t.v*FADE*2.2);t.go=t.go&&t.v>.05;
       if(t.v<=.01){t.v=0;t.pos=t.el.ended?0:t.el.currentTime||0;t.el.pause();t.el.removeAttribute('src');t.el.load();t.dead=1;t.go=false}
-      else{t.el.muted=muted;t.el.volume=Math.max(0,Math.min(1,t.v*musicV*MGAIN[k]))}
+      else{t.el.muted=muted||away;t.el.volume=Math.max(0,Math.min(1,t.v*musicV*mastV*dk()*MGAIN[k]))}
     }
   }
 }
@@ -393,9 +393,12 @@ function schedule(){
   if(tn>.62&&flags.war){if(hi.cur!==epoch){hi.cur=epoch;hi.loopT=war.cur===epoch?war.loopT:n+.25;hi.done=0}runLayer(hi,HIPIECES[epoch],musHi)}else hi.cur=-1;
 }
 
+/* Musik tritt zurück, solange jemand spricht (stimmen.js) */
+let duckOn=false,dkV=1,dkT=0;
+function dk(){const n=performance.now(),z=duckOn?.38:1;dkV+=(z-dkV)*(1-Math.exp(-Math.min(.5,(n-dkT)/1000)*4));dkT=n;return dkV}
 function applyGains(){
   if(!ac)return;const n=ac.currentTime;
-  musG.gain.setTargetAtTime(musicV*.45,n,.1);sfxG.gain.setTargetAtTime(sfxV*.57,n,.05);
+  musG.gain.setTargetAtTime(musicV*.45*(duckOn?.38:1),n,.25);sfxG.gain.setTargetAtTime(sfxV*.57,n,.05);
 }
 /* Zum Prüfen (Tests): spielt ein Geräusch stumm in einen Offline-Kontext – gleiche Kette wie im Spiel (Ton-Regler, Hauptregler, Kompressor; ohne Hall) –
    und liefert die Aufnahme als [links, rechts]. Konsole: SND.render('chop').then(console.log) */
@@ -410,11 +413,15 @@ return{render,now:()=>fileOn()?MF[mWant][1]:null,dbg:()=>({file:mWant,fileOn:fil
   setEpoch(e){epoch=Math.max(0,Math.min(PIECES.length-1,e|0))},
   setFlags(f){Object.assign(flags,f)},
   setBattle(v){bat=Math.max(0,Math.min(1,v))},
-  setMute(m){muted=!!m;try{localStorage.setItem('ek-mute',muted?'1':'0')}catch(_){}if(ac)master.gain.setTargetAtTime(muted?0:.8,ac.currentTime,.05)},
-  get muted(){return muted},
+  setMute(m){muted=!!m;try{localStorage.setItem('ek-mute',muted?'1':'0')}catch(_){}if(ac)master.gain.setTargetAtTime(muted||away?0:.8*mastV,ac.currentTime,.05)},
+  setMaster(v){mastV=Math.max(0,Math.min(1,v));if(ac)master.gain.setTargetAtTime(muted||away?0:.8*mastV,ac.currentTime,.05)},
+  setAway(a){if(away===!!a)return;away=!!a;if(ac)master.gain.setTargetAtTime(muted||away?0:.8*mastV,ac.currentTime,.05)},get out(){return muted||away?0:mastV},
+  get muted(){return muted},duck(v){if(duckOn===!!v)return;duckOn=!!v;applyGains()},
   setAlert(v){alertV=Math.max(0,Math.min(1,v))},
   setMusic(v){const was=musicV;musicV=Math.max(0,Math.min(1,v));if(was<=0&&musicV>0){base.cur=-1;war.cur=-1}save();applyGains()},
   setSfx(v){sfxV=Math.max(0,Math.min(1,v));save();applyGains()},
   get music(){return musicV},get sfx(){return sfxV}
 };
 })();
+/* Einstellung „Im Hintergrund stumm“ */
+{const f=()=>SND.setAway(typeof OPT!=='undefined'&&OPT.bgMute&&(document.hidden||!document.hasFocus()));for(const n of['blur','focus'])addEventListener(n,()=>setTimeout(f,50));document.addEventListener('visibilitychange',f)}

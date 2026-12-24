@@ -25,14 +25,14 @@ function r3Init(){
 }
 /* Nach Fensterwechsel oder Grafikkarten-Reset: Zeichenfläche neu anlegen; nach Kontextverlust zusätzlich die einmal berechnete Umgebungsspiegelung (PMREM) neu malen, sonst bleibt die Welt dunkel oder weiß */
 function r3Revive(full){if(!R3.ok)return;try{
-  if(full)SKY.revive();
+  if(full){SKY.revive();if(typeof ROOM!=='undefined'&&ROOM.revive)ROOM.revive()}
   r3.rd.setSize(Math.max(1,VW)+1,Math.max(1,VH),false);r3PostDrop();r3Resize();R3.bloomOff=0}catch(e){console.warn('revive',e)}}
 /* Grafikqualität (Menü): 0 Niedrig, 1 Mittel, 2 Hoch (Standard), 3 Ultra – unterscheiden sich sichtbar in Schärfe, Schatten, Gras, Leuchten und Rauch */
 const GQ=[{n:'Niedrig',pr:.7,sh:1024,grass:.25,bloom:0,smoke:0,rad:1,cloud:0,gl:0},{n:'Mittel',pr:1,sh:1024,grass:.6,bloom:0,smoke:1,rad:1.5,cloud:1,gl:1},{n:'Hoch',pr:1.5,sh:2048,grass:1,bloom:1,smoke:1,rad:2.5,cloud:1,gl:1},{n:'Ultra',pr:2.2,sh:4096,grass:1.7,bloom:1,smoke:1,rad:4,cloud:1,gl:1,ao:1}];
 let gfxQ=2;try{const q=localStorage.getItem('ek-gfx2');if(q!==null)gfxQ=Math.max(0,Math.min(3,+q||0));else{const o=localStorage.getItem('ek-gfx');if(o!==null)gfxQ=Math.max(0,Math.min(3,(+o||0)+1))}}catch(_){}
 function setGfx(q,temp){const old=gfxQ;gfxQ=q;try{r3.scene.traverse(o=>{if(o.userData&&o.userData.veg)o.castShadow=q>=2})}catch(_){}if(!temp)try{localStorage.setItem('ek-gfx2',q)}catch(_){}if(!R3.ok)return;const g=GQ[q],sz=Math.min(g.sh,r3.maxTex);if(r3.sun.shadow.mapSize.x!==sz){r3.sun.shadow.mapSize.set(sz,sz);if(r3.sun.shadow.map){r3.sun.shadow.map.dispose();r3.sun.shadow.map=null}}
   r3.sun.shadow.radius=g.rad;r3Resize();if(typeof optApply==='function')optApply();if(GQ[old].grass!==g.grass&&r3.i_tuft&&typeof W!=='undefined'){r3Grass();R3.nodeT=0}}
-function r3Resize(){if(!R3.ok)return;r3.rd.setPixelRatio(Math.max(.4,Math.min(GQ[gfxQ].pr,Math.max(1,window.devicePixelRatio||1)*1.5)*(R3.dyn||1)));r3.rd.setSize(VW,VH,false);r3PostSize();camUpdate()}
+function r3Resize(){if(!R3.ok)return;r3.rd.setPixelRatio(Math.max(.4,Math.min(GQ[gfxQ].pr,Math.max(1,window.devicePixelRatio||1)*1.5)*(R3.dyn||1)*(OPT.res||1)));r3.rd.setSize(VW,VH,false);r3PostSize();camUpdate()}
 
 /* ---------- Gelände ---------- */
 const hgrid={w:0,h:0,a:null};
@@ -117,10 +117,10 @@ function r3RainFx(dt,t){
   if(!r3.rain){const m=new THREE.InstancedMesh(new THREE.PlaneGeometry(.028,.9),new THREE.MeshBasicMaterial({color:0xd8e2ea,transparent:true,opacity:.24,depthWrite:false,side:THREE.DoubleSide,fog:true}),900),R=mulberry(4711);
     const st=new Float32Array(900*4);for(let i=0;i<900;i++){st[i*4]=R()*W/S;st[i*4+1]=R()*H/S;st[i*4+2]=R();st[i*4+3]=.75+R()*.5}m.frustumCulled=false;m.renderOrder=5;m.userData.st=st;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);r3.scene.add(m);r3.rain=m}
   const m=r3.rain,st=m.userData.st,d=R3.D0/cam.z,hw=d*.95,hd=d*.8,top=d*.5+8,tx=cam.x/S,tz=cam.y/S,o=r3.wxO||(r3.wxO=new THREE.Object3D()),n=Math.round(N*ra);
-  m.visible=n>0;const yaw=cam.yaw||0,tilt=.18;o.rotation.set(0,yaw,tilt);
+  m.visible=n>0;const yaw=cam.yaw||0,tilt=.18,cp=r3.camera.position;o.rotation.set(0,yaw,tilt);
   for(let i=0;i<n;i++){const j=i*4;st[j+2]-=dt*15*st[j+3]/top;if(st[j+2]<0)st[j+2]+=1;
     const px=tx-hw+((st[j]-t*1.6-(tx-hw))%(2*hw)+2*hw)%(2*hw),pz=tz-hd+((st[j+1]-(tz-hd))%(2*hd)+2*hd)%(2*hd),gy=hAt(px*S,pz*S),y=gy+st[j+2]*top;
-    o.position.set(px,y,pz);o.scale.set(1,.8+st[j+3]*.6,1);o.updateMatrix();m.setMatrixAt(i,o.matrix)}
+    {const q=Math.hypot(px-cp.x,y-cp.y,pz-cp.z),k=Math.min(1,Math.max(0,(q-3)/22));/* dicht vor der Kamera würde ein Tropfen zum Balken */o.position.set(px,y,pz);o.scale.set(k,k*(.8+st[j+3]*.6),1)}o.updateMatrix();m.setMatrixAt(i,o.matrix)}
   m.count=n;m.instanceMatrix.needsUpdate=true}
 function r3Weather(dt,t){
   const c=WX[R3.se],on=c&&OPT.weather&&GQ[gfxQ].smoke&&!R3.saverOn&&!R3.slow&&(R3.dyn||1)>=1&&cam.z>=.5&&typeof ROOM!=='undefined'&&!(ROOM.on&&document.body.classList.contains('mm'));

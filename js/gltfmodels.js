@@ -486,12 +486,6 @@ const EKMODELS=(()=>{
     pCache.set(ck,out);return out}
   /* Anzahl der Varianten eines Natur-Schlüssels und Zusatzangaben (z. B. Getreide-Reihen auf dem Feld) */
   const nodeN=key=>nodeList(key).length,nodeMeta=key=>nodeList(key)[0]||null;
-  /* Symbole (Ressourcen in der oberen Leiste): echtes Modell aus manifest.icons, vom Symbol-Renderer (ICON3) in ein Bild gemalt */
-  function iconModel(name){
-    const en=manifest&&manifest.icons&&manifest.icons[name];if(!en||!files.has(en.file))return null;
-    const root=EKGLTF.SkeletonUtils.clone(files.get(en.file).scene);
-    root.traverse(o=>{if(!o.isMesh)return;const f=m=>{const c=m.clone();if(en.tint&&c.color){c.color.set(en.tint);if(en.metal!==undefined)c.metalness=en.metal;if(en.rough!==undefined)c.roughness=en.rough}if(c.isMeshStandardMaterial)c.envMapIntensity=.3;return c};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)});
-    const g=new THREE.Group(),r=en.rot||[0,0,0];root.rotation.set(r[0]*Math.PI/180,r[1]*Math.PI/180,r[2]*Math.PI/180);g.add(root);g.userData.focus=en.focus||0;return g}
   /* Meeresbewohner (Fischschwarm, Delfine, Wale): mehrere Fische aus der Liste, im Kreis, mit Schwimm-Animation */
   function makeSea(e,orig){
     const en=manifest&&manifest.sea&&manifest.sea[e.type];if(!en)return null;const L=(en.files||[]).filter(f=>files.has(f));if(!L.length)return null;
@@ -608,7 +602,7 @@ const EKMODELS=(()=>{
     for(const p of L){const gl=files.get(p.file);if(!gl)continue;const o=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(o,0);if(p.tint)tintMats(o,p.tint);stoffM(o,p.stoff);o.rotation.set((p.rx||0)*Math.PI/180,(p.ry||0)*Math.PI/180,(p.rz||0)*Math.PI/180);const b=box(o),s=b.getSize(new THREE.Vector3()),q=p.h?p.h/s.y:(p.w||1)/Math.max(s.x,s.z);o.scale.multiplyScalar(q);const b2=box(o);o.position.x+=(p.x||0)-(b2.min.x+b2.max.x)/2;o.position.z+=(p.z||0)-(b2.min.z+b2.max.z)/2;o.position.y+=(p.y||0)-b2.min.y+(gh?gh(p.x||0,p.z||0):0);
       const w=new THREE.Group();w.add(o);(p.loot?lo:keep).push(w)}
     if(!keep.length&&!lo.length)return null;const add=L=>{const h=new THREE.Group();L.forEach(o=>h.add(o));g.add(h);try{mergeStatic(L,h,{cache:false,all:true,ep:1})}catch(err){console.warn('makeSite',err)}return h};add(keep);if(lo.length)g.userData.loot=add(lo);return g}
-  return Object.assign(R,{makeSite,lodTris,mergeStatic,init,cmapLoad,loadWhen,tag,has,held,heldTool,makeUnit,makeBld,makeSea,iconModel,nodeParts,nodeN,nodeMeta,nodeL:nodeList,animate,register,files,ualFor,failed,refSize,dbg:()=>({refCache}),util:{findBone,ik2,turnW,aimBone,box,prepare,pickClip,V,Q,man:()=>manifest}})
+  return Object.assign(R,{makeSite,lodTris,mergeStatic,init,cmapLoad,loadWhen,tag,has,held,heldTool,makeUnit,makeBld,makeSea,nodeParts,nodeN,nodeMeta,nodeL:nodeList,animate,register,files,ualFor,failed,refSize,dbg:()=>({refCache}),util:{findBone,ik2,turnW,aimBone,box,prepare,pickClip,V,Q,man:()=>manifest}})
 })();
 /* Modelle in die Bau-Funktionen einhängen (Rückfall auf die Code-Modelle, wenn nichts passt) */
 (()=>{const origU=buildUnit,origB=buildBld;window.origBuildUnit=origU;

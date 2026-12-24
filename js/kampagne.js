@@ -38,13 +38,13 @@
   const fig=(w,ep)=>w+(NPC[w]&&NPC[w].im!==undefined?NPC[w].im:ep);/* Nebenfiguren haben nur ein Bild (im) */
   const face=(w,cls)=>`<img class="${cls||''}" alt="" src="images/figuren/${fig(w,Math.min(6,G&&G.kamp?KAP[G.kamp.c].ep:0))}.webp" onerror="this.style.visibility='hidden'">`;
   function build(){if(gp)return;const v=$$('view');gp=document.createElement('div');gp.id='kpG';v.appendChild(gp);dg=document.createElement('div');dg.id='kpD';dg.hidden=true;dg.innerHTML='<div class="kd-p"></div><div class="kd-t"><b></b><p></p><div class="kd-c"></div></div><button type="button" class="kd-n"></button>';v.appendChild(dg);dg.onclick=e=>{e.stopPropagation();adv()}}
-  function clear(){for(const e of[gp,dg,...ar])if(e)e.remove();gp=dg=null;ar=[];Q=[];cur=null;sig='';clearTimeout(pend);document.body.classList.remove('kp-cine')}
+  function clear(){VOX.stop();for(const e of[gp,dg,...ar])if(e)e.remove();gp=dg=null;ar=[];Q=[];cur=null;sig='';clearTimeout(pend);document.body.classList.remove('kp-cine')}
   /* Dialog: Liste aus {w:figur,x:text}; bark = Zwischenruf ohne Pause */
   function say(l,o){if(!l)return;l=Array.isArray(l)&&l.length&&(l[0].w||l[0].x)?l:[l];for(const s of l)Q.push({...s,bark:!!(o&&o.bark)});if(!cur)adv(true)}
   function adv(first){if(!on||!dg)return;if(!first&&cur&&typ<cur.txt.length){typ=cur.txt.length;return}if(!first&&cur&&cur.c&&!cur.got)return;const c=Q.shift();
-    if(!c){const was=cur;cur=null;dg.hidden=true;document.body.classList.remove('kp-cine');if(was&&!was.bark&&G&&!G.over)G.paused=false;return}
+    if(!c){const was=cur;cur=null;VOX.stop();dg.hidden=true;document.body.classList.remove('kp-cine');if(was&&!was.bark&&G&&!G.over)G.paused=false;return}
     if(!first&&c&&!c.bark)try{sfx('select')}catch(_){}
-    cur={...c,txt:X(c.x)};typ=0;barkT=0;dg.hidden=false;dg.className=cur.bark?'bark':'big';dg.classList.toggle('en',NPC[c.w]&&NPC[c.w].foe||false);document.body.classList.toggle('kp-cine',!cur.bark);
+    cur={...c,txt:X(c.x)};typ=0;barkT=0;cur.len=VOX.say(c.w,c.x);dg.hidden=false;dg.className=cur.bark?'bark':'big';dg.classList.toggle('en',NPC[c.w]&&NPC[c.w].foe||false);document.body.classList.toggle('kp-cine',!cur.bark);
     if(!cur.bark){G.paused=true}else if(G.paused&&!menuOpen)G.paused=false;
     dg.querySelector('.kd-p').innerHTML=face(c.w);dg.querySelector('b').textContent=nameOf(c.w);dg.querySelector('p').textContent='';dg.querySelector('.kd-n').textContent=Q.length&&!Q[0].bark?'▸':'✓';choices()}
   /* Entscheidung: Eintrag mit c:[{x:Text, f(K,V) → weitere Zeilen, no(K) → gesperrt}], die Knöpfe erscheinen, sobald der Satz fertig ist */
@@ -63,7 +63,7 @@
   function enter(i){const kp=G.kamp,s=KAP[kp.c].steps[i];kp.s=i;kp.st=G.t;if(s.enter)s.enter(K,kp.v);if(s.say)say(typeof s.say==='function'?s.say(K,kp.v):s.say);sig='';if(i>0)try{sfx('built')}catch(_){}}
   function tick(dt){
     if(!on)return;if(!G||!G.kamp||NET.mp||document.body.classList.contains('mm')){leave();return}
-    if(cur){const p=dg.querySelector('p');if(p.textContent.length<cur.txt.length){typ=Math.min(cur.txt.length,typ+dt*62);p.textContent=cur.txt.slice(0,typ|0)}dg.classList.toggle('fertig',typ>=cur.txt.length);if(typ<cur.txt.length);else if(cur.bark){barkT+=dt;if(barkT>2.6+cur.txt.length*.035)adv()}}
+    if(cur){const p=dg.querySelector('p');if(p.textContent.length<cur.txt.length){typ=Math.min(cur.txt.length,typ+dt*62);p.textContent=cur.txt.slice(0,typ|0)}dg.classList.toggle('fertig',typ>=cur.txt.length);if(typ<cur.txt.length);else if(cur.bark){barkT+=dt;if(barkT>Math.max(2.6+cur.txt.length*.035,cur.len?cur.len-cur.txt.length/62+.7:0))adv()}}
     arrows();if(G.paused||G.over)return;chk+=dt;if(chk<.2)return;const d=chk;chk=0;const kp=G.kamp,c=KAP[kp.c],s=c.steps[kp.s];
     try{if(c.tick)c.tick(K,kp.v,d);if(s.tick)s.tick(K,kp.v,d);(c.bonus||[]).forEach((b,i)=>{if(!kp.b[i]&&b.fail(K,kp.v))kp.b[i]=1});
       kp.sd=kp.sd||[];(c.side||[]).forEach((g,i)=>{if(!sOn(g,i))return;if(g.fail&&g.fail(K,kp.v)){kp.sd[i]=2;return}const ok=g.n?(q=>q[0]>=q[1])(g.n(K,kp.v)):g.ok(K,kp.v);if(ok){kp.sd[i]=1;try{sfx('built')}catch(_){}if(g.got)g.got(K,kp.v)}});
@@ -93,10 +93,11 @@
       <dl><div><dt>${tr('Spielzeit')}</dt><dd>${m}:${se}</dd></div><div><dt>${tr('Gegner besiegt')}</dt><dd>${G.stats.lost[1]}</dd></div><div><dt>${tr('Eigene Verluste')}</dt><dd>${G.stats.lost[0]}</dd></div>${sp.map(q=>`<div><dt>${X(q[0])}</dt><dd>${q[1]}</dd></div>`).join('')}</dl>
       ${win&&bon.length?`<ul class="kpe-b">${[...bon,...sid].map(b=>`<li class="${b.ok?'ok':''}"><i></i>${b.t}</li>`).join('')}</ul>`:''}
       <div class="kpe-n">${win?(last?`<button class="kpb pri" data-a="epi">${tr('Und der Löffel?')}</button>`:`<button class="kpb pri" data-a="next">${tr('Nächstes Kapitel')}</button>`):`<button class="kpb pri" data-a="again">${tr('Noch einmal')}</button><button class="kpb" data-a="skip">${tr('Überspringen und weitererzählen')}</button>`}<button class="kpb" data-a="menu">${tr('Kapitelauswahl')}</button></div></div>`;
-    o.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{try{sfx('click')}catch(_){}const a=b.dataset.a;if(a==='next')start(i+1);else if(a==='again')start(i);else if(a==='skip'){const q=st();q.skip=q.skip||{};q.skip[i]=1;put(q);if(last)epilog();else start(i+1)}else if(a==='epi')epilog();else{showStart();open(()=>showStart())}});return true}
+    VOX.say('ewald',win?c.end:c.fail);
+    o.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{VOX.stop();try{sfx('click')}catch(_){}const a=b.dataset.a;if(a==='next')start(i+1);else if(a==='again')start(i);else if(a==='skip'){const q=st();q.skip=q.skip||{};q.skip[i]=1;put(q);if(last)epilog();else start(i+1)}else if(a==='epi')epilog();else{showStart();open(()=>showStart())}});return true}
   /* Abspann: der Chronist gesteht */
   function epilog(){const o=$$('overlay');let k=0;o.hidden=false;o.className='kpe epi';const s=st();s.fin=1;put(s);
-    const show=()=>{const e=EPI[k];o.innerHTML=`<div class="kpe-e"><img alt="" src="images/figuren/${fig(e.w,e.ep===undefined?6:e.ep)}.webp" onerror="this.remove()"><p>${X(e.x)}</p><small>${k<EPI.length-1?tr('Klicken zum Weiterlesen'):tr('Ende')}</small></div>`};show();o.onclick=()=>{if(++k>=EPI.length){o.onclick=null;showStart();return}show()}}
+    const show=()=>{const e=EPI[k];o.innerHTML=`<div class="kpe-e"><img alt="" src="images/figuren/${fig(e.w,e.ep===undefined?6:e.ep)}.webp" onerror="this.remove()"><p>${X(e.x)}</p><small>${k<EPI.length-1?tr('Klicken zum Weiterlesen'):tr('Ende')}</small></div>`;VOX.say(e.w,e.x)};show();o.onclick=()=>{if(++k>=EPI.length){o.onclick=null;VOX.stop();showStart();return}show()}}
   /* ---------- Kapitelauswahl ---------- */
   function open(back){
     const o=$$('overlay'),s=st();let i=next();o.hidden=false;o.className='mmv hmv kpv';STAGE.show();
@@ -108,8 +109,8 @@
           ${ok&&c.bonus?`<h3>${tr('Nebenziele')}</h3><ul>${c.bonus.map(b=>`<li>${X(b.t)}</li>`).join('')}</ul>`:''}
           ${MEMO.filter(m=>m.c===i&&(s.m||{})[m.k]!==undefined).map(m=>`<p class="kp-m">${tr('Die Chronik vermerkt')}: ${X(m.v[s.m[m.k]])}</p>`).join('')}
           <div class="kp-g"><div class="seg">${[['leicht','Leicht'],['normal','Normal'],['schwer','Schwer']].map(l=>`<button data-lv="${l[0]}" aria-pressed="${lv===l[0]}">${tr(l[1])}</button>`).join('')}</div><button class="kpb pri" id="kpGo" ${ok?'':'disabled'}>${d?tr('Noch einmal erzählen'):tr('Kapitel beginnen')}</button></div></section></div>`;
-      o.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{i=+b.dataset.k;try{sfx('select')}catch(_){}draw()});o.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{s.lv=b.dataset.lv;put(s);draw()});
-      $$('kpBack').onclick=()=>{try{sfx('click')}catch(_){}(back||showStart)()};$$('kpGo').onclick=()=>{try{sfx('horn')}catch(_){}start(i)}};draw()}
+      o.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{i=+b.dataset.k;try{sfx('select')}catch(_){}draw();if(open_(i))VOX.say('ewald',KAP[i].x);else VOX.stop()});o.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{s.lv=b.dataset.lv;put(s);draw()});
+      $$('kpBack').onclick=()=>{VOX.stop();try{sfx('click')}catch(_){}(back||showStart)()};$$('kpGo').onclick=()=>{VOX.stop();try{sfx('horn')}catch(_){}start(i)}};draw();if(open_(i))VOX.say('ewald',KAP[i].x)}
   addEventListener('keydown',e=>{if(!on||!cur||cur.bark||menuOpen||/^(INPUT|TEXTAREA)$/.test((e.target&&e.target.tagName)||''))return;if(cur.c&&!cur.got&&typ>=cur.txt.length&&/^[1-9]$/.test(e.key)){e.preventDefault();e.stopImmediatePropagation();pick(e.key-1)}else if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();adv()}else if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();/* überspringen, aber nie an einer Entscheidung vorbei */if(cur.c&&!cur.got){typ=cur.txt.length;return}const w=Q.findIndex(q=>q.c);Q=w<0?Q.filter(q=>q.bark):Q.slice(w);typ=1e9;cur.txt='';adv()}},true);
   const T={K,start,open,leave,tick,end,resume,epilog,adv,pick,get on(){return on},get cur(){return cur},get q(){return Q},menuText:()=>tr('Der Löffelkrieg: Zehntausend Jahre Streit um ein Stück Besteck'),badge:()=>{const n=KAP.filter((_,i)=>done(i)).length;return n?n+'/'+KAP.length:tr('Neu')}};
   window.KAMP=T;

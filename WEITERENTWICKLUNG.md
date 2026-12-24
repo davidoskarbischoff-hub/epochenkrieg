@@ -34,3 +34,10 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 27 Alle 26 Porträts der Kampagne neu: Haare, Bärte und Brauen Strähne für Strähne, eigene Gesichtszüge und Mienen je Figur
 - [x] 28 Schnee: liegt weich und natürlich auf Dächern (vorher eckige Flecken); auf bergarmen Karten liegt im Sommer kein Schnee mehr auf flachen Wiesen
 - [x] 29 Wohnhäuser: ab der Bronzezeit drei verschiedene Häuser je Zeitalter (Lehmhaus mit Flachdach, Langhaus, Fachwerk, Backstein ...), das alte Comic-Haus des Mittelalters ist weg. Türme des Hauptlagers im Mittelalter aus Mauerwerk
+
+## Davids Liste vom 24.12. abends
+- [x] 30 Einstellungen: aus dem Hauptmenü anklickbar (lag unter dem Menü), komplett neu gestaltet mit Bereichen, Suche und Vorschau
+- [x] 31 Spielanzeige: Rohstoff-Symbole aus fotogescannten Gegenständen, neue Minikarte (Relief, Gebiete, Gebäude, Goldrahmen), Berater mit Odas Porträt
+- [x] 32 Kaminzimmer: neues Wohnzimmer in echten Maßen (Kamin, Bücherwände, Kronleuchter, zwei Sessel in Blau und Rot, Ahnengalerie, Winternacht), Licht in Blender gebacken, Feuer flackert. Hintergrund des Hauptmenüs mit Kamerafahrt, Gefecht-Seite zeigt die Karte live auf dem Tisch, Anflug aufs Brett
+- [~] 33 Sprecher: Kampagne und Chronist auf Deutsch und Englisch mit eigener Stimme je Figur
+- [~] 34 Aussehen der Zeitalter: Strohdächer in Lagen mit ausgefransten Kanten, drei Hüttenarten in der Steinzeit. Danach die übrigen Zeitalter ansehen
