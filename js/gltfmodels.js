@@ -524,7 +524,7 @@ const EKMODELS=(()=>{
       /* Fischerboot: der Ruderer dreht sich zur Bordwand (net.turn, Seite je Boot) und hält das Netz ins Wasser */const rf=r.net&&want==='work'&&kind==='fish';
       if(r.net){const tn=rf?(r.net.s.turn||0)*Math.PI/180*(r.net.side||1):0,sp=typeof G!=='undefined'&&(G.paused||G.netPause)?0:1;r.g.rotation.y+=(tn-r.g.rotation.y)*Math.min(1,dt*sp*3)}
       animate(r,r.pusher?(want==='walk'?'walk':'idle'):rf?'work':want==='walk'||want==='work'?'idle':want,dt,1,rf?'fish':'',r.pusher&&opt?{v:opt.v,push:1}:null);pose(1);if(r.sitQ)for(const[b,q]of r.sitQ)b.quaternion.copy(q);r.posed=1}
-    if(!rig.mixer)return;if(typeof G!=='undefined')dt*=G.paused||G.netPause?0:Math.min(G.speed||1,5)/* Bewegungen laufen mit dem Spieltempo (bis 5×), sonst gleiten die Füsse über den Boden */;if(rig.wp&&rig.wp.saved)WPOSE.restore(rig.wp);
+    if(!rig.mixer)return;if(typeof G!=='undefined')dt*=G.paused||G.netPause?0:Math.min(G.speed||1,5)/* Bewegungen laufen mit dem Spieltempo (bis 5×), sonst gleiten die Füsse über den Boden */;if(rig.tr&&rig.tr.on)TRITT.loes(rig);if(rig.wp&&rig.wp.saved)WPOSE.restore(rig.wp);
     if(rig.wtools){for(const kd in rig.wtools)rig.wtools[kd].visible=(want==='work'&&kind===kd);if(rig.hand)rig.hand.visible=!(want==='work'&&rig.wtools[kind])}
     const wkey=want==='work'&&kind&&rig.acts['w:'+kind]?'w:'+kind:null;
     if(want==='idle'&&!rig.acts.idle&&rig.cur){rig.acts[rig.cur].fadeOut(.2);rig.cur=null}if(want==='idle'&&!rig.acts.idle){rig.mixer.update(dt*(speedScale||1));return}

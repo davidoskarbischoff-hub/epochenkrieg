@@ -19,7 +19,7 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 12 Bauernhof mit Scheune je Zeitalter (Holz und Stroh, Naturstein und Ziegel, Backstein und Schiefer), Mine ab der Industriezeit mit Förderturm und Maschinenhaus
 - [x] 13 Rückstoß an Geschützen und Panzern beim Schuss, Pulverdampf auch bei Škoda, Mark I, Renault und Carro
 - [x] 14 Schwer: erster Angriff später (560 s), etwas langsamerer Aufstieg. Berater-Auto hält jetzt 21 bis 25 Minuten durch (Flusstal weiter nur 13). Eine Bremse für das frühe KI-Heer brachte nichts und ist wieder draußen
-- [ ] 15 Füße am Hang
+- [x] 15 Füße am Hang: Jeder Fuß steht jetzt auf dem Boden unter sich (Becken senkt sich, Knie beugt sich, Sohle liegt an), bergauf lehnt sich der Rumpf vor. Reiter, Tiere, Karren, Geschütze und Panzer neigen sich mit dem Gelände, Gefallene liegen am Hang an
 - [x] 16 Uniformen und Hemden in Teamfarbe haben Falten und Gewebe statt einer glatten, knalligen Fläche
 - [x] 17 Soldat der Industriezeit: Käppi, dunkle Jacke in Teamfarbe, graue Hose statt Tropenhelm und Hellblau. Tornister und Riemen sind offen (es fehlt ein passendes Modell)
 - [x] 18 Weltkriegszeit: Granattrichter nach Einschlägen (Mulde, Wall, verbrannter Grund), Ketten- und Radspuren schwerer Fahrzeuge
@@ -49,3 +49,8 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 40 Dächer: Strohdächer sahen von oben wie Pappkacheln aus. Jetzt wellige Lagen mit weichem Schatten, Moos, durchhängende Firste und krumme Spitzen. Ziegel und Schiefer sind gealtert, haben Firstziegel und je Haus einen eigenen Ton. Hütten stehen leicht verdreht, das Dorf wirkt gewachsen
 - [x] 41 Unsichtbare Häuser und Körperteile: In großen Partien mit vielen Gebäude- und Truppenarten konnten Teile dauerhaft verschwinden (der Zwischenspeicher gab Formen frei, die noch auf der Karte standen). Behoben und mit allen Truppen aller Zeitalter geprüft
 - [x] 42 Blaue Fläche: Bei seltenen Kamerastellungen schien das Meer unter der Karte durch das Gelände. Behoben
+- [x] 43 Gras und Boden aus der Nähe: schmale, gebogene Halme mit Ähren statt breiter Zacken, der Boden vor den Füßen ist scharf. Nur nah herangezoomt und in der Ego-Ansicht, dort ist der Unterschied am größten
+- [x] 44 Arbeiter an einem zugestellten Baum (dicht am Fels) liefen auf der Stelle, jetzt arbeiten sie nach 3 Sekunden dort, wo sie stehen
+- [ ] 45 Waffenkammer: Speere, Schilde, Bogen, Keule, Schleuder und das Maschinengewehr sind noch grobe Comic-Modelle (fällt in der Ego-Ansicht auf), eine echte Armbrust fehlt
+- [ ] 46 Mammut: ist bisher ein Bison ohne Beinbewegung. Mammut, Bär und Krokodil als richtige Tiere mit Fell und Laufbewegung
+- [ ] 47 Berater: häuft spät im Spiel Nahrung und Holz an (über 30 000), während Stein und Eisen fehlen. Er soll auf dem Markt in größeren Mengen tauschen

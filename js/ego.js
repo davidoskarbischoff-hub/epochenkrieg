@@ -230,7 +230,7 @@ EGO.wheel=k=>{const max=Math.max(5,2+EGO.len*1.6),min=Math.max(1.6,EGO.len*.7);
 EGO.surf=e=>{const t=terrAt(e.x,e.y);if(t<2)return'stepWater';if((typeof MOPT!=='undefined'&&MOPT.season)==='winter')return'stepSnow';if(t===3||R3.dry)return'stepHard';return'step'};
 EGO.steps=(e,o,ud)=>{if(o!==EGO.fig&&e.kind==='unit'){EGO.fig=o;EGO.ft=EGO.feet(o)}if(ud.air||ud.naval||EGO.sp<8||G.paused){EGO.ftS=0;return}
   if(o.rig&&o.rig.rider){const s=Math.floor(EGO.bobP*2.2);if(s!==EGO.hs){EGO.hs=s;SND.play('hoof',0,.5+Math.random()*.2)}return}
-  if(!EGO.ft)return;const v=EGO.fv||(EGO.fv=new THREE.Vector3()),y0=EGO.ft[0].getWorldPosition(v).y,y1=EGO.ft[1].getWorldPosition(v).y,s=y0-y1>.05?1:y1-y0>.05?-1:0;
+  if(!EGO.ft)return;const v=EGO.fv||(EGO.fv=new THREE.Vector3()),yf=b=>{b.getWorldPosition(v);return v.y-hAt(v.x*R3.S,v.z*R3.S)},y0=yf(EGO.ft[0]),y1=yf(EGO.ft[1]),s=y0-y1>.05?1:y1-y0>.05?-1:0;
   if(s&&s!==EGO.ftS){EGO.ftS=s;SND.play(EGO.surf(e),s*.12,.55+Math.random()*.2)}};
 /* Eingabe: Fang-Listener (Capture), damit die normale Maus-/Tastensteuerung nicht mitläuft */
 const _egoStop=e=>{e.stopImmediatePropagation();e.preventDefault()};

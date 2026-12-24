@@ -424,11 +424,11 @@ function r3Sync(list,dt,t){
   for(const[k,o]of R3.reg)if(!seen.has(k)){
     if(o.e&&o.e.dead&&o.e.kind==='bld'&&!o.off&&RUIN.start(o)){R3.reg.delete(k);continue}/* Einsturz (truemmer.js) */
     if(o.e&&o.e.dead&&!o.off&&RUIN.wrack(o)){R3.reg.delete(k);continue}
-    if(o.e&&o.e.dead&&o.rig&&!o.rig.ship&&(o.e.kind==='animal'||o.rig.up||(o.rig.acts&&o.rig.acts.die))&&R3.corpses.length<60){R3.corpses.push({obj:o.obj,rig:o.rig,t:0,y:o.obj.position.y,animal:o.e.kind==='animal',big:o.e.kind==='animal'&&(ANIMALS[o.e.type].r>10)})}
+    if(o.e&&o.e.dead&&o.rig&&!o.rig.ship&&(o.e.kind==='animal'||o.rig.up||(o.rig.acts&&o.rig.acts.die))&&R3.corpses.length<60){R3.corpses.push({obj:o.obj,rig:o.rig,t:0,yaw:o.yaw,k0:o.np!==undefined?.85:0,y:o.obj.position.y,animal:o.e.kind==='animal',big:o.e.kind==='animal'&&(ANIMALS[o.e.type].r>10)})}
     else if(o.e&&!o.e.dead&&(o.off||0)<20&&R3.reg.size<1500){if(!o.off)o.obj.visible=false;o.off=(o.off||0)+Math.max(dt,.001);continue} /* nur aus dem Bild: versteckt aufheben statt löschen (Neubau beim Zurückschwenken ruckelt) */
     else{r3.gEnt.remove(o.obj);r3Drop(o.obj)}R3.reg.delete(k)}
-  for(let i=R3.corpses.length-1;i>=0;i--){const c=R3.corpses[i];c.t+=dt;const f=Math.min(1,c.t/.4);
-    const dA=c.rig.acts&&c.rig.acts.die;if(dA){if(!c.dp){c.dp=1;for(const k in c.rig.acts){const a=c.rig.acts[k];if(a!==dA&&a!==c.rig.acts[c.rig.cur])a.stop()}if(c.rig.hits)c.rig.hits.forEach(a=>{if(a!==c.rig.acts[c.rig.cur])a.stop()});{const a=c.rig.acts[c.rig.cur];if(a&&a!==dA){a.timeScale=1;a.fadeOut(.15)}}if(c.rig.wp&&c.rig.wp.saved)WPOSE.restore(c.rig.wp);dA.reset().fadeIn(.15);dA.timeScale=1.15;dA.setLoop(THREE.LoopOnce,1);dA.clampWhenFinished=true;dA.play()}c.rig.mixer.update(dt)} /* echte Sterbe-Bewegung (UAL) */
+  for(let i=R3.corpses.length-1;i>=0;i--){const c=R3.corpses[i];c.t+=dt;const f=Math.min(1,c.t/.4);if(c.t<1.2)TRITT.lege(c.obj,c.yaw,Math.max(c.k0,Math.min(1,c.t)));
+    const dA=c.rig.acts&&c.rig.acts.die;if(dA){if(!c.dp){c.dp=1;for(const k in c.rig.acts){const a=c.rig.acts[k];if(a!==dA&&a!==c.rig.acts[c.rig.cur])a.stop()}if(c.rig.hits)c.rig.hits.forEach(a=>{if(a!==c.rig.acts[c.rig.cur])a.stop()});{const a=c.rig.acts[c.rig.cur];if(a&&a!==dA){a.timeScale=1;a.fadeOut(.15)}}TRITT.loes(c.rig);if(c.rig.wp&&c.rig.wp.saved)WPOSE.restore(c.rig.wp);dA.reset().fadeIn(.15);dA.timeScale=1.15;dA.setLoop(THREE.LoopOnce,1);dA.clampWhenFinished=true;dA.play()}c.rig.mixer.update(dt)} /* echte Sterbe-Bewegung (UAL) */
     else if(c.animal)c.rig.g.rotation.x=f*1.45;else{c.rig.g.rotation.z=-f*1.5;if(c.rig.up){c.rig.up.rotation.z=0;for(const l of c.rig.legs)l.rotation.z=0;for(const a of c.rig.arms)a.rotation.z=1.6*f}}
     if(dA&&c.rig.rider&&c.rig.rider.g){/* Reiter stürzt seitlich vom Pferd */const q=c.rig.rider,qd=q.acts&&q.acts.die;if(qd){if(!c.rp){c.rp=q.g.position.clone();for(const k in q.acts)if(q.acts[k]!==qd)q.acts[k].stop();qd.reset();qd.setLoop(THREE.LoopOnce,1);qd.clampWhenFinished=true;qd.play()}q.mixer.update(dt);const f=Math.min(1,c.t/.55),h=f*f;q.g.position.set(c.rp.x-.3*f,c.rp.y*(1-h),c.rp.z+1.15*f)}}
     const LG=dA?9:3;/* Gefallene bleiben eine Weile liegen und versinken dann langsam (relativ zum Gelände) */if(c.t>LG)c.obj.position.y=c.y-(c.t-LG)*.35;
@@ -586,12 +586,15 @@ function r3Unit(o,e,h,dt,t){
   const rc=rig.gltf&&o.fl>0&&!rig.ship&&!d.siege?Math.sin(Math.min(1,o.fl/.3)*Math.PI)*(rig.horse?.16:.26):0;
   /* Geschütze und Panzer: Rückstoß beim Schuss (schnell zurück, langsam vor), Rohr wippt hoch */
   let rk=0;if(d.siege&&d.ranged&&rig.gltf&&(e.lvl||0)>=4){const a=G.t-(e.swing||-9),T=/tank|mark1|renault|carro/.test(e.type)?.16:.34;if(a<1.6)rk=T*(a<.07?a/.07:Math.exp(-(a-.07)*3.2));if(rk||o.rk){rig.g.rotation.z=rk*.16;o.rk=rk}}
-  obj.position.set(e.x/S+(o.sh?Math.cos(e.fa)*o.sh:0)-Math.cos(e.fa)*(rc+rk),y,e.y/S+(o.sh?Math.sin(e.fa)*o.sh:0)-Math.sin(e.fa)*(rc+rk));obj.rotation.y=o.yaw;
+  const vs=(o.sh||0)-rc-rk,vx=Math.cos(e.fa)*vs,vz=Math.sin(e.fa)*vs;if(vs&&!d.naval&&!d.air&&!e.gar)y+=hAt(e.x+vx*S,e.y+vz*S)-h/* Boden dort, wo die Figur wirklich gezeichnet wird */;
+  obj.position.set(e.x/S+vx,y,e.y/S+vz);obj.rotation.y=o.yaw;
+  /* Stand am Hang (tritt.js): Menschen Fuss für Fuss, Reittiere und Fahrzeuge neigen sich als Ganzes */
+  if(rig.wp)TRITT.mensch(o,e,dt,moving);else if(!d.naval&&!d.air&&(rig.rider||!rig.human)&&!rig.up&&!rig.ship&&!rig.boat&&!rig.props&&!e.gar)rig.human?TRITT.neig(o,dt,1.5,.9,.85,.35):TRITT.neig(o,dt,Math.max(1.2,Math.min(4,e.r/S*1.7)),Math.max(.8,Math.min(2.2,e.r/S)),1,.9);
 }
 function r3Animal(o,e,h,dt,t){const S=R3.S,rig=o.rig,moving=G.t-(e.mvT||-9)<.2;let dy=-e.fa-o.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));o.yaw+=dy*Math.min(1,dt*10);if(moving)o.ph+=dt*(6+UNITS_A(e).spd*.05);const s=Math.sin(o.ph);
   if(rig.gltf){EKMODELS.animate(rig,e.state==='graze'?'work':(e.swing&&G.t-e.swing<.8)?'attack':moving?'walk':'idle',dt,moving?1.4:1);if(!rig.mixer)rig.g.rotation.z=moving?Math.sin(o.ph)*.06:0}
   rig.legs.forEach((l,i)=>{const ph=(i===0||i===3?s:-s);l.rotation.z=moving?ph*.7:0;if(rig.knees&&rig.knees[i])rig.knees[i].rotation.z=moving?Math.max(0,-ph)*.9:0});rig.g.scale.y=rig.g.userData.sy=1+(moving?0:Math.sin(t*1.6+e.id)*.012);const sw=e.swing&&G.t-e.swing<.3?1-(G.t-e.swing)/.3:0;if(rig.head)rig.head.rotation.z=-sw*.5+(e.state==='graze'?-.6:0);
-  o.obj.position.set(e.x/S,(UNITS_A(e).water?Math.max(h,-.3):h)+(moving?Math.abs(s)*.06:0),e.y/S);o.obj.rotation.y=o.yaw}
+  o.obj.position.set(e.x/S,(UNITS_A(e).water?Math.max(h,-.3):h)+(moving?Math.abs(s)*.06:0),e.y/S);o.obj.rotation.y=o.yaw;if(h>-.25)TRITT.neig(o,dt,Math.max(.8,e.r/S*1.5),Math.max(.5,e.r/S*.7),.85,.35)}
 const UNITS_A=e=>ANIMALS[e.type];
 
 /* ---------- Team-Markierung: je Einheit/Gebäude ein dünner Bodenring (eigene = Kreis, Gegner = Raute, auch ohne Farbsehen unterscheidbar); zwei InstancedMesh, kein Aufbau je Bild ---------- */
@@ -641,7 +644,7 @@ function r3Frame(list,rings,dt){r3Dyn(dt);
   FLORA.tick(t);BIRD.tick(dt);TER.frame(dt);SURF.frame();
   {const V=R3.view,N=R3.nodeV,ck=Math.round(cam.yaw*12)+','+Math.round(cam.pitch*12);if(ck!==R3.camK){R3.camK=ck;R3.nodeT=0}if(Math.abs(Math.log(cam.z/(R3.nodeZ||cam.z)))>.02)R3.nodeT=0;if(V&&N&&(Math.abs((V.x0+V.x1)/2-N.x)>70||Math.abs((V.y0+V.y1)/2-N.y)>70||Math.abs((V.x1-V.x0)-N.w)>150))R3.nodeT=0}
   r3Lod();R3.nodeT-=dt;R3.gsT=(R3.gsT||0)-dt;if(R3.nodeT<=0){R3.nodeT=R3.apBusy?.06:.4;r3Nodes();if(R3.gsT<=0){R3.gsT=.4;r3GrassShade()}else r3GrassView()}else r3GrassView();if(FALL.length)r3Fall(G.paused?0:dt*Math.min(3,G.speed||1));if(SHK.size)r3Shake(dt)
-  if(typeof WPOSE!=='undefined')WPOSE.n=0;R3.fn=(R3.fn||0)+1;r3Sync(list,dt,t);if(EGO.on)EGO.hide();r3Smoke(Math.min(dt,.1),t);r3Fire(Math.min(dt,.1),t);r3Proj();r3Weather(Math.min(dt,.1),t);r3RainFx(Math.min(dt,.1),t);
+  if(typeof WPOSE!=='undefined')WPOSE.n=0;TRITT.n=0;R3.fn=(R3.fn||0)+1;r3Sync(list,dt,t);if(EGO.on)EGO.hide();r3Smoke(Math.min(dt,.1),t);r3Fire(Math.min(dt,.1),t);r3Proj();r3Weather(Math.min(dt,.1),t);r3RainFx(Math.min(dt,.1),t);
   r3TeamMarks(EGO.on?[]:R3.tmList||[],OPT.teamMark||'soft');
   R3.ringN=0;for(const r of EGO.on?[]:rings)r3Ring(r.x,r.y,r.r,r.c,r.o);for(let i=R3.ringN;i<R3.rings.length;i++)R3.rings[i].visible=false;
   r3Ranges(EGO.on||!OPT.rangeRing?[]:R3.rangeList||[]);

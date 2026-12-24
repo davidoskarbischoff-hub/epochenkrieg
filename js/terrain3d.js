@@ -120,7 +120,7 @@ vec3 ground(vec3 wp,vec3 wn){
  /* Höhen-Überblendung: Steine und Halme ragen durch, statt dass Schichten nebelhaft ineinanderlaufen */
  float am=uQ*smoothstep(.42,.58,tvn(p*.075+21.0));float hb[11];vec4 nn[11];float mh=0.0;
  for(int i=0;i<11;i++){hb[i]=0.0;nn[i]=vec4(.5,.5,.5,1.0);if(w[i]>.03){nn[i]=lay(uNrm,i,p,dx,dy,am);hb[i]=w[i]+nn[i].b*.45*min(1.0,w[i]*4.0);mh=max(mh,hb[i]);}}
- vec3 mac=texture(uMac,uv).rgb;vec3 col=vec3(0.0);vec2 nx=vec2(0.0);float tot=0.0,ro=0.0,hh=0.0;
+ vec3 mac=texture(uMac,uv).rgb;vec3 col=vec3(0.0);vec2 nx=vec2(0.0);float tot=0.0,ro=0.0,hh=0.0,bm=0.0;int im=-1;
  for(int i=0;i<11;i++){float b=max(0.0,hb[i]-(mh-.22));if(b<=0.0||w[i]<=.03)continue;vec3 a;vec4 q=nn[i];
   if(i==4&&sl>.1){/* Steilwand: Textur seitlich auflegen, sonst zieht sie sich in die Länge */
    vec3 bw=pow(abs(wn),vec3(4.0));bw/=max(bw.x+bw.y+bw.z,1e-5);vec2 pa=wp.zy,pb=wp.xy;vec4 na=lay(uNrm,4,pa,dFdx(pa),dFdy(pa),am),nb=lay(uNrm,4,pb,dFdx(pb),dFdy(pb),am);
@@ -128,8 +128,11 @@ vec3 ground(vec3 wp,vec3 wn){
    a*=.82+.3*smoothstep(.2,.8,.5+.5*sin(wp.y*2.1+n2*5.0));}
   else a=lay(uAlb,i,p,dx,dy,am).rgb;
   vec3 tint=mix(uMean[i],i<2?mac*uTint[i]:uTint[i],uMix[i]);
-  col+=a/uMean[i]*tint*b;nx+=(q.rg*2.0-1.0)*b*(i==6?.5:i==4?1.5:1.0);ro+=b*(i==6?.7:i==4?.86:i==5?.92:.97);hh+=q.b*b;tot+=b;}
+  col+=a/uMean[i]*tint*b;nx+=(q.rg*2.0-1.0)*b*(i==6?.5:i==4?1.5:1.0);ro+=b*(i==6?.7:i==4?.86:i==5?.92:.97);hh+=q.b*b;tot+=b;if(b>bm){bm=b;im=i;}}
  col/=tot;nx/=tot;ro/=tot;hh/=tot;
+ /* Nahsicht (Ego, stark herangezoomt): dieselbe Schicht noch einmal fein aufgelegt, sonst wird der Boden vor den Füssen matschig */
+ float dk=uQ*smoothstep(.034,.012,sqrt(abs(dx.x*dy.y-dx.y*dy.x)))/* Bodenfläche je Bildpunkt */;if(dk>.01&&im>=0){vec2 pq=p;if(im==4&&sl>.2)pq=abs(wn.x)>abs(wn.z)?wp.zy:wp.xy;float s4=im>8?SC[im]*2.0:SC[im]*4.6;vec2 d1=dFdx(pq)*s4,d2=dFdy(pq)*s4;vec3 u4=vec3(pq*s4+.21,float(im));vec4 q4=textureGrad(uNrm,u4,d1,d2);
+  vec3 a4=textureGrad(uAlb,u4,d1,d2).rgb/uMean[im];nx+=(q4.rg*2.0-1.0)*.9*dk;col*=mix(vec3(1.0),(.45+.55*min(a4,vec3(2.2)))*(.8+.4*q4.b),dk*.8);}
  col*=.72+.42*hh;col*=.9+.2*nf;
  if(wP>0.0){float e1=(wd-.462)/.03;col*=1.0-.42*wP*(1.0-sn)*exp(-e1*e1);/* Bordstein der Strassen ab der Industriezeit */float bo=clamp(wk-2.0,0.0,1.0)*smoothstep(.485,.5,wd)*smoothstep(.565,.55,wd);col=mix(col,vec3(.235,.225,.205)*(.78+.3*tvn(p*3.1)),bo*.85*(1.0-sn));}
 /* Kampfspuren: aufgerissene Erde, Trichter mit Wall, verbrannter Grund */
@@ -154,7 +157,7 @@ vec3 overlay(vec3 col,vec3 wp){vec2 uv=wp.xz/uSz;col+=tAlb/(1.0+3.2*tAlb.g)*tLi*
       sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+HEAD+FRAG).replace('#include <map_fragment>','diffuseColor.rgb=ground(vWp,normalize(vWn));')
         .replace('#include <roughnessmap_fragment>','float roughnessFactor=tRough;').replace('#include <normal_fragment_maps>','normal=normalize((viewMatrix*vec4(tN,0.0)).xyz);')
         .replace('#include <opaque_fragment>','#include <opaque_fragment>\ngl_FragColor.rgb=overlay(gl_FragColor.rgb,vWp);')};
-    m.customProgramCacheKey=()=>'ter5';return m}
+    m.customProgramCacheKey=()=>'ter6';return m}
   /* Werte für die laufende Karte setzen (einmal je Partie, aus r3Map) */
   function setup(SX,SZ,lg,my){
     if(!T.alb)load();U.uAlb.value=T.alb;U.uNrm.value=T.nrm;U.uSz.value=new THREE.Vector2(SX,SZ);

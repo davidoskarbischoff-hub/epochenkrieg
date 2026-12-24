@@ -6,6 +6,7 @@
 - [x] Einstellungen neu gestaltet und aus dem Hauptmenü bedienbar
 - [x] Rohstoff-Symbole aus echten Gegenständen, neue Minikarte im Goldrahmen
 - [x] Strohdächer in Lagen, drei Hüttenarten in der Steinzeit
+- [x] Fester Stand am Hang für Menschen, Tiere und Fahrzeuge, feines Gras und scharfer Boden aus der Nähe
 - [ ] Sprecher für Kampagne und Chronist (Deutsch und Englisch)
 
 ## 24.12.2026: Menü, Anzeige, Kampagne

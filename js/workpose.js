@@ -59,6 +59,7 @@ const WPOSE=(()=>{
       k0:0,tg:0,cur:null,sv:[],tl:{},tip:new THREE.Vector3(),gl:{t:1+hs(u&&u.id||0,1)*3,n:0,y:0,to:0,t2:0},c:{ph:0,n:0,dt:.016},props:{}};
     const all=[pel,W.hips,W.abd,W.tor,W.che,W.nek,W.hd,...ua,...la,...wr,...ul,...ll];if(W.ind)all.push(...ft);
     W.faust=!!(root.getObjectByName('Index1R')||root.getObjectByName('Index1.R'))&&!!(rig.gl&&rig.gl.userData&&rig.gl.userData.mensch);if(W.faust)all.push(...wr);W.sv=[...new Set(all)].map(b=>({b,q:new THREE.Quaternion(),p:new THREE.Vector3()}));
+    {const q=new THREE.Vector3();ft[0].getWorldPosition(q);wrap.worldToLocal(q);W.ah=Math.max(.01,q.y)}/* Knöchelhöhe über der Sohle (Ruhelage), für den Stand am Hang (tritt.js) */
     W.F0=[new THREE.Vector3(),new THREE.Vector3()];W.FQ=[new THREE.Quaternion(),new THREE.Quaternion()];
     /* Ruhelage (Bindepose) des Brustbeins merken: Last und Rucksack hängen später in einem Rahmen, der an der Figur ausgerichtet ist, egal in welcher Haltung sie gerade steht */
     {const qc=new THREE.Quaternion(),qw=new THREE.Quaternion(),ws=new THREE.Vector3(),ww=new THREE.Vector3(),c0=new THREE.Vector3();bn.chest.getWorldQuaternion(qc);wrap.getWorldQuaternion(qw);bn.chest.getWorldScale(ws);wrap.getWorldScale(ww);

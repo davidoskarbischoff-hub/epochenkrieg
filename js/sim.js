@@ -277,6 +277,8 @@ function updUnit(u,dt){
     else{
       // Absprache: ist der Baum/Busch schon voll besetzt, ein freies Vorkommen in der Nähe suchen
       if((G.load[n.id]||0)>NODES[n.type].cap&&G.t-(u.rs||0)>1.5){u.rs=G.t;const alt=d.naval?boatPick(u,n):nearestNode(u.rtype||n.rt,u.x,u.y,350,u,true);if(alt&&alt.id!==n.id){G.load[n.id]--;G.load[alt.id]=(G.load[alt.id]||0)+1;u.tid=alt.id;u.pf=null;n=alt}}
+      /* Standplatz am Baum zugestellt (dichter Wald, Fels): nach 3 s dort arbeiten, wo man steht, statt auf der Stelle zu laufen */
+      if(fs&&fs===u.tsP&&Math.hypot(n.x-u.x,n.y-u.y)<n.r+u.r+22){u.tw=(u.tw||0)+dt;if(u.tw>3){u.tw=0;u.tsP=fs={x:u.x,y:u.y}}}else u.tw=0;
       moveToward(u,fs?fs.x:n.x,fs?fs.y:n.y,dt,n.id);
       if(u.pf&&u.pf.fail){(u.bad||(u.bad={}))[n.id]=G.t;if(d.naval){const nb=G.nbad||(G.nbad={}),k=u.team+':'+n.id,o=nb[k];nb[k]={t:G.t,p:Math.min(480,o?o.p*2:60)}}u.tid=null;u.pf=null}}
     break}

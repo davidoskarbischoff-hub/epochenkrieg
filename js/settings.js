@@ -23,7 +23,7 @@ function optApply(){
   try{const gl=document.getElementById('gl');if(gl){const fl=(OPT.grade?'contrast(1.07) saturate(1.1)':'')+(OPT.bright!==1?` brightness(${OPT.bright})`:'');gl.style.filter=fl;const st=document.getElementById('stage');if(st)st.style.filter=OPT.bright!==1?`brightness(${OPT.bright})`:''}
     if(OPT.res!==optApply.res){optApply.res=OPT.res;if(typeof r3Resize==='function')r3Resize()}
     document.body.style.setProperty('--us',OPT.uiScale);
-    if(typeof r3!=='undefined'&&r3&&r3.sun){r3.sun.castShadow=OPT.shadows;for(const k of['i_tuft','i_flower'])if(r3[k])r3[k].visible=OPT.grass}
+    if(typeof r3!=='undefined'&&r3&&r3.sun){r3.sun.castShadow=OPT.shadows;for(const k of['i_tuft','i_tuftN','i_flower'])if(r3[k])r3[k].visible=OPT.grass}
     if(typeof SND!=='undefined'&&SND.setFlags){SND.setFlags({war:OPT.combatMusic,voice:OPT.voices});SND.setMaster(OPT.master)}
     const f=document.getElementById('fps');if(f)f.hidden=!OPT.fps;const bl=document.getElementById('bloom');if(bl)bl.hidden=!(OPT.bloom&&typeof GQ!=='undefined'&&GQ[gfxQ].bloom)||!!(typeof R3!=='undefined'&&R3.postOn)}catch(_){}}
 uiApply();
