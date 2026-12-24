@@ -55,6 +55,7 @@ Laut David von itch.io bzw. poly.pizza heruntergeladen. Eingetragen ist, was im 
 | Dateien | Quelle | Lizenz | Geändert? |
 |---|---|---|---|
 | `images/boden/` | Poly Haven: forrest_ground_01, park_dirt, brown_mud_leaves_01, rock_face_03, coast_sand_01, snow_02, river_small_rocks, dry_ground_rocks; ambientCG: Grass004 | CC0 | verkleinert, zu Bögen zusammengefasst (`tools/natur/boden.py`) |
+| `images/boden/pflaster_*.jpg` (Kopfstein, Bogenpflaster) | Poly Haven: cobblestone_floor_04, patterned_cobblestone | CC0 | verkleinert, zu einem Bogen zusammengefasst (`tools/natur/boden.py QUELLE pflaster`) |
 | `images/himmel/` | Poly Haven HDRI (puresky): kloofendal_43d_clear, kloofendal_48d_partly_cloudy, qwantani_late_afternoon, qwantani_sunset, kloofendal_overcast, qwantani_moon_noon | CC0 | verkleinert (`tools/natur/himmel.py`) |
 | `images/natur/baeume.bin`, `laub.webp` | erzeugt mit ez-tree (Daniel Greenheck), Blattbilder aus demselben Paket | MIT | eigene Baumformen (`tools/natur/`) |
 | `images/natur/rinde_oak.jpg` | Poly Haven bark_brown_02 | CC0 | verkleinert |

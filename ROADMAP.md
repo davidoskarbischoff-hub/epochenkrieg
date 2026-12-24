@@ -1,6 +1,7 @@
 # Roadmap
 
 ## 24.12.2026 abends: Kaminzimmer, Einstellungen, Stimmen
+- [x] Straßen in den Siedlungen: Pfade, Kies, Kopfstein und Bogenpflaster je nach Zeitalter, im Winter geräumt
 - [x] Neues Kaminzimmer in echten Maßen als Hintergrund für Hauptmenü und Gefecht-Seite, mit Kamerafahrt und Anflug aufs Brett
 - [x] Einstellungen neu gestaltet und aus dem Hauptmenü bedienbar
 - [x] Rohstoff-Symbole aus echten Gegenständen, neue Minikarte im Goldrahmen

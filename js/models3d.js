@@ -652,7 +652,7 @@ function bushGeoC(){const bl=(r,x,y,z,c)=>{const b=new THREE.IcosahedronGeometry
 /* Vorkommen: je Art drei Varianten (Form und Farbe): Stein = Granit-Block, Sandstein-Platte, dunkler Basalt-Turm; Eisen = rostbraune Brocken mit Erzadern; Gold = Quarz mit Goldkristallen; Öl = dunkle Lache mit Pumpenschatten */
 const ROCKPAL={stone:[0x9d998e,0xb59a68,0x585550],iron:[0x6b4a3a,0x4a5060,0x5a3a30],gold:[0x7a6a48,0x8a7d5c,0x6a5f4a],oil:[0x1d1a18,0x26211d,0x15120f]};
 function rockGeoC(kind,v){
-  const seed=v*2+1+(kind==='iron'?10:kind==='gold'?20:0),g=rockGeo(seed).toNonIndexed(),p=g.attributes.position;
+  const seed=v*2+1+(kind==='iron'?10:kind==='gold'?20:0),g=(q=>q.index?q.toNonIndexed():q)(rockGeo(seed)),p=g.attributes.position;
   const sh=[[1,1,1],[1.5,.55,1.25],[.7,1.7,.75]][v];for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)*sh[0],p.getY(i)*sh[1],p.getZ(i)*sh[2]);g.computeVertexNormals();
   const col=new Float32Array(p.count*3),base=new THREE.Color(ROCKPAL[kind][v]),moss=new THREE.Color(kind==='stone'?0x7f8a62:ROCKPAL[kind][v]).multiplyScalar(.9),c=new THREE.Color();
   for(let i=0;i<p.count;i++){const y=p.getY(i),n=.84+.22*Math.sin(p.getX(i)*5+p.getZ(i)*3+seed*4);c.copy(base).multiplyScalar(n);if(kind==='stone'&&y>.45)c.lerp(moss,Math.min(1,(y-.45)*1.3)*.5);if(kind==='stone'&&v===1)c.multiplyScalar(.9+.1*Math.sin(y*30));col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}

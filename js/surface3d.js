@@ -97,8 +97,8 @@ vec3 surfC(vec3 col){sL=int(vSl.x+.5);if(sL==21){sCam=1.0;sL=16;}if(sL==22){sFa=
  float bg=sNs(p*.55+rn*9.0);col*=.9+.2*bg;
  if(vSl.z<=0.0){/* Sockel: Erde und Feuchtigkeit ziehen hoch */float d=1.0-smoothstep(-.1,1.1,p.y+(sNs(p*2.3)-.5)*.9);col*=mix(vec3(1.0),vec3(.62,.54,.45),d*.8);
   /* Schnee: gedrehtes, mehrstufiges Rauschen (sonst sieht man das Würfelgitter), rutscht auf Steildächern in den Fugen ab, leichte Verwehungen */
-  if(uSnowR>.01&&vSy>.05){vec3 r1=vec3(p.x*.8+p.z*.6,p.y+p.x*.21,p.z*.8-p.x*.6),r2=vec3(r1.x*.77-r1.y*.64,r1.y*.77+r1.x*.64,r1.z+.3*r1.y);float a=sNs(r1*1.15+3.0),b=sNs(r2*2.6+11.0),c=sNs(r1.zxy*6.3+r2*1.7),q=a*.5+b*.32+c*.18;
-   sSn=uSnowR*smoothstep(.27,.47,vSy+(q-.5)*.42+(sH-.5)*.16);col=mix(col,vec3(.83,.88,.96)*(.86+.13*a+.07*b)*(.93+.14*sH),sSn);}}
+  if(uSnowR>.01&&vSy>.05){float sy=min(vSy,abs(normalize(cross(dFdx(p),dFdy(p))+1e-9).y)+.12);/* echte Flächenneigung: vereinfachte Türme haben am Sims nach oben zeigende Normalen, der Schnee lief sonst die Mauer herunter */ vec3 r1=vec3(p.x*.8+p.z*.6,p.y+p.x*.21,p.z*.8-p.x*.6),r2=vec3(r1.x*.77-r1.y*.64,r1.y*.77+r1.x*.64,r1.z+.3*r1.y);float a=sNs(r1*1.15+3.0),b=sNs(r2*2.6+11.0),c=sNs(r1.zxy*6.3+r2*1.7),q=a*.5+b*.32+c*.18;
+   sSn=uSnowR*smoothstep(.27,.47,sy+(q-.5)*.42+(sH-.5)*.16);col=mix(col,vec3(.83,.88,.96)*(.86+.13*a+.07*b)*(.93+.14*sH),sSn);}}
  col*=1.0-.22*uWetS*(1.0-sSn);return col;}
 vec3 surfN(vec3 nrm,vec3 vp){if(sL<=0||sL>16||uSOn<.5)return nrm;float h=sH*uSP[sL].w*(1.0-sSn*.6)+sFa*.022;vec3 sx=dFdx(vp),sy=dFdy(vp),r1=cross(sy,nrm),r2=cross(nrm,sx);float det=dot(sx,r1);
  vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2);float m=abs(det)/max(length(g),1e-6);g*=min(1.0,m*1.1)*1.0;return normalize(abs(det)*nrm-g);}

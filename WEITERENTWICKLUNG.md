@@ -41,3 +41,5 @@ Status: [x] fertig, [~] teilweise, [ ] offen
 - [x] 32 Kaminzimmer: neues Wohnzimmer in echten Maßen (Kamin, Bücherwände, Kronleuchter, zwei Sessel in Blau und Rot, Ahnengalerie, Winternacht), Licht in Blender gebacken, Feuer flackert. Hintergrund des Hauptmenüs mit Kamerafahrt, Gefecht-Seite zeigt die Karte live auf dem Tisch, Anflug aufs Brett
 - [~] 33 Sprecher: Kampagne und Chronist auf Deutsch und Englisch mit eigener Stimme je Figur
 - [~] 34 Aussehen der Zeitalter: Strohdächer in Lagen mit ausgefransten Kanten, drei Hüttenarten in der Steinzeit. Danach die übrigen Zeitalter ansehen
+- [x] 35 Straßen: Jedes Gebäude ist jetzt mit dem Hauptlager verbunden. Trampelpfade in Stein- und Bronzezeit, Kies in der Eisenzeit, Kopfstein ab dem Mittelalter, Bogenpflaster mit Bordstein ab der Industriezeit; Vorplätze an den Gebäuden, im Winter geräumt. Schnee läuft nicht mehr an Burgmauern herunter
+- [~] 36 Leben in den Orten: Denkmäler, Brunnen, Karren, Laternen, Bänke, Marktstände passend zum Zeitalter
