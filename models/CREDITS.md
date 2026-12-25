@@ -123,6 +123,8 @@ Pferde (`poly/pferd_sattel.glb`, `poly/pferd_ritter.glb`): Körper aus der Porze
 
 Waffenkammer (Speere, Hellebarde, Keulen, Schleuder, Bögen, Köcher, Armbrust, Schilde, Blattschwert, Suppenkelle, Arzttasche, Horn, Fernrohr, Sensen, MG, MP, Seitengewehr): eigene Modelle aus `tools/figuren/waffenkammer.mjs`. Material-Bogen `poly/tex/waffen.webp` aus `tools/figuren/waffen_atlas.py`; darin Fotos von Poly Haven (CC0): olive_veneer, oak_veneer_01, natural_walnut_veneer, smoked_walnut_veneer, bark_willow_02, fabric_leather_02, brown_leather, hessian_230, rough_linen. Metalle, Wicklungen, Farbe und Zierband sind gerechnet.
 
+Schneiderei (Kleidung, Rüstungen, Helme, Gepäck der Soldaten und Heiler): eigene Modelle aus `tools/figuren/schneider.py` und `garderobe.py`, Körper und Gesichter aus MakeHuman (CC0). Stoffe im Bogen `poly/tex/waffen.webp` nach Fotos von Poly Haven (CC0): caban, denim_fabric_03, rough_linen, floral_jacquard, fabric_leather_01; Kettengeflecht, Schuppen, Blech und Borten gerechnet (`kleider_atlas.py`).
+
 Code: `js/vendor/meshopt-simplifier.js` = meshoptimizer 1.3.0 von Arseny Kapoulkine (MIT-Lizenz).
 
 ## Startbildschirm, Porträts und Schriften (24.12.2026)

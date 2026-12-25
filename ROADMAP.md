@@ -435,3 +435,5 @@ Wie bei „Toy Soldiers": Das Spiel ist ein Brettspiel mit Figuren, da passt der
 - [x] Städte mit Abwechslung: drei Haustypen je Zeitalter ab der Bronzezeit; neue Porträts der Kampagne; Schnee auf Dächern
 - [x] Leben in den Orten: Denkmäler, Brunnen, Laternen, Karren und Marktstände je Zeitalter, nachts leuchtende Fenster, Rauch aus den Schloten; Schiffe schwimmen wieder richtig, Galeone mit Masten
 - [x] Gealterte Dächer aus Stroh, Ziegeln und Schiefer; Hütten stehen wie gewachsen; Fehler mit unsichtbaren Häusern in großen Partien behoben
+- [x] Neue Kleidung und Rüstungen für alle Soldaten und Heiler in jedem Zeitalter, mit Löffel oder Gabel als Wappen
+- [ ] Neue Kleidung für die Arbeiter und Arbeiterinnen

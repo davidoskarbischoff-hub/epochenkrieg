@@ -272,7 +272,7 @@ const EKMODELS=(()=>{
   function dedupTex(gl){
     const seen=new Set();
     /* Bilder aus models/poly/tex werden von vielen Dateien geteilt: gleicher Name = gleiches Bild (auch Relief-Bilder) */
-    gl.scene.traverse(o=>{if(o.isMesh)for(const m of[].concat(o.material))for(const s of['map','normalMap']){const t=m&&m[s];if(!t||!/^tex\//.test(t.name||''))continue;const k='n|'+t.name+t.colorSpace,p=texPool.get(k);if(p&&p!==t){m[s]=p;t.dispose()}else if(!p){t.anisotropy=4;texPool.set(k,t)}}});
+    gl.scene.traverse(o=>{if(o.isMesh)for(const m of[].concat(o.material)){if(m&&/^waffe/.test(m.name||''))m.side=THREE.DoubleSide;/* Röcke und Umhänge haben innen dasselbe Gitter; Waffen gleich, damit alles EIN Teil wird */for(const s of['map','normalMap']){const t=m&&m[s];if(!t||!/^tex\//.test(t.name||''))continue;const k='n|'+t.name+t.colorSpace,p=texPool.get(k);if(p&&p!==t){m[s]=p;t.dispose()}else if(!p){t.anisotropy=4;texPool.set(k,t)}}}});
     gl.scene.traverse(o=>{if(!o.isMesh)return;for(const m of[].concat(o.material)){if(!m||!m.map||seen.has(m))continue;seen.add(m);const t=m.map,im=t.image;if(/^tex\//.test(t.name||''))continue;
       if(!im||!(im.width>0&&im.width<=1024&&im.height>0&&im.height<=1024))continue;
       try{const c=document.createElement('canvas');const gr=im.width>512||im.height>512;/* grosse Bilder (Fassaden) verkleinert vergleichen, spart Zeit */c.width=gr?96:im.width;c.height=gr?96:im.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height).data;let h=2166136261>>>0;for(let i=0;i<d.length;i++){h^=d[i];h=Math.imul(h,16777619)>>>0}
@@ -301,7 +301,9 @@ const EKMODELS=(()=>{
     const pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=P.getX(i);pos[i*3+1]=P.getY(i);pos[i*3+2]=P.getZ(i)}
     let idx=new Uint32Array(nt*3);for(let i=0;i<nt*3;i++)idx[i]=I?I.getX(i):i;
     const N=g.attributes.normal,nr=new Float32Array(n*3);if(N)for(let i=0;i<n;i++){nr[i*3]=N.getX(i);nr[i*3+1]=N.getY(i);nr[i*3+2]=N.getZ(i)}
-    let out;try{out=MeshoptSimplifier.simplifyWithAttributes(idx,pos,3,nr,3,[.25,.25,.25],null,Math.floor(nt*target)*3,err||.03,err?['Permissive','Prune']:[])[0]}catch(_){return null}
+    /* Kleider-Kacheln (surface3d.js, uv.y > 1,9): die Kachelnummer zählt als Merkmal mit, sonst rutscht beim Zusammenfassen Leder auf den Stoff daneben */
+    const T=err&&g.attributes.uv;let at=nr,na=3,gew=[.25,.25,.25];if(T){na=5;gew=[.25,.25,.25,1,.01];at=new Float32Array(n*5);for(let i=0;i<n;i++){const v=T.getY(i);at[i*5]=nr[i*3];at[i*5+1]=nr[i*3+1];at[i*5+2]=nr[i*3+2];at[i*5+3]=v>1.9?10+Math.floor((v-2)/64):v*3;at[i*5+4]=T.getX(i)%64}}
+    let out;try{out=MeshoptSimplifier.simplifyWithAttributes(idx,pos,3,at,na,gew,null,Math.floor(nt*target)*3,err||.03,err?['Permissive','Prune']:[])[0]}catch(_){return null}
     if(!out.length||out.length>nt*3*.8)return null;
     const lo=new THREE.BufferGeometry();for(const k in g.attributes)lo.setAttribute(k,g.attributes[k]);
     lo.setIndex(new THREE.BufferAttribute(n>65535?out:new Uint16Array(out),1));return lo}
@@ -415,7 +417,7 @@ const EKMODELS=(()=>{
       let b=box(wrap),sz=b.getSize(new THREE.Vector3());const ref=refSize(kind,u.type,()=>origMake(u).g);
       const k=(en.human?(2.4/1.84):en.len?en.len/(Math.max(sz.x,sz.z)||1):en.height?en.height/(sz.y||1):(en.fit==='length'||(kind==='animal'&&!en.fit))?ref.m/(Math.max(sz.x,sz.y,sz.z)||1):ref.h/(sz.y||1))*(en.scale||1);
       root.scale.multiplyScalar(k);b=box(wrap);const c=b.getCenter(new THREE.Vector3());root.position.set(-c.x,-b.min.y+(en.lift||0),-c.z);
-      cmapOf(root,en.cmap);if(en.fell){fell(root,en.fell);wappen(root,u.team)}dress(root,wrap,en,k,u.team,u);if(en.pal)palette(root,en.pal,u.team);/* Farbtabelle umfärben (Teamfarbe auf Dach/Plane) */if(!window.__noMerge)try{mergeSkin(root,en.work&&wrap.userData.handHolder?[wrap.userData.handHolder]:null,en.human?'human':kind==='animal'||en.fell||/horse|wolf|bull|donkey/i.test(en.file)?'animal':UNITS[u.type]&&UNITS[u.type].naval?'schiff':'veh',u.lvl||0)}catch(err){console.warn('mergeSkin',err)}
+      cmapOf(root,en.cmap);if(en.fell)fell(root,en.fell);if(en.fell||en.human)wappen(root,u.team);dress(root,wrap,en,k,u.team,u);if(en.pal)palette(root,en.pal,u.team);/* Farbtabelle umfärben (Teamfarbe auf Dach/Plane) */if(!window.__noMerge)try{mergeSkin(root,en.work&&wrap.userData.handHolder?[wrap.userData.handHolder]:null,en.human?'human':kind==='animal'||en.fell||/horse|wolf|bull|donkey/i.test(en.file)?'animal':UNITS[u.type]&&UNITS[u.type].naval?'schiff':'veh',u.lvl||0)}catch(err){console.warn('mergeSkin',err)}
       if(kind!=='animal'&&!en.human&&UNITS[u.type]&&UNITS[u.type].siege&&typeof SURF!=='undefined'&&!window.__noSurf)root.traverse(o=>{if(o.isMesh&&!Array.isArray(o.material)&&!o.material.map)SURF.solo(o,'veh',u.lvl||0,2.2)});/* einzelne Teile (Turm, Rohr), die nicht verschmolzen wurden */
       if(!window.__noMerge&&!en.human&&!(gl.animations&&gl.animations.length))try{mergeStatic([root],wrap,{cache:true,ctx:UNITS[u.type]&&UNITS[u.type].air?'luft':UNITS[u.type]&&(u.lvl||0)>=5?(UNITS[u.type].naval?'schiff':'veh'):'unit',ep:u.lvl||0})}catch(err){console.warn('mergeStatic',err)}/* Schiffe, Fahrzeuge: viele kleine Meshes → wenige */
       /* Fahne in Teamfarbe für Fahrzeuge/Schiffe ohne farbbares Material: flag:{x,y,z,h} – x = Anteil der Länge ab Mitte (+ = Bug), y = Anteil der Höhe (Mastfuss), z = Anteil der Breite, h = Mastlänge (Welteinheiten) */
@@ -632,7 +634,7 @@ const EKMODELS=(()=>{
     for(const p of L){const gl=files.get(p.file);if(!gl)continue;const o=EKGLTF.SkeletonUtils.clone(gl.scene);prepare(o,0);if(p.tint)tintMats(o,p.tint);stoffM(o,p.stoff);o.rotation.set((p.rx||0)*Math.PI/180,(p.ry||0)*Math.PI/180,(p.rz||0)*Math.PI/180);const b=box(o),s=b.getSize(new THREE.Vector3()),q=p.h?p.h/s.y:(p.w||1)/Math.max(s.x,s.z);o.scale.multiplyScalar(q);const b2=box(o);o.position.x+=(p.x||0)-(b2.min.x+b2.max.x)/2;o.position.z+=(p.z||0)-(b2.min.z+b2.max.z)/2;o.position.y+=(p.y||0)-b2.min.y+(gh?gh(p.x||0,p.z||0):0);
       const w=new THREE.Group();w.add(o);(p.loot?lo:keep).push(w)}
     if(!keep.length&&!lo.length)return null;const add=L=>{const h=new THREE.Group();L.forEach(o=>h.add(o));g.add(h);try{mergeStatic(L,h,{cache:false,all:true,ep:1})}catch(err){console.warn('makeSite',err)}return h};add(keep);if(lo.length)g.userData.loot=add(lo);return g}
-  return Object.assign(R,{makeSite,lodTris,mergeStatic,init,cmapLoad,loadWhen,tag,has,held,heldTool,makeUnit,makeBld,makeSea,nodeParts,nodeN,nodeMeta,nodeL:nodeList,animate,register,files,ualFor,failed,refSize,dbg:()=>({refCache,mergeCache,statCache}),util:{findBone,ik2,turnW,aimBone,box,prepare,pickClip,V,Q,man:()=>manifest}})
+  return Object.assign(R,{makeSite,lodTris,mergeStatic,init,cmapLoad,loadWhen,tag,has,held,heldTool,makeUnit,makeBld,makeSea,nodeParts,nodeN,nodeMeta,nodeL:nodeList,animate,register,files,ualFor,failed,refSize,dbg:()=>({refCache,mergeCache,statCache}),util:{dedup:dedupTex,findBone,ik2,turnW,aimBone,box,prepare,pickClip,V,Q,man:()=>manifest}})
 })();
 /* Modelle in die Bau-Funktionen einhängen (Rückfall auf die Code-Modelle, wenn nichts passt) */
 (()=>{const origU=buildUnit,origB=buildBld;window.origBuildUnit=origU;

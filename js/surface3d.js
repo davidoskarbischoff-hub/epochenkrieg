@@ -14,7 +14,10 @@ const SURF=(()=>{
   const STR=[0,  .85, .9,   1,    .85,  .9,   .95,  .8,   .7,   .55,  .5,   .22,  .8,.9,  .9,   .7,  .4,   0,   0];
   /* Farbton-Angleichung: [r,g,b, Anteil] – zieht die bunten Modellfarben zu natürlichen Tönen (Terrakotta statt Rosa, warmer Stein statt Blaugrau); Helligkeit bleibt */
   const NAT={wood:[1.36,.92,.56,.3],planks:[1.34,.92,.58,.35],thatch:[1.3,.98,.5,.4],tiles:[1.95,.7,.34,.72,.74],shingle:[1.02,1,.96,.72,.85],stone:[1.09,.99,.86,.82,.92],rubble:[1.1,.99,.85,.75],brick:[1.7,.76,.55,.6,.8],plaster:[1.1,.99,.82,.6,.95],concrete:[1.04,1,.93,.8,.85],rock:[1.08,.99,.87,.7],metal:[1,1,1,.35],armor:[1,1,1,0]};
-  const T={ready:false},U={uSN:{value:TILE.map((_,i)=>{const k=Object.keys(ID).find(k=>ID[k]===i),n=NAT[k]||[1,1,1,0],b=n[4]||1;return new THREE.Vector4(n[0]*b,n[1]*b,n[2]*b,n[3])})},uSA:{value:null},uSP:{value:TILE.map((t,i)=>new THREE.Vector4(1/t,ROUGH[i],METAL[i],BUMP[i]))},uSQ:{value:TILE.map((_,i)=>{const m=MEAN[i-1]||[1,1,1];return new THREE.Vector4(1/m[0],1/m[1],1/m[2],STR[i])})},uSnowR:{value:0},uSOn:{value:0},uWetS:{value:0}};
+  /* Kacheln der Kleidung im Waffen-Bogen (tools/figuren/kleider_atlas.py): Block x,y,Breite,Höhe in Bildpunkten (Rand 8), Rauheit, Maske (Deckkraft = Färbung statt Metall).
+     Eckpunkte wählen sie über uv.y = 2 + Nummer·64 + Wiederholung; bei Masken steht in uv.x/64 die Helligkeit der Farbe (0..31) */
+  const KAC=[[0,1792,256,256,0.95,0],[256,1792,256,256,0.9,0],[512,1792,256,256,0.92,0],[768,1792,256,256,0.62,0],[0,2048,256,256,0.6,0],[256,2048,256,256,0.95,0],[512,2048,256,256,0.62,0],[768,2048,256,256,0.5,0],[0,2304,256,256,0.45,0],[256,2304,256,256,0.35,0],[512,2304,256,256,0.9,0],[768,2304,256,256,0.6,1],[0,2560,256,256,0.95,1],[256,2560,256,256,0.9,1],[512,2560,256,256,0.85,0],[768,2560,256,256,0.58,0],[0,2816,256,256,0.56,0],[256,2816,256,256,0.56,0],[512,2816,256,256,0.56,0],[768,2816,256,256,0.56,0],[0,3072,256,256,0.56,0],[256,3072,256,256,0.56,0],[512,3072,256,256,0.56,0],[768,3072,256,256,0.56,0],[0,3328,64,256,0.85,1],[128,3328,128,128,0.88,1],[128,3456,128,128,0.85,1],[256,3328,128,128,0.85,1],[256,3456,128,128,0.58,0],[384,3328,128,128,0.56,0],[384,3456,128,128,0.1,0],[512,3328,256,64,0.7,1],[512,3392,256,64,0.75,1],[512,3456,256,64,0.75,1],[512,3520,256,64,0.8,1]];
+  const T={ready:false},U={uKT:{value:KAC.map(k=>new THREE.Vector4(...k))},uKR:{value:KAC.map(k=>new THREE.Vector2(k[4],k[5]))},uSN:{value:TILE.map((_,i)=>{const k=Object.keys(ID).find(k=>ID[k]===i),n=NAT[k]||[1,1,1,0],b=n[4]||1;return new THREE.Vector4(n[0]*b,n[1]*b,n[2]*b,n[3])})},uSA:{value:null},uSP:{value:TILE.map((t,i)=>new THREE.Vector4(1/t,ROUGH[i],METAL[i],BUMP[i]))},uSQ:{value:TILE.map((_,i)=>{const m=MEAN[i-1]||[1,1,1];return new THREE.Vector4(1/m[0],1/m[1],1/m[2],STR[i])})},uSnowR:{value:0},uSOn:{value:0},uWetS:{value:0}};
   function load(){if(T.wait)return T.wait;
     const img=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u});
     const d0=new THREE.DataArrayTexture(new Uint8Array([255,255,255,128]),1,1,1);d0.needsUpdate=true;U.uSA.value=d0;
@@ -74,11 +77,11 @@ const SURF=(()=>{
   const VH='\nattribute vec3 aL;varying vec3 vSp;varying vec3 vSn;varying float vSy;flat varying vec3 vSl;flat varying vec2 vSb;\n';
   const VB='\nfloat sS=aL.z>0.0?aL.z:length(modelMatrix[0].xyz);vSp=position*sS;vSn=normal;vSl=aL;vSb=modelMatrix[3].xz;vec3 sN=mat3(modelMatrix)*normal;vSy=aL.z>0.0?-1.0:sN.y/max(length(sN),1e-6);\n';
   const FH=`
-uniform highp sampler2DArray uSA;uniform vec4 uSP[19];uniform vec4 uSQ[19];uniform vec4 uSN[19];uniform float uSnowR;uniform float uSOn;uniform float uWetS;
+uniform highp sampler2DArray uSA;uniform vec4 uKT[KACN];uniform vec2 uKR[KACN];float kN=-1.0;vec3 kQ=vec3(0.0);vec2 kS=vec2(1.0);uniform vec4 uSP[19];uniform vec4 uSQ[19];uniform vec4 uSN[19];uniform float uSnowR;uniform float uSOn;uniform float uWetS;
 float sMe=0.0;float sOre=0.0;float sGl=0.0;float sCam=0.0;float sFa=0.0;float sVn=0.0;varying vec3 vSp;varying vec3 vSn;varying float vSy;flat varying vec3 vSl;flat varying vec2 vSb;float sH=0.0;float sSn=0.0;int sL=0;
 float sHash(vec3 p){p=fract(p*.3183099+.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float sNs(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);return mix(mix(mix(sHash(i),sHash(i+vec3(1,0,0)),f.x),mix(sHash(i+vec3(0,1,0)),sHash(i+vec3(1,1,0)),f.x),f.y),mix(mix(sHash(i+vec3(0,0,1)),sHash(i+vec3(1,0,1)),f.x),mix(sHash(i+vec3(0,1,1)),sHash(i+vec3(1,1,1)),f.x),f.y),f.z);}
-vec3 surfC(vec3 col,float al){sL=int(vSl.x+.5);if(sL==25)sL=17;else if(sL==17)sMe=clamp((1.0-al)/.6,0.0,1.0);if(sL>=23){sGl=float(sL-22);sL=0;}if(sL==21){sCam=1.0;sL=16;}if(sL==22){sFa=1.0;sL=9;}if(sL>18){sOre=float(sL-18);sL=13;}if(sL<=0||uSOn<.5)return col;{vec4 T=uSN[sL];col=mix(col,dot(col,vec3(.3,.55,.15))*T.rgb,T.a);}
+vec3 surfC(vec3 col,float al){sL=int(vSl.x+.5);if(sL==25)sL=17;if(sL==17)sMe=clamp((1.0-al)/.6,0.0,1.0);if(sL>=23){sGl=float(sL-22);sL=0;}if(sL==21){sCam=1.0;sL=16;}if(sL==22){sFa=1.0;sL=9;}if(sL>18){sOre=float(sL-18);sL=13;}if(sL<=0||uSOn<.5)return col;{vec4 T=uSN[sL];col=mix(col,dot(col,vec3(.3,.55,.15))*T.rgb,T.a);}
  vec3 p=vSp,n=vSn/max(length(vSn),1e-5),an=abs(n);float ax=floor(vSl.y),rn=fract(vSl.y);
  if(sL<=16){vec4 S=uSP[sL];vec3 w=pow(an,vec3(6.0));w/=max(w.x+w.y+w.z,1e-5);
   vec2 ux=ax==2.0?p.yz:p.zy,uz=ax==0.0?p.yx:p.xy,uy=ax==0.0||(ax==3.0&&an.x>an.z)?p.zx:p.xz;
@@ -109,19 +112,28 @@ vec3 surfN(vec3 nrm,vec3 vp){if(sL<=0||sL>16||uSOn<.5)return nrm;float h=sH*uSP[
   /* einzelnes Mesh (nicht verschmolzen, z. B. Fels der Mine, dessen Farbe je Erz wechselt) */
   function solo(o,ctx,ep,len){try{const g=o.geometry,m=o.material;if(!g.attributes.aL)attr(g,[{o:0,n:g.attributes.position.count,name:m.name,img:null}],ctx,ep,len?(g.computeBoundingBox(),len/Math.max(...g.boundingBox.getSize(new THREE.Vector3()).toArray(),1e-6)):0,m.color);if(!done.has(m)){let c=solos.get(m);if(!c){c=patch(m.clone());c.envMapIntensity=1;solos.set(m,c)}o.material=c}}catch(e){console.warn('SURF solo',e)}}
   const solos=new WeakMap();
-  function patch(m){if(done.has(m))return m;done.add(m);m.clone=function(){return patch(Object.getPrototypeOf(m).clone.call(m))};
+  /* Kachel nachschlagen: Unschärfestufe selbst bestimmen und am Rand der Kachel anhalten, damit kein Nachbar durchscheint */
+  const KM=`{vec2 gx=dFdx(vMapUv),gy=dFdy(vMapUv);if(vMapUv.y>1.9){kN=min(floor((vMapUv.y-2.0)/64.0),KACN.0-1.0);vec4 R=uKT[int(kN)];kS=R.zw-16.0;vec2 f=fract(vec2(vMapUv.x,vMapUv.y-2.0-kN*64.0));float l=clamp(.5*log2(max(max(dot(gx*kS,gx*kS),dot(gy*kS,gy*kS)),1e-6))-.3,0.0,6.0);vec2 h=min(vec2(.5*exp2(ceil(l))),R.zw*.5);kQ=vec3((R.xy+clamp(8.0+f*kS,h,R.zw-h))/vec2(textureSize(map,0)),l);sampledDiffuseColor=textureLod(map,kQ.xy,kQ.z);}}`.replace(/KACN/g,KAC.length);
+  const CH=n=>THREE.ShaderChunk[n];
+  function patch(m){if(done.has(m))return m;done.add(m);const ka=!!m.map&&/^waffe/.test(m.name||'');m.clone=function(){return patch(Object.getPrototypeOf(m).clone.call(m))};
     m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
       sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>'+VH).replace('#include <begin_vertex>','#include <begin_vertex>'+VB);
-      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+FH).replace('#include <color_fragment>',`#include <color_fragment>
+      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>'+FH.replace(/KACN/g,KAC.length));
+      if(ka)sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',CH('map_fragment').replace('diffuseColor *= sampledDiffuseColor;',KM+'\ndiffuseColor *= sampledDiffuseColor;')).replace('#include <normal_fragment_begin>',CH('normal_fragment_begin').replace(/\bvNormalMapUv\b/g,'(vNormalMapUv*kS)')).replace('#include <normal_fragment_maps>',CH('normal_fragment_maps').replace('mapN.xy *= normalScale;','if(kN>=0.0)mapN=textureLod(normalMap,kQ.xy,kQ.z).xyz*2.0-1.0;\nmapN.xy *= normalScale;')+'\nnormal=surfN(normal,-vViewPosition);');
+      sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+float kA=diffuseColor.a;
 #if defined(USE_MAP)&&defined(USE_COLOR)
-if(vSl.x>24.5){/* Teamfarbe nur, wo Farbe auf dem Brett ist; Hiebe und Kanten zeigen Holz */vec4 tx=texture2D(map,vMapUv);diffuseColor.rgb=mix(tx.rgb*min(1.0,1.9*max(diffuse.r*vColor.r,max(diffuse.g*vColor.g,diffuse.b*vColor.b))),diffuseColor.rgb*1.12,clamp((1.0-tx.a)/.6,0.0,1.0));}
+bool kT=vSl.x>24.5;
+if(kT&&kN>=0.0)diffuseColor.rgb=mix(diffuseColor.rgb,dot(diffuseColor.rgb,vec3(.3,.55,.15))*vec3(1.1,1.0,.82),floor(vMapUv.x/64.0)/31.0);/* gefärbter Stoff: weniger knallig, je Teil einstellbar */
+if(kN>=0.0?uKR[int(kN)].y>.5:kT){/* Teamfarbe (oder Stofffarbe) nur, wo das Bild gefärbt werden soll; Hiebe, Kanten, Knöpfe, Borten behalten ihre Farbe */vec3 c=diffuse*vColor.rgb;float h=max(c.r,max(c.g,c.b));h=min(1.0,kT?1.9*h:h*31.0/max(1.0,floor(vMapUv.x/64.0)));diffuseColor.rgb=mix(sampledDiffuseColor.rgb*h,diffuseColor.rgb*(kN<0.0?1.12:1.0),clamp((1.0-sampledDiffuseColor.a)/.6,0.0,1.0));kA=1.0;}
 #endif
 #ifdef USE_ALPHATEST
 diffuseColor.rgb=surfC(diffuseColor.rgb,1.0);
 #else
-diffuseColor.rgb=surfC(diffuseColor.rgb,diffuseColor.a);diffuseColor.a=1.0;
+diffuseColor.rgb=surfC(diffuseColor.rgb,kA);diffuseColor.a=1.0;
+if(kN>=0.0&&!gl_FrontFacing)diffuseColor.rgb*=.5;/* Innenseite von Rock und Umhang */
 #endif`)
-        .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nif(sL>0){roughnessFactor=clamp(uSP[sL].y*(1.08-.22*sH),.05,1.0);if(sOre>.5)roughnessFactor=mix(roughnessFactor,sOre>1.5?.26:.5,sVn);if(sMe>0.0)roughnessFactor=mix(roughnessFactor,clamp(.66-.55*dot(diffuseColor.rgb,vec3(.33)),.2,.62),sMe);roughnessFactor=mix(roughnessFactor,.8,sSn);roughnessFactor=mix(roughnessFactor,.3,uWetS*.6*(1.0-sSn));}')
+        .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nif(sL>0){roughnessFactor=kN>=0.0?uKR[int(kN)].x:clamp(uSP[sL].y*(1.08-.22*sH),.05,1.0);if(sOre>.5)roughnessFactor=mix(roughnessFactor,sOre>1.5?.26:.5,sVn);if(sMe>0.0&&kN<0.0)roughnessFactor=mix(roughnessFactor,clamp(.66-.55*dot(diffuseColor.rgb,vec3(.33)),.2,.62),sMe);else if(sMe>0.0)roughnessFactor*=1.0+.5*(sNs(vSp*9.0)-.5);roughnessFactor=mix(roughnessFactor,.8,sSn);roughnessFactor=mix(roughnessFactor,.3,uWetS*.6*(1.0-sSn));}')
         .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nif(sL>0)metalnessFactor=(sMe>0.0?sMe:sOre>.5?sVn*(sOre>1.5?.85:.35):uSP[sL].z)*(1.0-sSn);')
         .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=surfN(normal,-vViewPosition);')
         /* Fenster: bei Nacht geht in jedem zweiten bis dritten eine Lampe an, nacheinander und verschieden hell; Kirchenfenster (Glas 2) leuchten in ihren Farben */
@@ -131,6 +143,6 @@ if(sGl>.5&&uNacht>.01){float r=fract(fract(vSl.y)*17.31+vSb.x*.173+vSb.y*.317),q
 fu=vMapUv;
 #endif
 float mi=1.0-.45*length((fu-vec2(.5,.62))*vec2(1.2,1.0));totalEmissiveRadiance+=(sGl>1.5?diffuseColor.rgb*vec3(2.6,2.0,1.4):mix(vec3(1.0,.36,.07),vec3(.95,.52,.18),q))*an*mi*(.6+.5*q);}`);LATE(sh)};
-    m.customProgramCacheKey=()=>'surf3';return m}
+    m.customProgramCacheKey=()=>'surf4'+(ka?'k':'');return m}
   function frame(){U.uWetS.value=typeof TER!=='undefined'&&TER.U.uWet?TER.U.uWet.value:0;U.uSnowR.value=typeof TER!=='undefined'?TER.U.uSnow.value:0}
   return{T,U,ID,load,attr,patch,solo,pixels,frame,kind,hsv}})();
