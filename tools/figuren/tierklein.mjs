@@ -7,4 +7,4 @@ await MeshoptEncoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIO
 await d.transform(resample({tolerance:2e-4}),prune({keepAttributes:true,keepLeaves:true}),reorder({encoder:MeshoptEncoder}),quantize({quantizeNormal:10,quantizeTexcoord:14,quantizeWeight:8,pattern:/^(NORMAL|WEIGHTS_0)$/}));
 d.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE});
 const[K,r2]=lies(Buffer.from(await io.writeBinary(d)));Object.assign(K,B);K.materials=K.materials.map(m=>mat.find(q=>q.name===m.name));for(const k of['extensionsUsed','extensionsRequired'])K[k]=[...new Set([...(K[k]||[]),'EXT_texture_webp'])];
-fs.writeFileSync(aus,pack(K,r2));console.log(aus.split('/').pop(),roh.length>>10,'->',fs.statSync(aus).size>>10,'KB',K.animations.length,'Bewegungen')
+fs.writeFileSync(aus,pack(K,r2));console.log(aus.split('/').pop(),roh.length>>10,'->',fs.statSync(aus).size>>10,'KB',(K.animations||[]).length,'Bewegungen')

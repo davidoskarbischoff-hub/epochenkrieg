@@ -94,4 +94,4 @@ for i,n in enumerate(FOLGE):
     h=np.pad(np.pad(r['h'],((2,2),(0,0)),mode=md),((0,0),(2,2)),mode='wrap');dx=(h[2:-2,3:-1]-h[2:-2,1:-3])/2;dy=(h[3:-1,2:-2]-h[1:-3,2:-2])/2;k=.55*r['st'];n3=np.stack([-dx*k,dy*k,np.ones_like(dx)],2);n3/=np.linalg.norm(n3,axis=2,keepdims=True)
     A[y:y+H+PAD+e,:,:3]=pad(r['rgb']);A[y:y+H+PAD+e,:,3]=1-.6*pad(np.clip(r['met'],0,1));B[y:y+H+PAD+e]=pad(n3)*.5+.5;J[n]=[round((y+PAD+(0 if r['per'] else .75))/HG,5),round((y+PAD+H-(0 if r['per'] else .75))/HG,5),H];y+=H+PAD+e
 Image.fromarray((A*255+.5).astype('uint8')).save(Z+'/waffen.webp',quality=90,method=6,exact=True);Image.fromarray((B*255+.5).astype('uint8')).save(Z+'/waffen_n.webp',quality=88,method=6)
-Image.fromarray((A[...,:3]*255+.5).astype('uint8')).save(Z+'/schau.png');json.dump(dict(breite=N,hoehe=HG,streifen=J),open(Z+'/streifen.json','w'),indent=0);print(HG,J)
+np.savez_compressed(Z+'/roh.npz',A=(A*255+.5).astype('uint8'),B=(B*255+.5).astype('uint8'));Image.fromarray((A[...,:3]*255+.5).astype('uint8')).save(Z+'/schau.png');json.dump(dict(breite=N,hoehe=HG,streifen=J),open(Z+'/streifen.json','w'),indent=0);print(HG,J)
